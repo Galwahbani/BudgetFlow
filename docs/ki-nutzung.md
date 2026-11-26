@@ -43,12 +43,12 @@ und Anpassungen werden im Projektverlauf ergänzt.
 
 ## Requirements Engineering
 
-- Einsatzbereich: Strukturierung und Formulierung der
-  Anforderungsdokumentation anhand des Kursbuchs.
-- Beispielprompt: Wie lassen sich Produktvision,
-  Stakeholder und Systemkontext für ein Haushaltsbuch
-  sinnvoll dokumentieren?
-- Eigenleistung: Festlegung des Funktionsumfangs,
-  der Nutzeranforderungen und der Rahmenbedingungen.
-- Fachliche Prüfung: Vor Abschluss der
-  Anforderungsanalyse zu dokumentieren.
+**Einsatzbereich:** Unterstützung bei der Erstellung, Strukturierung und Prüfung der Anforderungsartefakte sowie bei der Formulierung von Geschäftsregeln, Use Cases, User Stories und Akzeptanzkriterien. Unterstützung bei der Erstellung der PlantUML-Quelle und der automatisierten Konsistenzprüfungen.
+
+**Beispielhafte Prompts:**
+
+- Wie lassen sich die Anforderungen an BudgetFlow entsprechend Kapitel 2 des Kursbuchs dokumentieren?
+- Wie können Use Cases und überprüfbare Akzeptanzkriterien aus den funktionalen Anforderungen abgeleitet werden?
+- Wie lassen sich messbare Qualitätsanforderungen formulieren und nach MoSCoW priorisieren?
+
+**Eigenleistung und Qualitätssicherung:** Auswahl des Projektthemas und Festlegung des Funktionsumfangs sowie der grundlegenden technischen und fachlichen Rahmenbedingungen. Eigenständige Einrichtung und Überprüfung der Entwicklungsumgebung, Durchführung automatisierter Konsistenzprüfungen, lokale Generierung des UML-Diagramms und Verwaltung der Projektartefakte mittels Git und GitHub. Die KI-generierten Vorschläge wurden gemeinsam überprüft und bei Bedarf angepasst.

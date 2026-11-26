@@ -5,7 +5,11 @@ des Softwareprojekts BudgetFlow.
 
 ## [Unreleased]
 
+## [v0.1] – Requirements Engineering
+
 ### Hinzugefügt
+
+#### Projektinitialisierung
 
 - Initialisierung des lokalen Git-Repositories.
 - Einrichtung der grundlegenden Projektstruktur.
@@ -13,3 +17,41 @@ des Softwareprojekts BudgetFlow.
 - Erstellung der Git-Ignore-Konfiguration.
 - Erstellung der initialen Projektdokumentation.
 - Erstellung der Dokumentation zur KI-Nutzung.
+- Einrichtung des privaten GitHub-Repositories.
+- Einrichtung von GitHub Issues, Labels, Meilensteinen
+  und einem GitHub-Projektboard.
+
+#### Requirements Engineering (LZ1)
+
+- Definition der Produktvision und Zielgruppe.
+- Identifikation der Stakeholder und Nutzerrollen.
+- Analyse der vier Kontextfacetten und Systemgrenzen.
+- Spezifikation von 15 funktionalen Anforderungen.
+- Definition von vier Epics und acht Geschäftsregeln.
+- Modellierung von acht Use Cases.
+- Erstellung des UML-Use-Case-Diagramms mit PlantUML.
+- Ausarbeitung der Standard- und Alternativszenarien.
+- Definition von 13 User Stories und 61 Akzeptanzkriterien.
+- Spezifikation von acht messbaren Qualitätsanforderungen.
+- Dokumentation von 15 Randbedingungen.
+- Priorisierung der Anforderungen nach MoSCoW.
+- Erstellung einer Übersicht der Anforderungsartefakte.
+
+#### Qualitätssicherung
+
+- Automatisierte Prüfung der Eindeutigkeit von IDs.
+- Prüfung der Anforderungsabdeckung durch Use Cases
+  und User Stories.
+- Prüfung der Konsistenz der MoSCoW-Prioritäten.
+- Syntaktische Prüfung der PlantUML-Quelle.
+- Visuelle Kontrolle des Use-Case-Diagramms.
+
+### Abgrenzung
+
+Dieser Meilenstein enthält die Anforderungsbasis
+für die weitere Entwicklung von BudgetFlow.
+
+Eine ausführbare Anwendung ist noch nicht Bestandteil
+dieses Releases. Architektur, Detailentwurf,
+Implementierung und Softwaretests folgen in den
+nachfolgenden Meilensteinen.

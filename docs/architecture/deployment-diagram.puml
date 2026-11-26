@@ -1,0 +1,57 @@
+@startuml
+title BudgetFlow - UML-Verteilungsdiagramm
+
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+
+skinparam node {
+    BackgroundColor #F1F5F9
+    BorderColor #334155
+    FontColor #0F172A
+}
+
+skinparam artifact {
+    BackgroundColor #FFFFFF
+    BorderColor #334155
+}
+
+node "NODE-01\nLokaler Computer" as Computer <<device>> {
+
+    node "NODE-02\nWebbrowser" as Browser <<executionEnvironment>> {
+        artifact "HTML / CSS / JavaScript" as Frontend
+    }
+
+    node "NODE-03\n.NET-10-Laufzeitumgebung\nASP.NET Core / Kestrel" as Runtime <<executionEnvironment>> {
+
+        artifact "ART-01\nBudgetFlow.Web.dll" as Web
+
+        artifact "ART-02\nBudgetFlow.Application.dll" as App
+
+        artifact "ART-03\nBudgetFlow.Domain.dll" as Domain
+
+        artifact "ART-04\nBudgetFlow.Infrastructure.dll" as Infra
+    }
+
+    artifact "ART-05\nbudgetflow.db\nSQLite-Datenbankdatei" as DB
+}
+
+Browser -- Runtime : HTTP(S)\nlocalhost / Loopback
+
+Infra ..> DB : Lokaler Dateizugriff\nSQLite
+
+note right of Runtime
+    Ein Anwendungsprozess.
+    Bindung ausschliesslich
+    an Loopback-Adressen.
+end note
+
+note bottom of Computer
+    Keine externe Datenbank.
+    Keine Cloud-Infrastruktur.
+    Kein vorgesehener Netzwerkzugriff
+    von anderen Geraeten.
+end note
+
+@enduml

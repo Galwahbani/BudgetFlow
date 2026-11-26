@@ -1,0 +1,64 @@
+@startuml
+title BudgetFlow - UML-Komponentendiagramm
+
+top to bottom direction
+
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam componentStyle uml2
+skinparam nodesep 80
+skinparam ranksep 80
+
+skinparam component {
+    BackgroundColor #F1F5F9
+    BorderColor #334155
+    FontColor #0F172A
+}
+
+skinparam interface {
+    BackgroundColor #FFFFFF
+    BorderColor #334155
+}
+
+component "Webbrowser" as Browser
+
+rectangle "BudgetFlow" {
+
+    interface "IF-01\nHTTP(S)" as IHttp
+
+    component "COMP-01\nBudgetFlow.Web\nPresentation" as Web #DBEAFE
+
+    interface "IF-02\nApplication\nServices" as IServices
+
+    component "COMP-02\nBudgetFlow.Application\nAnwendungslogik" as App #EDE9FE
+
+    interface "IF-03\nRepository\nContracts" as IRepo
+
+    component "COMP-03\nBudgetFlow.Domain\nFachlogik" as Domain #DCFCE7
+
+    component "COMP-04\nBudgetFlow.Infrastructure\nDatenzugriff" as Infra #FEF3C7
+
+    database "COMP-05\nSQLite\nLokale Datenbank" as DB
+
+    Web -- IHttp
+    Web ..> IServices : verwendet
+    App -- IServices
+
+    App ..> Domain : Fachobjekte und Regeln
+    App ..> IRepo : benötigt
+
+    Infra -- IRepo
+    Infra ..> App : Verträge
+    Infra ..> Domain : Fachobjekte
+
+    Web ..> Infra : nur Composition Root
+
+    Infra ..> DB : EF Core / SQL
+}
+
+Browser ..> IHttp : localhost
+
+
+@enduml

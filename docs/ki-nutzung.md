@@ -40,3 +40,15 @@ Projektartefakte liegt beim Entwickler.
 
 Weitere Einsatzbereiche sowie durchgeführte Prüfungen
 und Anpassungen werden im Projektverlauf ergänzt.
+
+## Requirements Engineering
+
+- Einsatzbereich: Strukturierung und Formulierung der
+  Anforderungsdokumentation anhand des Kursbuchs.
+- Beispielprompt: Wie lassen sich Produktvision,
+  Stakeholder und Systemkontext für ein Haushaltsbuch
+  sinnvoll dokumentieren?
+- Eigenleistung: Festlegung des Funktionsumfangs,
+  der Nutzeranforderungen und der Rahmenbedingungen.
+- Fachliche Prüfung: Vor Abschluss der
+  Anforderungsanalyse zu dokumentieren.

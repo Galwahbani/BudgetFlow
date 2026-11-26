@@ -1,0 +1,48 @@
+@startuml
+
+title BudgetFlow - Use-Case-Diagramm
+
+left to right direction
+
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+
+skinparam actor {
+    BorderColor #334155
+    FontColor #334155
+}
+
+skinparam usecase {
+    BackgroundColor #F1F5F9
+    BorderColor #334155
+    FontColor #0F172A
+}
+
+actor "Privater Nutzer\n(ROLE-01)" as User
+
+rectangle "BudgetFlow" {
+
+    usecase "UC-01\nTransaktion erfassen" as UC01
+    usecase "UC-02\nTransaktion bearbeiten" as UC02
+    usecase "UC-03\nTransaktion löschen" as UC03
+    usecase "UC-04\nTransaktionen anzeigen\nund filtern" as UC04
+    usecase "UC-05\nKategorien verwalten" as UC05
+    usecase "UC-06\nFinanzübersicht anzeigen" as UC06
+    usecase "UC-07\nBudgets verwalten" as UC07
+    usecase "UC-08\nBudgetstatus prüfen" as UC08
+
+}
+
+User -- UC01
+User -- UC02
+User -- UC03
+User -- UC04
+User -- UC05
+User -- UC06
+User -- UC07
+User -- UC08
+
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+title UC-01 - Transaktion erfassen
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam responseMessageBelowArrow true
+hide footbox
+autonumber
+
+actor "Privater Nutzer" as User
+participant ":Razor Page" as Web
+participant ":TransactionService" as Service
+participant ":CategoryRepository" as CategoryRepo
+participant ":Money" as Money
+participant ":TransactionRepository" as Repo
+
+User -> Web : Transaktionsdaten eingeben und speichern
+Web -> Service : CreateAsync(input)
+activate Service
+
+Service -> Money : ToCents(input.Amount)
+Money --> Service : Centbetrag oder Validierungsfehler
+
+Service -> CategoryRepo : GetAsync(input.CategoryId)
+CategoryRepo --> Service : Kategorie oder null
+
+alt Eingaben gültig und Kategorietyp passend
+    Service -> Service : Transaction erstellen
+    Service -> Repo : AddAsync(transaction)
+    Repo --> Service : Gespeicherte Transaktion
+    Service --> Web : Erfolg
+    Web --> User : Aktualisierte Transaktionsliste
+else Ungültige Eingaben oder Kategorie
+    Service --> Web : Validierungsfehler
+    Web --> User : Fehlermeldung und Eingabeformular
+end
+
+deactivate Service
+
+@enduml

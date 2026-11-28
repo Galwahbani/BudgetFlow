@@ -1,0 +1,48 @@
+@startuml
+title UC-08 - Budgetstatus anzeigen
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam responseMessageBelowArrow true
+hide footbox
+autonumber
+
+actor "Privater Nutzer" as User
+participant ":Razor Page" as Web
+participant ":BudgetService" as Service
+participant ":BudgetRepository" as BudgetRepo
+participant ":TransactionRepository" as TransactionRepo
+participant ":FinancialCalculator" as Calculator
+
+User -> Web : Budgetübersicht und Monat auswählen
+Web -> Service : GetStatusAsync(month)
+activate Service
+
+Service -> BudgetRepo : ListAsync(month)
+BudgetRepo --> Service : Budgets
+
+alt Budgets vorhanden
+
+    Service -> TransactionRepo : ListAsync(Monatsfilter)
+    TransactionRepo --> Service : Transaktionen des Monats
+
+    loop Für jedes Budget
+        Service -> Calculator : CalculateBudgetStatus(budget, transactions)
+        Calculator -> Calculator : Relevante Ausgaben summieren
+        Calculator -> Calculator : Restbetrag berechnen
+        Calculator --> Service : BudgetStatus
+    end
+
+    Service --> Web : Liste der Budgetstatus
+    Web --> User : Budgetgrenzen, Ausgaben und Restbeträge
+
+else Keine Budgets vorhanden
+
+    Service --> Web : Leere Ergebnisliste
+    Web --> User : Hinweis auf fehlende Budgets
+
+end
+
+deactivate Service
+
+@enduml

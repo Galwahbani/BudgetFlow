@@ -40,13 +40,14 @@ bis zur Implementierung, Qualitätssicherung und Evolution.
 - Erfassung von Einnahmen und Ausgaben
 - Bearbeitung und Löschung von Transaktionen
 - Verwaltung von Kategorien
-- Berechnung monatlicher Einnahmen, Ausgaben und Salden
+- Berechnung monatlicher und jährlicher Einnahmen, Ausgaben und Salden
+- Filterung von Transaktionen
 - Festlegung monatlicher Budgets
 - Anzeige von Budgetüberschreitungen
 - Grafische Auswertung der finanziellen Situation
 
-Der endgültige Funktionsumfang wird im Rahmen des Requirements
-Engineerings festgelegt und priorisiert.
+Der Funktionsumfang und seine Priorisierung sind in der
+[Anforderungsdokumentation](docs/requirements/) festgelegt.
 
 ## Geplante Technologien
 
@@ -73,12 +74,29 @@ Engineerings festgelegt und priorisiert.
 
 ## Installation und Ausführung
 
-Die Installations- und Ausführungsanleitung wird im Laufe
-der Implementierung ergänzt.
+Voraussetzung ist das .NET-10-SDK.
+
+Die bisherige Implementierung kann wie folgt erstellt werden:
+
+```bash
+dotnet restore
+dotnet tool restore
+dotnet build BudgetFlow.slnx
+```
+
+Die vollständige Start- und Bedienungsanleitung folgt nach
+Fertigstellung der Benutzeroberfläche.
 
 ## Projektstatus
 
-Das Projekt befindet sich in der Initialisierungsphase.
+Das Projekt befindet sich in der Implementierungsphase.
+
+- Requirements Engineering abgeschlossen (v0.1).
+- Softwarearchitektur und Detailentwurf abgeschlossen (v0.2).
+- .NET-Projektstruktur, Fachklassen und Finanzberechnungen implementiert.
+- SQLite-Persistenz, Repositories und Initialmigration implementiert.
+- Anwendungsservices und Benutzeroberfläche stehen noch aus.
+- Automatisierte Funktions- und Integrationstests stehen noch aus.
 
 ## Änderungsprotokoll
 

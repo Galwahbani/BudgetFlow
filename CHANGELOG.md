@@ -5,6 +5,22 @@ des Softwareprojekts BudgetFlow.
 
 ## [Unreleased]
 
+### Implementierung
+
+- Einrichtung der .NET-10-Projektstruktur gemäß Architekturentwurf (#25).
+- Implementierung der Fachklassen und Geldbetragsvalidierung (#26).
+- Implementierung der Saldo- und Budgetberechnungen (#26).
+- Implementierung der Repository-Schnittstellen und SQLite-Persistenz (#27).
+- Einrichtung von Entity Framework Core und Dependency Injection.
+- Initialmigration mit neun vordefinierten Kategorien.
+
+### Qualitätssicherung
+
+- Erfolgreiche Kompilierung der vier .NET-Projekte.
+- Erfolgreiche Ausführung der Initialmigration in einer temporären Datenbank.
+- Überprüfung der erzeugten Tabellen, Indexdefinitionen und Kategorien.
+- Funktionale und automatisierte Tests stehen noch aus.
+
 ## [v0.2] – Architektur und Detailentwurf
 
 ### Architektur

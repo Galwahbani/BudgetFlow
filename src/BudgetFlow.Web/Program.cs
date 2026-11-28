@@ -1,7 +1,28 @@
+using BudgetFlow.Application;
+using BudgetFlow.Infrastructure;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+// Register local SQLite persistence.
+var connectionString = new SqliteConnectionStringBuilder
+{
+    DataSource = Path.Combine(
+        builder.Environment.ContentRootPath, "budgetflow.db"),
+    ForeignKeys = true
+}.ToString();
+
+builder.Services.AddDbContext<BudgetFlowDbContext>(options =>
+    options.UseSqlite(connectionString));
+
+builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IBudgetRepository, BudgetRepository>();
+
 
 var app = builder.Build();
 

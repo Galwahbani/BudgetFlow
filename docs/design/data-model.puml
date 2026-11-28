@@ -1,0 +1,37 @@
+@startuml
+title BudgetFlow - Datenmodell
+
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+
+entity "Categories" as Categories {
+    * Id : INTEGER <<PK>>
+    --
+    * Name : TEXT
+    * NameKey : TEXT
+    * Type : INTEGER
+    * IsPredefined : INTEGER
+}
+
+entity "Transactions" as Transactions {
+    * Id : INTEGER <<PK>>
+    --
+    * CategoryId : INTEGER <<FK>>
+    * AmountCents : INTEGER
+    * Date : TEXT
+    Description : TEXT
+}
+
+entity "Budgets" as Budgets {
+    * Id : INTEGER <<PK>>
+    --
+    CategoryId : INTEGER <<FK>>
+    * Month : TEXT
+    * LimitCents : INTEGER
+}
+
+Categories ||--o{ Transactions : kategorisiert
+Categories |o--o{ Budgets : zugeordnet
+
+@enduml

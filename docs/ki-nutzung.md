@@ -30,9 +30,9 @@ Die Auswahl des Projektthemas und der Programmiersprache
 sowie die Einrichtung und Überprüfung der Entwicklungsumgebung
 wurden durch den Entwickler vorgenommen.
 
-KI-generierte Vorschläge dienen als Arbeitsgrundlage und
-werden vor ihrer Übernahme fachlich geprüft und bei Bedarf
-angepasst.
+KI-generierte Vorschläge dienen als Arbeitsgrundlage.
+Durchgeführte Prüfungen und Anpassungen werden dokumentiert.
+Die vertiefte fachliche Prüfung erfolgt im weiteren Projektverlauf.
 
 Die Verantwortung für die technischen Entscheidungen,
 die Funktionsfähigkeit der Anwendung und die eingereichten
@@ -81,3 +81,33 @@ auf Wunsch des Entwicklers vereinfacht, ohne die
 bestehenden Architekturentscheidungen aufzugeben.
 Die KI-generierten Entwürfe bilden die Grundlage
 für die nachfolgende Implementierung und Überprüfung.
+
+
+## Implementierung – bisheriger Stand
+
+**Einsatzbereich:** KI-gestützte Erstellung von C#-Quellcode
+für Fachklassen, Finanzberechnungen, Repository-Schnittstellen
+und SQLite-Persistenz. Unterstützung bei der Einrichtung
+von Entity Framework Core, Dependency Injection und Migrationen
+sowie bei der Analyse von Git- und Formatierungsproblemen.
+
+**Beispielhafte Arbeitsaufträge und Prompts (sinngemäß):**
+
+- Fortsetzung der Implementierung anhand des vorhandenen
+  Architektur- und Klassenentwurfs.
+- Unterstützung bei der Behebung aufgetretener Git-Fehler.
+- Überprüfung der Build- und Migrationsergebnisse.
+- Überprüfung des aktuellen Dokumentationsstands.
+
+**Eigenleistung und Qualitätssicherung:** Lokale Ausführung
+der Entwicklungs- und Git-Befehle, Verwaltung der Branches
+und Pull Requests sowie Durchführung der Build-Prüfungen.
+
+Die Initialmigration wurde lokal in einer temporären
+SQLite-Datenbank ausgeführt. Die erzeugten Tabellen und
+die neun vordefinierten Kategorien wurden anhand der
+Konsolenausgabe überprüft.
+
+Die vollständige fachliche Prüfung der Implementierung
+durch automatisierte Tests und die persönliche Vertiefung
+des Quellcodes stehen noch aus.

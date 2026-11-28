@@ -1,0 +1,124 @@
+@startuml
+title BudgetFlow - UML-Klassendiagramm
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam nodesep 45
+skinparam ranksep 50
+
+package "BudgetFlow.Domain" #F0FDF4 {
+
+    enum TransactionType {
+        Income
+        Expense
+    }
+
+    class Category {
+        +Id : int
+        +Name : string
+        +NameKey : string
+        +Type : TransactionType
+        +IsPredefined : bool
+        --
+        +Rename(name : string) : void
+    }
+
+    class Transaction {
+        +Id : int
+        +AmountCents : long
+        +Date : DateOnly
+        +CategoryId : int
+        +Description : string?
+        +/Type : TransactionType
+        --
+        +Update(amountCents, date, category, description) : void
+    }
+
+    class Budget {
+        +Id : int
+        +Month : DateOnly
+        +LimitCents : long
+        +CategoryId : int?
+        --
+        +UpdateLimit(limitCents : long) : void
+    }
+
+    class Money {
+        {static} +ToCents(amount : decimal) : long
+        {static} +ToEuros(cents : long) : decimal
+        {static} +ValidatePositive(cents : long) : void
+    }
+
+    class FinancialCalculator {
+        {static} +CalculateTotals(transactions) : FinancialTotals
+        {static} +CalculateBudgetStatus(budget, transactions) : BudgetStatus
+    }
+
+    Category "1" -- "0..*" Transaction
+    Category "0..1" -- "0..*" Budget
+
+    Category ..> TransactionType
+    Transaction ..> Money
+    Budget ..> Money
+    FinancialCalculator ..> Transaction
+    FinancialCalculator ..> Budget
+    FinancialCalculator ..> Money
+}
+
+package "BudgetFlow.Application" #EFF6FF {
+
+    class TransactionService {
+        +CreateAsync(input)
+        +UpdateAsync(id, input)
+        +DeleteAsync(id)
+        +GetAsync(id)
+        +ListAsync(filter)
+    }
+
+    class CategoryService {
+        +CreateAsync(name, type)
+        +RenameAsync(id, name)
+        +DeleteAsync(id)
+        +ListAsync()
+    }
+
+    class OverviewService {
+        +GetMonthlyAsync(month)
+        +GetYearlyAsync(year)
+    }
+
+    class BudgetService {
+        +CreateAsync(input)
+        +UpdateLimitAsync(id, limit)
+        +DeleteAsync(id)
+        +ListAsync(month)
+        +GetStatusAsync(month)
+    }
+
+    interface ITransactionRepository
+    interface ICategoryRepository
+    interface IBudgetRepository
+
+    TransactionService ..> ITransactionRepository
+    TransactionService ..> ICategoryRepository
+    CategoryService ..> ICategoryRepository
+    OverviewService ..> ITransactionRepository
+    BudgetService ..> IBudgetRepository
+    BudgetService ..> ITransactionRepository
+    BudgetService ..> ICategoryRepository
+}
+
+TransactionService ..> Transaction
+CategoryService ..> Category
+OverviewService ..> FinancialCalculator
+BudgetService ..> FinancialCalculator
+BudgetService ..> Budget
+
+note bottom of Budget
+    CategoryId = null:
+    Gesamtbudget
+    Sonst: Kategorie-Budget
+end note
+
+@enduml

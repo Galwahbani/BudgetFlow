@@ -5,6 +5,25 @@ des Softwareprojekts BudgetFlow.
 
 ## [Unreleased]
 
+## [v0.2] – Architektur und Detailentwurf
+
+### Architektur
+- Geschichteter modularer Monolith mit vier Projekten.
+- Fünf Architecture Decision Records (ADR).
+- UML-Komponenten- und Verteilungsdiagramm.
+
+### Detailentwurf
+- UML-Klassendiagramm und Entwurfsprinzipien.
+- Sequenzdiagramme für UC-01 und UC-08.
+- Relationales Datenmodell und SQLite-Referenzschema.
+
+### Qualitätssicherung
+- Syntaxprüfung der PlantUML-Diagramme.
+- Prüfung der Architektur- und Schnittstellen-IDs.
+- Erfolgreiche Ausführung des SQL-Referenzschemas
+  in einer In-Memory-Datenbank.
+
+
 ## [v0.1] – Requirements Engineering
 
 ### Hinzugefügt

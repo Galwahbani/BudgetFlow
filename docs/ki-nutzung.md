@@ -52,3 +52,32 @@ und Anpassungen werden im Projektverlauf ergänzt.
 - Wie lassen sich messbare Qualitätsanforderungen formulieren und nach MoSCoW priorisieren?
 
 **Eigenleistung und Qualitätssicherung:** Auswahl des Projektthemas und Festlegung des Funktionsumfangs sowie der grundlegenden technischen und fachlichen Rahmenbedingungen. Eigenständige Einrichtung und Überprüfung der Entwicklungsumgebung, Durchführung automatisierter Konsistenzprüfungen, lokale Generierung des UML-Diagramms und Verwaltung der Projektartefakte mittels Git und GitHub. Die KI-generierten Vorschläge wurden gemeinsam überprüft und bei Bedarf angepasst.
+
+## Softwarearchitektur und Detailentwurf
+
+**Einsatzbereich:** KI-Unterstützung bei der Auswahl
+und Begründung der Architektur, der Erstellung von ADRs,
+der Formulierung von Entwurfsdokumenten sowie der
+Erstellung von PlantUML-Quellen und des SQL-Referenzschemas.
+
+**Beispielhafte Prompts:**
+
+- Welche Architektur eignet sich für eine lokale
+  Haushaltsbuch-Anwendung mit C# und SQLite?
+- Wie lassen sich die zentralen Klassen und ihre
+  Beziehungen entsprechend dem Kursbuch modellieren?
+- Wie kann der Entwurf auf den Umfang eines
+  individuellen Hochschulprojekts begrenzt werden?
+
+**Eigenleistung und Qualitätssicherung:** Festlegung
+der technischen Rahmenbedingungen, Entscheidung für
+einen überschaubaren Projektumfang, lokale Generierung
+der UML-Diagramme, Durchführung der Struktur- und
+Syntaxprüfungen sowie Verwaltung der Änderungen
+über Git und GitHub.
+
+Der zunächst umfangreichere Entwurfsansatz wurde
+auf Wunsch des Entwicklers vereinfacht, ohne die
+bestehenden Architekturentscheidungen aufzugeben.
+Die KI-generierten Entwürfe bilden die Grundlage
+für die nachfolgende Implementierung und Überprüfung.

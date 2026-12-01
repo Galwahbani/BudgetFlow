@@ -23,6 +23,13 @@ builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IBudgetRepository, BudgetRepository>();
 
+// Register application services.
+builder.Services.AddScoped<TransactionService>();
+builder.Services.AddScoped<CategoryService>();
+builder.Services.AddScoped<OverviewService>();
+builder.Services.AddScoped<BudgetService>();
+
+
 
 var app = builder.Build();
 

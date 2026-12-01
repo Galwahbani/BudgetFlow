@@ -13,6 +13,8 @@ des Softwareprojekts BudgetFlow.
 - Implementierung der Repository-Schnittstellen und SQLite-Persistenz (#27).
 - Einrichtung von Entity Framework Core und Dependency Injection.
 - Initialmigration mit neun vordefinierten Kategorien.
+- Implementierung der vier Anwendungsservices (#28).
+- Eingabevalidierung und Datentransferobjekte (DTOs).
 
 ### Qualitätssicherung
 

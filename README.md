@@ -95,7 +95,8 @@ Das Projekt befindet sich in der Implementierungsphase.
 - Softwarearchitektur und Detailentwurf abgeschlossen (v0.2).
 - .NET-Projektstruktur, Fachklassen und Finanzberechnungen implementiert.
 - SQLite-Persistenz, Repositories und Initialmigration implementiert.
-- Anwendungsservices und Benutzeroberfläche stehen noch aus.
+- Anwendungsservices implementiert.
+- Benutzeroberfläche steht noch aus.
 - Automatisierte Funktions- und Integrationstests stehen noch aus.
 
 ## Änderungsprotokoll

@@ -111,3 +111,13 @@ Konsolenausgabe überprüft.
 Die vollständige fachliche Prüfung der Implementierung
 durch automatisierte Tests und die persönliche Vertiefung
 des Quellcodes stehen noch aus.
+
+### Anwendungsservices
+
+KI-gestützte Erstellung der vier Anwendungsservices,
+der Datentransferobjekte und der Eingabevalidierung
+auf Grundlage des bestehenden Entwurfs.
+
+Die Kompilierung wurde lokal erfolgreich durchgeführt.
+Die funktionale Überprüfung durch automatisierte Tests
+steht noch aus.

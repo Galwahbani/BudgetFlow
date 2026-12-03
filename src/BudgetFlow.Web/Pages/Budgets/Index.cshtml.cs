@@ -1,0 +1,161 @@
+using System.Globalization;
+using BudgetFlow.Application;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace BudgetFlow.Web.Pages.Budgets;
+
+public class IndexModel(
+    BudgetService budgetService,
+    CategoryService categoryService) : PageModel
+{
+    [BindProperty(SupportsGet = true)]
+    public string? MonthText { get; set; }
+
+    [BindProperty]
+    public int? BudgetId { get; set; }
+
+    [BindProperty]
+    public string? LimitText { get; set; }
+
+    [BindProperty]
+    public int? CategoryId { get; set; }
+
+    public IReadOnlyList<CategoryDto> Categories { get; private set; }
+        = Array.Empty<CategoryDto>();
+
+    public IReadOnlyList<BudgetStatusDto> Budgets { get; private set; }
+        = Array.Empty<BudgetStatusDto>();
+
+    public async Task<IActionResult> OnGetAsync(int? editId)
+    {
+        MonthText ??= DateTime.Today.ToString(
+            "MM.yyyy", CultureInfo.InvariantCulture);
+
+        if (!await LoadAsync())
+            return Page();
+
+        if (editId.HasValue)
+        {
+            var budget = Budgets.FirstOrDefault(
+                b => b.BudgetId == editId.Value);
+
+            if (budget is null)
+                return NotFound();
+
+            BudgetId = budget.BudgetId;
+            CategoryId = budget.CategoryId;
+
+            LimitText = budget.Limit.ToString(
+                "0.00", CultureInfo.GetCultureInfo("de-DE"));
+        }
+
+        return Page();
+    }
+
+    public async Task<IActionResult> OnPostAsync()
+    {
+        if (!await LoadAsync())
+            return Page();
+
+        var culture = CultureInfo.GetCultureInfo("de-DE");
+
+        if (!decimal.TryParse(
+                LimitText?.Trim(),
+                NumberStyles.AllowDecimalPoint |
+                NumberStyles.AllowLeadingSign,
+                culture,
+                out var limit))
+        {
+            ModelState.AddModelError(
+                nameof(LimitText),
+                "Bitte geben Sie einen gültigen Budgetbetrag ein.");
+        }
+
+        if (!ModelState.IsValid)
+            return Page();
+
+        try
+        {
+            if (BudgetId.HasValue)
+            {
+                if (!Budgets.Any(b => b.BudgetId == BudgetId.Value))
+                    return NotFound();
+
+                await budgetService.UpdateLimitAsync(
+                    BudgetId.Value, limit);
+            }
+            else
+            {
+                TryGetMonth(out var month);
+
+                await budgetService.CreateAsync(
+                    new BudgetInput(month, limit, CategoryId));
+            }
+
+            return RedirectToPage(new { MonthText });
+        }
+        catch (Exception ex) when (
+            ex is ArgumentException or InvalidOperationException)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+
+            return Page();
+        }
+    }
+
+    public async Task<IActionResult> OnPostDeleteAsync(int id)
+    {
+        if (!await LoadAsync() || !ModelState.IsValid)
+            return Page();
+
+        if (!Budgets.Any(b => b.BudgetId == id))
+            return NotFound();
+
+        try
+        {
+            await budgetService.DeleteAsync(id);
+
+            return RedirectToPage(new { MonthText });
+        }
+        catch (InvalidOperationException ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+
+            return Page();
+        }
+    }
+
+    private bool TryGetMonth(out DateOnly month)
+    {
+        return DateOnly.TryParseExact(
+            "01." + MonthText,
+            "dd.MM.yyyy",
+            CultureInfo.InvariantCulture,
+            DateTimeStyles.None,
+            out month) && month != default;
+    }
+
+    private async Task<bool> LoadAsync()
+    {
+        var categories = await categoryService.ListAsync();
+
+        Categories = categories
+            .Where(c => c.Type == 1)
+            .OrderBy(c => c.Name)
+            .ToList();
+
+        if (!TryGetMonth(out var month))
+        {
+            ModelState.AddModelError(
+                nameof(MonthText),
+                "Bitte geben Sie einen gültigen Monat im Format MM.JJJJ ein.");
+
+            return false;
+        }
+
+        Budgets = await budgetService.GetStatusAsync(month);
+
+        return true;
+    }
+}

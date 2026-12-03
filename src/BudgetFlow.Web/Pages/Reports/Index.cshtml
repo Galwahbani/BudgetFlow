@@ -1,0 +1,414 @@
+@page
+@model BudgetFlow.Web.Pages.Reports.IndexModel
+@using System.Globalization
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Auswertungen";
+    var culture = CultureInfo.GetCultureInfo("de-DE");
+}
+
+<h1>Auswertungen</h1>
+
+<p class="text-muted">
+    Analysieren Sie Ihre Einnahmen und Ausgaben
+    für einen Monat oder ein gesamtes Jahr.
+</p>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All"
+         class="alert alert-danger"
+         role="alert"></div>
+}
+
+<div class="card mb-4">
+    <div class="card-body">
+
+        <form method="get" asp-page="/Reports/Index">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-3">
+
+                    <label asp-for="Month" class="form-label">
+                        Zeitraum
+                    </label>
+
+                    <select asp-for="Month" class="form-select">
+
+                        <option value="0">Gesamtes Jahr</option>
+
+                        @for (var month = 1; month <= 12; month++)
+                        {
+                            <option value="@month">
+                                @culture.DateTimeFormat.GetMonthName(month)
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <label asp-for="Year" class="form-label">
+                        Jahr
+                    </label>
+
+                    <input asp-for="Year"
+                           type="number"
+                           min="1"
+                           max="9999"
+                           class="form-control"
+                           required />
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <label asp-for="ViewMode" class="form-label">
+                        Ansicht
+                    </label>
+
+                    <select asp-for="ViewMode" class="form-select">
+                        <option value="table">Tabellenansicht</option>
+                        <option value="charts">Diagrammansicht</option>
+                    </select>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Anzeigen
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@if (Model.Overview is { } overview)
+{
+    <h2>
+        @(Model.Month == 0
+            ? $"Jahresübersicht {Model.Year}"
+            : $"{culture.DateTimeFormat.GetMonthName(Model.Month)} {Model.Year}")
+    </h2>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Einnahmen</h5>
+                    <h3 class="text-success">
+                        @overview.Income.ToString("C", culture)
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Ausgaben</h5>
+                    <h3 class="text-danger">
+                        @overview.Expenses.ToString("C", culture)
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5>Saldo</h5>
+                    <h3 class="@(overview.Balance < 0
+                        ? "text-danger" : "text-success")">
+                        @overview.Balance.ToString("C", culture)
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    @if (Model.ViewMode == "charts")
+    {
+        var chartData = new
+        {
+            isYearly = Model.Month == 0,
+            income = overview.Income,
+            expenses = overview.Expenses,
+            balance = overview.Balance,
+
+            categories = overview.CategoryExpenses.Select(c => new
+            {
+                name = c.CategoryName,
+                amount = c.Expenses
+            }),
+
+            months = overview.MonthlyTotals
+                .OrderBy(m => m.Month)
+                .Select(m => new
+                {
+                    name = culture.DateTimeFormat
+                        .GetAbbreviatedMonthName(m.Month),
+
+                    income = m.Income,
+                    expenses = m.Expenses,
+                    balance = m.Income - m.Expenses
+                })
+        };
+
+        <script type="application/json" id="reportData">
+            @Html.Raw(JsonSerializer.Serialize(chartData))
+        </script>
+
+        <div id="chartError"
+             class="alert alert-warning d-none"
+             role="alert">
+            Die Diagramme konnten nicht geladen werden.
+            Bitte verwenden Sie die Tabellenansicht.
+        </div>
+
+        <noscript>
+            <div class="alert alert-warning">
+                Für die Diagrammansicht muss JavaScript
+                aktiviert sein.
+            </div>
+        </noscript>
+
+        <p class="text-muted">
+            Bewegen Sie den Mauszeiger über die Diagramme
+            oder tippen Sie auf einen Datenpunkt,
+            um weitere Informationen zu erhalten.
+        </p>
+
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h2 class="h4">Ausgaben nach Kategorie</h2>
+
+                @if (overview.CategoryExpenses.Count == 0)
+                {
+                    <p class="text-muted">
+                        Für diesen Zeitraum liegen keine Ausgaben vor.
+                    </p>
+                }
+                else
+                {
+                    <div class="mx-auto"
+                         style="position: relative;
+                                height: 360px;
+                                max-width: 650px;">
+
+                        <canvas id="expenseChart"
+                                role="img"
+                                aria-label="Ausgaben nach Kategorie">
+                        </canvas>
+
+                    </div>
+                }
+
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h2 class="h4">Einnahmen und Ausgaben</h2>
+
+                <div style="position: relative; height: 340px;">
+
+                    <canvas id="comparisonChart"
+                            role="img"
+                            aria-label="Vergleich der Einnahmen und Ausgaben">
+                    </canvas>
+
+                </div>
+
+            </div>
+        </div>
+
+        @if (Model.Month == 0)
+        {
+            <div class="card mb-4">
+                <div class="card-body">
+
+                    <h2 class="h4">Monatliche Saldoentwicklung</h2>
+
+                    <p class="text-muted">
+                        Differenz zwischen Einnahmen und Ausgaben
+                        je Monat.
+                    </p>
+
+                    <div style="position: relative; height: 340px;">
+
+                        <canvas id="balanceChart"
+                                role="img"
+                                aria-label="Monatliche Saldoentwicklung">
+                        </canvas>
+
+                    </div>
+
+                </div>
+            </div>
+        }
+
+        <a asp-page="/Reports/Index"
+           asp-route-Year="@Model.Year"
+           asp-route-Month="@Model.Month"
+           asp-route-ViewMode="table"
+           class="btn btn-outline-secondary mb-4">
+
+            Zur Tabellenansicht
+
+        </a>
+    }
+    else
+    {
+        <h2>Ausgaben nach Kategorie</h2>
+
+        @if (overview.CategoryExpenses.Count == 0)
+        {
+            <p class="text-muted">
+                Für diesen Zeitraum liegen keine Ausgaben vor.
+            </p>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="table table-striped align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Kategorie</th>
+                            <th class="text-end">Ausgaben</th>
+                            <th class="text-end">Anteil</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var category in overview.CategoryExpenses)
+                        {
+                            var share = overview.Expenses > 0
+                                ? category.Expenses / overview.Expenses
+                                : 0m;
+
+                            <tr>
+                                <td>@category.CategoryName</td>
+
+                                <td class="text-end text-nowrap">
+                                    @category.Expenses.ToString("C", culture)
+                                </td>
+
+                                <td class="text-end text-nowrap">
+                                    @share.ToString("P1", culture)
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+        @if (Model.Month == 0)
+        {
+            <h2 class="mt-4">Monatliche Entwicklung</h2>
+
+            <div class="table-responsive">
+
+                <table class="table table-striped align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Monat</th>
+                            <th class="text-end">Einnahmen</th>
+                            <th class="text-end">Ausgaben</th>
+                            <th class="text-end">Saldo</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var month in overview.MonthlyTotals
+                            .OrderBy(m => m.Month))
+                        {
+                            var balance = month.Income - month.Expenses;
+
+                            var color = balance < 0
+                                ? "text-danger"
+                                : "text-success";
+
+                            <tr>
+
+                                <td>
+                                    @culture.DateTimeFormat.GetMonthName(month.Month)
+                                </td>
+
+                                <td class="text-end text-success text-nowrap">
+                                    @month.Income.ToString("C", culture)
+                                </td>
+
+                                <td class="text-end text-danger text-nowrap">
+                                    @month.Expenses.ToString("C", culture)
+                                </td>
+
+                                <td class="text-end text-nowrap @color">
+                                    @balance.ToString("C", culture)
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                    <tfoot>
+                        <tr class="fw-bold">
+                            <td>Gesamt</td>
+
+                            <td class="text-end text-nowrap">
+                                @overview.Income.ToString("C", culture)
+                            </td>
+
+                            <td class="text-end text-nowrap">
+                                @overview.Expenses.ToString("C", culture)
+                            </td>
+
+                            <td class="text-end text-nowrap">
+                                @overview.Balance.ToString("C", culture)
+                            </td>
+                        </tr>
+                    </tfoot>
+
+                </table>
+
+            </div>
+        }
+    }
+}
+
+@section Scripts
+{
+    @if (Model.ViewMode == "charts" && Model.Overview is not null)
+    {
+        <script src="~/lib/chartjs/chart.umd.min.js"
+                asp-append-version="true"></script>
+
+        <script src="~/js/reports.js"
+                asp-append-version="true"></script>
+    }
+}

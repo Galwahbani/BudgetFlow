@@ -1,0 +1,188 @@
+@page
+@model BudgetFlow.Web.Pages.Categories.IndexModel
+
+@{
+    ViewData["Title"] = "Kategorien";
+}
+
+<h1>Kategorien</h1>
+
+<p class="text-muted">
+    Verwalten Sie Ihre Einnahmen- und Ausgabenkategorien.
+</p>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All"
+         class="alert alert-danger"
+         role="alert"></div>
+}
+
+<div class="card mb-4">
+    <div class="card-body">
+
+        <h2 class="h4">
+            @(Model.CategoryId.HasValue
+                ? "Kategorie bearbeiten"
+                : "Neue Kategorie")
+        </h2>
+
+        <form method="post" asp-page="/Categories/Index">
+
+            <input type="hidden" asp-for="CategoryId" />
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label asp-for="Name" class="form-label">
+                        Kategoriename
+                    </label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Kategoriename eingeben"
+                           required />
+
+                </div>
+
+                @if (!Model.CategoryId.HasValue)
+                {
+                    <div class="col-md-6">
+
+                        <label asp-for="CategoryType"
+                               class="form-label">
+                            Typ
+                        </label>
+
+                        <select asp-for="CategoryType"
+                                class="form-select" required>
+
+                            <option value="">
+                                Bitte auswählen
+                            </option>
+
+                            <option value="0">Einnahme</option>
+                            <option value="1">Ausgabe</option>
+
+                        </select>
+
+                    </div>
+                }
+
+                <div class="col-12">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Speichern
+                    </button>
+
+                    @if (Model.CategoryId.HasValue)
+                    {
+                        <a asp-page="/Categories/Index"
+                           class="btn btn-secondary">
+                            Abbrechen
+                        </a>
+                    }
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<h2>Vorhandene Kategorien</h2>
+
+<p class="text-muted">
+    Vordefinierte Kategorien können nicht geändert oder
+    gelöscht werden.
+</p>
+
+<div class="table-responsive">
+
+    <table class="table table-striped align-middle">
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Typ</th>
+                <th>Herkunft</th>
+                <th class="text-end">Aktionen</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var category in Model.Categories
+                .OrderBy(c => c.Type)
+                .ThenBy(c => c.Name))
+            {
+                <tr>
+
+                    <td>@category.Name</td>
+
+                    <td>
+                        @if (category.Type == 0)
+                        {
+                            <span class="text-success">
+                                Einnahme
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">
+                                Ausgabe
+                            </span>
+                        }
+                    </td>
+
+                    <td>
+                        @(category.IsPredefined
+                            ? "Vordefiniert"
+                            : "Benutzerdefiniert")
+                    </td>
+
+                    <td class="text-end text-nowrap">
+
+                        @if (category.IsPredefined)
+                        {
+                            <span class="text-muted">
+                                Geschützt
+                            </span>
+                        }
+                        else
+                        {
+                            <a asp-page="/Categories/Index"
+                               asp-route-editId="@category.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                Bearbeiten
+                            </a>
+
+                            <form method="post"
+                                  asp-page="/Categories/Index"
+                                  asp-page-handler="Delete"
+                                  asp-route-id="@category.Id"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Kategorie wirklich löschen?');">
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-danger">
+                                    Löschen
+                                </button>
+
+                            </form>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

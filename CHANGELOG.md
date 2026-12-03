@@ -15,13 +15,29 @@ des Softwareprojekts BudgetFlow.
 - Initialmigration mit neun vordefinierten Kategorien.
 - Implementierung der vier Anwendungsservices (#28).
 - Eingabevalidierung und Datentransferobjekte (DTOs).
+- Implementierung der deutschsprachigen Razor-Pages-Oberfläche (#29).
+- Automatische Initialisierung der lokalen SQLite-Datenbank.
+- Transaktionsverwaltung mit kombinierbaren Filtern.
+- Verwaltung vordefinierter und eigener Kategorien.
+- Monatliche Gesamt- und Kategorie-Budgets.
+- Monatliche und jährliche Finanzübersichten.
+- Getrennte Ansichten für Transaktionserfassung und Transaktionsliste.
+- Deutsche Datums- und Währungsformate.
+- Interaktive Finanzdiagramme mit lokal eingebundenem Chart.js.
+- Wechsel zwischen Tabellen- und Diagrammansicht.
+- Interaktive Tooltips mit Kategorien, Beträgen und Anteilen.
 
 ### Qualitätssicherung
 
 - Erfolgreiche Kompilierung der vier .NET-Projekte.
 - Erfolgreiche Ausführung der Initialmigration in einer temporären Datenbank.
 - Überprüfung der erzeugten Tabellen, Indexdefinitionen und Kategorien.
-- Funktionale und automatisierte Tests stehen noch aus.
+- Erfolgreiche Initialisierung der Anwendungsdatenbank.
+- Erfolgreiche SQLite-Integritätsprüfung.
+- Erste manuelle Funktionsprüfungen der Benutzeroberfläche.
+- Manuelle Prüfung der Finanzübersichten und Diagramme.
+- Systematische Akzeptanztests und automatisierte Tests
+  stehen noch aus.
 
 ## [v0.2] – Architektur und Detailentwurf
 

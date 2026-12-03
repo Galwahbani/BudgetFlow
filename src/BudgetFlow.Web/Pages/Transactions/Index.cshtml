@@ -1,0 +1,343 @@
+@page
+@model BudgetFlow.Web.Pages.Transactions.IndexModel
+@using System.Globalization
+
+@{
+    var culture = CultureInfo.GetCultureInfo("de-DE");
+
+    var showForm = Model.TransactionId.HasValue
+        || Model.Request.Query["mode"] == "new";
+
+    var filterInvalid = !showForm
+        && Model.Request.Method == "GET"
+        && !ViewData.ModelState.IsValid;
+
+    ViewData["Title"] = showForm
+        ? (Model.TransactionId.HasValue
+            ? "Transaktion bearbeiten"
+            : "Neue Transaktion")
+        : "Gespeicherte Transaktionen";
+}
+
+@if (showForm)
+{
+    <h1>@ViewData["Title"]</h1>
+
+    <p class="text-muted">
+        Erfassen oder bearbeiten Sie eine Einnahme oder Ausgabe.
+    </p>
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All"
+                     class="alert alert-danger"
+                     role="alert"></div>
+            }
+
+            <form method="post"
+                  asp-page="/Transactions/Index"
+                  asp-route-mode="new">
+
+                <input type="hidden" asp-for="TransactionId" />
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label asp-for="AmountText" class="form-label">
+                            Betrag (€)
+                        </label>
+
+                        <input asp-for="AmountText"
+                               class="form-control"
+                               inputmode="decimal"
+                               placeholder="0,00"
+                               required />
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="DateText" class="form-label">
+                            Datum (TT.MM.JJJJ)
+                        </label>
+
+                        <input asp-for="DateText"
+                               type="text"
+                               placeholder="TT.MM.JJJJ"
+                               maxlength="10"
+                               class="form-control"
+                               required />
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label asp-for="CategoryId" class="form-label">
+                            Kategorie
+                        </label>
+
+                        <select asp-for="CategoryId"
+                                class="form-select" required>
+
+                            <option value="">
+                                Bitte auswählen
+                            </option>
+
+                            @foreach (var category in Model.Categories)
+                            {
+                                var type = category.Type == 0
+                                    ? "Einnahme"
+                                    : "Ausgabe";
+
+                                <option value="@category.Id">
+                                    @category.Name (@type)
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label asp-for="Description" class="form-label">
+                            Beschreibung (optional)
+                        </label>
+
+                        <input asp-for="Description"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Speichern
+                        </button>
+
+                        <a asp-page="/Transactions/Index"
+                           class="btn btn-outline-secondary">
+                            Abbrechen
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+}
+else
+{
+    <div class="d-flex flex-wrap justify-content-between
+                align-items-center gap-2 mb-3">
+
+        <h1 class="mb-0">Gespeicherte Transaktionen</h1>
+
+        <a asp-page="/Transactions/Index"
+           asp-route-mode="new"
+           class="btn btn-primary">
+            + Neue Transaktion
+        </a>
+
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+
+            <h2 class="h5">Transaktionen filtern</h2>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All"
+                     class="alert alert-danger"
+                     role="alert"></div>
+            }
+
+            <form method="get" asp-page="/Transactions/Index">
+
+                <div class="row g-3">
+
+                    <div class="col-md-3">
+
+                        <label asp-for="FilterFrom" class="form-label">
+                            Von (TT.MM.JJJJ)
+                        </label>
+
+                        <input asp-for="FilterFrom"
+                               type="text"
+                               placeholder="TT.MM.JJJJ"
+                               maxlength="10"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <label asp-for="FilterTo" class="form-label">
+                            Bis (TT.MM.JJJJ)
+                        </label>
+
+                        <input asp-for="FilterTo"
+                               type="text"
+                               placeholder="TT.MM.JJJJ"
+                               maxlength="10"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <label asp-for="FilterType" class="form-label">
+                            Typ
+                        </label>
+
+                        <select asp-for="FilterType" class="form-select">
+                            <option value="">Alle</option>
+                            <option value="0">Einnahmen</option>
+                            <option value="1">Ausgaben</option>
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <label asp-for="FilterCategoryId"
+                               class="form-label">
+                            Kategorie
+                        </label>
+
+                        <select asp-for="FilterCategoryId"
+                                class="form-select">
+
+                            <option value="">Alle Kategorien</option>
+
+                            @foreach (var category in Model.Categories)
+                            {
+                                <option value="@category.Id">
+                                    @category.Name
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <button type="submit"
+                                class="btn btn-outline-primary">
+                            Filtern
+                        </button>
+
+                        <a asp-page="/Transactions/Index"
+                           class="btn btn-outline-secondary">
+                            Zurücksetzen
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    @if (!filterInvalid)
+    {
+        <p class="text-muted">
+            Anzahl der Transaktionen: @Model.Transactions.Count
+        </p>
+
+        @if (Model.Transactions.Count == 0)
+        {
+            <p class="text-muted">
+                Keine passenden Transaktionen gefunden.
+            </p>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="table table-striped align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Datum</th>
+                            <th>Typ</th>
+                            <th>Kategorie</th>
+                            <th>Beschreibung</th>
+                            <th class="text-end">Betrag</th>
+                            <th class="text-end">Aktionen</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model.Transactions
+                            .OrderByDescending(t => t.Date))
+                        {
+                            var color = item.Type == 0
+                                ? "text-success"
+                                : "text-danger";
+
+                            var sign = item.Type == 0 ? "+" : "-";
+
+                            <tr>
+
+                                <td class="text-nowrap">
+                                    @item.Date.ToString("dd.MM.yyyy", culture)
+                                </td>
+
+                                <td>@(item.Type == 0 ? "Einnahme" : "Ausgabe")</td>
+                                <td>@item.CategoryName</td>
+
+                                <td>@item.Description</td>
+
+                                <td class="text-end text-nowrap @color">
+                                    @(sign + item.Amount.ToString("C", culture))
+                                </td>
+
+                                <td class="text-end text-nowrap">
+
+                                    <a asp-page="/Transactions/Index"
+                                       asp-route-editId="@item.Id"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Bearbeiten
+                                    </a>
+
+                                    <form method="post"
+                                          asp-page="/Transactions/Index"
+                                          asp-page-handler="Delete"
+                                          asp-route-id="@item.Id"
+                                          class="d-inline"
+                                          onsubmit="return confirm('Transaktion wirklich löschen?');">
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            Löschen
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+    }
+}

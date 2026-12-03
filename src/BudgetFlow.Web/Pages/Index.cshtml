@@ -1,10 +1,80 @@
 ﻿@page
 @model IndexModel
+@using System.Globalization
+
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Übersicht";
+    var culture = CultureInfo.GetCultureInfo("de-DE");
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h1>Monatsübersicht</h1>
+
+<p class="text-muted">
+    @Model.Month.ToString("MMMM yyyy", culture)
+</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5>Einnahmen</h5>
+                <h3 class="text-success">
+                    @Model.Overview.Income.ToString("C", culture)
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5>Ausgaben</h5>
+                <h3 class="text-danger">
+                    @Model.Overview.Expenses.ToString("C", culture)
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5>Saldo</h5>
+                <h3>
+                    @Model.Overview.Balance.ToString("C", culture)
+                </h3>
+            </div>
+        </div>
+    </div>
 </div>
+
+<h2>Ausgaben nach Kategorie</h2>
+
+@if (Model.Overview.CategoryExpenses.Count == 0)
+{
+    <p class="text-muted">
+        Für diesen Monat liegen noch keine Ausgaben vor.
+    </p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Kategorie</th>
+                <th class="text-end">Ausgaben</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var category in Model.Overview.CategoryExpenses)
+            {
+                <tr>
+                    <td>@category.CategoryName</td>
+                    <td class="text-end">
+                        @category.Expenses.ToString("C", culture)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

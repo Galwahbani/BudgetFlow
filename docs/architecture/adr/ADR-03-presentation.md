@@ -53,6 +53,18 @@ Benötigte Frontend-Ressourcen werden lokal
 bereitgestellt, damit keine externe
 Internetverbindung erforderlich ist.
 
+Für die Gestaltung der Benutzeroberfläche wird
+Bootstrap eingesetzt. Grafische Finanzübersichten
+werden mit Chart.js (Version 4.5.1) umgesetzt.
+
+Chart.js wird einschließlich der MIT-Lizenz lokal
+im Webprojekt bereitgestellt. Die Diagramme verwenden
+ausschließlich die von der Anwendung bereitgestellten
+Auswertungsdaten.
+
+Die fachlichen Finanzberechnungen verbleiben
+in den bestehenden Fach- und Anwendungsschichten.
+
 ## Konsequenzen
 
 Positiv:

@@ -1,0 +1,431 @@
+@page
+@model BudgetFlow.Web.Pages.Forecast.IndexModel
+@using System.Globalization
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Finanzprognose";
+    var culture = CultureInfo.GetCultureInfo("de-DE");
+}
+
+<h1>Finanzprognose</h1>
+
+<p class="text-muted">
+    Schätzen Sie Ihre zukünftige finanzielle Entwicklung
+    anhand Ihrer bisherigen Einnahmen und Ausgaben.
+</p>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All"
+         class="alert alert-danger"
+         role="alert"></div>
+}
+
+<div class="card mb-4">
+    <div class="card-body">
+
+        <form method="get" asp-page="/Forecast/Index">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-6">
+
+                    <label asp-for="ForecastMonths"
+                           class="form-label">
+                        Prognosezeitraum
+                    </label>
+
+                    <select asp-for="ForecastMonths"
+                            class="form-select">
+
+                        <option value="3">3 Monate</option>
+                        <option value="6">6 Monate</option>
+                        <option value="12">12 Monate</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        Prognose berechnen
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@if (Model.Forecast is { } forecast)
+{
+    var balanceColor = forecast.MonthlyBalance < 0
+        ? "text-danger"
+        : "text-success";
+
+    <div class="alert alert-info">
+
+        <strong>Berechnungsgrundlage:</strong>
+
+        @forecast.HistoryStart.ToString("MMMM yyyy", culture)
+        bis
+        @forecast.HistoryEnd.ToString("MMMM yyyy", culture)
+
+        <div class="mt-1">
+
+            Die Prognose basiert auf den durchschnittlichen
+            Einnahmen und Ausgaben der letzten drei
+            abgeschlossenen Kalendermonate.
+
+        </div>
+
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <h5>Ø Monatliche Einnahmen</h5>
+
+                    <h3 class="text-success">
+                        @forecast.AverageIncome.ToString("C", culture)
+                    </h3>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <h5>Ø Monatliche Ausgaben</h5>
+
+                    <h3 class="text-danger">
+                        @forecast.AverageExpenses.ToString("C", culture)
+                    </h3>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <h5>Erwarteter monatlicher Saldo</h5>
+
+                    <h3 class="@balanceColor">
+                        @forecast.MonthlyBalance.ToString("C", culture)
+                    </h3>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <h5>Prognostizierter Gesamtsaldo</h5>
+
+                    <h3 class="@balanceColor">
+                        @forecast.CumulativeBalance.ToString("C", culture)
+                    </h3>
+
+                    <p class="text-muted mb-0">
+                        Für die nächsten @Model.ForecastMonths
+                        Prognosemonate
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    @if (forecast.MonthlyBalance < 0)
+    {
+        <div class="alert alert-warning" role="alert">
+
+            <strong>Voraussichtliches Defizit:</strong>
+
+            Auf Grundlage der historischen Durchschnittswerte
+            übersteigen die erwarteten Ausgaben
+            die erwarteten Einnahmen.
+
+        </div>
+    }
+    else if (forecast.MonthlyBalance > 0)
+    {
+        <div class="alert alert-success">
+
+            <strong>Voraussichtlicher Überschuss:</strong>
+
+            Auf Grundlage der historischen Durchschnittswerte
+            übersteigen die erwarteten Einnahmen
+            die erwarteten Ausgaben.
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+
+            <strong>Ausgeglichene Prognose:</strong>
+
+            Die erwarteten Einnahmen und Ausgaben
+            entsprechen einander.
+
+        </div>
+    }
+
+    var chartData = forecast.Months.Select(month => new
+    {
+        label = month.Month.ToString("MMM yyyy", culture),
+        income = month.Income,
+        expenses = month.Expenses,
+        balance = month.Balance,
+        cumulativeBalance = month.CumulativeBalance
+    });
+
+    <script type="application/json" id="forecastData">
+        @Html.Raw(JsonSerializer.Serialize(chartData))
+    </script>
+
+    <div id="forecastChartError"
+         class="alert alert-warning d-none"
+         role="alert">
+
+        Die Diagramme konnten nicht geladen werden.
+        Die tabellarische Prognose bleibt verfügbar.
+
+    </div>
+
+    <noscript>
+        <div class="alert alert-warning">
+            Für die Diagramme muss JavaScript aktiviert sein.
+        </div>
+    </noscript>
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <h2 class="h4">
+                Prognostizierte Saldoentwicklung
+            </h2>
+
+            <p class="text-muted">
+
+                Kumulierte Entwicklung der erwarteten
+                monatlichen Überschüsse oder Defizite.
+
+            </p>
+
+            <div style="position: relative; height: 340px;">
+
+                <canvas id="forecastBalanceChart"
+                        role="img"
+                        aria-label="Prognostizierte Saldoentwicklung">
+                </canvas>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <h2 class="h4">
+                Erwartete Einnahmen und Ausgaben
+            </h2>
+
+            <div style="position: relative; height: 340px;">
+
+                <canvas id="forecastComparisonChart"
+                        role="img"
+                        aria-label="Erwartete Einnahmen und Ausgaben">
+                </canvas>
+
+            </div>
+
+        </div>
+    </div>
+
+    <h2 class="h4 mt-4">Prognose im Detail</h2>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped align-middle">
+
+            <thead>
+                <tr>
+                    <th>Monat</th>
+                    <th class="text-end">Einnahmen</th>
+                    <th class="text-end">Ausgaben</th>
+                    <th class="text-end">Saldo</th>
+                    <th class="text-end">Kumulierter Saldo</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var month in forecast.Months)
+                {
+                    <tr>
+
+                        <td class="text-nowrap">
+                            @month.Month.ToString("MMMM yyyy", culture)
+                        </td>
+
+                        <td class="text-end text-success text-nowrap">
+                            @month.Income.ToString("C", culture)
+                        </td>
+
+                        <td class="text-end text-danger text-nowrap">
+                            @month.Expenses.ToString("C", culture)
+                        </td>
+
+                        <td class="text-end text-nowrap @balanceColor">
+                            @month.Balance.ToString("C", culture)
+                        </td>
+
+                        <td class="text-end text-nowrap @balanceColor">
+                            @month.CumulativeBalance.ToString("C", culture)
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+            <tfoot>
+                <tr class="fw-bold">
+
+                    <td>Gesamt</td>
+
+                    <td class="text-end text-nowrap">
+                        @forecast.Months.Sum(m => m.Income).ToString("C", culture)
+                    </td>
+
+                    <td class="text-end text-nowrap">
+                        @forecast.Months.Sum(m => m.Expenses).ToString("C", culture)
+                    </td>
+
+                    <td class="text-end text-nowrap @balanceColor">
+                        @forecast.CumulativeBalance.ToString("C", culture)
+                    </td>
+
+                    <td class="text-end text-nowrap @balanceColor">
+                        @forecast.CumulativeBalance.ToString("C", culture)
+                    </td>
+
+                </tr>
+            </tfoot>
+
+        </table>
+
+    </div>
+
+    <div class="card bg-light mb-4">
+        <div class="card-body">
+
+            <h2 class="h5">Hinweise zur Prognose</h2>
+
+            <p>
+                Die Prognose ist eine rechnerische Schätzung
+                auf Basis historischer Durchschnittswerte.
+            </p>
+
+            <ul class="mb-0">
+
+                <li>
+                    Der aktuelle Monat wird nicht berücksichtigt.
+                    Die Prognose beginnt im nächsten Kalendermonat.
+                </li>
+
+                <li>
+                    Zukünftige Transaktionen werden nicht
+                    in die Berechnung einbezogen.
+                </li>
+
+                <li>
+                    Saisonale Schwankungen und unerwartete
+                    finanzielle Veränderungen werden nicht
+                    vorhergesagt.
+                </li>
+
+                <li>
+                    Der kumulierte Prognosesaldo entspricht
+                    keinem tatsächlichen Kontostand.
+                </li>
+
+                <li>
+                    Durch die Prognose werden keine
+                    Transaktionen erstellt oder verändert.
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+}
+else if (ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-warning" role="alert">
+
+        <h2 class="h5">Unzureichende Datengrundlage</h2>
+
+        <p>
+            Eine Finanzprognose kann derzeit
+            nicht berechnet werden.
+        </p>
+
+        <p class="mb-0">
+
+            In jedem der letzten drei abgeschlossenen
+            Kalendermonate muss mindestens eine
+            Transaktion vorhanden sein.
+
+        </p>
+
+    </div>
+
+    <a asp-page="/Transactions/Index"
+       class="btn btn-outline-primary">
+
+        Gespeicherte Transaktionen anzeigen
+
+    </a>
+}
+
+@section Scripts
+{
+    @if (Model.Forecast is not null)
+    {
+        <script src="~/lib/chartjs/chart.umd.min.js"
+                asp-append-version="true"></script>
+
+        <script src="~/js/forecast.js"
+                asp-append-version="true"></script>
+    }
+}

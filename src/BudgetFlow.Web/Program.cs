@@ -27,6 +27,7 @@ builder.Services.AddScoped<IBudgetRepository, BudgetRepository>();
 builder.Services.AddScoped<TransactionService>();
 builder.Services.AddScoped<CategoryService>();
 builder.Services.AddScoped<OverviewService>();
+builder.Services.AddScoped<ForecastService>();
 builder.Services.AddScoped<BudgetService>();
 
 

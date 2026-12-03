@@ -178,6 +178,8 @@ Verantwortlichkeiten:
 - Bereitstellung der Razor Pages.
 - Verarbeitung von Benutzereingaben.
 - Darstellung von Transaktionen und Auswertungen.
+- Tabellarische und interaktive grafische Darstellung
+  von Finanzübersichten mit lokal bereitgestelltem Chart.js.
 - Navigation und Rückmeldung bei Fehlern.
 - Konfiguration und Start der Anwendung.
 

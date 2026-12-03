@@ -35,7 +35,7 @@ systematischen Anwendung der Methoden des Software Engineerings:
 von der Anforderungsanalyse über Architektur und Detailentwurf
 bis zur Implementierung, Qualitätssicherung und Evolution.
 
-## Geplanter Funktionsumfang
+## Implementierter Funktionsumfang
 
 - Erfassung von Einnahmen und Ausgaben
 - Bearbeitung und Löschung von Transaktionen
@@ -45,16 +45,21 @@ bis zur Implementierung, Qualitätssicherung und Evolution.
 - Festlegung monatlicher Budgets
 - Anzeige von Budgetüberschreitungen
 - Grafische Auswertung der finanziellen Situation
+- Wechsel zwischen Tabellen- und Diagrammansicht
+- Interaktive Diagramme mit Detailinformationen
+- Deutschsprachige Benutzeroberfläche
 
 Der Funktionsumfang und seine Priorisierung sind in der
 [Anforderungsdokumentation](docs/requirements/) festgelegt.
 
-## Geplante Technologien
+## Technologien
 
 | Technologie | Verwendungszweck |
 |---|---|
 | C# / .NET 10 | Programmiersprache und Entwicklungsplattform |
 | ASP.NET Core Razor Pages | Weboberfläche |
+| Bootstrap | Responsive Gestaltung |
+| Chart.js 4.5.1 | Interaktive Finanzdiagramme |
 | Entity Framework Core | Datenzugriff |
 | SQLite | Lokale Datenspeicherung |
 | xUnit | Automatisierte Tests |
@@ -76,7 +81,7 @@ Der Funktionsumfang und seine Priorisierung sind in der
 
 Voraussetzung ist das .NET-10-SDK.
 
-Die bisherige Implementierung kann wie folgt erstellt werden:
+Die Anwendung kann wie folgt erstellt werden:
 
 ```bash
 dotnet restore
@@ -84,19 +89,46 @@ dotnet tool restore
 dotnet build BudgetFlow.slnx
 ```
 
-Die vollständige Start- und Bedienungsanleitung folgt nach
-Fertigstellung der Benutzeroberfläche.
+### Anwendung starten
+
+```bash
+dotnet run --project src/BudgetFlow.Web --launch-profile https
+```
+
+Anschließend kann BudgetFlow im Browser unter
+https://localhost:7103 geöffnet werden.
+
+Beim ersten Start wird die lokale SQLite-Datenbank
+automatisch angelegt und initialisiert.
+
+Die Datenbankdatei wird nicht versioniert.
+Nach dem Wiederherstellen der benötigten Abhängigkeiten
+ist die Anwendung ohne Internetverbindung nutzbar.
+
+### Bedienung
+
+- Übersicht: Finanzübersicht des aktuellen Monats.
+- Transaktionen: Einnahmen und Ausgaben erfassen,
+  anzeigen, bearbeiten, löschen und filtern.
+- Kategorien: Eigene Kategorien verwalten.
+- Budgets: Monatliche Gesamt- und Kategorie-Budgets
+  festlegen und überwachen.
+- Auswertungen: Monatliche und jährliche Finanzdaten
+  als Tabellen oder interaktive Diagramme anzeigen.
 
 ## Projektstatus
 
-Das Projekt befindet sich in der Implementierungsphase.
+Die funktionale Kernimplementierung ist abgeschlossen.
+Die abschließende Qualitätssicherung steht noch aus.
 
 - Requirements Engineering abgeschlossen (v0.1).
 - Softwarearchitektur und Detailentwurf abgeschlossen (v0.2).
 - .NET-Projektstruktur, Fachklassen und Finanzberechnungen implementiert.
 - SQLite-Persistenz, Repositories und Initialmigration implementiert.
 - Anwendungsservices implementiert.
-- Benutzeroberfläche steht noch aus.
+- Deutschsprachige Benutzeroberfläche implementiert.
+- Interaktive Finanzdiagramme implementiert.
+- Erste manuelle Funktionsprüfungen durchgeführt.
 - Automatisierte Funktions- und Integrationstests stehen noch aus.
 
 ## Änderungsprotokoll

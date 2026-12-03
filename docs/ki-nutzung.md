@@ -121,3 +121,33 @@ auf Grundlage des bestehenden Entwurfs.
 Die Kompilierung wurde lokal erfolgreich durchgeführt.
 Die funktionale Überprüfung durch automatisierte Tests
 steht noch aus.
+
+### Benutzeroberfläche und grafische Auswertungen
+
+**Einsatzbereich:** KI-gestützte Erstellung von C#-,
+Razor-, HTML- und JavaScript-Code für die Benutzeroberfläche,
+Transaktionsverwaltung, Kategorienverwaltung,
+Budgetverwaltung und finanzielle Auswertungen.
+Unterstützung bei der lokalen Einbindung von Chart.js
+sowie bei der Behebung von Validierungs- und
+Kompilierungsproblemen.
+
+**Beispielhafte Arbeitsaufträge und Prompts (sinngemäß):**
+
+- Implementierung der Benutzeroberfläche anhand
+  der bestehenden Anwendungsservices.
+- Verbesserung der deutschen Datumsformate.
+- Aufteilung der Transaktionsansicht.
+- Ergänzung interaktiver Finanzdiagramme mit Tooltips.
+
+**Eigenleistung und Qualitätssicherung:** Übernahme
+und lokale Integration der KI-generierten Codevorschläge,
+Durchführung der Build-Prüfungen sowie manuelle Prüfung
+der Funktionen im Browser durch den Entwickler.
+
+Die Verbesserung der Datumsdarstellung, die getrennten
+Transaktionsansichten sowie interaktive Diagramme
+wurden auf Anregung des Entwicklers umgesetzt.
+
+Die systematische automatisierte Prüfung und die
+abschließende fachliche Überprüfung stehen noch aus.

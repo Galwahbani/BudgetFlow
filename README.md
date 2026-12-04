@@ -151,3 +151,24 @@ Kursbuch des Moduls Software Engineering:
 
 *Software Engineering: An Introduction to Key Activities,
 Processes, and Tools*, Hochschule Flensburg, WS 2026/2027.
+
+## Automatisierte Tests
+
+Die automatisierte Testsuite umfasst:
+
+- 53 Unit-Tests für die Fachlogik.
+- 24 Integrationstests für Anwendungsservices und SQLite.
+
+Alle 77 Testfälle wurden erfolgreich ausgeführt.
+
+Ausführung:
+
+    dotnet test BudgetFlow.slnx
+
+Die Integrationstests verwenden isolierte temporäre
+SQLite-Datenbanken.
+
+Weiterführende Dokumentation:
+
+- [Unit-Tests](docs/testing/unit-tests.md)
+- [Integrationstests](docs/testing/integration-tests.md)

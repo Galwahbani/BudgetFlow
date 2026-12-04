@@ -35,6 +35,13 @@ des Softwareprojekts BudgetFlow.
 
 ### Qualitätssicherung
 
+- Einrichtung des SQLite-Integrationstestprojekts (#41).
+- Implementierung von sechs Integrationstestklassen
+  mit insgesamt 24 Testfällen.
+- Verwendung isolierter temporärer SQLite-Datenbanken.
+- Erfolgreiche Ausführung aller 77 automatisierten Tests.
+- Dokumentation der Integrationstests und Testergebnisse.
+
 - Einrichtung des xUnit-Testprojekts (#39).
 - Implementierung von sechs Unit-Testklassen
   mit insgesamt 53 Testfällen.
@@ -49,8 +56,8 @@ des Softwareprojekts BudgetFlow.
 - Erste manuelle Funktionsprüfungen der Benutzeroberfläche.
 - Manuelle Prüfung der Finanzübersichten und Diagramme.
 - Erste manuelle Funktionsprüfung der Finanzprognose.
-- Systematische Akzeptanztests und Integrationstests
-  stehen noch aus.
+- Systematische Akzeptanztests und die Überprüfung
+  der Qualitätsanforderungen stehen noch aus.
 
 ## [v0.2] – Architektur und Detailentwurf
 

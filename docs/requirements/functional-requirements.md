@@ -268,6 +268,33 @@ sortiert sein.
 Wenn keine Transaktionen vorhanden sind, muss
 das System einen entsprechenden Hinweis anzeigen.
 
+### REQ-16 – Finanzprognose
+
+- Epic: EP-03
+- Quelle: Projekterweiterung durch den Entwickler (#37)
+- Priorität: Could
+- Begründung: Historische Finanzdaten können die zukünftige Haushaltsplanung unterstützen.
+
+Das System soll dem Nutzer ermöglichen, eine
+Finanzprognose für 3, 6 oder 12 Monate anzuzeigen.
+
+Die Prognose basiert auf den durchschnittlichen
+Einnahmen und Ausgaben der letzten drei
+abgeschlossenen Kalendermonate.
+
+Das System soll die erwarteten monatlichen Einnahmen,
+Ausgaben und Salden sowie den kumulierten Saldo
+des Prognosezeitraums anzeigen.
+
+Die Ergebnisse sollen tabellarisch und grafisch
+dargestellt werden.
+
+Bei unzureichender Datengrundlage muss das System
+einen verständlichen Hinweis anzeigen.
+
+Die Berechnungsgrundlage und die Grenzen der
+Prognose müssen für den Nutzer nachvollziehbar sein.
+
 ## 4. Übergreifende Geschäftsregeln
 
 ### BR-01 – Gültige Geldbeträge
@@ -353,6 +380,36 @@ Löschen einer Transaktion müssen die betroffenen
 Finanzübersichten und Budgetberechnungen beim
 nächsten Aufruf den aktuellen Datenbestand
 berücksichtigen.
+
+### BR-09 – Prognoseberechnung
+
+Die Berechnungsgrundlage umfasst die letzten drei
+vollständig abgeschlossenen Kalendermonate.
+
+Der aktuelle Monat und zukünftige Transaktionen
+werden nicht in die Durchschnittsbildung einbezogen.
+
+Jeder der drei historischen Monate muss mindestens
+eine gespeicherte Transaktion enthalten.
+Andernfalls wird keine Prognose erstellt.
+
+Die durchschnittlichen monatlichen Einnahmen und
+Ausgaben werden getrennt berechnet und auf zwei
+Nachkommastellen kaufmännisch gerundet.
+
+Prognostizierter Monatssaldo =
+durchschnittliche Einnahmen - durchschnittliche Ausgaben
+
+Kumulierter Prognosesaldo =
+prognostizierter Monatssaldo × Anzahl der Prognosemonate
+
+Die Prognose beginnt mit dem nächsten Kalendermonat.
+
+Sie stellt eine rechnerische Schätzung und keinen
+tatsächlichen Kontostand dar.
+
+Durch die Prognose werden keine Transaktionen
+erzeugt oder verändert.
 
 ## 5. Abgrenzung
 

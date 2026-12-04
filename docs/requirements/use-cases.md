@@ -361,6 +361,43 @@ Nutzung gemäß REQ-05 bereitgestellt.
 Gesamtbudget und Kategorie-Budgets werden unabhängig
 voneinander ausgewertet.
 
+### UC-09 – Finanzprognose anzeigen
+
+| Attribut | Beschreibung |
+|---|---|
+| Use-Case-ID | UC-09 |
+| Name | Finanzprognose anzeigen |
+| Priorität | Could |
+| Akteure | Privater Nutzer |
+| Beschreibung | Rechnerische Schätzung der zukünftigen finanziellen Entwicklung. |
+| Auslöser | Der Nutzer öffnet die Finanzprognose. |
+| Vorbedingungen | Die Anwendung ist gestartet. |
+| Nachbedingungen | Eine Prognose oder ein Hinweis auf fehlende Daten wird angezeigt. |
+| Anforderungen | REQ-16 |
+| Geschäftsregeln | BR-09 |
+
+#### Standardszenario
+
+1. Der Nutzer öffnet die Finanzprognose.
+2. Der Nutzer wählt 3, 6 oder 12 Prognosemonate.
+3. Das System ermittelt die Transaktionen der letzten
+   drei abgeschlossenen Kalendermonate.
+4. Das System prüft die Datengrundlage.
+5. Das System berechnet die durchschnittlichen Einnahmen
+   und Ausgaben sowie die prognostizierten Salden.
+6. Das System zeigt die Ergebnisse tabellarisch
+   und grafisch an.
+7. Das System erläutert die Berechnungsgrundlage
+   und die Grenzen der Prognose.
+
+#### Alternativszenarien
+
+- 4a: Mindestens ein historischer Monat enthält keine
+  Transaktionen. Das System zeigt einen Hinweis an.
+  Eine Prognose wird nicht erstellt.
+- 2a: Ein ungültiger Prognosezeitraum wird übergeben.
+  Das System zeigt eine Fehlermeldung an.
+
 ## 5. Anforderungszuordnung
 
 | Use Case | Funktionale Anforderungen |
@@ -373,6 +410,7 @@ voneinander ausgewertet.
 | UC-06 | REQ-06, REQ-10, REQ-13 |
 | UC-07 | REQ-07, REQ-14 |
 | UC-08 | REQ-08 |
+| UC-09 | REQ-16 |
 
 REQ-11 und REQ-12 sind nicht Bestandteil des
 geplanten Funktionsumfangs von v1.0 und werden

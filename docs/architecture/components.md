@@ -83,6 +83,7 @@ auf EF Core oder SQLite zu.
 | REQ-09, REQ-15 | UC-04 | COMP-01, COMP-02, COMP-04, COMP-05 |
 | REQ-05 | UC-05 | COMP-01 bis COMP-05 |
 | REQ-06, REQ-10, REQ-13 | UC-06 | COMP-01 bis COMP-05 |
+| REQ-16 | UC-09 | COMP-01 bis COMP-05 |
 | REQ-07, REQ-14 | UC-07 | COMP-01 bis COMP-05 |
 | REQ-08 | UC-08 | COMP-01 bis COMP-05 |
 

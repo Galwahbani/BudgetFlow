@@ -33,6 +33,7 @@ rectangle "BudgetFlow" {
     usecase "UC-06\nFinanzübersicht anzeigen" as UC06
     usecase "UC-07\nBudgets verwalten" as UC07
     usecase "UC-08\nBudgetstatus prüfen" as UC08
+    usecase "UC-09\nFinanzprognose anzeigen" as UC09
 
 }
 
@@ -44,5 +45,6 @@ User -- UC05
 User -- UC06
 User -- UC07
 User -- UC08
+User -- UC09
 
 @enduml

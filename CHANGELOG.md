@@ -26,6 +26,12 @@ des Softwareprojekts BudgetFlow.
 - Interaktive Finanzdiagramme mit lokal eingebundenem Chart.js.
 - Wechsel zwischen Tabellen- und Diagrammansicht.
 - Interaktive Tooltips mit Kategorien, Beträgen und Anteilen.
+- Erweiterung um die Finanzprognose (REQ-16, #37).
+- Berechnung historischer monatlicher Durchschnittswerte.
+- Prognosezeiträume von 3, 6 und 12 Monaten.
+- Darstellung monatlicher und kumulierter Prognosesalden.
+- Interaktive Prognosediagramme und tabellarische Darstellung.
+- Behandlung unzureichender historischer Daten.
 
 ### Qualitätssicherung
 
@@ -36,6 +42,7 @@ des Softwareprojekts BudgetFlow.
 - Erfolgreiche SQLite-Integritätsprüfung.
 - Erste manuelle Funktionsprüfungen der Benutzeroberfläche.
 - Manuelle Prüfung der Finanzübersichten und Diagramme.
+- Erste manuelle Funktionsprüfung der Finanzprognose.
 - Systematische Akzeptanztests und automatisierte Tests
   stehen noch aus.
 

@@ -449,6 +449,68 @@ vollständiges Kalenderjahr beurteilen kann.
 - Wenn: Der Nutzer die Jahresübersicht öffnet.
 - Dann: Einnahmen, Ausgaben und Saldo betragen 0,00 EUR.
 
+### US-14 – Finanzprognose
+
+- Anforderung: REQ-16
+- Use Case: UC-09
+- Priorität: Could
+
+Als privater Nutzer möchte ich eine Prognose meiner
+zukünftigen Einnahmen, Ausgaben und Salden erhalten,
+damit ich meine Haushaltsplanung besser vorbereiten kann.
+
+#### Akzeptanzkriterien
+
+**AC-14-01 – Positive Prognose**
+
+- Gegeben: In den letzten drei abgeschlossenen Monaten
+  betragen die Einnahmen durchschnittlich 4.100,00 EUR
+  und die Ausgaben 2.700,00 EUR.
+- Wenn: Der Nutzer sechs Prognosemonate auswählt.
+- Dann: Der monatliche Saldo beträgt 1.400,00 EUR
+  und der kumulierte Prognosesaldo 8.400,00 EUR.
+
+**AC-14-02 – Negativer und ausgeglichener Saldo**
+
+- Gegeben: Die durchschnittlichen Ausgaben übersteigen
+  die Einnahmen oder entsprechen diesen genau.
+- Wenn: Der Nutzer eine Prognose öffnet.
+- Dann: Das System zeigt einen negativen beziehungsweise
+  ausgeglichenen Saldo an.
+
+**AC-14-03 – Unzureichende Datengrundlage**
+
+- Gegeben: Mindestens einer der drei historischen Monate
+  enthält keine Transaktionen.
+- Wenn: Der Nutzer eine Prognose anfordert.
+- Dann: Das System zeigt einen verständlichen Hinweis
+  und erstellt keine Prognose.
+
+**AC-14-04 – Zeitliche Abgrenzung**
+
+- Gegeben: Das Referenzdatum liegt im Dezember 2026.
+- Wenn: Eine Prognose erstellt wird.
+- Dann: Ausschließlich September, Oktober und November
+  2026 werden berücksichtigt. Die Prognose beginnt
+  im Januar 2027.
+
+**AC-14-05 – Prognosezeitraum**
+
+- Gegeben: Eine ausreichende Datengrundlage liegt vor.
+- Wenn: Der Nutzer 3, 6 oder 12 Monate auswählt.
+- Dann: Die entsprechende Anzahl von Prognosemonaten
+  wird angezeigt und der kumulierte Saldo korrekt berechnet.
+- Und: Andere Prognosezeiträume werden abgelehnt.
+
+**AC-14-06 – Darstellung und Transparenz**
+
+- Gegeben: Eine Prognose wurde berechnet.
+- Wenn: Der Nutzer die Ergebnisse betrachtet.
+- Dann: Die Ergebnisse werden tabellarisch und grafisch
+  dargestellt. Die Berechnungsgrundlage und die
+  Unsicherheit der Schätzung werden erläutert.
+- Und: Gespeicherte Transaktionen bleiben unverändert.
+
 ## 5. EP-04 – Budgetverwaltung
 
 ### US-07 – Monatliche Kategorie-Budgets
@@ -650,6 +712,7 @@ monatlichen Ausgaben kontrollieren kann.
 | US-11 | REQ-13 | UC-06 | Must |
 | US-12 | REQ-14 | UC-07 | Must |
 | US-13 | REQ-15 | UC-04 | Must |
+| US-14 | REQ-16 | UC-09 | Could |
 
 REQ-11 und REQ-12 werden für v1.0 nicht umgesetzt.
 Daher werden keine User Stories für diese Erweiterungen

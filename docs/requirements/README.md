@@ -49,14 +49,14 @@ zwischen den Projektartefakten.
 
 | Artefakttyp | Anzahl |
 |---|---:|
-| Funktionale Anforderungen | 15 |
+| Funktionale Anforderungen | 16 |
 | Qualitätsanforderungen | 8 |
 | Randbedingungen | 15 |
-| Geschäftsregeln | 8 |
+| Geschäftsregeln | 9 |
 | Epics | 4 |
-| Use Cases | 8 |
-| User Stories | 13 |
-| Akzeptanzkriterien | 61 |
+| Use Cases | 9 |
+| User Stories | 14 |
+| Akzeptanzkriterien | 67 |
 
 REQ-11 und REQ-12 sind für v1.0 zurückgestellt.
 

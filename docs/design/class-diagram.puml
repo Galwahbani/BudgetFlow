@@ -55,6 +55,11 @@ package "BudgetFlow.Domain" #F0FDF4 {
         {static} +CalculateBudgetStatus(budget, transactions) : BudgetStatus
     }
 
+    class ForecastCalculator {
+        {static} +GetHistoricalPeriod(referenceDate)
+        {static} +Calculate(transactions, referenceDate, forecastMonths) : ForecastResult
+    }
+
     Category "1" -- "0..*" Transaction
     Category "0..1" -- "0..*" Budget
 
@@ -64,6 +69,8 @@ package "BudgetFlow.Domain" #F0FDF4 {
     FinancialCalculator ..> Transaction
     FinancialCalculator ..> Budget
     FinancialCalculator ..> Money
+    ForecastCalculator ..> FinancialCalculator
+    ForecastCalculator ..> Transaction
 }
 
 package "BudgetFlow.Application" #EFF6FF {
@@ -88,6 +95,10 @@ package "BudgetFlow.Application" #EFF6FF {
         +GetYearlyAsync(year)
     }
 
+    class ForecastService {
+        +GetAsync(referenceDate, forecastMonths)
+    }
+
     class BudgetService {
         +CreateAsync(input)
         +UpdateLimitAsync(id, limit)
@@ -104,6 +115,7 @@ package "BudgetFlow.Application" #EFF6FF {
     TransactionService ..> ICategoryRepository
     CategoryService ..> ICategoryRepository
     OverviewService ..> ITransactionRepository
+    ForecastService ..> ITransactionRepository
     BudgetService ..> IBudgetRepository
     BudgetService ..> ITransactionRepository
     BudgetService ..> ICategoryRepository
@@ -112,6 +124,7 @@ package "BudgetFlow.Application" #EFF6FF {
 TransactionService ..> Transaction
 CategoryService ..> Category
 OverviewService ..> FinancialCalculator
+ForecastService ..> ForecastCalculator
 BudgetService ..> FinancialCalculator
 BudgetService ..> Budget
 

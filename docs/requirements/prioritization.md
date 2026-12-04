@@ -42,6 +42,8 @@ anstelle eines möglichst großen Funktionsumfangs.
 | REQ-14 | Monatliches Gesamtbudget | Must | Ermöglicht die Kontrolle aller monatlichen Ausgaben |
 | REQ-15 | Transaktionen anzeigen | Must | Voraussetzung für nachvollziehbare Buchungen und deren Verwaltung |
 
+| REQ-16 | Finanzprognose | Could | Unterstützt die zukünftige Haushaltsplanung, ist jedoch keine Voraussetzung für die Kernfunktionen |
+
 ## 3. Qualitätsanforderungen
 
 | ID | Anforderung | Priorität | Begründung |
@@ -67,12 +69,12 @@ im Dokument [Randbedingungen](constraints.md).
 
 | Anforderungstyp | Must | Should | Could | Won't | Gesamt |
 |---|---:|---:|---:|---:|---:|
-| Funktionale Anforderungen | 11 | 2 | 0 | 2 | 15 |
+| Funktionale Anforderungen | 11 | 2 | 1 | 2 | 16 |
 | Qualitätsanforderungen | 6 | 2 | 0 | 0 | 8 |
 | Randbedingungen | 15 | 0 | 0 | 0 | 15 |
-| Gesamt | 32 | 4 | 0 | 2 | 38 |
+| Gesamt | 32 | 4 | 1 | 2 | 39 |
 
-Geschäftsregeln BR-01 bis BR-08 konkretisieren
+Geschäftsregeln BR-01 bis BR-09 konkretisieren
 die Anforderungen und erhalten deshalb keine
 separate MoSCoW-Priorität.
 

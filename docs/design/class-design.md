@@ -19,6 +19,7 @@ Frameworkklassen und DTOs werden nicht vollständig dargestellt.
 | Budget | Monatliche Budgetgrenzen | REQ-07, REQ-14 |
 | Money | Validierung und Umrechnung von Geldbeträgen | BR-01 |
 | FinancialCalculator | Finanz- und Budgetberechnungen | REQ-06, REQ-08, REQ-10, REQ-13 |
+| ForecastCalculator | Berechnung historischer Durchschnittswerte und prognostizierter Salden | REQ-16 |
 
 ## 3. Fachliche Entscheidungen
 
@@ -49,6 +50,7 @@ Frameworkklassen und DTOs werden nicht vollständig dargestellt.
 | TransactionService | UC-01, UC-02, UC-03, UC-04 | REQ-01, REQ-02, REQ-03, REQ-04, REQ-09, REQ-15 |
 | CategoryService | UC-05 | REQ-05 |
 | OverviewService | UC-06 | REQ-06, REQ-10, REQ-13 |
+| ForecastService | UC-09 | REQ-16 |
 | BudgetService | UC-07, UC-08 | REQ-07, REQ-08, REQ-14 |
 
 Die Services koordinieren die Anwendungsfälle.
@@ -68,6 +70,19 @@ BudgetFlowDbContext.
 Die Razor PageModels verwenden die Anwendungsservices
 und greifen nicht direkt auf die Datenbank zu.
 
+Der ForecastService ermittelt die Transaktionen der letzten
+drei abgeschlossenen Kalendermonate über das bestehende
+ITransactionRepository.
+
+Der ForecastCalculator übernimmt die fachliche Berechnung
+unter Wiederverwendung des FinancialCalculator.
+
+ForecastResult und ForecastMonth enthalten die fachlichen
+Ergebnisse. ForecastDto und ForecastMonthDto übertragen
+diese Ergebnisse an die Präsentationsschicht.
+
+Die Prognose verändert keine gespeicherten Finanzdaten.
+
 ## 5. Geschäftsregeln
 
 | Regel | Umsetzung |
@@ -80,6 +95,7 @@ und greifen nicht direkt auf die Datenbank zu.
 | BR-06 | Getrennte Auswertung beider Budgetarten |
 | BR-07 | Kalenderbezogene Abfragen mit DateOnly |
 | BR-08 | Auswertungen auf Grundlage aktueller Daten |
+| BR-09 | ForecastCalculator: historische Durchschnittswerte und kumulierte Prognosesalden |
 
 ## 6. Entwurfsprinzipien
 

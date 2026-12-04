@@ -33,6 +33,7 @@ und Randbedingungen.
 | REQ-08 | Berechnung und Bewertung von Budgetrestbeträgen |
 | REQ-09 | Abfrage und Filterung gespeicherter Transaktionen |
 | REQ-10 | Bereitstellung aggregierter Daten für grafische Auswertungen |
+| REQ-16 | Berechnung einer Finanzprognose auf Basis historischer Transaktionen |
 
 ### 2.2 Qualitätsbezogene Architekturtreiber
 

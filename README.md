@@ -172,3 +172,17 @@ Weiterführende Dokumentation:
 
 - [Unit-Tests](docs/testing/unit-tests.md)
 - [Integrationstests](docs/testing/integration-tests.md)
+
+## Continuous Integration
+
+GitHub Actions überprüft Änderungen automatisch
+bei Pushes auf main und bei Pull Requests.
+
+Die CI-Pipeline kompiliert die Solution in der
+Release-Konfiguration und führt sämtliche
+Unit- und Integrationstests aus.
+
+Die erste CI-Ausführung war erfolgreich.
+
+- [CI-Dokumentation](docs/testing/continuous-integration.md)
+- [GitHub Actions](https://github.com/Galwahbani/BudgetFlow/actions)

@@ -208,3 +208,15 @@ Alle 24 Integrationstests und alle 53 Unit-Tests
 wurden erfolgreich ausgeführt.
 
 Persönliche Finanzdaten wurden nicht verwendet.
+
+## Continuous Integration
+
+**Einsatzbereich:** KI-Unterstützung bei der Erstellung
+des GitHub-Actions-Workflows und der CI-Dokumentation.
+
+**Eigenleistung und Qualitätssicherung:** Einrichtung
+des Workflows im Repository durch den Entwickler,
+Ausführung über GitHub Actions und Überprüfung der
+tatsächlichen Build- und Testergebnisse.
+
+Die erste CI-Ausführung war erfolgreich.

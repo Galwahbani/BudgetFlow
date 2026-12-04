@@ -35,6 +35,11 @@ des Softwareprojekts BudgetFlow.
 
 ### Qualitätssicherung
 
+- Einrichtung der Continuous Integration mit GitHub Actions (#43).
+- Automatisierter Release-Build auf einem Ubuntu-Runner.
+- Erfolgreiche CI-Ausführung aller 77 automatisierten Tests.
+- Dokumentation des CI-Prozesses.
+
 - Einrichtung des SQLite-Integrationstestprojekts (#41).
 - Implementierung von sechs Integrationstestklassen
   mit insgesamt 24 Testfällen.

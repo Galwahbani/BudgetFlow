@@ -133,7 +133,10 @@ Die abschließende Qualitätssicherung steht noch aus.
 - Interaktive Finanzdiagramme implementiert.
 - Finanzprognose implementiert und manuell geprüft.
 - Erste manuelle Funktionsprüfungen durchgeführt.
-- Automatisierte Funktions- und Integrationstests stehen noch aus.
+- 53 Unit-Tests und 24 Integrationstests erfolgreich ausgeführt.
+- Continuous Integration mit GitHub Actions eingerichtet.
+- Systematische Akzeptanztests und abschließende
+  Überprüfung der Qualitätsanforderungen stehen noch aus.
 
 ## Änderungsprotokoll
 
@@ -172,3 +175,17 @@ Weiterführende Dokumentation:
 
 - [Unit-Tests](docs/testing/unit-tests.md)
 - [Integrationstests](docs/testing/integration-tests.md)
+
+## Continuous Integration
+
+GitHub Actions überprüft Änderungen automatisch
+bei Pushes auf main und bei Pull Requests.
+
+Die CI-Pipeline kompiliert die Solution in der
+Release-Konfiguration und führt sämtliche
+Unit- und Integrationstests aus.
+
+Die erste CI-Ausführung war erfolgreich.
+
+- [CI-Dokumentation](docs/testing/continuous-integration.md)
+- [GitHub Actions](https://github.com/Galwahbani/BudgetFlow/actions)

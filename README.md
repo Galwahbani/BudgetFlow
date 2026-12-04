@@ -133,7 +133,10 @@ Die abschließende Qualitätssicherung steht noch aus.
 - Interaktive Finanzdiagramme implementiert.
 - Finanzprognose implementiert und manuell geprüft.
 - Erste manuelle Funktionsprüfungen durchgeführt.
-- Automatisierte Funktions- und Integrationstests stehen noch aus.
+- 53 Unit-Tests und 24 Integrationstests erfolgreich ausgeführt.
+- Continuous Integration mit GitHub Actions eingerichtet.
+- Systematische Akzeptanztests und abschließende
+  Überprüfung der Qualitätsanforderungen stehen noch aus.
 
 ## Änderungsprotokoll
 

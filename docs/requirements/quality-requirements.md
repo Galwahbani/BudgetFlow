@@ -226,7 +226,7 @@ Webbrowser abhängig sein.
 
 #### Überprüfung
 
-Manuelle Ausführung der Use Cases UC-01 bis UC-08
+Manuelle Ausführung der Use Cases UC-01 bis UC-09
 mit den drei genannten Browsern.
 
 Die verwendeten Browserversionen werden

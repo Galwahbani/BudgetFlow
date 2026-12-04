@@ -151,3 +151,28 @@ wurden auf Anregung des Entwicklers umgesetzt.
 
 Die systematische automatisierte Prüfung und die
 abschließende fachliche Überprüfung stehen noch aus.
+
+### Finanzprognose
+
+**Einsatzbereich:** KI-Unterstützung bei der Spezifikation
+von REQ-16 und BR-09, der Erstellung des Use Cases,
+der User Story und der Akzeptanzkriterien sowie bei
+der Implementierung der Prognoselogik und Benutzeroberfläche.
+
+**Beispielhafte Arbeitsaufträge und Prompts (sinngemäß):**
+
+- Erweiterung der Finanzübersichten um eine Finanzprognose.
+- Berechnung zukünftiger Salden anhand historischer Daten.
+- Darstellung der Prognose mit interaktiven Diagrammen.
+- Integration in die bestehende Softwarearchitektur.
+
+**Eigenleistung und Qualitätssicherung:** Die Erweiterung
+wurde vom Entwickler vorgeschlagen. Die KI-generierten
+Codevorschläge wurden lokal integriert, kompiliert und
+durch den Entwickler im Browser geprüft.
+
+Die Prognose verwendet einfache historische
+Durchschnittswerte anstelle komplexer Vorhersagemodelle.
+
+Die automatisierte Überprüfung der Berechnungen
+erfolgt in der anschließenden Qualitätssicherungsphase.

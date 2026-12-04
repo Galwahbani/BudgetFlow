@@ -47,6 +47,7 @@ bis zur Implementierung, Qualitätssicherung und Evolution.
 - Grafische Auswertung der finanziellen Situation
 - Wechsel zwischen Tabellen- und Diagrammansicht
 - Interaktive Diagramme mit Detailinformationen
+- Finanzprognose für 3, 6 oder 12 Monate
 - Deutschsprachige Benutzeroberfläche
 
 Der Funktionsumfang und seine Priorisierung sind in der
@@ -115,6 +116,8 @@ ist die Anwendung ohne Internetverbindung nutzbar.
   festlegen und überwachen.
 - Auswertungen: Monatliche und jährliche Finanzdaten
   als Tabellen oder interaktive Diagramme anzeigen.
+- Prognose: Zukünftige Einnahmen, Ausgaben und Salden
+  anhand historischer Durchschnittswerte schätzen.
 
 ## Projektstatus
 
@@ -128,6 +131,7 @@ Die abschließende Qualitätssicherung steht noch aus.
 - Anwendungsservices implementiert.
 - Deutschsprachige Benutzeroberfläche implementiert.
 - Interaktive Finanzdiagramme implementiert.
+- Finanzprognose implementiert und manuell geprüft.
 - Erste manuelle Funktionsprüfungen durchgeführt.
 - Automatisierte Funktions- und Integrationstests stehen noch aus.
 

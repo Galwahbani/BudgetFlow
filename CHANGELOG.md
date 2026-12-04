@@ -35,6 +35,12 @@ des Softwareprojekts BudgetFlow.
 
 ### Qualitätssicherung
 
+- Einrichtung des xUnit-Testprojekts (#39).
+- Implementierung von sechs Unit-Testklassen
+  mit insgesamt 53 Testfällen.
+- Erfolgreiche Ausführung aller 53 Unit-Tests.
+- Dokumentation der Teststrategie und Testergebnisse.
+
 - Erfolgreiche Kompilierung der vier .NET-Projekte.
 - Erfolgreiche Ausführung der Initialmigration in einer temporären Datenbank.
 - Überprüfung der erzeugten Tabellen, Indexdefinitionen und Kategorien.
@@ -43,7 +49,7 @@ des Softwareprojekts BudgetFlow.
 - Erste manuelle Funktionsprüfungen der Benutzeroberfläche.
 - Manuelle Prüfung der Finanzübersichten und Diagramme.
 - Erste manuelle Funktionsprüfung der Finanzprognose.
-- Systematische Akzeptanztests und automatisierte Tests
+- Systematische Akzeptanztests und Integrationstests
   stehen noch aus.
 
 ## [v0.2] – Architektur und Detailentwurf

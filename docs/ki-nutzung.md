@@ -191,3 +191,20 @@ Konsolenausgaben und Dokumentation der Testergebnisse.
 Alle 53 ausgeführten Unit-Tests waren erfolgreich.
 Die Ergebnisse werden nicht mit einer vollständigen
 Anforderungs- oder Quellcodeabdeckung gleichgesetzt.
+
+## Qualitätssicherung – Integrationstests
+
+**Einsatzbereich:** KI-Unterstützung bei der Erstellung
+isolierter SQLite-Testdatenbanken, der Implementierung
+von Integrationstests und der Auswahl fachlich
+relevanter Testszenarien.
+
+**Eigenleistung und Qualitätssicherung:** Lokale
+Integration, Kompilierung und Ausführung der Tests
+durch den Entwickler. Überprüfung der tatsächlichen
+Testergebnisse anhand der Konsolenausgaben.
+
+Alle 24 Integrationstests und alle 53 Unit-Tests
+wurden erfolgreich ausgeführt.
+
+Persönliche Finanzdaten wurden nicht verwendet.

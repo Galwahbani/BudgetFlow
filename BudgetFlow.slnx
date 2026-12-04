@@ -6,6 +6,7 @@
     <Project Path="src/BudgetFlow.Web/BudgetFlow.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/BudgetFlow.IntegrationTests/BudgetFlow.IntegrationTests.csproj" />
     <Project Path="tests/BudgetFlow.UnitTests/BudgetFlow.UnitTests.csproj" />
   </Folder>
 </Solution>

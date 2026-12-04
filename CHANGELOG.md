@@ -5,6 +5,8 @@ des Softwareprojekts BudgetFlow.
 
 ## [Unreleased]
 
+## [v0.3] - 2026-12-04
+
 ### Implementierung
 
 - Einrichtung der .NET-10-Projektstruktur gemäß Architekturentwurf (#25).

@@ -176,3 +176,18 @@ Durchschnittswerte anstelle komplexer Vorhersagemodelle.
 
 Die automatisierte Überprüfung der Berechnungen
 erfolgt in der anschließenden Qualitätssicherungsphase.
+
+## Qualitätssicherung – Unit-Tests
+
+**Einsatzbereich:** KI-Unterstützung bei der Auswahl
+geeigneter Testszenarien, der Erstellung von xUnit-Tests
+und der Zuordnung zu Anforderungen und Geschäftsregeln.
+
+**Eigenleistung und Qualitätssicherung:** Lokale
+Integration und Ausführung der Testimplementierung
+durch den Entwickler. Überprüfung der tatsächlichen
+Konsolenausgaben und Dokumentation der Testergebnisse.
+
+Alle 53 ausgeführten Unit-Tests waren erfolgreich.
+Die Ergebnisse werden nicht mit einer vollständigen
+Anforderungs- oder Quellcodeabdeckung gleichgesetzt.

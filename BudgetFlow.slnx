@@ -5,4 +5,7 @@
     <Project Path="src/BudgetFlow.Infrastructure/BudgetFlow.Infrastructure.csproj" />
     <Project Path="src/BudgetFlow.Web/BudgetFlow.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BudgetFlow.UnitTests/BudgetFlow.UnitTests.csproj" />
+  </Folder>
 </Solution>

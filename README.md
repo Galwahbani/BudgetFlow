@@ -49,6 +49,10 @@ bis zur Implementierung, Qualitätssicherung und Evolution.
 - Interaktive Diagramme mit Detailinformationen
 - Finanzprognose für 3, 6 oder 12 Monate
 - Deutschsprachige Benutzeroberfläche
+- Responsive Benutzeroberfläche mit einheitlichem Design
+- Heller und dunkler Darstellungsmodus
+- Visuelle Budgetüberwachung mit Fortschrittsanzeigen
+- Gemeinsame Tooltips und deutsche Kalenderauswahl
 
 Der Funktionsumfang und seine Priorisierung sind in der
 [Anforderungsdokumentation](docs/requirements/) festgelegt.
@@ -119,6 +123,18 @@ ist die Anwendung ohne Internetverbindung nutzbar.
 - Prognose: Zukünftige Einnahmen, Ausgaben und Salden
   anhand historischer Durchschnittswerte schätzen.
 
+## Benutzeroberfläche und Design
+
+BudgetFlow verwendet das Gestaltungskonzept Ocean Blue
+mit eigener visueller Identität, einheitlichen
+Finanzkarten und responsiver Navigation.
+
+Die Benutzeroberfläche unterstützt einen hellen und
+einen dunklen Darstellungsmodus.
+
+Die Darstellungs- und Interaktionskonzepte sind im
+[UI/UX-Entwurf](docs/design/ui-ux-design.md) dokumentiert.
+
 ## Projektstatus
 
 Die funktionale Kernimplementierung ist abgeschlossen.
@@ -135,6 +151,10 @@ Die abschließende Qualitätssicherung steht noch aus.
 - Erste manuelle Funktionsprüfungen durchgeführt.
 - 53 Unit-Tests und 24 Integrationstests erfolgreich ausgeführt.
 - Continuous Integration mit GitHub Actions eingerichtet.
+- UI/UX-Redesign aller sechs Hauptseiten abgeschlossen.
+- Manuelle responsive und tastaturbezogene Prüfungen durchgeführt.
+- Release-Build und alle 77 Regressionstests nach
+  dem UI/UX-Redesign erfolgreich ausgeführt.
 - Systematische Akzeptanztests und abschließende
   Überprüfung der Qualitätsanforderungen stehen noch aus.
 

@@ -27,8 +27,36 @@ public class IndexModel(
     public IReadOnlyList<BudgetStatusDto> Budgets { get; private set; }
         = Array.Empty<BudgetStatusDto>();
 
-    public async Task<IActionResult> OnGetAsync(int? editId)
+    public async Task<IActionResult> OnGetAsync(
+        int? editId,
+        int? selectedMonth = null,
+        int? selectedYear = null)
     {
+        if (Request.Query.ContainsKey("selectedMonth")
+            || Request.Query.ContainsKey("selectedYear"))
+        {
+            if (selectedMonth is not (>= 1 and <= 12)
+                || selectedYear is not (>= 1 and <= 9999))
+            {
+                MonthText = null;
+
+                ModelState.AddModelError(
+                    nameof(MonthText),
+                    "Bitte wählen Sie einen gültigen Monat und ein gültiges Jahr.");
+
+                return Page();
+            }
+
+            MonthText = new DateOnly(
+                selectedYear.Value,
+                selectedMonth.Value,
+                1).ToString(
+                    "MM.yyyy",
+                    CultureInfo.InvariantCulture);
+
+            ModelState.Remove(nameof(MonthText));
+        }
+
         MonthText ??= DateTime.Today.ToString(
             "MM.yyyy", CultureInfo.InvariantCulture);
 

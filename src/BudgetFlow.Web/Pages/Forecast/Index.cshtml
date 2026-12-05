@@ -8,12 +8,16 @@
     var culture = CultureInfo.GetCultureInfo("de-DE");
 }
 
-<h1>Finanzprognose</h1>
+<div class="mb-4">
 
-<p class="text-muted">
-    Schätzen Sie Ihre zukünftige finanzielle Entwicklung
-    anhand Ihrer bisherigen Einnahmen und Ausgaben.
-</p>
+    <h1 class="mb-2">Finanzprognose</h1>
+
+    <p class="text-muted mb-0">
+        Schätze deine zukünftige finanzielle Entwicklung
+        anhand deiner bisherigen Einnahmen und Ausgaben.
+    </p>
+
+</div>
 
 @if (!ViewData.ModelState.IsValid)
 {
@@ -22,48 +26,85 @@
          role="alert"></div>
 }
 
-<div class="card mb-4">
-    <div class="card-body">
+<section class="card mb-4">
 
-        <form method="get" asp-page="/Forecast/Index">
+    <div class="bf-report-toolbar">
 
-            <div class="row g-3 align-items-end">
+        <div class="bf-forecast-period-row">
 
-                <div class="col-md-6">
+            <div>
 
-                    <label asp-for="ForecastMonths"
-                           class="form-label">
-                        Prognosezeitraum
-                    </label>
+                <h2 class="h5 mb-1">Prognosezeitraum</h2>
 
-                    <select asp-for="ForecastMonths"
-                            class="form-select">
+                <span class="bf-list-count">
+                    Zukünftige finanzielle Entwicklung
+                </span>
 
-                        <option value="3">3 Monate</option>
-                        <option value="6">6 Monate</option>
-                        <option value="12">12 Monate</option>
+            </div>
 
-                    </select>
+            <nav class="bf-period-group"
+                 aria-label="Prognosezeitraum">
 
-                </div>
+                @foreach (var period in new[] { 3, 6, 12 })
+                {
+                    var active = Model.ForecastMonths == period;
 
-                <div class="col-md-6">
+                    <a asp-page="/Forecast/Index"
+                       asp-route-ForecastMonths="@period"
+                       class="bf-period @(active ? "is-active" : "")"
+                       aria-current="@(active ? "true" : null)">
+                        @period Monate
+                    </a>
+                }
 
-                    <button type="submit"
-                            class="btn btn-primary">
+            </nav>
 
-                        Prognose berechnen
+        </div>
 
-                    </button>
+        @if (Model.Forecast is { } basis)
+        {
+            <div class="bf-forecast-basis">
+
+                <span class="bf-category-icon">
+
+                    <svg class="bf-icon" viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <rect x="3" y="5" width="18"
+                              height="16" rx="3"/>
+
+                        <path d="M7 3v4M17 3v4M3 10h18"/>
+
+                    </svg>
+
+                </span>
+
+                <div>
+
+                    <div class="bf-forecast-basis-title">
+                        Berechnungsgrundlage
+                    </div>
+
+                    <strong>
+                        @basis.HistoryStart.ToString("MMMM yyyy", culture)
+                        –
+                        @basis.HistoryEnd.ToString("MMMM yyyy", culture)
+                    </strong>
+
+                    <p class="text-muted small mb-0 mt-1">
+                        Durchschnittliche Einnahmen und Ausgaben
+                        der letzten drei abgeschlossenen
+                        Kalendermonate.
+                    </p>
 
                 </div>
 
             </div>
-
-        </form>
+        }
 
     </div>
-</div>
+
+</section>
 
 @if (Model.Forecast is { } forecast)
 {
@@ -71,100 +112,103 @@
         ? "text-danger"
         : "text-success";
 
-    <div class="alert alert-info">
-
-        <strong>Berechnungsgrundlage:</strong>
-
-        @forecast.HistoryStart.ToString("MMMM yyyy", culture)
-        bis
-        @forecast.HistoryEnd.ToString("MMMM yyyy", culture)
-
-        <div class="mt-1">
-
-            Die Prognose basiert auf den durchschnittlichen
-            Einnahmen und Ausgaben der letzten drei
-            abgeschlossenen Kalendermonate.
-
-        </div>
-
-    </div>
+    var metrics = new[]
+    {
+        (
+            Label: "Ø Monatliche Einnahmen",
+            Amount: forecast.AverageIncome,
+            Color: "text-success",
+            IconClass: "bf-stat-income",
+            Path: "M18 6L6 18M6 8v10h10",
+            Detail: ""
+        ),
+        (
+            Label: "Ø Monatliche Ausgaben",
+            Amount: forecast.AverageExpenses,
+            Color: "text-danger",
+            IconClass: "bf-stat-expense",
+            Path: "M6 18L18 6M8 6h10v10",
+            Detail: ""
+        ),
+        (
+            Label: "Erwarteter monatlicher Saldo",
+            Amount: forecast.MonthlyBalance,
+            Color: forecast.MonthlyBalance < 0
+                ? "text-danger"
+                : "bf-report-balance",
+            IconClass: forecast.MonthlyBalance < 0
+                ? "bf-stat-expense"
+                : "bf-stat-balance",
+            Path: "M3 5h18v14H3z M21 10h-6v4h6",
+            Detail: ""
+        ),
+        (
+            Label: "Prognostizierter Gesamtsaldo",
+            Amount: forecast.CumulativeBalance,
+            Color: forecast.CumulativeBalance < 0
+                ? "text-danger"
+                : "bf-report-balance",
+            IconClass: forecast.CumulativeBalance < 0
+                ? "bf-stat-expense"
+                : "bf-stat-balance",
+            Path: "M3 4v16h18 M6 16l5-5 4 3 6-7",
+            Detail: $"Für {Model.ForecastMonths} Prognosemonate"
+        )
+    };
 
     <div class="row g-3 mb-4">
 
-        <div class="col-md-6">
+        @foreach (var metric in metrics)
+        {
+            <div class="col-md-6">
 
-            <div class="card h-100">
-                <div class="card-body">
+                <div class="card bf-stat-card h-100">
 
-                    <h5>Ø Monatliche Einnahmen</h5>
+                    <div class="card-body bf-stat-body bf-forecast-stat">
 
-                    <h3 class="text-success">
-                        @forecast.AverageIncome.ToString("C", culture)
-                    </h3>
+                        <div class="bf-stat-icon @metric.IconClass">
 
-                </div>
-            </div>
+                            <svg class="bf-icon"
+                                 viewBox="0 0 24 24"
+                                 aria-hidden="true">
 
-        </div>
+                                <path d="@metric.Path"/>
 
-        <div class="col-md-6">
+                            </svg>
 
-            <div class="card h-100">
-                <div class="card-body">
+                        </div>
 
-                    <h5>Ø Monatliche Ausgaben</h5>
+                        <div class="bf-stat-details">
 
-                    <h3 class="text-danger">
-                        @forecast.AverageExpenses.ToString("C", culture)
-                    </h3>
+                            <div class="bf-stat-label">
+                                @metric.Label
+                            </div>
 
-                </div>
-            </div>
+                            <div class="bf-stat-amount @metric.Color">
+                                @metric.Amount.ToString("C", culture)
+                            </div>
 
-        </div>
+                            @if (!string.IsNullOrEmpty(metric.Detail))
+                            {
+                                <small class="text-muted">
+                                    @metric.Detail
+                                </small>
+                            }
 
-        <div class="col-md-6">
+                        </div>
 
-            <div class="card h-100">
-                <div class="card-body">
-
-                    <h5>Erwarteter monatlicher Saldo</h5>
-
-                    <h3 class="@balanceColor">
-                        @forecast.MonthlyBalance.ToString("C", culture)
-                    </h3>
+                    </div>
 
                 </div>
+
             </div>
-
-        </div>
-
-        <div class="col-md-6">
-
-            <div class="card h-100">
-                <div class="card-body">
-
-                    <h5>Prognostizierter Gesamtsaldo</h5>
-
-                    <h3 class="@balanceColor">
-                        @forecast.CumulativeBalance.ToString("C", culture)
-                    </h3>
-
-                    <p class="text-muted mb-0">
-                        Für die nächsten @Model.ForecastMonths
-                        Prognosemonate
-                    </p>
-
-                </div>
-            </div>
-
-        </div>
+        }
 
     </div>
 
     @if (forecast.MonthlyBalance < 0)
     {
-        <div class="alert alert-warning" role="alert">
+        <div class="bf-forecast-status bf-forecast-deficit mb-4" role="alert">
 
             <strong>Voraussichtliches Defizit:</strong>
 
@@ -176,7 +220,7 @@
     }
     else if (forecast.MonthlyBalance > 0)
     {
-        <div class="alert alert-success">
+        <div class="bf-forecast-status bf-forecast-surplus mb-4">
 
             <strong>Voraussichtlicher Überschuss:</strong>
 
@@ -188,7 +232,7 @@
     }
     else
     {
-        <div class="alert alert-info">
+        <div class="bf-forecast-status bf-forecast-neutral mb-4">
 
             <strong>Ausgeglichene Prognose:</strong>
 
@@ -229,7 +273,7 @@
     <div class="card mb-4">
         <div class="card-body">
 
-            <h2 class="h4">
+            <h2 class="bf-section-title">
                 Prognostizierte Saldoentwicklung
             </h2>
 
@@ -237,10 +281,11 @@
 
                 Kumulierte Entwicklung der erwarteten
                 monatlichen Überschüsse oder Defizite.
+                Kein tatsächlicher Kontostand.
 
             </p>
 
-            <div style="position: relative; height: 340px;">
+            <div class="bf-report-chart-canvas bf-forecast-chart">
 
                 <canvas id="forecastBalanceChart"
                         role="img"
@@ -255,11 +300,11 @@
     <div class="card mb-4">
         <div class="card-body">
 
-            <h2 class="h4">
+            <h2 class="bf-section-title">
                 Erwartete Einnahmen und Ausgaben
             </h2>
 
-            <div style="position: relative; height: 340px;">
+            <div class="bf-report-chart-canvas bf-forecast-chart">
 
                 <canvas id="forecastComparisonChart"
                         role="img"
@@ -271,19 +316,22 @@
         </div>
     </div>
 
-    <h2 class="h4 mt-4">Prognose im Detail</h2>
+    <h2 class="h5 mt-4 mb-3">Prognose im Detail</h2>
 
-    <div class="table-responsive">
+    <div class="card table-responsive bf-report-table-card mb-4"
+         tabindex="0"
+         role="region"
+         aria-label="Prognose im Detail">
 
-        <table class="table table-striped align-middle">
+        <table class="table bf-report-table bf-forecast-table align-middle mb-0">
 
             <thead>
                 <tr>
-                    <th>Monat</th>
-                    <th class="text-end">Einnahmen</th>
-                    <th class="text-end">Ausgaben</th>
-                    <th class="text-end">Saldo</th>
-                    <th class="text-end">Kumulierter Saldo</th>
+                    <th scope="col">Monat</th>
+                    <th scope="col" class="text-end">Einnahmen</th>
+                    <th scope="col" class="text-end">Ausgaben</th>
+                    <th scope="col" class="text-end">Saldo</th>
+                    <th scope="col" class="text-end">Kumulierter Saldo</th>
                 </tr>
             </thead>
 
@@ -346,10 +394,23 @@
 
     </div>
 
-    <div class="card bg-light mb-4">
-        <div class="card-body">
+    <details class="card bf-forecast-notes mb-4">
 
-            <h2 class="h5">Hinweise zur Prognose</h2>
+        <summary>
+
+            <span>Hinweise zur Prognose</span>
+
+            <svg class="bf-icon bf-notes-chevron"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+                <path d="M6 9l6 6 6-6"/>
+
+            </svg>
+
+        </summary>
+
+        <div class="card-body">
 
             <p>
                 Die Prognose ist eine rechnerische Schätzung
@@ -387,35 +448,54 @@
             </ul>
 
         </div>
-    </div>
+    </details>
+
 }
 else if (ViewData.ModelState.IsValid)
 {
-    <div class="alert alert-warning" role="alert">
+    <section class="card mb-4">
 
-        <h2 class="h5">Unzureichende Datengrundlage</h2>
+        <div class="bf-empty-state">
 
-        <p>
-            Eine Finanzprognose kann derzeit
-            nicht berechnet werden.
-        </p>
+            <div class="bf-empty-symbol">
 
-        <p class="mb-0">
+                <svg class="bf-icon" viewBox="0 0 24 24"
+                     aria-hidden="true">
 
-            In jedem der letzten drei abgeschlossenen
-            Kalendermonate muss mindestens eine
-            Transaktion vorhanden sein.
+                    <path d="M4 3v17h17
+                             M8 16v-4
+                             M13 16V9
+                             M18 16V5"/>
 
-        </p>
+                </svg>
 
-    </div>
+            </div>
 
-    <a asp-page="/Transactions/Index"
-       class="btn btn-outline-primary">
+            <h2 class="h5">
+                Unzureichende Datengrundlage
+            </h2>
 
-        Gespeicherte Transaktionen anzeigen
+            <p class="text-muted">
+                Eine Finanzprognose kann derzeit
+                nicht berechnet werden.
+            </p>
 
-    </a>
+            <p class="text-muted bf-forecast-empty-description">
+                In jedem der letzten drei abgeschlossenen
+                Kalendermonate muss mindestens eine
+                Transaktion vorhanden sein.
+            </p>
+
+            <a asp-page="/Transactions/Index"
+               class="btn btn-outline-primary">
+
+                Gespeicherte Transaktionen anzeigen
+
+            </a>
+
+        </div>
+
+    </section>
 }
 
 @section Scripts

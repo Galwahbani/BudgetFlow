@@ -20,22 +20,76 @@
         currency: "EUR"
     });
 
-    const colors = {
-        income: "#198754",
-        expenses: "#dc3545",
-        neutral: "#64748b"
-    };
+    const root = document.documentElement;
 
-    Chart.defaults.locale = "de-DE";
+    if (!Array.isArray(data) || data.length === 0)
+        return;
 
     const finalBalance =
         data[data.length - 1].cumulativeBalance;
 
-    const balanceColor = finalBalance > 0
-        ? colors.income
-        : finalBalance < 0
-            ? colors.expenses
-            : colors.neutral;
+    function readTheme() {
+        const styles = getComputedStyle(root);
+
+        const color = name =>
+            styles.getPropertyValue(name).trim();
+
+        const dark =
+            root.getAttribute("data-bs-theme") === "dark";
+
+        return {
+            income: color("--bf-income"),
+            expenses: color("--bf-expense"),
+            neutral: color("--bf-muted"),
+            positive: color("--bf-link"),
+            text: color("--bf-text"),
+            border: color("--bf-border"),
+            surface: color("--bf-surface"),
+            tooltipBackground: dark
+                ? color("--bf-surface")
+                : color("--bf-navy"),
+            tooltipText: dark
+                ? color("--bf-text")
+                : "#FFFFFF"
+        };
+    }
+
+    let colors = readTheme();
+
+    function forecastColor() {
+        return finalBalance > 0
+            ? colors.positive
+            : finalBalance < 0
+                ? colors.expenses
+                : colors.neutral;
+    }
+
+    let balanceColor = forecastColor();
+
+    Chart.defaults.locale = "de-DE";
+    Chart.defaults.color = colors.neutral;
+    Chart.defaults.borderColor = colors.border;
+
+    Chart.defaults.font.family =
+        getComputedStyle(document.body).fontFamily;
+
+    Chart.defaults.animation.duration =
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches ? 0 : 650;
+
+    Object.assign(Chart.defaults.plugins.tooltip, {
+        backgroundColor: colors.tooltipBackground,
+        titleColor: colors.tooltipText,
+        bodyColor: colors.tooltipText,
+        footerColor: colors.tooltipText,
+        borderColor: colors.border,
+        borderWidth: 1,
+        padding: 12,
+        cornerRadius: 8
+    });
+
+    try {
 
     const balanceCanvas =
         document.getElementById("forecastBalanceChart");
@@ -67,8 +121,8 @@
                     borderDash: [6, 4],
                     borderWidth: 3,
 
-                    pointRadius: 4,
-                    pointHoverRadius: 7,
+                    pointRadius: 3,
+                    pointHoverRadius: 6,
                     pointBackgroundColor: balanceColor,
 
                     tension: 0,
@@ -140,13 +194,13 @@
                         label: "Erwartete Einnahmen",
                         data: data.map(month => month.income),
                         backgroundColor: colors.income,
-                        borderRadius: 4
+                        borderRadius: 6
                     },
                     {
                         label: "Erwartete Ausgaben",
                         data: data.map(month => month.expenses),
                         backgroundColor: colors.expenses,
-                        borderRadius: 4
+                        borderRadius: 6
                     }
                 ]
             },
@@ -195,4 +249,86 @@
             }
         });
     }
+    } catch (error) {
+        console.error("Forecast charts:", error);
+
+        document.getElementById("forecastChartError")
+            ?.classList.remove("d-none");
+
+        return;
+    }
+
+    function updateChartTheme() {
+
+        colors = readTheme();
+        balanceColor = forecastColor();
+
+        Chart.defaults.color = colors.neutral;
+        Chart.defaults.borderColor = colors.border;
+
+        const balanceChart =
+            Chart.getChart("forecastBalanceChart");
+
+        if (balanceChart) {
+
+            const dataset = balanceChart.data.datasets[0];
+
+            dataset.borderColor = balanceColor;
+            dataset.backgroundColor = balanceColor + "18";
+            dataset.pointBackgroundColor = balanceColor;
+        }
+
+        const comparisonChart =
+            Chart.getChart("forecastComparisonChart");
+
+        if (comparisonChart) {
+
+            const datasets = comparisonChart.data.datasets;
+
+            datasets[0].backgroundColor = colors.income;
+            datasets[1].backgroundColor = colors.expenses;
+        }
+
+        const charts = [
+            balanceChart,
+            comparisonChart
+        ].filter(Boolean);
+
+        charts.forEach(chart => {
+
+            const options = chart.options;
+
+            options.color = colors.neutral;
+
+            options.plugins.legend.labels.color =
+                colors.neutral;
+
+            Object.assign(options.plugins.tooltip, {
+                backgroundColor: colors.tooltipBackground,
+                titleColor: colors.tooltipText,
+                bodyColor: colors.tooltipText,
+                footerColor: colors.tooltipText,
+                borderColor: colors.border
+            });
+
+            for (const axis of ["x", "y"]) {
+                const scale = options.scales?.[axis];
+
+                if (!scale)
+                    continue;
+
+                scale.ticks.color = colors.neutral;
+                scale.grid.color = colors.border;
+                scale.border.color = colors.border;
+            }
+
+            chart.update("none");
+        });
+    }
+
+    new MutationObserver(updateChartTheme).observe(root, {
+        attributes: true,
+        attributeFilter: ["data-bs-theme"]
+    });
+
 })();

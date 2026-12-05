@@ -5,6 +5,39 @@ des Softwareprojekts BudgetFlow.
 
 ## [Unreleased]
 
+### Benutzeroberfläche und Design (#45)
+
+- Einführung der visuellen Identität Ocean Blue
+  mit eigenem BudgetFlow-Logo.
+- Einheitliches responsives Layout mit Seitennavigation.
+- Unterstützung des hellen und dunklen Darstellungsmodus
+  mit Speicherung der Benutzereinstellung.
+- Neugestaltung aller sechs Hauptseiten.
+- Finanzübersicht mit Vergleichsbalken und Ringdiagramm.
+- Kompakte Transaktionsfilter und Zeitraumvorauswahl.
+- Einblendbare Formulare für Kategorien und Budgets.
+- Einheitliche symbolbasierte Aktionsschaltflächen
+  und zentrale Tooltips.
+- Deutsche Datumseingabe mit nativer Kalenderauswahl.
+- Budgetkarten mit prozentualer Auslastung
+  und visuellen Warnschwellen.
+- Kompakte Tabellen- und Diagrammumschaltung.
+- Anpassung der Finanzdiagramme an den Darstellungsmodus.
+- Direkte Auswahl der Prognosezeiträume.
+- Responsive Optimierung für mobile Endgeräte.
+- Berücksichtigung reduzierter Bewegungseffekte.
+
+### Qualitätssicherung
+
+- Manuelle visuelle Überprüfung aller sechs Hauptseiten.
+- Responsive Prüfung anhand repräsentativer Bildschirmgrößen.
+- Manuelle Prüfung der Tastaturnavigation und Tooltips.
+- Korrektur der Datumseingabe und Kalenderinteraktion.
+- Erfolgreicher Build in der Release-Konfiguration.
+- Erfolgreiche Regressionstests: 77 von 77 Testfällen.
+- Keine fehlgeschlagenen oder übersprungenen Tests.
+- Dokumentation des UI/UX-Entwurfs.
+
 ## [v0.3] - 2026-12-04
 
 ### Implementierung

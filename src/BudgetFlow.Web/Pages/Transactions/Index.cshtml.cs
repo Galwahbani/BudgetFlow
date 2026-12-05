@@ -48,7 +48,7 @@ public class IndexModel(
     public async Task<IActionResult> OnGetAsync(int? editId)
     {
         DateText = DateTime.Today.ToString(
-            "dd.MM.yyyy", GermanCulture);
+            "yyyy-MM-dd", CultureInfo.InvariantCulture);
 
         await LoadAsync(applyFilters: true);
 
@@ -66,7 +66,7 @@ public class IndexModel(
                 "0.00", GermanCulture);
 
             DateText = transaction.Date.ToString(
-                "dd.MM.yyyy", GermanCulture);
+                "yyyy-MM-dd", CultureInfo.InvariantCulture);
 
             CategoryId = transaction.CategoryId;
             Description = transaction.Description;
@@ -95,7 +95,7 @@ public class IndexModel(
         {
             ModelState.AddModelError(
                 nameof(DateText),
-                "Bitte geben Sie ein gültiges Datum im Format TT.MM.JJJJ ein.");
+                "Bitte wählen Sie ein gültiges Datum.");
         }
 
         var category = Categories.FirstOrDefault(
@@ -164,8 +164,8 @@ public class IndexModel(
     {
         return DateOnly.TryParseExact(
             value?.Trim(),
-            "dd.MM.yyyy",
-            GermanCulture,
+            new[] { "yyyy-MM-dd", "dd.MM.yyyy" },
+            CultureInfo.InvariantCulture,
             DateTimeStyles.None,
             out date);
     }
@@ -184,12 +184,18 @@ public class IndexModel(
                 if (TryParseDate(FilterFrom, out var parsedFrom))
                 {
                     from = parsedFrom;
+
+                    FilterFrom = parsedFrom.ToString(
+                        "yyyy-MM-dd",
+                        CultureInfo.InvariantCulture);
+
+                    ModelState.Remove(nameof(FilterFrom));
                 }
                 else
                 {
                     ModelState.AddModelError(
                         nameof(FilterFrom),
-                        "Ungültiges Startdatum. Bitte verwenden Sie TT.MM.JJJJ.");
+                        "Bitte wählen Sie ein gültiges Startdatum.");
                 }
             }
 
@@ -198,12 +204,18 @@ public class IndexModel(
                 if (TryParseDate(FilterTo, out var parsedTo))
                 {
                     to = parsedTo;
+
+                    FilterTo = parsedTo.ToString(
+                        "yyyy-MM-dd",
+                        CultureInfo.InvariantCulture);
+
+                    ModelState.Remove(nameof(FilterTo));
                 }
                 else
                 {
                     ModelState.AddModelError(
                         nameof(FilterTo),
-                        "Ungültiges Enddatum. Bitte verwenden Sie TT.MM.JJJJ.");
+                        "Bitte wählen Sie ein gültiges Enddatum.");
                 }
             }
 

@@ -26,13 +26,119 @@
         maximumFractionDigits: 1
     });
 
-    const colors = {
-        income: "#198754",
-        expenses: "#dc3545",
-        balance: "#0d6efd"
-    };
+    const root = document.documentElement;
+
+    function readTheme() {
+        const styles = getComputedStyle(root);
+
+        const color = name =>
+            styles.getPropertyValue(name).trim();
+
+        const dark =
+            root.getAttribute("data-bs-theme") === "dark";
+
+        return {
+            income: color("--bf-income"),
+            expenses: color("--bf-expense"),
+            balance: color("--bf-link"),
+            text: color("--bf-text"),
+            muted: color("--bf-muted"),
+            surface: color("--bf-surface"),
+            border: color("--bf-border"),
+            fill: dark
+                ? "rgba(102, 150, 232, .15)"
+                : "rgba(55, 105, 198, .09)",
+            tooltipBackground: dark
+                ? color("--bf-surface")
+                : color("--bf-navy"),
+            tooltipText: dark
+                ? color("--bf-text")
+                : "#FFFFFF",
+            categories: [
+                color("--bf-primary"),
+                color("--bf-secondary"),
+                color("--bf-chart-teal"),
+                color("--bf-chart-purple"),
+                color("--bf-chart-amber"),
+                color("--bf-chart-slate")
+            ]
+        };
+    }
+
+    let colors = readTheme();
+
+    function getCategoryColors() {
+        return data.categories.map((_, index) =>
+            colors.categories[index % colors.categories.length]
+        );
+    }
 
     Chart.defaults.locale = "de-DE";
+    Chart.defaults.color = colors.muted;
+    Chart.defaults.borderColor = colors.border;
+
+    Chart.defaults.font.family =
+        getComputedStyle(document.body).fontFamily;
+
+    Chart.defaults.animation.duration =
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches ? 0 : 650;
+
+    Object.assign(Chart.defaults.plugins.tooltip, {
+        backgroundColor: colors.tooltipBackground,
+        titleColor: colors.tooltipText,
+        bodyColor: colors.tooltipText,
+        borderColor: colors.border,
+        borderWidth: 1,
+        padding: 12,
+        cornerRadius: 8
+    });
+
+    // Display the actual total inside the doughnut.
+    const expenseCenter = {
+        id: "expenseCenter",
+
+        afterDatasetsDraw(chart) {
+            const arc = chart.getDatasetMeta(0).data[0];
+
+            if (!arc || !arc.innerRadius)
+                return;
+
+            const ctx = chart.ctx;
+            const amount = currency.format(data.expenses);
+            const fontFamily = Chart.defaults.font.family;
+
+            let fontSize = 20;
+
+            ctx.save();
+
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            ctx.font = `700 ${fontSize}px ${fontFamily}`;
+
+            while (
+                ctx.measureText(amount).width >
+                    arc.innerRadius * 1.65
+                && fontSize > 8
+            ) {
+                fontSize--;
+                ctx.font = `700 ${fontSize}px ${fontFamily}`;
+            }
+
+            ctx.fillStyle = colors.text;
+            ctx.fillText(amount, arc.x, arc.y - 7);
+
+            ctx.font = `400 12px ${fontFamily}`;
+            ctx.fillStyle = colors.muted;
+            ctx.fillText("Gesamt", arc.x, arc.y + 13);
+
+            ctx.restore();
+        }
+    };
+
+    try {
 
     // Expense distribution by category.
     const expenseCanvas =
@@ -40,13 +146,11 @@
 
     if (expenseCanvas && data.expenses > 0) {
 
-        const categoryColors = data.categories.map(
-            (_, index) =>
-                `hsl(${(215 + index * 137.5) % 360}, 65%, 48%)`
-        );
+        const categoryColors = getCategoryColors();
 
         new Chart(expenseCanvas, {
             type: "doughnut",
+            plugins: [expenseCenter],
 
             data: {
                 labels: data.categories.map(c => c.name),
@@ -54,16 +158,16 @@
                 datasets: [{
                     data: data.categories.map(c => c.amount),
                     backgroundColor: categoryColors,
-                    borderColor: "#ffffff",
+                    borderColor: colors.surface,
                     borderWidth: 2,
-                    hoverOffset: 12
+                    hoverOffset: 8
                 }]
             },
 
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                cutout: "62%",
+                cutout: "72%",
 
                 plugins: {
                     legend: {
@@ -109,13 +213,13 @@
                         label: "Einnahmen",
                         data: data.months.map(m => m.income),
                         backgroundColor: colors.income,
-                        borderRadius: 4
+                        borderRadius: 6
                     },
                     {
                         label: "Ausgaben",
                         data: data.months.map(m => m.expenses),
                         backgroundColor: colors.expenses,
-                        borderRadius: 4
+                        borderRadius: 6
                     }
                 ]
             }
@@ -139,7 +243,7 @@
                             : colors.balance
                     ],
 
-                    borderRadius: 4
+                    borderRadius: 6
                 }]
             };
 
@@ -202,7 +306,7 @@
                     data: data.months.map(m => m.balance),
 
                     borderColor: colors.balance,
-                    backgroundColor: "rgba(13, 110, 253, 0.10)",
+                    backgroundColor: colors.fill,
 
                     pointBackgroundColor: data.months.map(
                         m => m.balance < 0
@@ -254,4 +358,109 @@
             }
         });
     }
+    } catch (error) {
+        console.error("Reports charts:", error);
+
+        document.getElementById("chartError")
+            ?.classList.remove("d-none");
+
+        return;
+    }
+
+    // Synchronize all charts when the theme changes.
+    function updateChartTheme() {
+
+        colors = readTheme();
+
+        Chart.defaults.color = colors.muted;
+        Chart.defaults.borderColor = colors.border;
+
+        const expenseChart = Chart.getChart("expenseChart");
+
+        if (expenseChart) {
+            const dataset = expenseChart.data.datasets[0];
+
+            dataset.backgroundColor = getCategoryColors();
+            dataset.borderColor = colors.surface;
+        }
+
+        const comparisonChart =
+            Chart.getChart("comparisonChart");
+
+        if (comparisonChart) {
+
+            const datasets = comparisonChart.data.datasets;
+
+            if (data.isYearly) {
+                datasets[0].backgroundColor = colors.income;
+                datasets[1].backgroundColor = colors.expenses;
+            } else {
+                datasets[0].backgroundColor = [
+                    colors.income,
+                    colors.expenses,
+                    data.balance < 0
+                        ? colors.expenses
+                        : colors.balance
+                ];
+            }
+        }
+
+        const balanceChart = Chart.getChart("balanceChart");
+
+        if (balanceChart) {
+
+            const dataset = balanceChart.data.datasets[0];
+
+            dataset.borderColor = colors.balance;
+            dataset.backgroundColor = colors.fill;
+
+            dataset.pointBackgroundColor = data.months.map(
+                month => month.balance < 0
+                    ? colors.expenses
+                    : colors.income
+            );
+        }
+
+        const charts = [
+            expenseChart,
+            comparisonChart,
+            balanceChart
+        ].filter(Boolean);
+
+        charts.forEach(chart => {
+
+            const options = chart.options;
+
+            options.color = colors.muted;
+
+            options.plugins.legend.labels.color =
+                colors.muted;
+
+            Object.assign(options.plugins.tooltip, {
+                backgroundColor: colors.tooltipBackground,
+                titleColor: colors.tooltipText,
+                bodyColor: colors.tooltipText,
+                borderColor: colors.border
+            });
+
+            for (const axis of ["x", "y"]) {
+                const scale = options.scales?.[axis];
+
+                if (!scale)
+                    continue;
+
+                scale.ticks.color = colors.muted;
+                scale.grid.color = colors.border;
+                scale.border.color = colors.border;
+            }
+
+            chart.update("none");
+        });
+    }
+
+    new MutationObserver(updateChartTheme).observe(root, {
+        attributes: true,
+        attributeFilter: ["data-bs-theme"]
+    });
+
 })();

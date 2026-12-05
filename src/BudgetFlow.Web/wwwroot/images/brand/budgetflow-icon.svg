@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 120 108"
+     role="img"
+     aria-labelledby="logo-title">
+
+  <title id="logo-title">BudgetFlow</title>
+
+  <defs>
+    <clipPath id="bars">
+      <rect x="7" y="52" width="32" height="43" rx="8"/>
+      <rect x="42" y="30" width="32" height="65" rx="8"/>
+      <rect x="77" y="7" width="36" height="88" rx="9"/>
+    </clipPath>
+  </defs>
+
+  <rect x="7" y="52" width="32" height="43"
+        rx="8" fill="#9BC9FA"/>
+
+  <rect x="42" y="30" width="32" height="65"
+        rx="8" fill="#6696E8"/>
+
+  <rect x="77" y="7" width="36" height="88"
+        rx="9" fill="#3769C6"/>
+
+  <g clip-path="url(#bars)">
+    <path d="M-5 98 L29 72 L39 78 L58 52 L74 62 L94 42"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="6"
+          stroke-linejoin="round"/>
+
+    <path d="M106 30 L82 38 L98 54 Z"
+          fill="#FFFFFF"/>
+  </g>
+
+</svg>

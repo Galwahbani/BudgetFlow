@@ -1,138 +1,220 @@
-﻿<!DOCTYPE html>
-<html lang="de">
+@{
+    // German remains active until localization is implemented.
+    var uiLanguage = "de";
+
+    var darkModeLabel = uiLanguage switch
+    {
+        "en" => "Dark mode",
+        "ar" => "الوضع الداكن",
+        _ => "Dunkler Modus"
+    };
+
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+
+    var navigation = new[]
+    {
+        (Page: "/Index", Label: "Übersicht", Icon: "overview"),
+        (Page: "/Transactions/Index", Label: "Transaktionen", Icon: "transactions"),
+        (Page: "/Categories/Index", Label: "Kategorien", Icon: "categories"),
+        (Page: "/Budgets/Index", Label: "Budgets", Icon: "budgets"),
+        (Page: "/Reports/Index", Label: "Auswertungen", Icon: "reports"),
+        (Page: "/Forecast/Index", Label: "Prognose", Icon: "forecast")
+    };
+}
+
+<!DOCTYPE html>
+<html lang="@uiLanguage" data-bs-theme="light">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0" />
+
+    <meta name="theme-color" content="#182844" />
+
     <title>@ViewData["Title"] - BudgetFlow</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="~/images/brand/budgetflow-icon.svg"
+          asp-append-version="true" />
 
     <script type="importmap"></script>
 
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
     <link rel="stylesheet"
           href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
     <link rel="stylesheet"
-          href="~/css/site.css" asp-append-version="true" />
+          href="~/css/site.css"
+          asp-append-version="true" />
+
     <link rel="stylesheet"
-          href="~/BudgetFlow.Web.styles.css" asp-append-version="true" />
+          href="~/BudgetFlow.Web.styles.css"
+          asp-append-version="true" />
 </head>
 
 <body>
-    <header>
-        <nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
-            <div class="container">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true"
+         style="position:absolute;width:0;height:0;overflow:hidden">
 
-                <a class="navbar-brand fw-bold" asp-page="/Index">
-                    BudgetFlow
+        <symbol id="bf-overview" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </symbol>
+
+        <symbol id="bf-transactions" viewBox="0 0 24 24">
+            <path d="M3 7h18l-4-4M21 7l-4 4"/>
+            <path d="M21 17H3l4-4M3 17l4 4"/>
+        </symbol>
+
+        <symbol id="bf-categories" viewBox="0 0 24 24">
+            <path d="M3 4h9l9 9-8 8-10-10z"/>
+            <circle cx="7.5" cy="8" r="1"/>
+        </symbol>
+
+        <symbol id="bf-budgets" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="15" rx="3"/>
+            <path d="M3 8V5a2 2 0 0 1 2-2h12"/>
+            <path d="M16 11h5v5h-5a2.5 2.5 0 0 1 0-5z"/>
+        </symbol>
+
+        <symbol id="bf-reports" viewBox="0 0 24 24">
+            <path d="M3 3v18h18"/>
+            <path d="M7 17v-6M12 17V6M17 17V9"/>
+        </symbol>
+
+        <symbol id="bf-forecast" viewBox="0 0 24 24">
+            <path d="m3 17 6-7 5 4 7-10"/>
+            <path d="M15 4h6v6"/>
+        </symbol>
+
+    </svg>
+
+    <div class="bf-shell">
+
+        <aside class="offcanvas-lg offcanvas-start bf-sidebar"
+               tabindex="-1"
+               id="mainNavigation"
+               aria-labelledby="bf-navigation-title">
+
+            <div class="offcanvas-header">
+                <span class="text-white">Navigation</span>
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="offcanvas"
+                        data-bs-target="#mainNavigation"
+                        aria-label="Navigation schließen">
+                </button>
+            </div>
+
+            <div class="offcanvas-body">
+
+                <a class="bf-brand" asp-page="/Index">
+                    <img src="~/images/brand/budgetflow-icon.svg"
+                         asp-append-version="true"
+                         alt="" />
+
+                    <span id="bf-navigation-title">Budget<span class="bf-brand-accent">Flow</span></span>
                 </a>
 
-                <button class="navbar-toggler" type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#mainNavigation"
-                        aria-controls="mainNavigation"
-                        aria-expanded="false"
-                        aria-label="Navigation öffnen">
+                <div class="bf-nav-label">Finanzen</div>
 
-                    <span class="navbar-toggler-icon"></span>
+                <nav class="bf-nav" aria-label="Hauptnavigation">
 
-                </button>
+                    @foreach (var item in navigation)
+                    {
+                        var active = currentPage == item.Page;
 
-                <div class="collapse navbar-collapse"
-                     id="mainNavigation">
+                        <a class="bf-nav-link @(active ? "active" : "")"
+                           asp-page="@item.Page"
+                           aria-current="@(active ? "page" : null)">
 
-                    <ul class="navbar-nav">
+                            <svg class="bf-icon" aria-hidden="true">
+                                <use href="@($"#bf-{item.Icon}")"></use>
+                            </svg>
 
-                        <li class="nav-item">
-                            <a class="nav-link" asp-page="/Index">
-                                Übersicht
-                            </a>
-                        </li>
+                            @item.Label
+                        </a>
+                    }
 
-                        <li class="nav-item dropdown">
+                </nav>
 
-                            <button class="nav-link dropdown-toggle"
-                                    type="button"
-                                    data-bs-toggle="dropdown"
-                                    aria-expanded="false">
-                                Transaktionen
-                            </button>
-
-                            <ul class="dropdown-menu">
-
-                                <li>
-                                    <a class="dropdown-item"
-                                       asp-page="/Transactions/Index"
-                                       asp-route-mode="new">
-                                        Neue Transaktion
-                                    </a>
-                                </li>
-
-                                <li>
-                                    <hr class="dropdown-divider" />
-                                </li>
-
-                                <li>
-                                    <a class="dropdown-item"
-                                       asp-page="/Transactions/Index">
-                                        Gespeicherte Transaktionen
-                                    </a>
-                                </li>
-
-                            </ul>
-
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link"
-                               asp-page="/Categories/Index">
-                                Kategorien
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link"
-                               asp-page="/Budgets/Index">
-                                Budgets
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link"
-                               asp-page="/Reports/Index">
-                                Auswertungen
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link"
-                               asp-page="/Forecast/Index">
-                                Prognose
-                            </a>
-                        </li>
-
-                    </ul>
-
+                <div class="bf-sidebar-note">
+                    Deine Finanzen.<br />
+                    Dein Flow.
                 </div>
 
             </div>
-        </nav>
-    </header>
 
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+        </aside>
+
+        <div class="bf-main">
+
+            <header class="bf-topbar">
+
+                <button type="button"
+                        class="btn bf-theme-toggle d-lg-none me-auto"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#mainNavigation"
+                        aria-controls="mainNavigation"
+                        aria-label="Navigation öffnen">
+
+                    <svg class="bf-icon"
+                         viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+
+                </button>
+
+                <button type="button"
+                        class="bf-theme-switch"
+                        id="bf-theme-toggle"
+                        role="switch"
+                        aria-checked="false"
+                        aria-label="@darkModeLabel">
+
+                    <svg class="bf-icon" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2m0 16v2M2 12h2m16 0h2
+                                 M5 5l1.5 1.5m11 11L19 19
+                                 M5 19l1.5-1.5m11-11L19 5"/>
+                    </svg>
+
+                    <svg class="bf-icon" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path d="M20 15.5A9 9 0 0 1 8.5 4
+                                 A9 9 0 1 0 20 15.5Z"/>
+                    </svg>
+
+                </button>
+
+
+
+            </header>
+
+            <main class="bf-content" role="main">
+                @RenderBody()
+            </main>
+
+            <footer class="bf-footer">
+                &copy; 2026 BudgetFlow – Digitales Haushaltsbuch
+            </footer>
+
+        </div>
+
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 BudgetFlow – Digitales Haushaltsbuch
-        </div>
-    </footer>
-
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 

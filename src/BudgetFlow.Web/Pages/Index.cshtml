@@ -1,80 +1,352 @@
-﻿@page
+@page
 @model IndexModel
 @using System.Globalization
+@using System.Text.Json
+@using System.Linq
 
 @{
     ViewData["Title"] = "Übersicht";
+
     var culture = CultureInfo.GetCultureInfo("de-DE");
+    var overview = Model.Overview;
+    var categories = overview.CategoryExpenses;
+
+    var income = Convert.ToDecimal(overview.Income);
+    var expenses = Convert.ToDecimal(overview.Expenses);
+    var balance = Convert.ToDecimal(overview.Balance);
+
+    var maximum = Math.Max(income, expenses);
+
+    var incomeWidth = maximum > 0
+        ? (income / maximum * 100m).ToString(
+            "0.####", CultureInfo.InvariantCulture)
+        : "0";
+
+    var expenseWidth = maximum > 0
+        ? (expenses / maximum * 100m).ToString(
+            "0.####", CultureInfo.InvariantCulture)
+        : "0";
+
+    var remainingShare = income > 0
+        ? (Math.Abs(balance) / income).ToString("P1", culture)
+        : "—";
+
+    var shareLabel = balance < 0
+        ? "Fehlbetrag"
+        : "Verbleibender Anteil";
+
+    var chartData = JsonSerializer.Serialize(new
+    {
+        expenses = overview.Expenses,
+        categories = categories.Select(category => new
+        {
+            name = category.CategoryName,
+            amount = category.Expenses
+        })
+    });
 }
 
-<h1>Monatsübersicht</h1>
+<section class="bf-dashboard">
 
-<p class="text-muted">
-    @Model.Month.ToString("MMMM yyyy", culture)
-</p>
+    <div class="bf-balance-hero mb-4">
 
-<div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5>Einnahmen</h5>
-                <h3 class="text-success">
-                    @Model.Overview.Income.ToString("C", culture)
-                </h3>
+        <div class="bf-hero-grid">
+
+            <div class="bf-hero-content">
+
+                <h1 class="bf-hero-eyebrow">
+                    Monatsübersicht
+                </h1>
+
+                <div class="bf-hero-date">
+                    @Model.Month.ToString("MMMM yyyy", culture)
+                </div>
+
+                <div class="bf-hero-label">
+                    Dein Monatssaldo
+                </div>
+
+                <div class="bf-hero-amount">
+                    @balance.ToString("C", culture)
+                </div>
+
+                <div class="bf-hero-caption">
+                    Einnahmen abzüglich Ausgaben
+                </div>
+
             </div>
+
+            <section class="bf-hero-comparison">
+
+                <h2 class="bf-comparison-title">
+                    Monatliche Verteilung
+                </h2>
+
+                <div class="bf-comparison-item">
+
+                    <div class="bf-comparison-label">
+                        <span>Einnahmen</span>
+                        <strong>@income.ToString("C", culture)</strong>
+                    </div>
+
+                    <div class="bf-comparison-track"
+                         aria-hidden="true">
+                        <div class="bf-comparison-bar bf-bar-income"
+                             style="width: @(incomeWidth)%;"></div>
+                    </div>
+
+                </div>
+
+                <div class="bf-comparison-item">
+
+                    <div class="bf-comparison-label">
+                        <span>Ausgaben</span>
+                        <strong>@expenses.ToString("C", culture)</strong>
+                    </div>
+
+                    <div class="bf-comparison-track"
+                         aria-hidden="true">
+                        <div class="bf-comparison-bar bf-bar-expense"
+                             style="width: @(expenseWidth)%;"></div>
+                    </div>
+
+                </div>
+
+                <div class="bf-comparison-result">
+
+                    <span>@shareLabel</span>
+
+                    <strong class="@(balance < 0
+                        ? "bf-negative-share"
+                        : "")">
+                        @remainingShare
+                    </strong>
+
+                </div>
+
+                @if (income == 0)
+                {
+                    <small class="bf-comparison-note">
+                        Ohne Einnahmen ist kein prozentualer
+                        Anteil berechenbar.
+                    </small>
+                }
+
+            </section>
+
         </div>
+
     </div>
 
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5>Ausgaben</h5>
-                <h3 class="text-danger">
-                    @Model.Overview.Expenses.ToString("C", culture)
-                </h3>
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+
+            <div class="card bf-stat-card h-100">
+                <div class="card-body bf-stat-body">
+
+                    <div class="bf-stat-icon bf-stat-income">
+                        <svg class="bf-icon" viewBox="0 0 24 24"
+                             aria-hidden="true">
+                            <path d="M18 6L6 18M6 8v10h10"/>
+                        </svg>
+                    </div>
+
+                    <div class="bf-stat-details">
+                        <div class="bf-stat-label">Einnahmen</div>
+                        <div class="bf-stat-amount text-success">
+                            @income.ToString("C", culture)
+                        </div>
+                    </div>
+
+                </div>
             </div>
+
         </div>
+
+        <div class="col-md-6">
+
+            <div class="card bf-stat-card h-100">
+                <div class="card-body bf-stat-body">
+
+                    <div class="bf-stat-icon bf-stat-expense">
+                        <svg class="bf-icon" viewBox="0 0 24 24"
+                             aria-hidden="true">
+                            <path d="M6 18L18 6M8 6h10v10"/>
+                        </svg>
+                    </div>
+
+                    <div class="bf-stat-details">
+                        <div class="bf-stat-label">Ausgaben</div>
+                        <div class="bf-stat-amount text-danger">
+                            @expenses.ToString("C", culture)
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5>Saldo</h5>
-                <h3>
-                    @Model.Overview.Balance.ToString("C", culture)
-                </h3>
-            </div>
-        </div>
-    </div>
-</div>
+    <section class="card bf-expense-card">
 
-<h2>Ausgaben nach Kategorie</h2>
+        <div class="card-body">
 
-@if (Model.Overview.CategoryExpenses.Count == 0)
-{
-    <p class="text-muted">
-        Für diesen Monat liegen noch keine Ausgaben vor.
-    </p>
-}
-else
-{
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Kategorie</th>
-                <th class="text-end">Ausgaben</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var category in Model.Overview.CategoryExpenses)
+            <h2 class="bf-section-title">
+                Ausgaben nach Kategorie
+            </h2>
+
+            <p class="text-muted">
+                Verteilung deiner monatlichen Ausgaben
+            </p>
+
+            @if (categories.Count == 0)
             {
-                <tr>
-                    <td>@category.CategoryName</td>
-                    <td class="text-end">
-                        @category.Expenses.ToString("C", culture)
-                    </td>
-                </tr>
+                <div class="bf-empty-state">
+
+                    <svg viewBox="0 0 120 100"
+                         class="bf-empty-illustration"
+                         aria-hidden="true">
+
+                        <circle cx="60" cy="50" r="44"
+                                fill="currentColor" opacity=".06"/>
+
+                        <circle cx="60" cy="50" r="28"
+                                fill="none" stroke="currentColor"
+                                stroke-width="12" opacity=".20"/>
+
+                        <path d="M60 22A28 28 0 0 1 88 50"
+                              fill="none" stroke="currentColor"
+                              stroke-width="12"
+                              stroke-linecap="round"/>
+
+                    </svg>
+
+                    <h3 class="h5">Noch keine Ausgaben</h3>
+
+                    <p class="text-muted">
+                        Für diesen Monat liegen noch keine
+                        Ausgaben vor.
+                    </p>
+
+                    <a class="btn btn-primary"
+                       asp-page="/Transactions/Index"
+                       asp-route-mode="new">
+                        Transaktion erfassen
+                    </a>
+
+                </div>
             }
-        </tbody>
-    </table>
+            else
+            {
+                <div class="bf-expense-grid" id="bf-expense-grid">
+
+                    @if (expenses > 0)
+                    {
+                        <div class="bf-chart-wrap"
+                             id="bf-dashboard-chart-wrap">
+
+                            <canvas id="bf-dashboard-chart"
+                                    role="img"
+                                    aria-label="Verteilung der Ausgaben nach Kategorie">
+                                Die Ausgaben stehen in der folgenden Tabelle.
+                            </canvas>
+
+                            <div class="bf-chart-center"
+                                 aria-hidden="true">
+                                <strong>
+                                    @expenses.ToString("C", culture)
+                                </strong>
+                                <small>Gesamt</small>
+                            </div>
+
+                        </div>
+                    }
+
+                    <div class="table-responsive">
+
+                        <table class="table bf-category-table mb-0">
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Kategorie</th>
+                                    <th scope="col" class="text-end">
+                                        Ausgaben
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var category in categories)
+                                {
+                                    var share = expenses > 0
+                                        ? Math.Clamp(
+                                            Convert.ToDecimal(category.Expenses)
+                                            / expenses * 100m, 0m, 100m)
+                                        : 0m;
+
+                                    var width = share.ToString(
+                                        "0.####",
+                                        CultureInfo.InvariantCulture);
+
+                                    <tr class="bf-category-row">
+                                        <td>
+                                            <div class="bf-category-name">
+                                                <span class="bf-category-dot"
+                                                      aria-hidden="true"></span>
+                                                @category.CategoryName
+                                            </div>
+
+                                            <div class="bf-category-track"
+                                                 aria-hidden="true">
+                                                <div class="bf-category-progress"
+                                                     style="width: @(width)%;"></div>
+                                            </div>
+                                        </td>
+
+                                        <td class="text-end">
+                                            <div class="bf-category-amount">
+                                                @category.Expenses.ToString("C", culture)
+                                            </div>
+
+                                            <small class="text-muted">
+                                                @share.ToString("0.0", culture) %
+                                            </small>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <p id="bf-dashboard-chart-error"
+                   class="text-muted small mt-3"
+                   hidden>
+                    Das Diagramm konnte nicht geladen werden.
+                    Die Ausgaben sind weiterhin in der Tabelle verfügbar.
+                </p>
+            }
+
+        </div>
+
+    </section>
+
+</section>
+
+@section Scripts {
+    <script id="bf-dashboard-data" type="application/json">
+        @Html.Raw(chartData)
+    </script>
+
+    <script src="~/lib/chartjs/chart.umd.min.js"
+            asp-append-version="true"></script>
+
+    <script src="~/js/dashboard.js"
+            asp-append-version="true"></script>
 }

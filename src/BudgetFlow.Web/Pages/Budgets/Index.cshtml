@@ -1,247 +1,482 @@
 @page
 @model BudgetFlow.Web.Pages.Budgets.IndexModel
 @using System.Globalization
+@using System.Linq
 
 @{
     ViewData["Title"] = "Budgets";
+
     var culture = CultureInfo.GetCultureInfo("de-DE");
+    var invariant = CultureInfo.InvariantCulture;
+
+    var validMonth = DateOnly.TryParseExact(
+        "01." + Model.MonthText,
+        "dd.MM.yyyy",
+        invariant,
+        DateTimeStyles.None,
+        out var month) && month != default;
+
+    var today = DateTime.Today;
+
+    var viewMonth = validMonth
+        ? month
+        : new DateOnly(today.Year, today.Month, 1);
+
+    var editing = Model.BudgetId.HasValue;
+
+    var formOpen = editing ||
+        (Model.Request.Method == "POST"
+         && !ViewData.ModelState.IsValid
+         && Model.Request.Query["handler"] != "Delete");
 }
 
-<h1>Budgets</h1>
+<div class="mb-4">
 
-<p class="text-muted">
-    Planen und überwachen Sie Ihre monatlichen Ausgaben.
-</p>
+    <h1 class="mb-2">Budgets</h1>
 
-@if (!ViewData.ModelState.IsValid)
-{
-    <div asp-validation-summary="All"
-         class="alert alert-danger"
-         role="alert"></div>
-}
+    <p class="text-muted mb-0">
+        Plane und überwache deine monatlichen Ausgaben.
+    </p>
 
-<div class="card mb-4">
-    <div class="card-body">
+</div>
 
-        <form method="get" asp-page="/Budgets/Index">
+<section class="card bf-budgets-card">
 
-            <div class="row g-3 align-items-end">
+    <div class="bf-tx-toolbar">
 
-                <div class="col-md-4">
-                    <label asp-for="MonthText" class="form-label">
-                        Monat (MM.JJJJ)
-                    </label>
+        <div class="bf-categories-heading">
 
-                    <input asp-for="MonthText"
-                           type="text"
-                           placeholder="MM.JJJJ"
-                           maxlength="7"
-                           class="form-control"
-                           required />
-                </div>
+            <div>
 
-                <div class="col-md-4">
-                    <button type="submit"
-                            class="btn btn-outline-primary">
-                        Anzeigen
-                    </button>
-                </div>
+                <h2 class="h5 mb-1">Budgetübersicht</h2>
+
+                <span class="bf-list-count">
+                    @viewMonth.ToString("MMMM yyyy", culture)
+                </span>
 
             </div>
 
-        </form>
+            @if (validMonth && !editing)
+            {
+                <button type="button"
+                        class="btn bf-quick-add"
+                        aria-label="Neues Budget"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#budgetForm"
+                        aria-expanded="@(formOpen ? "true" : "false")"
+                        aria-controls="budgetForm">
 
-    </div>
-</div>
+                    <svg class="bf-icon" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
 
-<div class="card mb-4">
-    <div class="card-body">
+                </button>
+            }
 
-        <h2 class="h4">
-            @(Model.BudgetId.HasValue
-                ? "Budget bearbeiten"
-                : "Neues Budget")
-        </h2>
+        </div>
 
-        <form method="post" asp-page="/Budgets/Index">
+        <div class="bf-budget-month-toolbar">
 
-            <input type="hidden" asp-for="BudgetId" />
-            <input type="hidden" asp-for="MonthText" />
+            @if (viewMonth > new DateOnly(1, 2, 1))
+            {
+                <a asp-page="/Budgets/Index"
+                   asp-route-MonthText="@viewMonth.AddMonths(-1).ToString("MM.yyyy", invariant)"
+                   class="btn bf-icon-action bf-month-arrow"
+                   aria-label="Vorheriger Monat">
 
-            <div class="row g-3">
+                    <svg class="bf-icon" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path d="M15 6l-6 6 6 6"/>
+                    </svg>
 
-                <div class="col-md-6">
+                </a>
+            }
 
-                    <label asp-for="LimitText" class="form-label">
-                        Budgetbetrag (€)
-                    </label>
+            <form method="get"
+                  asp-page="/Budgets/Index"
+                  class="bf-budget-month-form">
 
-                    <input asp-for="LimitText"
-                           class="form-control"
-                           inputmode="decimal"
-                           placeholder="0,00"
-                           required />
+                <select name="selectedMonth"
+                        class="form-select"
+                        aria-label="Monat">
 
-                </div>
-
-                @if (!Model.BudgetId.HasValue)
-                {
-                    <div class="col-md-6">
-
-                        <label asp-for="CategoryId"
-                               class="form-label">
-                            Kategorie
-                        </label>
-
-                        <select asp-for="CategoryId"
-                                class="form-select">
-
-                            <option value="">
-                                Gesamtbudget
-                            </option>
-
-                            @foreach (var category in Model.Categories)
-                            {
-                                <option value="@category.Id">
-                                    @category.Name
-                                </option>
-                            }
-
-                        </select>
-
-                    </div>
-                }
-
-                <div class="col-12">
-
-                    <button type="submit"
-                            class="btn btn-primary">
-                        Speichern
-                    </button>
-
-                    @if (Model.BudgetId.HasValue)
+                    @for (var m = 1; m <= 12; m++)
                     {
-                        <a asp-page="/Budgets/Index"
-                           asp-route-MonthText="@Model.MonthText"
-                           class="btn btn-secondary">
-                            Abbrechen
-                        </a>
+                        <option value="@m"
+                                selected="@(m == viewMonth.Month)">
+                            @culture.DateTimeFormat.GetMonthName(m)
+                        </option>
                     }
 
+                </select>
+
+                <input type="number"
+                       name="selectedYear"
+                       class="form-control bf-budget-year"
+                       aria-label="Jahr"
+                       min="1"
+                       max="9999"
+                       value="@viewMonth.Year"
+                       required/>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Anzeigen
+                </button>
+
+            </form>
+
+            @if (viewMonth < new DateOnly(9999, 12, 1))
+            {
+                <a asp-page="/Budgets/Index"
+                   asp-route-MonthText="@viewMonth.AddMonths(1).ToString("MM.yyyy", invariant)"
+                   class="btn bf-icon-action bf-month-arrow"
+                   aria-label="Nächster Monat">
+
+                    <svg class="bf-icon" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path d="M9 6l6 6-6 6"/>
+                    </svg>
+
+                </a>
+            }
+
+        </div>
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div asp-validation-summary="All"
+                 class="alert alert-danger mt-3"
+                 role="alert"></div>
+        }
+
+        @if (validMonth)
+        {
+            <div id="budgetForm"
+                 class="collapse @(formOpen ? "show" : "")">
+
+                <div class="bf-filter-panel">
+
+                    <h3 class="h6 mb-3">
+                        @(editing
+                            ? "Budget bearbeiten"
+                            : "Neues Budget")
+                    </h3>
+
+                    <form method="post" asp-page="/Budgets/Index">
+
+                        <input type="hidden" asp-for="BudgetId"/>
+                        <input type="hidden" asp-for="MonthText"/>
+
+                        <div class="row g-3">
+
+                            <div class="@(editing ? "col-12" : "col-md-6")">
+
+                                <label asp-for="LimitText"
+                                       class="form-label">
+                                    Budgetbetrag (€)
+                                </label>
+
+                                <input asp-for="LimitText"
+                                       class="form-control"
+                                       inputmode="decimal"
+                                       placeholder="0,00"
+                                       required/>
+
+                            </div>
+
+                            @if (!editing)
+                            {
+                                <div class="col-md-6">
+
+                                    <label asp-for="CategoryId"
+                                           class="form-label">
+                                        Kategorie
+                                    </label>
+
+                                    <select asp-for="CategoryId"
+                                            class="form-select">
+
+                                        <option value="">
+                                            Gesamtbudget
+                                        </option>
+
+                                        @foreach (var category in Model.Categories)
+                                        {
+                                            <option value="@category.Id">
+                                                @category.Name
+                                            </option>
+                                        }
+
+                                    </select>
+
+                                </div>
+                            }
+
+                            <div class="col-12 bf-form-actions">
+
+                                @if (editing)
+                                {
+                                    <a asp-page="/Budgets/Index"
+                                       asp-route-MonthText="@Model.MonthText"
+                                       class="btn btn-outline-secondary">
+                                        Abbrechen
+                                    </a>
+                                }
+                                else
+                                {
+                                    <button type="button"
+                                            class="btn btn-outline-secondary"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#budgetForm">
+                                        Abbrechen
+                                    </button>
+                                }
+
+                                <button type="submit"
+                                        class="btn btn-primary">
+
+                                    <svg class="bf-icon"
+                                         viewBox="0 0 24 24"
+                                         aria-hidden="true">
+                                        <path d="M5 12l4 4L19 6"/>
+                                    </svg>
+
+                                    Speichern
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
                 </div>
 
             </div>
-
-        </form>
+        }
 
     </div>
-</div>
 
-<h2>Budgetübersicht</h2>
+    @if (validMonth)
+    {
+        @if (Model.Budgets.Count == 0)
+        {
+            <div class="bf-empty-state">
 
-@if (Model.Budgets.Count == 0)
-{
-    <p class="text-muted">
-        Für diesen Monat wurden noch keine Budgets festgelegt.
-    </p>
-}
-else
-{
-    <div class="table-responsive">
+                <div class="bf-empty-symbol">
 
-        <table class="table table-striped align-middle">
+                    <svg class="bf-icon" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="3"/>
+                        <path d="M21 10h-6v4h6M16 12h.01"/>
+                    </svg>
 
-            <thead>
-                <tr>
-                    <th>Budget</th>
-                    <th class="text-end">Limit</th>
-                    <th class="text-end">Ausgaben</th>
-                    <th class="text-end">Verbleibend</th>
-                    <th>Status</th>
-                    <th class="text-end">Aktionen</th>
-                </tr>
-            </thead>
+                </div>
 
-            <tbody>
+                <h3 class="h5">Noch keine Budgets</h3>
+
+                <p class="text-muted">
+                    Für diesen Monat wurden noch keine Budgets festgelegt.
+                </p>
+
+                @if (!editing)
+                {
+                    <button type="button"
+                            class="btn btn-outline-primary"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#budgetForm">
+                        Budget erstellen
+                    </button>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="bf-budget-grid">
 
                 @foreach (var budget in Model.Budgets
                     .OrderBy(b => b.CategoryId.HasValue)
                     .ThenBy(b => b.CategoryName))
                 {
-                    var color = budget.IsExceeded
-                        ? "text-danger"
-                        : "text-success";
+                    var limit = Convert.ToDecimal(budget.Limit);
+                    var spent = Convert.ToDecimal(budget.ActualExpenses);
 
-                    <tr>
+                    var utilization = limit > 0
+                        ? spent / limit * 100m
+                        : 0m;
 
-                        <td>
-                            @(budget.CategoryName ?? "Gesamtbudget")
-                        </td>
+                    var width = Math.Clamp(utilization, 0m, 100m)
+                        .ToString("0.####", invariant);
 
-                        <td class="text-end">
-                            @budget.Limit.ToString("C", culture)
-                        </td>
+                    var statusClass = budget.IsExceeded
+                        ? "bf-budget-exceeded"
+                        : utilization >= 80m
+                            ? "bf-budget-warning"
+                            : "bf-budget-safe";
 
-                        <td class="text-end">
-                            @budget.ActualExpenses.ToString("C", culture)
-                        </td>
+                    var status = budget.IsExceeded
+                        ? "Überschritten"
+                        : spent == limit
+                            ? "Limit erreicht"
+                            : utilization >= 80m
+                                ? "Limit fast erreicht"
+                                : "Im Budget";
 
-                        <td class="text-end @color">
-                            @budget.Remaining.ToString("C", culture)
-                        </td>
+                    var overall = !budget.CategoryId.HasValue;
 
-                        <td>
+                    <article class="bf-budget-item @statusClass @(overall ? "bf-budget-overall" : "")">
 
-                            @if (budget.IsExceeded)
-                            {
-                                <span class="badge bg-danger">
-                                    Überschritten
-                                </span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-success">
-                                    Im Budget
-                                </span>
-                            }
+                        <div class="bf-budget-item-heading">
 
-                        </td>
+                            <span class="bf-category-icon">
 
-                        <td class="text-end text-nowrap">
+                                <svg class="bf-icon"
+                                     viewBox="0 0 24 24"
+                                     aria-hidden="true">
 
-                            <a asp-page="/Budgets/Index"
-                               asp-route-editId="@budget.BudgetId"
-                               asp-route-MonthText="@Model.MonthText"
-                               class="btn btn-sm btn-outline-primary">
-                                Bearbeiten
-                            </a>
+                                    @if (overall)
+                                    {
+                                        <rect x="3" y="5"
+                                              width="18" height="14" rx="3"/>
+                                        <path d="M21 10h-6v4h6"/>
+                                    }
+                                    else
+                                    {
+                                        <path d="M3 4h9l9 9-8 8-10-10z M7 8h.01"/>
+                                    }
 
-                            <form method="post"
-                                  asp-page="/Budgets/Index"
-                                  asp-page-handler="Delete"
-                                  asp-route-id="@budget.BudgetId"
-                                  class="d-inline"
-                                  onsubmit="return confirm('Budget wirklich löschen?');">
+                                </svg>
 
-                                <input type="hidden"
-                                       name="MonthText"
-                                       value="@Model.MonthText" />
+                            </span>
 
-                                <button type="submit"
-                                        class="btn btn-sm btn-outline-danger">
-                                    Löschen
-                                </button>
+                            <div class="bf-budget-name">
 
-                            </form>
+                                <h3 class="h6 mb-1">
+                                    @(budget.CategoryName ?? "Gesamtbudget")
+                                </h3>
 
-                        </td>
+                                <small class="text-muted">
+                                    @(overall
+                                        ? "Monatliches Gesamtlimit"
+                                        : "Kategoriebudget")
+                                </small>
 
-                    </tr>
+                            </div>
+
+                            <div class="bf-budget-actions">
+
+                                <a asp-page="/Budgets/Index"
+                                   asp-route-editId="@budget.BudgetId"
+                                   asp-route-MonthText="@Model.MonthText"
+                                   class="btn bf-icon-action bf-action-edit"
+                                   aria-label="Bearbeiten">
+
+                                    <svg class="bf-icon"
+                                         viewBox="0 0 24 24"
+                                         aria-hidden="true">
+                                        <path d="M13 6l5 5 M4 20l5-1 12-12-5-5L4 14z"/>
+                                    </svg>
+
+                                </a>
+
+                                <form method="post"
+                                      asp-page="/Budgets/Index"
+                                      asp-page-handler="Delete"
+                                      asp-route-id="@budget.BudgetId"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Budget wirklich löschen?');">
+
+                                    <input type="hidden"
+                                           name="MonthText"
+                                           value="@Model.MonthText"/>
+
+                                    <button type="submit"
+                                            class="btn bf-icon-action bf-action-delete"
+                                            aria-label="Löschen">
+
+                                        <svg class="bf-icon"
+                                             viewBox="0 0 24 24"
+                                             aria-hidden="true">
+                                            <path d="M3 6h18M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7M14 10v7"/>
+                                        </svg>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                        <div class="bf-budget-metrics">
+
+                            <div>
+                                <span>Limit</span>
+                                <strong>
+                                    @limit.ToString("C", culture)
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Ausgaben</span>
+                                <strong>
+                                    @spent.ToString("C", culture)
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Verbleibend</span>
+                                <strong class="@(budget.IsExceeded
+                                    ? "text-danger"
+                                    : "text-success")">
+                                    @budget.Remaining.ToString("C", culture)
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <div class="bf-budget-progress-track"
+                             aria-hidden="true">
+
+                            <div class="bf-budget-progress-bar"
+                                 style="width: @(width)%;"></div>
+
+                        </div>
+
+                        <div class="bf-budget-status">
+
+                            <span>@status</span>
+
+                            <strong>
+                                @utilization.ToString("0.0", culture) %
+                            </strong>
+
+                        </div>
+
+                    </article>
                 }
 
-            </tbody>
+            </div>
 
-        </table>
+            <div class="bf-category-note">
 
-    </div>
-}
+                <svg class="bf-icon" viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 11v6M12 7h.01"/>
+                </svg>
+
+                <span>
+                    Gesamtbudgets und Kategoriebudgets
+                    werden unabhängig voneinander ausgewertet.
+                </span>
+
+            </div>
+        }
+    }
+
+</section>

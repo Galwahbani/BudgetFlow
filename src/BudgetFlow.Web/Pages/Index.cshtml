@@ -34,6 +34,13 @@
     var expenses = Convert.ToDecimal(overview.Expenses);
     var balance = Convert.ToDecimal(overview.Balance);
 
+    var balanceClass = balance switch
+    {
+        > 0 => "text-success",
+        < 0 => "text-danger",
+        _ => "text-warning-emphasis"
+    };
+
     var maximum = Math.Max(income, expenses);
 
     var incomeWidth = maximum > 0
@@ -190,7 +197,7 @@
                     Dein Monatssaldo
                 </div>
 
-                <div class="bf-hero-amount">
+                <div class="bf-hero-amount @balanceClass">
                     @balance.ToString("C", culture)
                 </div>
 
@@ -240,9 +247,7 @@
 
                     <span>@shareLabel</span>
 
-                    <strong class="@(balance < 0
-                        ? "bf-negative-share"
-                        : "")">
+                    <strong class="@(income > 0 ? balanceClass : "")">
                         @remainingShare
                     </strong>
 

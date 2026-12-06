@@ -281,6 +281,9 @@ Benutzeroberflächentests.
 Die manuellen Prüfungen stellen keine vollständige
 WCAG-Konformitätsprüfung dar.
 
+Zum Abschluss des ursprünglichen UI/UX-Redesigns
+bestand folgender weiterer Prüfbedarf:
+
 Die systematischen Akzeptanztests, die abschließende
 Prüfung der Qualitätsanforderungen und die externe
 Benutzerevaluation erfolgen in den nächsten Projektphasen.
@@ -293,3 +296,54 @@ nachverfolgt.
 Sie erweitert die bestehende Benutzeroberfläche,
 ohne den vereinbarten funktionalen Umfang
 oder die Facharchitektur grundlegend zu verändern.
+
+## Ergänzungen aus der Akzeptanzprüfung
+
+Während der systematischen Akzeptanzprüfung wurden
+zwei Verbesserungen der Startseite identifiziert,
+implementiert und überprüft.
+
+### UI-V01 – Monatsauswahl
+
+Die Startseite zeigt standardmäßig den aktuellen
+Kalendermonat an.
+
+Andere Monate können durch eine Monats- und Jahresauswahl
+oder über Navigationsschaltflächen ausgewählt werden.
+Die Schaltfläche „Aktueller Monat“ ermöglicht die
+Rückkehr zur Standardeinstellung.
+
+Alle Finanzwerte und Diagramme beziehen sich auf
+den ausgewählten Monat.
+
+Die responsive Darstellung wurde zusätzlich bei
+390 und 320 Pixeln überprüft.
+
+### UI-V02 – Farbige Saldodarstellung
+
+Der Monatssaldo wird entsprechend seinem Wert
+farblich gekennzeichnet:
+
+| Zustand | Farbe |
+|---|---|
+| Positiver Saldo | Grün |
+| Ausgeglichener Saldo | Gelb |
+| Negativer Saldo | Rot |
+
+Die numerische Darstellung bleibt unabhängig
+von der Farbe erhalten.
+
+Die Darstellung wurde im hellen und dunklen
+Darstellungsmodus erfolgreich überprüft.
+
+### Prüfergebnis
+
+Beide Verbesserungen wurden erfolgreich überprüft.
+Alle 67 funktionalen Akzeptanzkriterien und alle
+78 automatisierten Testfälle wurden bestanden.
+
+Weitere Nachweise:
+[Systematische Akzeptanztests](../testing/acceptance-tests.md).
+
+Die abschließende Prüfung der Qualitätsanforderungen
+und die externe Beta-Testphase stehen noch aus.

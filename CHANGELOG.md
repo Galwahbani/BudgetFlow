@@ -38,6 +38,23 @@ des Softwareprojekts BudgetFlow.
 - Keine fehlgeschlagenen oder übersprungenen Tests.
 - Dokumentation des UI/UX-Entwurfs.
 
+### Systematische Akzeptanzprüfung
+
+- Einrichtung einer isolierten Testumgebung mit
+  separater SQLite-Datenbank.
+- Überprüfung aller 14 User Stories und 67 Akzeptanzkriterien.
+- Erfolgreiche Prüfung aller 67 Akzeptanzkriterien.
+- Erweiterung der Startseite um eine Monats- und Jahresauswahl.
+- Farbige Darstellung positiver, ausgeglichener und negativer
+  Monatssalden.
+- Erfolgreiche Überprüfung beider UI-Verbesserungen.
+- Parametrisierung des Integrationstests für ungültige
+  Kombinationen von Transaktionstyp und Kategorie.
+- Erweiterung der automatisierten Testsuite auf 78 Testfälle.
+- Erfolgreicher abschließender Release-Build.
+- 53 Unit-Tests und 25 Integrationstests bestanden.
+- Dokumentation der systematischen Akzeptanzprüfung.
+
 ## [v0.3] - 2026-12-04
 
 ### Implementierung

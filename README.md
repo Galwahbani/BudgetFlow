@@ -53,6 +53,8 @@ bis zur Implementierung, Qualitätssicherung und Evolution.
 - Heller und dunkler Darstellungsmodus
 - Visuelle Budgetüberwachung mit Fortschrittsanzeigen
 - Gemeinsame Tooltips und deutsche Kalenderauswahl
+- Monatsauswahl auf der Startseite
+- Farbige Kennzeichnung positiver, ausgeglichener und negativer Salden
 
 Der Funktionsumfang und seine Priorisierung sind in der
 [Anforderungsdokumentation](docs/requirements/) festgelegt.
@@ -112,7 +114,8 @@ ist die Anwendung ohne Internetverbindung nutzbar.
 
 ### Bedienung
 
-- Übersicht: Finanzübersicht des aktuellen Monats.
+- Übersicht: Finanzübersicht eines auswählbaren Monats.
+  Standardmäßig wird der aktuelle Monat angezeigt.
 - Transaktionen: Einnahmen und Ausgaben erfassen,
   anzeigen, bearbeiten, löschen und filtern.
 - Kategorien: Eigene Kategorien verwalten.
@@ -137,8 +140,10 @@ Die Darstellungs- und Interaktionskonzepte sind im
 
 ## Projektstatus
 
-Die funktionale Kernimplementierung ist abgeschlossen.
-Die abschließende Qualitätssicherung steht noch aus.
+Die funktionale Implementierung und die systematische
+Akzeptanzprüfung sind abgeschlossen.
+Die abschließende Prüfung der Qualitätsanforderungen
+und die externe Beta-Testphase stehen noch aus.
 
 - Requirements Engineering abgeschlossen (v0.1).
 - Softwarearchitektur und Detailentwurf abgeschlossen (v0.2).
@@ -149,14 +154,17 @@ Die abschließende Qualitätssicherung steht noch aus.
 - Interaktive Finanzdiagramme implementiert.
 - Finanzprognose implementiert und manuell geprüft.
 - Erste manuelle Funktionsprüfungen durchgeführt.
-- 53 Unit-Tests und 24 Integrationstests erfolgreich ausgeführt.
+- 53 Unit-Tests und 25 Integrationstests erfolgreich ausgeführt.
 - Continuous Integration mit GitHub Actions eingerichtet.
 - UI/UX-Redesign aller sechs Hauptseiten abgeschlossen.
 - Manuelle responsive und tastaturbezogene Prüfungen durchgeführt.
-- Release-Build und alle 77 Regressionstests nach
-  dem UI/UX-Redesign erfolgreich ausgeführt.
-- Systematische Akzeptanztests und abschließende
-  Überprüfung der Qualitätsanforderungen stehen noch aus.
+- Systematische Akzeptanzprüfung aller 67 Akzeptanzkriterien
+  erfolgreich abgeschlossen.
+- Monatsauswahl und farbige Saldodarstellung auf der
+  Startseite implementiert und überprüft.
+- Release-Build und alle 78 Regressionstests erfolgreich.
+- Abschließende Überprüfung der Qualitätsanforderungen
+  und externe Beta-Testphase stehen noch aus.
 
 ## Änderungsprotokoll
 
@@ -180,9 +188,9 @@ Processes, and Tools*, Hochschule Flensburg, WS 2026/2027.
 Die automatisierte Testsuite umfasst:
 
 - 53 Unit-Tests für die Fachlogik.
-- 24 Integrationstests für Anwendungsservices und SQLite.
+- 25 Integrationstests für Anwendungsservices und SQLite.
 
-Alle 77 Testfälle wurden erfolgreich ausgeführt.
+Alle 78 Testfälle wurden erfolgreich ausgeführt.
 
 Ausführung:
 
@@ -195,6 +203,21 @@ Weiterführende Dokumentation:
 
 - [Unit-Tests](docs/testing/unit-tests.md)
 - [Integrationstests](docs/testing/integration-tests.md)
+
+## Akzeptanztests
+
+Die 14 User Stories wurden anhand von 67
+Akzeptanzkriterien systematisch überprüft.
+
+- 65 Kriterien durch manuelle Funktionsprüfungen.
+- Zwei Kriterien durch gezielte Integrationstests.
+- 67 von 67 Kriterien bestanden.
+- Keine festgestellten funktionalen Abweichungen.
+
+Die manuellen Prüfungen erfolgten in einer isolierten
+Testumgebung mit ausschließlich fiktiven Finanzdaten.
+
+[Dokumentation der Akzeptanztests](docs/testing/acceptance-tests.md)
 
 ## Continuous Integration
 

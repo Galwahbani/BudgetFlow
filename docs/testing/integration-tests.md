@@ -28,10 +28,10 @@ Persönliche Finanzdaten werden nicht verwendet.
 | DatabaseTests | Migrationen, Persistenz, Eindeutigkeit und referenzielle Integrität | REQ-05, REQ-07, REQ-14, REQ-15, BR-03 | 6 |
 | DatabaseConstraintTests | Datenbankseitige Validierung von Geldbeträgen | BR-01 | 2 |
 | ReportingServiceTests | Monatsübersicht, Jahresübersicht und Finanzprognose | REQ-06, REQ-10, REQ-13, REQ-16 | 3 |
-| TransactionServiceTests | Erstellung, Änderung, Löschung und Filterung | REQ-01 bis REQ-04, REQ-09, REQ-15 | 4 |
+| TransactionServiceTests | Erstellung, Änderung, Löschung, Filterung und Kategorietypprüfung | REQ-01 bis REQ-04, REQ-09, REQ-15, BR-02 | 5 |
 | CategoryServiceTests | Kategorienverwaltung und Löschschutz | REQ-05, BR-03 | 5 |
 | BudgetServiceTests | Budgetverwaltung und Budgetstatus | REQ-07, REQ-08, REQ-14, BR-05, BR-06 | 4 |
-| Gesamt | | | 24 |
+| Gesamt | | | 25 |
 
 Die Zuordnung beschreibt den fachlichen Bezug.
 Die vollständige Überprüfung der Akzeptanzkriterien
@@ -58,19 +58,34 @@ Testumgebung:
 - Entity Framework Core SQLite 10.0.15
 - xUnit.net VSTest Adapter 3.1.4
 
+### Erweiterung während der Akzeptanzprüfung
+
+Der Integrationstest
+`CreateAsync_CategoryTypeMismatch_IsRejected`
+überprüft beide ungültigen Kombinationen:
+
+- Einnahme mit Ausgabenkategorie (AC-01-03).
+- Ausgabe mit Einnahmenkategorie (AC-02-03).
+
+Beide Testfälle bestätigen, dass keine ungültige
+Transaktion gespeichert wird.
+
 ## 5. Testergebnisse
+
+Stand: Abschließender Regressionstest der
+funktionalen Akzeptanzprüfung, Commit `6948c9d`.
 
 | Kennzahl | Ergebnis |
 |---|---:|
-| Integrationstests | 24 |
-| Erfolgreiche Integrationstests | 24 |
+| Integrationstests | 25 |
+| Erfolgreiche Integrationstests | 25 |
 | Unit-Tests | 53 |
 | Erfolgreiche Unit-Tests | 53 |
-| Gesamte Testfälle | 77 |
+| Gesamte Testfälle | 78 |
 | Fehlgeschlagene Testfälle | 0 |
 | Übersprungene Testfälle | 0 |
 | Erfolgsquote | 100 % |
-| Berichtete Gesamttestdauer | 1,9 Sekunden |
+| Berichtete Gesamttestdauer | 1,6 Sekunden |
 
 Alle ausgeführten automatisierten Tests waren
 erfolgreich.
@@ -91,9 +106,12 @@ funktionieren wie vorgesehen.
 Die Erfolgsquote entspricht keiner vollständigen
 Quellcode- oder Anforderungsabdeckung.
 
-Die systematische Überprüfung der Benutzeroberfläche
-und der nichtfunktionalen Anforderungen erfolgt
-durch weitere Qualitätssicherungsmaßnahmen.
+Die funktionale Überprüfung der Benutzeroberfläche
+ist in den [Akzeptanztests](acceptance-tests.md)
+dokumentiert.
+
+Die abschließende Prüfung der Qualitätsanforderungen
+erfolgt separat.
 
 ## 7. Nachvollziehbarkeit
 

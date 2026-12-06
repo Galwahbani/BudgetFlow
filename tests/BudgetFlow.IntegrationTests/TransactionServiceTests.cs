@@ -134,8 +134,11 @@ public class TransactionServiceTests
         Assert.Equal(2500m, incomeResults[0].Amount);
     }
 
-    [Fact]
-    public async Task CreateAsync_CategoryTypeMismatch_IsRejected()
+    [Theory]
+    [InlineData(1, 1)]
+    [InlineData(5, 0)]
+    public async Task CreateAsync_CategoryTypeMismatch_IsRejected(
+        int categoryId, int type)
     {
         using var database = new TestDatabase();
         using var context = database.CreateContext();
@@ -147,7 +150,7 @@ public class TransactionServiceTests
         await Assert.ThrowsAsync<ArgumentException>(() =>
             service.CreateAsync(
                 new TransactionInput(
-                    100m, Month, 1, 1)));
+                    100m, Month, categoryId, type)));
 
         Assert.Empty(context.Transactions);
     }

@@ -140,10 +140,11 @@ Die Darstellungs- und Interaktionskonzepte sind im
 
 ## Projektstatus
 
-Die funktionale Implementierung und die systematische
-Akzeptanzprüfung sind abgeschlossen.
-Die abschließende Prüfung der Qualitätsanforderungen
-und die externe Beta-Testphase stehen noch aus.
+Die funktionale Implementierung, die systematische
+Akzeptanzprüfung und die Überprüfung der
+Qualitätsanforderungen sind abgeschlossen.
+Die externe Beta-Testphase und die finale
+Freigabe stehen noch aus.
 
 - Requirements Engineering abgeschlossen (v0.1).
 - Softwarearchitektur und Detailentwurf abgeschlossen (v0.2).
@@ -163,8 +164,11 @@ und die externe Beta-Testphase stehen noch aus.
 - Monatsauswahl und farbige Saldodarstellung auf der
   Startseite implementiert und überprüft.
 - Release-Build und alle 78 Regressionstests erfolgreich.
-- Abschließende Überprüfung der Qualitätsanforderungen
-  und externe Beta-Testphase stehen noch aus.
+- Alle acht Qualitätsanforderungen erfolgreich überprüft.
+- Browserkompatibilität in Safari, Chrome und Firefox bestätigt.
+- Offline-Funktionalität und lokaler Zugriffsschutz überprüft.
+- Performance-Test mit 1.000 Transaktionen erfolgreich.
+- Externe Beta-Testphase und finale Freigabe stehen noch aus.
 
 ## Änderungsprotokoll
 
@@ -218,6 +222,36 @@ Die manuellen Prüfungen erfolgten in einer isolierten
 Testumgebung mit ausschließlich fiktiven Finanzdaten.
 
 [Dokumentation der Akzeptanztests](docs/testing/acceptance-tests.md)
+
+## Prüfung der Qualitätsanforderungen
+
+Alle acht definierten Qualitätsanforderungen wurden
+systematisch unter den dokumentierten
+Prüfbedingungen überprüft.
+
+| Prüfbereich | Ergebnis |
+|---|---|
+| Qualitätsanforderungen | 8 von 8 bestanden |
+| Must-Anforderungen | 6 von 6 bestanden |
+| Should-Anforderungen | 2 von 2 bestanden |
+| Browserkompatibilität | 27 von 27 Prüfungen bestanden |
+| Offline-Funktionalität | 7 von 7 Prüfungen bestanden |
+| Netzwerkprüfung | 53 lokale, keine externen Anfragen |
+| Performance | 40 von 40 Messungen bestanden |
+
+Der Performance-Test wurde mit 1.000 synthetischen
+Transaktionen in einer isolierten lokalen
+Testumgebung durchgeführt.
+
+Die maximale gemessene HTTP-Antwortzeit betrug
+67,776 Millisekunden bei einer vorgegebenen
+Obergrenze von 2.000 Millisekunden.
+
+Die Ergebnisse gelten für die dokumentierten
+Prüfbedingungen und den vorgesehenen lokalen
+Einzelnutzerbetrieb.
+
+[Dokumentation der Qualitätsprüfungen](docs/testing/quality-tests.md)
 
 ## Continuous Integration
 

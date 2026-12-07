@@ -55,6 +55,26 @@ des Softwareprojekts BudgetFlow.
 - 53 Unit-Tests und 25 Integrationstests bestanden.
 - Dokumentation der systematischen Akzeptanzprüfung.
 
+### Systematische Prüfung der Qualitätsanforderungen (#49)
+
+- Statische Überprüfung der Projektstruktur und Wartbarkeit.
+- Separate Ausführung der acht Tests zur Finanzberechnung.
+- Überprüfung der spezifizierten Navigationswege.
+- Prüfung der Datenpersistenz nach einem Neustart.
+- Überprüfung des lokalen Zugriffsschutzes.
+- Analyse von 53 lokalen HTTP-Anfragen ohne externe Anfragen.
+- Erfolgreiche Prüfung der sieben Offline-Funktionen.
+- Browserkompatibilität in Safari, Chrome und Firefox
+  anhand von insgesamt 27 Prüfungen bestätigt.
+- Einrichtung einer isolierten Performance-Testumgebung
+  mit 1.000 synthetischen Transaktionen und fünf Budgets.
+- Erfolgreiche Durchführung aller 40 gültigen Performance-Messungen.
+- Maximale HTTP-Antwortzeit von 67,776 Millisekunden.
+- Alle acht Qualitätsanforderungen bestanden.
+- Dokumentation der Prüfverfahren und Ergebnisse.
+- Identifikation eines Verbesserungspunkts bei der
+  Behandlung eines fehlenden ViewMode-Parameters.
+
 ## [v0.3] - 2026-12-04
 
 ### Implementierung

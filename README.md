@@ -241,11 +241,18 @@ Prüfbedingungen überprüft.
 
 Der Performance-Test wurde mit 1.000 synthetischen
 Transaktionen in einer isolierten lokalen
-Testumgebung durchgeführt.
+Testumgebung durchgeführt und am 09.12.2026
+mit einem veröffentlichten Production-Build wiederholt.
 
 Die maximale gemessene HTTP-Antwortzeit betrug
-67,776 Millisekunden bei einer vorgegebenen
+95,402 Millisekunden bei einer vorgegebenen
 Obergrenze von 2.000 Millisekunden.
+
+Die ergänzende Robustheitsprüfung der Auswertungen
+umfasste elf erfolgreiche HTTP-Prüfungen.
+Alle acht überprüften statischen CSS- und
+JavaScript-Ressourcen wurden korrekt ausgeliefert.
+Die 78 automatisierten Regressionstests bestanden.
 
 Die Ergebnisse gelten für die dokumentierten
 Prüfbedingungen und den vorgesehenen lokalen

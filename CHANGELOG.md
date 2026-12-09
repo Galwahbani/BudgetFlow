@@ -75,6 +75,25 @@ des Softwareprojekts BudgetFlow.
 - Identifikation eines Verbesserungspunkts bei der
   Behandlung eines fehlenden ViewMode-Parameters.
 
+### Robustheitskorrektur und Production-Nachprüfung (#50)
+
+- Korrektur der Behandlung fehlender, leerer und
+  ungültiger ViewMode-Parameter.
+- Verwendung der Tabellenansicht als Standard.
+- Erfolgreiche Durchführung von elf HTTP-Robustheitsprüfungen.
+- Erfolgreiche interaktive Prüfung der Auswertungen.
+- Identifikation einer Abweichung bei statischen
+  Webressourcen im unveröffentlichten Production-Betrieb.
+- Umstellung der Testumgebung auf einen veröffentlichten Build.
+- Erfolgreiche Prüfung aller acht angeforderten
+  CSS- und JavaScript-Ressourcen.
+- Erneute Durchführung von 40 Performance-Messungen.
+- Maximale HTTP-Antwortzeit von 95,402 Millisekunden
+  bei einer Anforderungsgrenze von 2.000 Millisekunden.
+- Erfolgreicher Release-Build und 78 Regressionstests.
+- Erneute visuelle Prüfung der Browser-Druckansicht.
+- Ergänzung der Qualitätsprüfungsdokumentation.
+
 ## [v0.3] - 2026-12-04
 
 ### Implementierung

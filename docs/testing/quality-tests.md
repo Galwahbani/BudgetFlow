@@ -373,8 +373,8 @@ erfolgreicher Inhaltsprüfung wurden alle 40 Messungen
 erneut durchgeführt.
 
 Die Behandlung eines fehlenden ViewMode-Parameters
-wird als Verbesserungspunkt für die Robustheit
-der Anwendung festgehalten.
+wurde in Issue #50 aufgenommen und am 09.12.2026
+korrigiert. Die Nachprüfung ist nachfolgend dokumentiert.
 
 **Bewertung:**
 
@@ -392,6 +392,164 @@ oder größeren Datenbeständen wird daraus nicht
 abgeleitet.
 
 **Ergebnis:** Bestanden.
+
+#### Nachprüfung am 09.12.2026 (Issue #50)
+
+**Korrektur der Robustheit:**
+
+Der Parameter `ViewMode` wurde im PageModel der
+Auswertungsseite als nullable deklariert.
+Fehlende, leere oder nicht unterstützte Werte
+werden auf die Tabellenansicht zurückgeführt.
+
+Die Finanzberechnung und das Datenbankmodell
+blieben unverändert.
+
+**HTTP-basierte Robustheitsprüfung:**
+
+| ID | Prüfszenario | Ergebnis |
+|---|---|---|
+| RT-01 | Monatsübersicht ohne ViewMode | Bestanden |
+| RT-02 | Jahresübersicht ohne ViewMode | Bestanden |
+| RT-03 | Explizite monatliche Tabellenansicht | Bestanden |
+| RT-04 | Explizite jährliche Tabellenansicht | Bestanden |
+| RT-05 | Explizite monatliche Diagrammansicht | Bestanden |
+| RT-06 | Explizite jährliche Diagrammansicht | Bestanden |
+| RT-07 | Ungültiger ViewMode | Bestanden |
+| RT-08 | Leerer ViewMode | Bestanden |
+| RT-09 | Ungültiger Monat | Bestanden |
+| RT-10 | Ungültiges Jahr | Bestanden |
+| RT-11 | Standardaufruf der Auswertungsseite | Bestanden |
+
+Alle elf HTTP-Prüfungen waren erfolgreich.
+Die erwarteten Finanzwerte blieben unverändert.
+Ungültige Jahres- und Monatswerte wurden weiterhin
+mit den vorgesehenen deutschen Meldungen behandelt.
+
+**Abweichung der Testumgebung:**
+
+Bei der visuellen Nachprüfung wurde festgestellt,
+dass die Anwendung im unveröffentlichten
+Production-Betrieb nicht vollständig korrekt
+dargestellt wurde.
+
+Das generierte Scoped-CSS lieferte HTTP 500.
+Die Serverprotokolle bestätigten fehlende statische
+Webressourcen beim Betrieb ohne veröffentlichten Build.
+
+Die Testumgebung wurde deshalb auf eine mit
+`dotnet publish` erzeugte Release-Version umgestellt.
+Hierfür waren keine Änderungen an den Stylesheets
+oder der Anwendungskonfiguration erforderlich.
+
+**Veröffentlichte Testumgebung:**
+
+| Komponente | Spezifikation |
+|---|---|
+| Ausgangsrevision | 48f5a04 mit Korrektur aus Issue #50 |
+| Build-Konfiguration | Release |
+| Bereitstellung | Frameworkabhängiger veröffentlichter Build |
+| Umgebung | Production |
+| Testadresse | https://localhost:7123 |
+| Transaktionen | 1.000 |
+| Budgets | 5 |
+| Datenbankintegrität der Kopie | OK |
+
+Die bestehende Performance-Datenbank wurde mittels
+SQLite-Backup-API in die veröffentlichte
+Testumgebung kopiert.
+
+Alle acht überprüften CSS- und JavaScript-Ressourcen
+wurden anschließend mit HTTP 200, passendem
+Content-Type und nicht leerem Inhalt ausgeliefert.
+
+Die visuelle Prüfung in Safari bestätigte die
+korrekte Darstellung der Monats- und Jahresübersicht.
+Auch die Diagrammansicht, Tooltips und Navigation
+wurden erfolgreich überprüft.
+
+**Erneute Performance-Messung:**
+
+Die vier bisherigen Endpunkte wurden mit jeweils
+einer Aufwärmanfrage und zehn sequenziellen
+Messungen erneut geprüft.
+
+**Aufwärmanfragen:**
+
+| Seite | Antwortzeit (ms) |
+|---|---:|
+| Transaktionen | 215,105 |
+| Monatsübersicht | 28,040 |
+| Jahresübersicht | 26,898 |
+| Budgetübersicht | 52,635 |
+
+**Einzelmessungen in Millisekunden:**
+
+| Nr. | Transaktionen | Monat | Jahr | Budgets |
+|---:|---:|---:|---:|---:|
+| 1 | 69,288 | 29,749 | 23,009 | 23,529 |
+| 2 | 67,075 | 23,921 | 22,466 | 22,563 |
+| 3 | 70,690 | 20,647 | 22,308 | 21,054 |
+| 4 | 79,425 | 19,873 | 22,091 | 21,653 |
+| 5 | 65,481 | 19,465 | 22,009 | 21,398 |
+| 6 | 66,175 | 20,101 | 21,493 | 20,458 |
+| 7 | 63,285 | 19,731 | 22,564 | 20,487 |
+| 8 | 65,517 | 19,848 | 22,817 | 22,834 |
+| 9 | 95,402 | 20,780 | 22,654 | 21,169 |
+| 10 | 64,987 | 19,378 | 22,876 | 21,159 |
+
+**Zusammenfassung:**
+
+| Seite | Min. (ms) | Mittelwert (ms) | Max. (ms) | Ergebnis |
+|---|---:|---:|---:|---|
+| Transaktionen | 63,285 | 70,733 | 95,402 | Bestanden |
+| Monatsübersicht | 19,378 | 21,349 | 29,749 | Bestanden |
+| Jahresübersicht | 21,493 | 22,429 | 23,009 | Bestanden |
+| Budgetübersicht | 20,458 | 21,630 | 23,529 | Bestanden |
+
+**Größe der HTTP-Antworten:**
+
+| Seite | Größe (Byte) |
+|---|---:|
+| Transaktionen | 3.919.886 |
+| Monatsübersicht | 23.079 |
+| Jahresübersicht | 34.255 |
+| Budgetübersicht | 44.320 |
+
+Alle 40 Anfragen lieferten HTTP 200 und einen
+nicht leeren Antwortinhalt.
+
+Die maximale Antwortzeit von 95,402 Millisekunden
+lag rund 95,23 % unterhalb der Anforderungsgrenze
+von 2.000 Millisekunden.
+
+Die Messung erfasst vollständige HTTP-Antworten,
+nicht die Ladezeit aller Ressourcen oder die
+Darstellungszeit im Browser.
+
+Die Ergebnisse des veröffentlichten Builds dienen
+als maßgeblicher Performance-Nachweis.
+Die frühere Messreihe bleibt zur Nachvollziehbarkeit
+des Prüfverlaufs erhalten.
+
+**Ergänzende Prüfungen:**
+
+- Erfolgreicher Release-Build.
+- 78 von 78 automatisierten Regressionstests bestanden.
+- Keine fehlgeschlagenen oder übersprungenen Tests.
+- Erneute Prüfung der Browser-Druckansicht der
+  monatlichen Auswertung.
+- Keine übergroßen oder fehlerhaft dargestellten
+  Symbole im erneut erzeugten PDF.
+- Alle relevanten Finanzinformationen auf der ersten
+  Seite; lediglich die Fußzeile auf der zweiten Seite.
+
+Eine eigenständige Druckoptimierung ist nicht
+Bestandteil der spezifizierten Anforderungen.
+
+**Abschließendes Ergebnis:** Bestanden.
+NFR-01 ist auch im veröffentlichten lokalen
+Production-Betrieb erfüllt.
 
 ## 5. Gesamtbewertung
 

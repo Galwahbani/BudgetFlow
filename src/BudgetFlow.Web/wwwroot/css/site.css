@@ -3335,3 +3335,628 @@ a {
     color: var(--bf-shared-icon-color);
     stroke: currentColor;
 }
+
+
+/* Ocean Blue 2.0 — Transaction history */
+
+.bf-evo-transactions {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.bf-evo-transactions .bf-tx-toolbar {
+    padding: 0 0 1rem;
+}
+
+.bf-evo-tx-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+    margin: 1.15rem 0 .4rem;
+}
+
+.bf-evo-tx-summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    padding: 1.1rem;
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 17px;
+    min-width: 0;
+}
+
+.bf-evo-tx-summary-label {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    font-size: .8rem;
+    color: var(--bs-secondary-color);
+}
+
+.bf-evo-tx-summary-card strong {
+    font-size: clamp(1.05rem, 2.4vw, 1.65rem);
+    font-weight: 720;
+    letter-spacing: -.045em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.bf-evo-tx-scope {
+    font-size: .72rem;
+    color: var(--bs-secondary-color);
+    margin-bottom: 1.1rem;
+}
+
+.bf-evo-tx-timeline {
+    display: grid;
+    gap: 1.5rem;
+    padding-bottom: 1rem;
+}
+
+.bf-evo-tx-day {
+    min-width: 0;
+}
+
+.bf-evo-tx-day-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .75rem;
+    margin: 0 .2rem .65rem;
+}
+
+.bf-evo-tx-day-heading h3,
+.bf-evo-tx-day-heading > span {
+    font-size: .79rem;
+    font-weight: 600;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.bf-evo-tx-day-heading h3 {
+    color: var(--bs-secondary-color);
+}
+
+.bf-evo-tx-day-card {
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
+    border-radius: 19px;
+    padding: .25rem .85rem;
+    min-width: 0;
+}
+
+.bf-evo-tx-item + .bf-evo-tx-item {
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.bf-evo-tx-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto 16px;
+    align-items: center;
+    gap: .85rem;
+    padding: .85rem .3rem;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 12px;
+    transition: background-color 200ms ease;
+}
+
+.bf-evo-tx-row::-webkit-details-marker {
+    display: none;
+}
+
+.bf-evo-tx-row::marker {
+    content: "";
+}
+
+.bf-evo-tx-row:focus-visible {
+    outline: 2px solid #6696E8;
+    outline-offset: 3px;
+}
+
+.bf-evo-tx-row:hover {
+    background: rgba(102, 150, 232, .055);
+}
+
+.bf-evo-tx-icon {
+    --bf-tx-icon-color:
+        var(--bf-evo-category-light, #3769C6);
+
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    color: var(--bf-tx-icon-color);
+    background: color-mix(
+        in srgb, var(--bf-tx-icon-color) 12%, transparent
+    );
+    border: 1px solid color-mix(
+        in srgb, var(--bf-tx-icon-color) 15%, transparent
+    );
+}
+
+[data-bs-theme="dark"] .bf-evo-tx-icon {
+    --bf-tx-icon-color:
+        var(--bf-evo-category-dark, #9BC9FA);
+}
+
+.bf-evo-tx-icon .bf-icon {
+    width: 21px;
+    height: 21px;
+    color: inherit;
+    stroke: currentColor;
+    fill: none;
+}
+
+.bf-evo-tx-information {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.bf-evo-tx-information > strong {
+    font-size: .92rem;
+    font-weight: 620;
+}
+
+.bf-evo-tx-information > small {
+    font-size: .75rem;
+    color: var(--bs-secondary-color);
+}
+
+.bf-evo-tx-amount {
+    font-size: .95rem;
+    font-weight: 680;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.bf-evo-tx-chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--bs-secondary-color);
+    transition: transform 220ms ease;
+}
+
+.bf-evo-tx-item[open] .bf-evo-tx-chevron {
+    transform: rotate(180deg);
+}
+
+.bf-evo-tx-details {
+    background: rgba(102, 150, 232, .055);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 13px;
+    margin: 0 .3rem .85rem;
+    padding: .85rem;
+    animation: bf-tx-detail-enter 220ms ease-out both;
+}
+
+.bf-evo-tx-details dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: .55rem;
+    font-size: .8rem;
+}
+
+.bf-evo-tx-details dt {
+    font-weight: 500;
+    color: var(--bs-secondary-color);
+}
+
+.bf-evo-tx-details dd {
+    margin: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.bf-evo-tx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .5rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.bf-evo-tx-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .78rem;
+    border-radius: 9px;
+}
+
+@keyframes bf-tx-detail-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .bf-evo-tx-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .5rem;
+    }
+
+    .bf-evo-tx-summary-card {
+        padding: .8rem;
+    }
+
+    .bf-evo-tx-summary-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .bf-evo-tx-day-card {
+        padding: .2rem .45rem;
+    }
+
+    .bf-evo-tx-row {
+        grid-template-columns: 36px minmax(0, 1fr) auto 12px;
+        gap: .5rem;
+    }
+
+    .bf-evo-tx-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+
+    .bf-evo-tx-amount {
+        font-size: .82rem;
+        white-space: normal;
+        text-align: right;
+        overflow-wrap: anywhere;
+        max-width: 125px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-evo-tx-details {
+        animation: none;
+    }
+
+    .bf-evo-tx-chevron,
+    .bf-evo-tx-row {
+        transition: none;
+    }
+}
+
+@media print {
+    .bf-evo-tx-actions,
+    .bf-evo-tx-chevron {
+        display: none !important;
+    }
+
+    .bf-evo-tx-item {
+        break-inside: avoid;
+    }
+}
+
+
+/* Ocean Blue 2.0 — Unified transaction filters */
+
+.bf-evo-filter-toolbar {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        auto;
+
+    align-items: end;
+    gap: .75rem;
+
+    padding: .85rem;
+    margin: .8rem 0;
+
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 17px;
+}
+
+.bf-evo-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    min-width: 0;
+}
+
+.bf-evo-filter-label {
+    color: var(--bs-secondary-color);
+    font-size: .72rem;
+    font-weight: 500;
+    padding-left: .1rem;
+}
+
+.bf-evo-filter-select,
+.bf-evo-filter-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+
+    min-height: 42px;
+    width: 100%;
+
+    padding: .55rem .85rem;
+    border-radius: 10px;
+
+    font-size: .82rem;
+    font-weight: 600;
+
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease,
+        color 220ms ease;
+}
+
+.bf-evo-filter-select {
+    color: var(--bs-body-color);
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    text-align: left;
+}
+
+.bf-evo-filter-select:hover,
+.bf-evo-filter-select.show {
+    color: var(--bs-body-color);
+    border-color: #6696E8;
+    background: var(--bs-tertiary-bg);
+}
+
+.bf-evo-filter-select::after {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.bf-evo-filter-button {
+    justify-content: center;
+    background: #3769C6;
+    border: 1px solid #3769C6;
+    color: #FFFFFF;
+}
+
+.bf-evo-filter-button:hover,
+.bf-evo-filter-button[aria-expanded="true"] {
+    background: #2C59AE;
+    border-color: #2C59AE;
+    color: #FFFFFF;
+}
+
+.bf-evo-filter-button .bf-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.bf-evo-filter-indicator {
+    width: 6px;
+    height: 6px;
+    background: #9BC9FA;
+    border-radius: 50%;
+}
+
+.bf-evo-filter-menu {
+    min-width: 100%;
+    padding: .35rem;
+
+    border-radius: 12px;
+    border-color: var(--bs-border-color);
+
+    background: var(--bs-body-bg);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .12);
+}
+
+.bf-evo-filter-menu.show {
+    animation: bf-filter-menu-enter 220ms ease-out both;
+}
+
+.bf-evo-filter-menu .dropdown-item {
+    border-radius: 7px;
+    padding: .6rem .75rem;
+    font-size: .82rem;
+    transition: background-color 160ms ease;
+}
+
+.bf-evo-filter-menu .dropdown-item.active {
+    background: #3769C6;
+    color: #FFFFFF;
+}
+
+.bf-evo-filter-toolbar .btn:focus-visible {
+    outline: 2px solid #6696E8;
+    outline-offset: 3px;
+}
+
+@keyframes bf-filter-menu-enter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .bf-evo-filter-toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .6rem;
+        padding: .65rem;
+    }
+
+    .bf-evo-filter-advanced {
+        grid-column: 1 / -1;
+    }
+
+    .bf-evo-filter-advanced .bf-evo-filter-label {
+        display: none;
+    }
+
+    .bf-evo-filter-select {
+        padding: .5rem .6rem;
+        font-size: .78rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-evo-filter-toolbar *,
+    .bf-evo-filter-menu.show {
+        animation: none;
+        transition: none;
+    }
+}
+
+@media print {
+    .bf-evo-filter-toolbar {
+        display: none !important;
+    }
+}
+
+
+/* Ocean Blue 2.0 — Transaction search */
+
+.bf-evo-transactions {
+    --bf-tx-surface: #FFFFFF;
+}
+
+[data-bs-theme="dark"] .bf-evo-transactions {
+    --bf-tx-surface: #1B283D;
+}
+
+.bf-evo-tx-summary-card,
+.bf-evo-tx-day-card,
+.bf-evo-filter-toolbar,
+.bf-evo-filter-menu {
+    background: var(--bf-tx-surface);
+}
+
+.bf-evo-tx-day-card,
+.bf-evo-tx-summary-card {
+    box-shadow: 0 3px 14px rgba(24, 40, 68, .035);
+}
+
+.bf-evo-search {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+
+    padding: .4rem .55rem .4rem .85rem;
+    min-height: 46px;
+
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 11px;
+
+    transition:
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.bf-evo-search:focus-within {
+    border-color: #6696E8;
+    box-shadow: 0 0 0 3px rgba(102, 150, 232, .12);
+}
+
+.bf-evo-search-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--bs-secondary-color);
+}
+
+.bf-evo-search input[type="search"] {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: .35rem 0;
+
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--bs-body-color);
+    font-size: .85rem;
+}
+
+.bf-evo-search input::placeholder {
+    color: var(--bs-secondary-color);
+}
+
+.bf-evo-search-submit {
+    color: #FFFFFF;
+    background: #3769C6;
+    border: 1px solid #3769C6;
+    border-radius: 8px;
+    font-size: .75rem;
+    font-weight: 600;
+    padding: .45rem .8rem;
+
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease;
+}
+
+.bf-evo-search-submit:hover {
+    color: #FFFFFF;
+    background: #2C59AE;
+    border-color: #2C59AE;
+}
+
+.bf-evo-transactions .bf-filter-chip {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-evo-search,
+    .bf-evo-search-submit {
+        transition: none;
+    }
+}
+
+@media print {
+    .bf-evo-search {
+        display: none !important;
+    }
+}
+
+
+/* Ocean Blue 2.0 — Transaction motion */
+
+.bf-evo-tx-item.bf-tx-motion {
+    box-sizing: border-box;
+}
+
+.bf-evo-tx-item.bf-tx-motion .bf-evo-tx-details {
+    animation: none;
+}
+
+.bf-evo-tx-item.is-closing .bf-evo-tx-chevron {
+    transform: rotate(0deg);
+}
+
+.bf-evo-transactions .bf-tx-heading {
+    margin-bottom: .65rem;
+}
+
+.bf-evo-transactions .bf-tx-heading .bf-list-count {
+    font-size: .85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-evo-tx-item .bf-evo-tx-chevron {
+        transition: none;
+    }
+}

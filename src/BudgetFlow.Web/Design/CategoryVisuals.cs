@@ -8,6 +8,18 @@ public static class CategoryVisuals
     public static (string Icon, string Light, string Dark)?
         CategoryVisual(string? name) => name switch
     {
+        "Gehalt" => (
+            "M3 7h18v13H3z M8 7V4h8v3 M3 12h18",
+            "#117D65", "#9CE4C6"),
+
+        "Sozialleistungen" => (
+            "M12 20S3 14 3 8a5 5 0 0 1 9-2 5 5 0 0 1 9 2c0 6-9 12-9 12Z",
+            "#117D65", "#9CE4C6"),
+
+        "Sonstige Einnahmen" => (
+            "M18 6L6 18M6 8v10h10",
+            "#117D65", "#9CE4C6"),
+
         "Wohnen" => (
             "M3 10L12 3L21 10V21H15V14H9V21H3Z",
             "#3769C6", "#6696E8"),
@@ -34,6 +46,24 @@ public static class CategoryVisuals
 
         _ => null
     };
+
+    public static (string Icon, string Light, string Dark)?
+        TransactionVisual(
+            string? categoryName,
+            string? description)
+    {
+        if (categoryName == "Gesundheit"
+            && description?.Contains(
+                "Apotheke",
+                StringComparison.OrdinalIgnoreCase) == true)
+        {
+            return (
+                "M5 19a5 5 0 0 1 0-7L12 5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7 0Z M8.5 8.5l7 7",
+                "#A74865", "#F1A0B4");
+        }
+
+        return CategoryVisual(categoryName);
+    }
 
     public static string? VisualStyle(
         (string Icon, string Light, string Dark)? visual)

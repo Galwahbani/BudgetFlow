@@ -39,6 +39,9 @@ public class IndexModel(
     [BindProperty(SupportsGet = true)]
     public int? FilterCategoryId { get; set; }
 
+    [BindProperty(SupportsGet = true)]
+    public string? FilterSearch { get; set; }
+
     public IReadOnlyList<CategoryDto> Categories { get; private set; }
         = Array.Empty<CategoryDto>();
 
@@ -234,6 +237,27 @@ public class IndexModel(
                 : new TransactionQuery();
 
             Transactions = await transactionService.ListAsync(query);
+
+            if (applyFilters)
+            {
+                FilterSearch = FilterSearch?.Trim();
+
+                if (!string.IsNullOrWhiteSpace(FilterSearch))
+                {
+                    var search = FilterSearch;
+
+                    Transactions = Transactions
+                        .Where(t =>
+                            t.CategoryName.Contains(
+                                search,
+                                StringComparison.OrdinalIgnoreCase)
+                            || (t.Description?.Contains(
+                                search,
+                                StringComparison.OrdinalIgnoreCase)
+                                ?? false))
+                        .ToArray();
+                }
+            }
         }
         catch (ArgumentException ex)
         {

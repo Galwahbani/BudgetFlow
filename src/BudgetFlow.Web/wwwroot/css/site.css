@@ -5210,3 +5210,342 @@ a {
         animation: none;
     }
 }
+
+
+/* Ocean Blue 2.0 — Premium financial forecast */
+
+.bf-premium-forecast-hero {
+    --bf-forecast-accent: #9CE4C6;
+
+    padding: clamp(1.2rem, 3vw, 2rem);
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(102, 150, 232, .24),
+            transparent 58%
+        ),
+        linear-gradient(
+            135deg,
+            #101E37,
+            #1A345E,
+            #244E90
+        );
+
+    color: #FFFFFF;
+
+    border: 1px solid rgba(155, 201, 250, .20);
+    border-radius: 24px;
+
+    box-shadow:
+        0 12px 32px rgba(16, 30, 55, .16);
+}
+
+.bf-premium-forecast-hero.negative {
+    --bf-forecast-accent: #FFB6AD;
+}
+
+.bf-premium-forecast-hero.neutral {
+    --bf-forecast-accent: #FCD77D;
+}
+
+.bf-forecast-hero-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+
+    margin-bottom: 1.2rem;
+}
+
+.bf-forecast-hero-icon,
+.bf-forecast-metric-icon {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    border-radius: 13px;
+}
+
+.bf-forecast-hero-icon {
+    color: #9BC9FA;
+    background: rgba(155, 201, 250, .12);
+    border: 1px solid rgba(155, 201, 250, .15);
+}
+
+.bf-forecast-hero-icon .bf-icon,
+.bf-forecast-metric-icon .bf-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.bf-forecast-hero-heading h2 {
+    margin: 0 0 .25rem;
+    color: #FFFFFF;
+    font-size: .95rem;
+    font-weight: 650;
+}
+
+.bf-forecast-hero-heading > div > span {
+    font-size: .76rem;
+    color: #C0D3EB;
+}
+
+.bf-forecast-period-pill {
+    margin-left: auto;
+    padding: .4rem .8rem;
+
+    font-size: .73rem;
+    font-weight: 600;
+    color: #DCE9FA;
+
+    background: rgba(155, 201, 250, .10);
+    border: 1px solid rgba(155, 201, 250, .16);
+    border-radius: 10px;
+}
+
+.bf-forecast-hero-amount {
+    display: block;
+
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 720;
+    letter-spacing: -.05em;
+    font-variant-numeric: tabular-nums;
+
+    color: var(--bf-forecast-accent);
+
+    overflow-wrap: anywhere;
+}
+
+.bf-forecast-hero-state {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+
+    margin-top: .4rem;
+
+    color: var(--bf-forecast-accent);
+
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.bf-forecast-hero-state .bf-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.bf-forecast-hero-chart {
+    position: relative;
+
+    width: 100%;
+    height: clamp(220px, 30vw, 320px);
+
+    margin: 1rem 0 .5rem;
+}
+
+.bf-forecast-hero-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+
+    font-size: .73rem;
+    color: #C0D3EB;
+}
+
+.bf-forecast-dashed-symbol {
+    width: 25px;
+    height: 0;
+    border-top: 2px dashed #9BC9FA;
+}
+
+.bf-premium-forecast-hero.negative
+.bf-forecast-dashed-symbol {
+    border-color: #FFB6AD;
+}
+
+.bf-premium-forecast-hero.neutral
+.bf-forecast-dashed-symbol {
+    border-color: #FCD77D;
+}
+
+.bf-forecast-hero-disclaimer {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+
+    border-top: 1px solid rgba(155, 201, 250, .18);
+
+    color: #C0D3EB;
+    font-size: .73rem;
+}
+
+.bf-forecast-hero-disclaimer .bf-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* Forecast KPI cards */
+
+.bf-premium-forecast-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.bf-premium-forecast-metric {
+    --bf-forecast-metric-accent: #3769C6;
+
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+    min-width: 0;
+
+    padding: 1.2rem;
+
+    background: #FFFFFF;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 20px;
+
+    box-shadow: 0 3px 14px rgba(24, 40, 68, .035);
+
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.bf-premium-forecast-metric.income,
+.bf-premium-forecast-metric.positive {
+    --bf-forecast-metric-accent: #117D65;
+}
+
+.bf-premium-forecast-metric.expense,
+.bf-premium-forecast-metric.negative {
+    --bf-forecast-metric-accent: #B83D51;
+}
+
+.bf-premium-forecast-metric.neutral {
+    --bf-forecast-metric-accent: #986509;
+}
+
+[data-bs-theme="dark"] .bf-premium-forecast-metric {
+    background: #1B283D;
+}
+
+[data-bs-theme="dark"] .bf-premium-forecast-metric.income,
+[data-bs-theme="dark"] .bf-premium-forecast-metric.positive {
+    --bf-forecast-metric-accent: #9CE4C6;
+}
+
+[data-bs-theme="dark"] .bf-premium-forecast-metric.expense,
+[data-bs-theme="dark"] .bf-premium-forecast-metric.negative {
+    --bf-forecast-metric-accent: #FFB6AD;
+}
+
+[data-bs-theme="dark"] .bf-premium-forecast-metric.neutral {
+    --bf-forecast-metric-accent: #FCD77D;
+}
+
+.bf-forecast-metric-icon {
+    color: var(--bf-forecast-metric-accent);
+
+    background: color-mix(
+        in srgb,
+        var(--bf-forecast-metric-accent) 12%,
+        transparent
+    );
+}
+
+.bf-premium-forecast-metric > span:not(.bf-forecast-metric-icon) {
+    font-size: .83rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+}
+
+.bf-premium-forecast-metric > strong {
+    color: var(--bf-forecast-metric-accent);
+
+    font-size: clamp(1.25rem, 2.7vw, 1.9rem);
+    font-weight: 720;
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+.bf-premium-forecast-metric > small {
+    margin-top: auto;
+    color: var(--bs-secondary-color);
+    font-size: .73rem;
+}
+
+@media (hover: hover) {
+    .bf-premium-forecast-metric:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(24, 40, 68, .09);
+    }
+}
+
+@media (max-width: 850px) {
+    .bf-premium-forecast-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bf-premium-forecast-metric:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .bf-premium-forecast-metrics {
+        gap: .6rem;
+    }
+
+    .bf-premium-forecast-metric {
+        padding: .9rem;
+    }
+
+    .bf-forecast-hero-heading {
+        align-items: flex-start;
+    }
+
+    .bf-forecast-period-pill {
+        margin-left: 0;
+    }
+
+    .bf-forecast-hero-chart {
+        height: 230px;
+    }
+}
+
+@media (max-width: 340px) {
+    .bf-premium-forecast-metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-premium-forecast-metric {
+        transition: none;
+        transform: none;
+    }
+}
+
+@media print {
+    .bf-premium-forecast-hero,
+    .bf-premium-forecast-metric {
+        break-inside: avoid;
+        box-shadow: none;
+
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}

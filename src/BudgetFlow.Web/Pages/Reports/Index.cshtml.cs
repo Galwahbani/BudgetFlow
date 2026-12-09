@@ -18,6 +18,8 @@ public class IndexModel(
 
     public OverviewDto? Overview { get; private set; }
 
+    public ReportAnalyticsDto? Analytics { get; private set; }
+
     public async Task OnGetAsync()
     {
         if (ViewMode is not ("table" or "charts"))
@@ -42,17 +44,10 @@ public class IndexModel(
 
         try
         {
-            if (Month == 0)
-            {
-                Overview = await overviewService
-                    .GetYearlyAsync(Year);
-            }
-            else
-            {
-                Overview = await overviewService
-                    .GetMonthlyAsync(
-                        new DateOnly(Year, Month, 1));
-            }
+            Analytics = await overviewService.GetReportAnalyticsAsync(
+                Year, Month, DateOnly.FromDateTime(DateTime.Today));
+
+            Overview = Analytics.Overview;
         }
         catch (ArgumentException ex)
         {

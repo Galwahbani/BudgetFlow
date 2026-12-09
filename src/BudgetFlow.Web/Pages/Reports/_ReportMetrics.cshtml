@@ -1,0 +1,335 @@
+@model BudgetFlow.Web.Pages.Reports.IndexModel
+@using System.Globalization
+
+@{
+    var analytics = Model.Analytics!;
+    var overview = analytics.Overview;
+    var comparison = analytics.Comparison;
+
+    var culture = CultureInfo.GetCultureInfo("de-DE");
+    var invariant = CultureInfo.InvariantCulture;
+
+    var metrics = new[]
+    {
+        (
+            Label: "Einnahmen",
+            Kind: "income",
+            Amount: overview.Income,
+            Current: comparison?.Current.Income,
+            Previous: comparison?.Previous.Income,
+            Average: analytics.Average?.Income,
+            Path: "M18 6L6 18M6 8v10h10"
+        ),
+        (
+            Label: "Ausgaben",
+            Kind: "expense",
+            Amount: overview.Expenses,
+            Current: comparison?.Current.Expenses,
+            Previous: comparison?.Previous.Expenses,
+            Average: analytics.Average?.Expenses,
+            Path: "M6 18L18 6M8 6h10v10"
+        ),
+        (
+            Label: "Saldo",
+            Kind: "balance",
+            Amount: overview.Balance,
+            Current: comparison?.Current.Balance,
+            Previous: comparison?.Previous.Balance,
+            Average: analytics.Average?.Balance,
+            Path: "M3 5h18v14H3z M21 10h-6v4h6"
+        )
+    };
+}
+
+<div class="bf-premium-report-metrics mb-3">
+
+    @foreach (var metric in metrics)
+    {
+        var values = analytics.Months.Select(p =>
+            metric.Kind == "income" ? p.Totals?.Income
+                : metric.Kind == "expense" ? p.Totals?.Expenses
+                : p.Totals?.Balance).ToArray();
+
+        var recorded = values
+            .Where(value => value.HasValue)
+            .Select(value => value.GetValueOrDefault())
+            .ToArray();
+
+        var minimum = recorded.DefaultIfEmpty(0m).Min();
+        var maximum = recorded.DefaultIfEmpty(0m).Max();
+        var range = maximum - minimum;
+
+        decimal X(int i) =>
+            values.Length <= 1
+                ? 80m
+                : 4m + i * 152m / (values.Length - 1);
+
+        decimal Y(decimal amount) =>
+            range == 0m
+                ? 22m
+                : 38m - (amount - minimum) / range * 32m;
+
+        var amountClass = metric.Kind == "balance"
+            ? metric.Amount > 0 ? "positive"
+                : metric.Amount < 0 ? "negative" : "neutral"
+            : "";
+
+        <article class="bf-report-kpi @metric.Kind @amountClass">
+
+            <div class="bf-report-kpi-heading">
+
+                <span class="bf-report-kpi-icon">
+
+                    <svg class="bf-icon"
+                         viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <path d="@metric.Path"/>
+
+                    </svg>
+
+                </span>
+
+                <span>@metric.Label</span>
+
+            </div>
+
+            <strong class="bf-report-kpi-amount">
+                @metric.Amount.ToString("C", culture)
+            </strong>
+
+            @if (recorded.Length > 0)
+            {
+                <svg class="bf-report-sparkline"
+                     viewBox="0 0 160 44"
+                     preserveAspectRatio="none"
+                     aria-hidden="true">
+
+                    @for (var i = 0; i < values.Length; i++)
+                    {
+                        if (values[i] is not decimal amount)
+                            continue;
+
+                        if (i > 0 && values[i - 1] is decimal previous)
+                        {
+                            <line
+                                x1="@X(i - 1).ToString(invariant)"
+                                y1="@Y(previous).ToString(invariant)"
+                                x2="@X(i).ToString(invariant)"
+                                y2="@Y(amount).ToString(invariant)"/>
+                        }
+
+                        <circle
+                            cx="@X(i).ToString(invariant)"
+                            cy="@Y(amount).ToString(invariant)"
+                            r="0"/>
+
+                    }
+
+                </svg>
+            }
+            else
+            {
+                <div class="bf-report-spark-empty">
+                    Keine Buchungsdaten
+                </div>
+            }
+
+            @if (metric.Current is decimal current
+                && metric.Previous is decimal previousAmount)
+            {
+                var difference = current - previousAmount;
+
+                var changeClass = difference == 0
+                    ? "neutral"
+                    : (metric.Kind == "expense"
+                        ? difference < 0
+                        : difference > 0)
+                            ? "positive"
+                            : "negative";
+
+                var change = metric.Kind != "balance"
+                    && previousAmount > 0
+                        ? (difference / previousAmount * 100m)
+                            .ToString("+0.0;-0.0;0.0", culture) + " %"
+                        : difference.ToString(
+                            "+#,##0.00;-#,##0.00;0.00", culture) + " €";
+
+                <div class="bf-report-kpi-change @changeClass">
+
+                    <svg class="bf-icon"
+                         viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        @if (difference > 0)
+                        {
+                            <path d="M4 17l6-6 4 4 6-10M14 5h6v6"/>
+                        }
+                        else if (difference < 0)
+                        {
+                            <path d="M4 7l6 6 4-4 6 10M14 19h6v-6"/>
+                        }
+                        else
+                        {
+                            <path d="M5 12h14"/>
+                        }
+
+                    </svg>
+
+                    <strong>@change</strong>
+
+                    <span>
+                        @(Model.Month == 0
+                            ? "zum Vorjahr"
+                            : "zum Vormonat")
+                    </span>
+
+                </div>
+
+                <div class="bf-report-comparison-values">
+                    @current.ToString("C", culture)
+                    gegenüber
+                    @previousAmount.ToString("C", culture)
+                </div>
+            }
+            else
+            {
+                <div class="bf-report-comparison-values">
+                    Keine Vergleichsdaten
+                </div>
+            }
+
+            <div class="bf-report-kpi-average">
+
+                <span>Monatsdurchschnitt</span>
+
+                <strong>
+                    @(metric.Average?.ToString("C", culture) ?? "—")
+                </strong>
+
+            </div>
+
+        </article>
+    }
+
+</div>
+
+<div class="bf-report-analytics-note mb-4">
+
+    @if (comparison is not null)
+    {
+        <div>
+            <strong>Vergleichszeitraum:</strong>
+            @comparison.CurrentStart.ToString("dd.MM.yyyy", culture)
+            –
+            @comparison.CurrentEnd.ToString("dd.MM.yyyy", culture)
+            gegenüber
+            @comparison.PreviousStart.ToString("dd.MM.yyyy", culture)
+            –
+            @comparison.PreviousEnd.ToString("dd.MM.yyyy", culture).
+        </div>
+    }
+    else
+    {
+        <div>
+            Ein Periodenvergleich erfordert Buchungen in beiden Zeiträumen.
+        </div>
+    }
+
+    <div>
+        Durchschnitte basieren auf
+        @analytics.AverageMonthCount abgeschlossenen Monaten
+        mit Buchungen im dargestellten Verlauf.
+        Monate ohne Buchungen werden als Datenlücken dargestellt.
+    </div>
+
+    @if (analytics.IncludesFutureDates)
+    {
+        <div class="bf-report-future-note">
+            Die Gesamtbeträge enthalten bereits erfasste Buchungen
+            mit einem zukünftigen Datum.
+            Der laufende Periodenvergleich berücksichtigt diese nicht.
+        </div>
+    }
+
+</div>
+
+@if (overview.Income > 0)
+{
+    var ratio = overview.Balance / overview.Income * 100m;
+
+    var width = Math.Clamp(ratio, 0m, 100m)
+        .ToString("0.####", invariant);
+
+    <section class="bf-report-ratio mb-4">
+
+        <div class="bf-report-ratio-heading">
+
+            <div>
+                <h2>Saldoquote</h2>
+                <span>Saldo im Verhältnis zu den Einnahmen</span>
+            </div>
+
+            <strong class="@(ratio < 0 ? "negative" : "positive")">
+                @ratio.ToString("0.0", culture) %
+            </strong>
+
+        </div>
+
+        <div class="bf-report-ratio-track" aria-hidden="true">
+
+            <div style="width: @(width)%;"></div>
+
+        </div>
+
+    </section>
+}
+
+@if (Model.Month != 0)
+{
+    <details class="bf-report-history-details mb-4">
+
+        <summary>Monatliche Finanzentwicklung – Detailwerte</summary>
+
+        <div class="table-responsive">
+
+            <table class="table bf-report-table mb-0">
+
+                <thead>
+                    <tr>
+                        <th scope="col">Monat</th>
+                        <th scope="col" class="text-end">Einnahmen</th>
+                        <th scope="col" class="text-end">Ausgaben</th>
+                        <th scope="col" class="text-end">Saldo</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var period in analytics.Months)
+                    {
+                        <tr>
+                            <td>
+                                @period.Month.ToString("MMMM yyyy", culture)
+                            </td>
+
+                            <td class="text-end">
+                                @(period.Totals?.Income.ToString("C", culture) ?? "—")
+                            </td>
+
+                            <td class="text-end">
+                                @(period.Totals?.Expenses.ToString("C", culture) ?? "—")
+                            </td>
+
+                            <td class="text-end">
+                                @(period.Totals?.Balance.ToString("C", culture) ?? "—")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </details>
+}

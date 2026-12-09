@@ -4815,3 +4815,398 @@ a {
         -webkit-print-color-adjust: exact;
     }
 }
+
+
+/* Ocean Blue 2.0 — Financial reports */
+
+.bf-premium-report-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.bf-report-kpi {
+    --bf-report-accent: #3769C6;
+    --bf-report-surface: #FFFFFF;
+
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    min-width: 0;
+    padding: 1.2rem;
+
+    border-radius: 20px;
+    background: var(--bf-report-surface);
+    border: 1px solid var(--bs-border-color);
+
+    box-shadow: 0 3px 14px rgba(24, 40, 68, .035);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+[data-bs-theme="dark"] .bf-report-kpi {
+    --bf-report-surface: #1B283D;
+    --bf-report-accent: #9BC9FA;
+}
+
+.bf-report-kpi.income {
+    --bf-report-accent: #117D65;
+}
+
+.bf-report-kpi.expense {
+    --bf-report-accent: #B83D51;
+}
+
+[data-bs-theme="dark"] .bf-report-kpi.income {
+    --bf-report-accent: #9CE4C6;
+}
+
+[data-bs-theme="dark"] .bf-report-kpi.expense {
+    --bf-report-accent: #FFB6AD;
+}
+
+.bf-report-kpi.balance {
+    --bf-report-accent: #9BC9FA;
+
+    background:
+        radial-gradient(ellipse at 100% 0%,
+            rgba(102, 150, 232, .24), transparent 60%),
+        linear-gradient(135deg, #101E37, #1A345E, #244E90);
+
+    color: #FFFFFF;
+    border-color: rgba(155, 201, 250, .20);
+}
+
+.bf-report-kpi.balance.positive {
+    --bf-report-accent: #9CE4C6;
+}
+
+.bf-report-kpi.balance.negative {
+    --bf-report-accent: #FFB6AD;
+}
+
+.bf-report-kpi.balance.neutral {
+    --bf-report-accent: #FCD77D;
+}
+
+.bf-report-kpi-heading {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.bf-report-kpi-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: var(--bf-report-accent);
+    background: color-mix(
+        in srgb, var(--bf-report-accent) 12%, transparent);
+}
+
+.bf-report-kpi-icon .bf-icon {
+    width: 21px;
+    height: 21px;
+}
+
+.bf-report-kpi-amount {
+    font-size: clamp(1.3rem, 2.6vw, 2rem);
+    font-weight: 720;
+    letter-spacing: -.045em;
+    font-variant-numeric: tabular-nums;
+    color: var(--bf-report-accent);
+    overflow-wrap: anywhere;
+}
+
+.bf-report-sparkline {
+    width: 100%;
+    height: 64px;
+    overflow: visible;
+    color: var(--bf-report-accent);
+}
+
+.bf-report-sparkline line {
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.bf-report-sparkline circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 6px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    r: 0.01px;
+}
+
+.bf-report-spark-empty {
+    height: 48px;
+    display: grid;
+    place-items: center;
+    font-size: .73rem;
+}
+
+.bf-report-kpi-change {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .35rem;
+    font-size: .76rem;
+}
+
+.bf-report-kpi-change .bf-icon {
+    width: 15px;
+    height: 15px;
+}
+
+.bf-report-kpi-change.positive {
+    color: #117D65;
+}
+
+.bf-report-kpi-change.negative {
+    color: #B83D51;
+}
+
+.bf-report-kpi-change.neutral {
+    color: var(--bs-secondary-color);
+}
+
+[data-bs-theme="dark"] .bf-report-kpi-change.positive,
+.bf-report-kpi.balance .bf-report-kpi-change.positive {
+    color: #9CE4C6;
+}
+
+[data-bs-theme="dark"] .bf-report-kpi-change.negative,
+.bf-report-kpi.balance .bf-report-kpi-change.negative {
+    color: #FFB6AD;
+}
+
+.bf-report-kpi-change span,
+.bf-report-comparison-values {
+    color: var(--bs-secondary-color);
+    font-size: .72rem;
+}
+
+.bf-report-kpi.balance .bf-report-comparison-values,
+.bf-report-kpi.balance .bf-report-kpi-change span,
+.bf-report-kpi.balance .bf-report-kpi-change.neutral,
+.bf-report-kpi.balance .bf-report-kpi-average span {
+    color: #C0D3EB;
+}
+
+.bf-report-kpi-average {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .4rem;
+    margin-top: auto;
+    padding-top: .8rem;
+    border-top: 1px solid var(--bs-border-color);
+    font-size: .78rem;
+}
+
+.bf-report-kpi-average span {
+    color: var(--bs-secondary-color);
+}
+
+.bf-report-kpi.balance .bf-report-kpi-average {
+    border-color: rgba(155, 201, 250, .20);
+}
+
+.bf-report-analytics-note {
+    display: grid;
+    gap: .35rem;
+    font-size: .73rem;
+    line-height: 1.6;
+    color: var(--bs-secondary-color);
+}
+
+.bf-report-future-note {
+    font-weight: 600;
+}
+
+.bf-report-ratio,
+.bf-report-history-details {
+    padding: 1.15rem;
+    background: #FFFFFF;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 18px;
+}
+
+[data-bs-theme="dark"] .bf-report-ratio,
+[data-bs-theme="dark"] .bf-report-history-details {
+    background: #1B283D;
+}
+
+.bf-report-ratio-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .85rem;
+}
+
+.bf-report-ratio-heading h2 {
+    margin: 0 0 .25rem;
+    font-size: 1rem;
+    font-weight: 680;
+}
+
+.bf-report-ratio-heading span {
+    font-size: .75rem;
+    color: var(--bs-secondary-color);
+}
+
+.bf-report-ratio-heading > strong {
+    font-size: 1.45rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.bf-report-ratio-heading > .positive {
+    color: var(--bf-income);
+}
+
+.bf-report-ratio-heading > .negative {
+    color: var(--bf-expense);
+}
+
+.bf-report-ratio-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--bs-tertiary-bg);
+}
+
+.bf-report-ratio-track > div {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--bf-income);
+
+    transform-origin: left center;
+    animation: bf-report-ratio-enter 850ms ease both;
+}
+
+@keyframes bf-report-ratio-enter {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.bf-report-history-details > summary {
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bf-report-history-details[open] > summary {
+    margin-bottom: 1rem;
+}
+
+.bf-report-category-name {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    --bf-report-category-color:
+        var(--bf-evo-category-light, #64748B);
+}
+
+[data-bs-theme="dark"] .bf-report-category-name {
+    --bf-report-category-color:
+        var(--bf-evo-category-dark, #A9BAD3);
+}
+
+.bf-report-category-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    color: var(--bf-report-category-color);
+    background: color-mix(
+        in srgb, var(--bf-report-category-color) 12%, transparent);
+}
+
+.bf-report-category-icon .bf-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.bf-report-chart-card,
+.bf-report-table-card {
+    border-radius: 20px;
+}
+
+.bf-report-balance-chart {
+    grid-column: 1 / -1;
+}
+
+@media (hover: hover) {
+    .bf-report-kpi:not(.balance):hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(24, 40, 68, .09);
+    }
+}
+
+@media (max-width: 900px) {
+    .bf-premium-report-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bf-report-kpi.balance {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .bf-premium-report-metrics {
+        gap: .6rem;
+    }
+
+    .bf-report-kpi {
+        padding: .8rem;
+    }
+
+    .bf-report-kpi-amount {
+        font-size: 1.2rem;
+    }
+
+    .bf-report-kpi-heading {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 340px) {
+    .bf-premium-report-metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-report-kpi {
+        transition: none;
+    }
+
+    .bf-report-ratio-track > div {
+        animation: none;
+    }
+}
+
+@media print {
+    .bf-report-kpi {
+        break-inside: avoid;
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .bf-report-ratio-track > div {
+        animation: none;
+    }
+}

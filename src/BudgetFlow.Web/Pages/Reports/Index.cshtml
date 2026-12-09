@@ -2,6 +2,7 @@
 @model BudgetFlow.Web.Pages.Reports.IndexModel
 @using System.Globalization
 @using System.Text.Json
+@using BudgetFlow.Web.Design
 
 @{
     ViewData["Title"] = "Auswertungen";
@@ -13,8 +14,7 @@
     <h1 class="mb-2">Auswertungen</h1>
 
     <p class="text-muted mb-0">
-        Analysiere deine Einnahmen und Ausgaben
-        für einen Monat oder ein gesamtes Jahr.
+        Verstehe deine Finanzen. Erkenne Veränderungen.
     </p>
 
 </div>
@@ -149,73 +149,7 @@
 
 @if (Model.Overview is { } overview)
 {
-    var metrics = new[]
-    {
-        (
-            Label: "Einnahmen",
-            Amount: overview.Income,
-            Color: "text-success",
-            IconClass: "bf-stat-income",
-            Path: "M18 6L6 18M6 8v10h10"
-        ),
-        (
-            Label: "Ausgaben",
-            Amount: overview.Expenses,
-            Color: "text-danger",
-            IconClass: "bf-stat-expense",
-            Path: "M6 18L18 6M8 6h10v10"
-        ),
-        (
-            Label: "Saldo",
-            Amount: overview.Balance,
-            Color: overview.Balance < 0
-                ? "text-danger"
-                : "bf-report-balance",
-            IconClass: "bf-stat-balance",
-            Path: "M3 5h18v14H3z M21 10h-6v4h6"
-        )
-    };
-
-    <div class="row g-3 mb-4">
-
-        @foreach (var metric in metrics)
-        {
-            <div class="col-md-4">
-
-                <div class="card bf-stat-card h-100">
-
-                    <div class="card-body bf-stat-body bf-report-stat">
-
-                        <div class="bf-stat-icon @metric.IconClass">
-
-                            <svg class="bf-icon"
-                                 viewBox="0 0 24 24"
-                                 aria-hidden="true">
-                                <path d="@metric.Path"/>
-                            </svg>
-
-                        </div>
-
-                        <div class="bf-stat-details">
-
-                            <div class="bf-stat-label">
-                                @metric.Label
-                            </div>
-
-                            <div class="bf-stat-amount @metric.Color">
-                                @metric.Amount.ToString("C", culture)
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-        }
-
-    </div>
+    <partial name="_ReportMetrics" model="Model"/>
 
     @if (Model.ViewMode == "charts")
     {
@@ -229,20 +163,19 @@
             categories = overview.CategoryExpenses.Select(c => new
             {
                 name = c.CategoryName,
-                amount = c.Expenses
+                amount = c.Expenses,
+                light = CategoryVisuals.CategoryVisual(c.CategoryName)?.Light,
+                dark = CategoryVisuals.CategoryVisual(c.CategoryName)?.Dark
             }),
 
-            months = overview.MonthlyTotals
-                .OrderBy(m => m.Month)
-                .Select(m => new
-                {
-                    name = culture.DateTimeFormat
-                        .GetAbbreviatedMonthName(m.Month),
-
-                    income = m.Income,
-                    expenses = m.Expenses,
-                    balance = m.Income - m.Expenses
-                })
+            months = Model.Analytics!.Months.Select(m => new
+            {
+                name = m.Month.ToString(
+                    Model.Month == 0 ? "MMM" : "MMM yyyy", culture),
+                income = m.Totals?.Income,
+                expenses = m.Totals?.Expenses,
+                balance = m.Totals?.Balance
+            })
         };
 
         <script type="application/json" id="reportData">
@@ -302,7 +235,11 @@
         <div class="card bf-report-chart-card">
             <div class="card-body">
 
-                <h2 class="bf-section-title">Einnahmen und Ausgaben</h2>
+                <h2 class="bf-section-title">Finanzentwicklung</h2>
+
+                <p class="text-muted small">
+                    Einnahmen und Ausgaben im Monatsverlauf.
+                </p>
 
                 <div class="bf-report-chart-canvas">
 
@@ -316,9 +253,7 @@
             </div>
         </div>
 
-        @if (Model.Month == 0)
-        {
-            <div class="card bf-report-chart-card">
+        <div class="card bf-report-chart-card bf-report-balance-chart">
                 <div class="card-body">
 
                     <h2 class="bf-section-title">Monatliche Saldoentwicklung</h2>
@@ -339,10 +274,8 @@
 
                 </div>
             </div>
-        }
 
         </div>
-
 
     }
     else
@@ -381,7 +314,36 @@
                                 : 0m;
 
                             <tr>
-                                <td>@category.CategoryName</td>
+                                <td>
+
+                                    @{
+                                        var visual = CategoryVisuals.CategoryVisual(
+                                            category.CategoryName);
+
+                                        var iconPath = visual?.Icon
+                                            ?? CategoryVisuals.DefaultCategoryIcon;
+                                    }
+
+                                    <span class="bf-report-category-name"
+                                          style="@CategoryVisuals.VisualStyle(visual)">
+
+                                        <span class="bf-report-category-icon">
+
+                                            <svg class="bf-icon"
+                                                 viewBox="0 0 24 24"
+                                                 aria-hidden="true">
+
+                                                <path d="@iconPath"/>
+
+                                            </svg>
+
+                                        </span>
+
+                                        @category.CategoryName
+
+                                    </span>
+
+                                </td>
 
                                 <td class="text-end text-nowrap">
                                     @category.Expenses.ToString("C", culture)

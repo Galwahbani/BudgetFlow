@@ -3,6 +3,7 @@
 @using System.Globalization
 @using System.Text.Json
 @using System.Linq
+@using BudgetFlow.Web.Design
 
 @{
     ViewData["Title"] = "Übersicht";
@@ -74,7 +75,7 @@
 
 <section class="bf-dashboard">
 
-    <div class="bf-balance-hero mb-4">
+    <div class="bf-balance-hero bf-evo-hero mb-4">
 
         @if (!ViewData.ModelState.IsValid)
         {
@@ -189,135 +190,250 @@
 
         </div>
 
-        <div class="bf-hero-grid">
 
-            <div class="bf-hero-content">
+        <div class="bf-evo-balance">
 
-                <div class="bf-hero-label">
-                    Dein Monatssaldo
-                </div>
-
-                <div class="bf-hero-amount @balanceClass">
-                    @balance.ToString("C", culture)
-                </div>
-
-                <div class="bf-hero-caption">
-                    Einnahmen abzüglich Ausgaben
-                </div>
-
+            <div class="bf-hero-label">
+                Dein Monatssaldo
             </div>
 
-            <section class="bf-hero-comparison">
+            <div class="bf-hero-amount @balanceClass">
+                <span class="visually-hidden">
+                    @balance.ToString("C", culture)
+                </span>
+                <span aria-hidden="true"
+                      data-bf-count="@(balance.ToString(CultureInfo.InvariantCulture))">
+                    @balance.ToString("C", culture)
+                </span>
+            </div>
 
-                <h2 class="bf-comparison-title">
-                    Monatliche Verteilung
+            <div class="bf-hero-caption">
+                Einnahmen abzüglich Ausgaben
+            </div>
+
+        </div>
+
+        <partial name="_FlowChart" model="Model.Dashboard"/>
+
+        <div class="bf-evo-metrics">
+
+            <div class="bf-evo-metric bf-evo-income">
+
+                <div class="bf-evo-metric-icon">
+                    <svg class="bf-icon" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path d="M18 6L6 18M6 8v10h10"/>
+                    </svg>
+                </div>
+
+                <div class="bf-evo-metric-content">
+
+                    <div class="bf-evo-metric-label">
+                        Einnahmen
+                    </div>
+
+                    <div class="bf-evo-metric-value">
+                        <span class="visually-hidden">
+                            @income.ToString("C", culture)
+                        </span>
+                        <span aria-hidden="true"
+                              data-bf-count="@(income.ToString(CultureInfo.InvariantCulture))">
+                            @income.ToString("C", culture)
+                        </span>
+                    </div>
+
+                    <div class="bf-evo-track" aria-hidden="true">
+                        <div style="width: @(incomeWidth)%"></div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="bf-evo-metric bf-evo-expense">
+
+                <div class="bf-evo-metric-icon">
+                    <svg class="bf-icon" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path d="M6 18L18 6M8 6h10v10"/>
+                    </svg>
+                </div>
+
+                <div class="bf-evo-metric-content">
+
+                    <div class="bf-evo-metric-label">
+                        Ausgaben
+                    </div>
+
+                    <div class="bf-evo-metric-value">
+                        <span class="visually-hidden">
+                            @expenses.ToString("C", culture)
+                        </span>
+                        <span aria-hidden="true"
+                              data-bf-count="@(expenses.ToString(CultureInfo.InvariantCulture))">
+                            @expenses.ToString("C", culture)
+                        </span>
+                    </div>
+
+                    <div class="bf-evo-track" aria-hidden="true">
+                        <div style="width: @(expenseWidth)%"></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bf-evo-share">
+            <span>@shareLabel</span>
+            <strong>@remainingShare</strong>
+        </div>
+
+        @if (income == 0)
+        {
+            <p class="bf-flow-caption mt-2 mb-0">
+                Ohne Einnahmen ist kein prozentualer
+                Anteil berechenbar.
+            </p>
+        }
+
+    </div>
+
+    <section class="bf-evo-budgets mb-4">
+
+        <div class="bf-evo-section-heading">
+
+            <div>
+                <h2 class="bf-section-title mb-1">
+                    Deine Budgets
                 </h2>
+                <p class="text-muted mb-0">
+                    Behalte deinen finanziellen Spielraum im Blick.
+                </p>
+            </div>
 
-                <div class="bf-comparison-item">
+            <a asp-page="/Budgets/Index"
+               asp-route-MonthText="@(selectedMonth.ToString("MM.yyyy", culture))"
+               class="bf-evo-section-link">
+                Alle ansehen
+                <span aria-hidden="true">→</span>
+            </a>
 
-                    <div class="bf-comparison-label">
-                        <span>Einnahmen</span>
-                        <strong>@income.ToString("C", culture)</strong>
-                    </div>
+        </div>
 
-                    <div class="bf-comparison-track"
-                         aria-hidden="true">
-                        <div class="bf-comparison-bar bf-bar-income"
-                             style="width: @(incomeWidth)%;"></div>
-                    </div>
+        @if (Model.Budgets.Count == 0)
+        {
+            <div class="bf-evo-budget-card">
 
-                </div>
+                <strong>Noch keine Budgets</strong>
 
-                <div class="bf-comparison-item">
+                <p class="text-muted mt-2 mb-3">
+                    Lege ein Budget fest und behalte
+                    deine Ausgaben im Blick.
+                </p>
 
-                    <div class="bf-comparison-label">
-                        <span>Ausgaben</span>
-                        <strong>@expenses.ToString("C", culture)</strong>
-                    </div>
+                <a asp-page="/Budgets/Index"
+                   asp-route-MonthText="@(selectedMonth.ToString("MM.yyyy", culture))"
+                   class="btn btn-primary">
+                    Budgets verwalten
+                </a>
 
-                    <div class="bf-comparison-track"
-                         aria-hidden="true">
-                        <div class="bf-comparison-bar bf-bar-expense"
-                             style="width: @(expenseWidth)%;"></div>
-                    </div>
+            </div>
+        }
+        else
+        {
+            <div class="bf-evo-budget-grid">
 
-                </div>
-
-                <div class="bf-comparison-result">
-
-                    <span>@shareLabel</span>
-
-                    <strong class="@(income > 0 ? balanceClass : "")">
-                        @remainingShare
-                    </strong>
-
-                </div>
-
-                @if (income == 0)
+                @foreach (var budget in Model.Budgets
+                    .OrderBy(b => b.CategoryId.HasValue)
+                    .ThenBy(b => b.CategoryName))
                 {
-                    <small class="bf-comparison-note">
-                        Ohne Einnahmen ist kein prozentualer
-                        Anteil berechenbar.
-                    </small>
+                    var utilization =
+                        budget.ActualExpenses / budget.Limit;
+
+                    var width = Math.Clamp(
+                        utilization * 100m, 0m, 100m)
+                        .ToString(
+                            "0.####",
+                            CultureInfo.InvariantCulture);
+
+                    var state = budget.IsExceeded
+                        ? "exceeded"
+                        : utilization >= 1m
+                            ? "exhausted"
+                            : utilization >= .8m
+                                ? "warning"
+                                : "normal";
+
+                    var visual = CategoryVisuals.CategoryVisual(budget.CategoryName);
+
+                    var iconPath = visual?.Icon ??
+                        "M3 5H21V20H3Z M16 11H21V16H16Z";
+
+                    <article class="bf-evo-budget-card @state @(visual.HasValue ? "bf-evo-category" : "")"
+                             style="@CategoryVisuals.VisualStyle(visual)">
+
+                        <div class="bf-evo-budget-heading">
+
+                            <div class="bf-evo-budget-icon">
+                                <svg class="bf-icon"
+                                     viewBox="0 0 24 24"
+                                     aria-hidden="true">
+                                    <path d="@iconPath"/>
+                                </svg>
+                            </div>
+
+                            <strong>
+                                @(budget.CategoryName ?? "Gesamtbudget")
+                            </strong>
+
+                            <span class="bf-evo-budget-percent">
+                                @utilization.ToString("P1", culture)
+                            </span>
+
+                        </div>
+
+                        <div class="bf-evo-budget-amount">
+                            @Math.Abs(budget.Remaining).ToString("C", culture)
+                        </div>
+
+                        <div class="bf-evo-budget-caption">
+
+                            @(budget.IsExceeded
+                                ? "Budget überschritten"
+                                : budget.Remaining == 0
+                                    ? "Budget ausgeschöpft"
+                                    : "Noch verfügbar")
+
+                        </div>
+
+                        <div class="bf-evo-budget-track"
+                             aria-hidden="true">
+
+                            <div class="bf-evo-budget-progress"
+                                 style="width: @(width)%"></div>
+
+                        </div>
+
+                        <div class="bf-evo-budget-footer">
+
+                            <span>
+                                @budget.ActualExpenses.ToString("C", culture)
+                                ausgegeben
+                            </span>
+
+                            <span>
+                                @budget.Limit.ToString("C", culture)
+                            </span>
+
+                        </div>
+
+                    </article>
                 }
 
-            </section>
-
-        </div>
-
-    </div>
-
-    <div class="row g-3 mb-4">
-
-        <div class="col-md-6">
-
-            <div class="card bf-stat-card h-100">
-                <div class="card-body bf-stat-body">
-
-                    <div class="bf-stat-icon bf-stat-income">
-                        <svg class="bf-icon" viewBox="0 0 24 24"
-                             aria-hidden="true">
-                            <path d="M18 6L6 18M6 8v10h10"/>
-                        </svg>
-                    </div>
-
-                    <div class="bf-stat-details">
-                        <div class="bf-stat-label">Einnahmen</div>
-                        <div class="bf-stat-amount text-success">
-                            @income.ToString("C", culture)
-                        </div>
-                    </div>
-
-                </div>
             </div>
+        }
 
-        </div>
-
-        <div class="col-md-6">
-
-            <div class="card bf-stat-card h-100">
-                <div class="card-body bf-stat-body">
-
-                    <div class="bf-stat-icon bf-stat-expense">
-                        <svg class="bf-icon" viewBox="0 0 24 24"
-                             aria-hidden="true">
-                            <path d="M6 18L18 6M8 6h10v10"/>
-                        </svg>
-                    </div>
-
-                    <div class="bf-stat-details">
-                        <div class="bf-stat-label">Ausgaben</div>
-                        <div class="bf-stat-amount text-danger">
-                            @expenses.ToString("C", culture)
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-
-    </div>
+    </section>
 
     <section class="card bf-expense-card">
 
@@ -420,7 +536,11 @@
                                         "0.####",
                                         CultureInfo.InvariantCulture);
 
-                                    <tr class="bf-category-row">
+                                    var categoryVisual =
+                                        CategoryVisuals.CategoryVisual(category.CategoryName);
+
+                                    <tr class="bf-category-row @(categoryVisual.HasValue ? "bf-evo-category" : "")"
+                                        style="@CategoryVisuals.VisualStyle(categoryVisual)">
                                         <td>
                                             <div class="bf-category-name">
                                                 <span class="bf-category-dot"

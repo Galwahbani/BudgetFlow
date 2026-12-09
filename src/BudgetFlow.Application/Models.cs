@@ -65,3 +65,16 @@ public sealed record OverviewDto(
     decimal Balance,
     IReadOnlyList<CategoryExpenseDto> CategoryExpenses,
     IReadOnlyList<MonthlyTotalsDto> MonthlyTotals);
+
+
+public sealed record DailyBalanceDto(
+    DateOnly Date,
+    decimal Balance,
+    decimal Income,
+    decimal Expenses);
+
+public sealed record DashboardOverviewDto(
+    OverviewDto Overview,
+    IReadOnlyList<DailyBalanceDto> DailyBalances,
+    bool PulseEndpoint,
+    bool IncludesFutureDates);

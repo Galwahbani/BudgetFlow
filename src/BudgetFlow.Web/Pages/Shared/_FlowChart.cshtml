@@ -1,0 +1,306 @@
+@model BudgetFlow.Application.DashboardOverviewDto
+@using System.Globalization
+
+@{
+    var culture = CultureInfo.GetCultureInfo("de-DE");
+}
+
+<section class="bf-flow-panel"
+         aria-label="Entwicklung des Monatssaldos">
+
+    <h2 class="bf-flow-title">Dein finanzieller Verlauf</h2>
+
+    <p class="bf-flow-caption">
+        Kumulierter Monatssaldo
+    </p>
+
+    @if (Model.DailyBalances.Count == 0)
+    {
+        <div class="bf-flow-empty">
+            <svg viewBox="0 0 100 48"
+                 width="100"
+                 height="48"
+                 aria-hidden="true">
+                <path d="M5 38L28 25L45 31L67 14L95 6"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-dasharray="4 5"/>
+            </svg>
+
+            <strong>Noch keine Buchungen</strong>
+
+            <small>
+                Dein finanzieller Verlauf erscheint,
+                sobald du Transaktionen erfasst.
+            </small>
+        </div>
+    }
+    else
+    {
+        var daily = Model.DailyBalances;
+        var last = daily[^1];
+
+        var low = Math.Min(0m, daily.Min(d => d.Balance));
+        var high = Math.Max(0m, daily.Max(d => d.Balance));
+
+        if (low == high)
+        {
+            low = -1m;
+            high = 1m;
+        }
+
+        decimal X(int index) =>
+            10m + 310m * index / daily.Count;
+
+        decimal Y(decimal value) =>
+            120m - 108m * (value - low) / (high - low);
+
+        string F(decimal value) =>
+            value.ToString(
+                "0.###", CultureInfo.InvariantCulture);
+
+        var zero = F(Y(0m));
+
+        var dailyPoints = string.Join(
+            " ",
+            daily.Select((d, index) =>
+                $"{F(X(index + 1))},{F(Y(d.Balance))}"));
+
+        var linePoints = $"10,{zero} {dailyPoints}";
+
+        var areaPath =
+            $"M10 {zero} L{dailyPoints} L320 {zero} Z";
+
+        @if (Model.PulseEndpoint)
+        {
+            <input type="checkbox"
+                   id="bf-flow-pause"
+                   class="bf-flow-pause"/>
+
+            <label for="bf-flow-pause"
+                   class="bf-flow-motion-label">
+                Animation aus
+            </label>
+        }
+
+        <div class="bf-flow-interactive"
+             id="bf-flow-interactive"
+             role="group"
+             aria-label="Interaktiver finanzieller Verlauf"
+             aria-describedby="bf-flow-keyboard-help">
+
+        <span id="bf-flow-keyboard-help"
+              class="visually-hidden">
+            Mit den Pfeiltasten kannst du die Tageswerte
+            erkunden. Escape blendet die Auswahl aus.
+        </span>
+
+        <svg class="bf-flow-svg"
+             viewBox="0 0 340 138"
+             role="img"
+             aria-label="Kumulierter Monatssaldo.
+                         Tageswerte stehen unter dem Diagramm.">
+
+            <defs>
+                <linearGradient id="bf-flow-area"
+                                x1="0%" y1="0%"
+                                x2="0%" y2="100%">
+                    <stop offset="0%"
+                          stop-color="#83B9FF"
+                          stop-opacity=".28"/>
+                    <stop offset="100%"
+                          stop-color="#83B9FF"
+                          stop-opacity=".02"/>
+                </linearGradient>
+
+                <linearGradient id="bf-flow-line"
+                                x1="0%" y1="0%"
+                                x2="100%" y2="0%">
+                    <stop offset="0%"
+                          stop-color="#6696E8"/>
+                    <stop offset="100%"
+                          stop-color="#C5E8FF"/>
+                </linearGradient>
+            </defs>
+
+            <path d="M10 24H325 M10 68H325 M10 112H325"
+                  stroke="white"
+                  stroke-opacity=".09"
+                  stroke-dasharray="3 5"/>
+
+            <line x1="10" x2="325"
+                  y1="@zero" y2="@zero"
+                  stroke="white"
+                  stroke-opacity=".3"
+                  stroke-dasharray="4 4"/>
+
+            <path d="@areaPath"
+                  fill="url(#bf-flow-area)"/>
+
+            <polyline points="@linePoints"
+                      fill="none"
+                      stroke="url(#bf-flow-line)"
+                      stroke-width="2.1"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+            @for (var index = 0; index < daily.Count; index++)
+            {
+                var point = daily[index];
+
+                <circle class="bf-flow-point"
+                        cx="@F(X(index + 1))"
+                        cy="@F(Y(point.Balance))"
+                        r="6"
+                        fill="transparent"
+                        data-date="@point.Date.ToString("dd.MM.yyyy", culture)"
+                        data-balance="@point.Balance.ToString("C", culture)"
+                        data-income="@point.Income.ToString("C", culture)"
+                        data-expenses="@point.Expenses.ToString("C", culture)"
+                        data-net="@((point.Income - point.Expenses).ToString("C", culture))">
+                    <title>
+                        @point.Date.ToString("dd.MM.yyyy", culture)
+                        – @point.Balance.ToString("C", culture)
+                    </title>
+                </circle>
+            }
+
+            <g id="bf-flow-selection"
+               visibility="hidden"
+               aria-hidden="true">
+
+                <line id="bf-flow-crosshair"
+                      x1="0" x2="0"
+                      y1="12" y2="120"
+                      stroke="#BCE6FF"
+                      stroke-opacity=".48"
+                      stroke-dasharray="3 4"
+                      stroke-width=".8"/>
+
+                <circle id="bf-flow-selection-halo"
+                        r="7"
+                        fill="#9BC9FA"
+                        opacity=".18"/>
+
+                <circle id="bf-flow-selection-dot"
+                        r="3.5"
+                        fill="#FFFFFF"
+                        stroke="#9BC9FA"
+                        stroke-width="1.5"/>
+
+            </g>
+
+            <g transform="translate(320 @F(Y(last.Balance)))">
+
+                <circle r="7"
+                        fill="#9BC9FA"
+                        opacity=".08"/>
+
+                @if (Model.PulseEndpoint)
+                {
+                    <circle class="bf-flow-ripple"
+                            r="5.5"
+                            fill="none"
+                            stroke="#BCE6FF"
+                            stroke-width=".8"/>
+                }
+
+                <circle r="5"
+                        fill="#9BC9FA"
+                        opacity=".25"/>
+
+                <circle r="3.6" fill="#C5E8FF"/>
+                <circle r="2" fill="#FFFFFF"/>
+
+            </g>
+        </svg>
+
+        <div class="bf-flow-tooltip"
+             id="bf-flow-tooltip"
+             aria-hidden="true"
+             hidden>
+
+            <div class="bf-flow-tooltip-date"
+                 data-flow-field="date"></div>
+
+            <div class="bf-flow-tooltip-label">
+                Kumulierter Saldo
+            </div>
+
+            <strong class="bf-flow-tooltip-balance"
+                    data-flow-field="balance"></strong>
+
+            <div class="bf-flow-tooltip-divider"></div>
+
+            <div class="bf-flow-tooltip-row">
+                <span>Einnahmen</span>
+                <strong class="bf-flow-tooltip-income"
+                        data-flow-field="income"></strong>
+            </div>
+
+            <div class="bf-flow-tooltip-row">
+                <span>Ausgaben</span>
+                <strong class="bf-flow-tooltip-expense"
+                        data-flow-field="expenses"></strong>
+            </div>
+
+            <div class="bf-flow-tooltip-row">
+                <span>Tagessaldo</span>
+                <strong data-flow-field="net"></strong>
+            </div>
+
+        </div>
+
+        <span id="bf-flow-announcement"
+              class="visually-hidden"
+              role="status"></span>
+
+        </div>
+
+        <div class="bf-flow-axis">
+            <span>Monatsbeginn</span>
+            <span>@last.Date.ToString("dd.MM.yyyy", culture)</span>
+        </div>
+
+        <div class="bf-flow-summary">
+            <span>Saldo am Endpunkt</span>
+            <strong>@last.Balance.ToString("C", culture)</strong>
+        </div>
+
+        @if (Model.IncludesFutureDates)
+        {
+            <p class="bf-flow-caption mt-2">
+                Enthält bereits erfasste Buchungen
+                mit zukünftigen Datumsangaben.
+            </p>
+        }
+
+        <details class="bf-flow-details">
+            <summary>Tageswerte anzeigen</summary>
+
+            <table class="bf-flow-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Datum</th>
+                        <th scope="col">Saldo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var point in daily)
+                    {
+                        <tr>
+                            <td>
+                                @point.Date.ToString(
+                                    "dd.MM.yyyy", culture)
+                            </td>
+                            <td>
+                                @point.Balance.ToString("C", culture)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </details>
+    }
+</section>

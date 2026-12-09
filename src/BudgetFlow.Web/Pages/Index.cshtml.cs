@@ -3,11 +3,21 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BudgetFlow.Web.Pages;
 
-public class IndexModel(OverviewService overviewService) : PageModel
+public class IndexModel(
+    OverviewService overviewService,
+    BudgetService budgetService) : PageModel
 {
     public DateOnly Month { get; private set; }
 
+    public IReadOnlyList<BudgetStatusDto> Budgets
+        { get; private set; } = Array.Empty<BudgetStatusDto>();
+
+
     public OverviewDto Overview { get; private set; } = null!;
+
+    public DashboardOverviewDto Dashboard
+        { get; private set; } = null!;
+
 
     public async Task OnGetAsync(int? month, int? year)
     {
@@ -36,6 +46,12 @@ public class IndexModel(OverviewService overviewService) : PageModel
             }
         }
 
-        Overview = await overviewService.GetMonthlyAsync(Month);
+        Dashboard = await overviewService
+            .GetMonthlyDashboardAsync(
+                Month, DateOnly.FromDateTime(today));
+
+        Overview = Dashboard.Overview;
+
+        Budgets = await budgetService.GetStatusAsync(Month);
     }
 }

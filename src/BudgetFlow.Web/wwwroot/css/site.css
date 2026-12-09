@@ -2374,3 +2374,964 @@ a {
         grid-column: 1 / -1;
     }
 }
+
+
+/* Ocean Blue 2.0 — Flow chart */
+
+.bf-dashboard .bf-flow-panel {
+    margin-top: 1.5rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border-radius: 22px;
+    color: #FFFFFF;
+
+    background:
+        radial-gradient(
+            ellipse at 98% 0%,
+            rgba(72, 127, 198, .43),
+            transparent 58%
+        ),
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(49, 93, 166, .30),
+            transparent 60%
+        ),
+        linear-gradient(
+            125deg,
+            #101E37,
+            #1A345E 60%,
+            #244E90
+        );
+
+    box-shadow: 0 13px 30px rgba(26, 70, 140, .15);
+    overflow: hidden;
+}
+
+.bf-flow-title {
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 650;
+    margin-bottom: .3rem;
+}
+
+.bf-flow-caption,
+.bf-flow-axis,
+.bf-flow-motion-label {
+    color: #C0D3EB;
+    font-size: .75rem;
+}
+
+.bf-flow-caption {
+    margin-bottom: .65rem;
+}
+
+.bf-flow-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 240px;
+    overflow: visible;
+    margin-top: .75rem;
+}
+
+.bf-flow-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bf-flow-ripple 5.6s
+        cubic-bezier(.15, .55, .4, 1) infinite;
+}
+
+@keyframes bf-flow-ripple {
+    0% {
+        transform: scale(1);
+        opacity: .28;
+    }
+
+    80%, 100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+.bf-flow-pause {
+    accent-color: #9BC9FA;
+    vertical-align: middle;
+}
+
+.bf-flow-pause:checked ~ .bf-flow-interactive .bf-flow-ripple {
+    animation: none;
+    opacity: 0;
+}
+
+.bf-flow-axis,
+.bf-flow-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+}
+
+.bf-flow-summary {
+    margin-top: 1rem;
+    padding-top: .75rem;
+    border-top: 1px solid rgba(255, 255, 255, .13);
+    font-size: .8rem;
+    color: #C0D3EB;
+}
+
+.bf-flow-summary strong {
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+}
+
+.bf-flow-details {
+    font-size: .75rem;
+    color: #C0D3EB;
+    margin-top: .75rem;
+}
+
+.bf-flow-details summary {
+    cursor: pointer;
+}
+
+.bf-flow-table {
+    width: 100%;
+    margin-top: .75rem;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+}
+
+.bf-flow-table th,
+.bf-flow-table td {
+    padding: .4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.bf-flow-table th:last-child,
+.bf-flow-table td:last-child {
+    text-align: right;
+}
+
+.bf-flow-empty {
+    display: grid;
+    justify-items: center;
+    gap: .75rem;
+    text-align: center;
+    padding: 1.75rem .5rem;
+    color: #C0D3EB;
+}
+
+.bf-flow-empty strong {
+    color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-flow-ripple {
+        animation: none;
+        opacity: 0;
+    }
+
+    .bf-flow-pause,
+    .bf-flow-motion-label {
+        display: none;
+    }
+}
+
+@media print {
+    .bf-flow-ripple {
+        animation: none;
+        opacity: 0;
+    }
+
+    .bf-flow-pause,
+    .bf-flow-motion-label {
+        display: none;
+    }
+}
+
+
+/* Ocean Blue 2.0 — Premium dashboard */
+
+:root {
+    --bf-evo-radius: 24px;
+    --bf-evo-glass: rgba(255, 255, 255, .055);
+    --bf-evo-glass-border: rgba(255, 255, 255, .14);
+    --bf-evo-hero-muted: #C0D3EB;
+}
+
+.bf-dashboard .bf-evo-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: var(--bf-evo-radius);
+    border: 1px solid rgba(155, 201, 250, .19);
+    color: #FFFFFF;
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(72, 127, 198, .46),
+            transparent 58%
+        ),
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(49, 93, 166, .30),
+            transparent 65%
+        ),
+        linear-gradient(
+            125deg,
+            #101E37,
+            #1A345E 60%,
+            #244E90
+        );
+
+    box-shadow:
+        0 18px 42px rgba(26, 70, 140, .18),
+        inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+.bf-evo-hero .bf-dashboard-month-toolbar {
+    border-color: var(--bf-evo-glass-border);
+}
+
+.bf-evo-hero .bf-hero-eyebrow,
+.bf-evo-hero .bf-dashboard-selected-month,
+.bf-evo-hero .bf-hero-label,
+.bf-evo-hero .bf-hero-caption {
+    color: var(--bf-evo-hero-muted);
+}
+
+.bf-evo-hero .form-control,
+.bf-evo-hero .form-select,
+.bf-evo-hero .bf-icon-action,
+.bf-evo-hero .bf-dashboard-current {
+    color: #EDF5FF;
+    background-color: rgba(255, 255, 255, .07);
+    border-color: var(--bf-evo-glass-border);
+    color-scheme: dark;
+}
+
+.bf-evo-hero .form-select option {
+    color: #FFFFFF;
+    background: #182844;
+}
+
+.bf-evo-hero .form-select {
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23C0D3EB' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.bf-evo-balance {
+    padding-top: 1rem;
+}
+
+.bf-evo-hero .bf-hero-amount {
+    font-size: clamp(2.35rem, 5vw, 4rem);
+    font-weight: 720;
+    letter-spacing: -.055em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.bf-evo-hero .bf-hero-amount.text-success {
+    color: #9CE4C6 !important;
+}
+
+.bf-evo-hero .bf-hero-amount.text-danger {
+    color: #FFB6AD !important;
+}
+
+.bf-evo-hero .bf-hero-amount.text-warning-emphasis {
+    color: #FCD77D !important;
+}
+
+/* Integrate the Flow chart directly into the balance card. */
+
+.bf-dashboard .bf-evo-hero .bf-flow-panel {
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 1.5rem auto;
+    max-width: 760px;
+    overflow: visible;
+}
+
+.bf-evo-hero .bf-flow-svg {
+    max-height: none;
+}
+
+.bf-evo-hero .bf-flow-summary {
+    border-color: var(--bf-evo-glass-border);
+}
+
+/* Translucent financial metrics. */
+
+.bf-evo-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+    margin-top: 1.5rem;
+}
+
+.bf-evo-metric {
+    display: flex;
+    align-items: flex-start;
+    gap: .9rem;
+    padding: clamp(.85rem, 2vw, 1.35rem);
+    background: var(--bf-evo-glass);
+    border: 1px solid var(--bf-evo-glass-border);
+    border-radius: 17px;
+    backdrop-filter: blur(12px);
+}
+
+.bf-evo-metric-icon,
+.bf-evo-budget-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.bf-evo-metric-icon {
+    background: rgba(255, 255, 255, .08);
+}
+
+.bf-evo-metric-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.bf-evo-metric-label {
+    color: var(--bf-evo-hero-muted);
+    font-size: .8rem;
+}
+
+.bf-evo-metric-value {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    font-variant-numeric: tabular-nums;
+    margin-top: .2rem;
+    overflow-wrap: anywhere;
+}
+
+.bf-evo-income {
+    color: #9CE4C6;
+}
+
+.bf-evo-expense {
+    color: #FFB6AD;
+}
+
+.bf-evo-track,
+.bf-evo-budget-track {
+    height: 7px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: .85rem;
+}
+
+.bf-evo-track {
+    background: rgba(255, 255, 255, .12);
+}
+
+.bf-evo-track > div {
+    height: 100%;
+    border-radius: inherit;
+    background: currentColor;
+    transform-origin: left;
+    animation: bf-evo-progress-in .9s ease-out both;
+}
+
+.bf-evo-share {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--bf-evo-glass-border);
+    color: var(--bf-evo-hero-muted);
+    font-size: .85rem;
+}
+
+.bf-evo-share strong {
+    color: #FFFFFF;
+}
+
+/* Budget overview */
+
+.bf-evo-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+
+.bf-evo-section-link {
+    font-size: .85rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.bf-evo-budget-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 1rem;
+}
+
+.bf-evo-budget-card {
+    --bf-budget-accent: var(--bf-primary);
+
+    background: var(--bf-surface);
+    border: 1px solid var(--bf-border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: var(--bf-shadow);
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease;
+}
+
+[data-bs-theme="dark"] .bf-evo-budget-card {
+    --bf-budget-accent: var(--bf-accent);
+}
+
+.bf-evo-budget-card.warning,
+.bf-evo-budget-card.exhausted {
+    --bf-budget-accent: var(--bf-warning);
+}
+
+.bf-evo-budget-card.exceeded {
+    --bf-budget-accent: var(--bf-expense);
+}
+
+.bf-evo-budget-heading {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-size: .85rem;
+}
+
+.bf-evo-budget-icon {
+    background: rgba(102, 150, 232, .12);
+    color: var(--bf-budget-accent);
+}
+
+.bf-evo-budget-percent {
+    margin-left: auto;
+    white-space: nowrap;
+    color: var(--bf-budget-accent);
+    font-weight: 650;
+}
+
+.bf-evo-budget-amount {
+    margin-top: 1.1rem;
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.bf-evo-budget-caption {
+    color: var(--bf-muted);
+    font-size: .8rem;
+}
+
+.bf-evo-budget-track {
+    background: var(--bf-border);
+}
+
+.bf-evo-budget-progress {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        var(--bf-budget-accent),
+        color-mix(
+            in srgb,
+            var(--bf-budget-accent) 70%,
+            #FFFFFF
+        )
+    );
+    transform-origin: left;
+    animation: bf-evo-progress-in 1.1s
+        cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.bf-evo-budget-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .7rem;
+    color: var(--bf-muted);
+    font-size: .75rem;
+}
+
+@keyframes bf-evo-progress-in {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@media (hover: hover) {
+    .bf-evo-budget-card:hover {
+        transform: translateY(-3px);
+        box-shadow:
+            0 12px 30px rgba(55, 105, 198, .13);
+    }
+}
+
+@media (max-width: 575px) {
+    .bf-evo-metrics {
+        gap: .6rem;
+    }
+
+    .bf-evo-metric {
+        flex-direction: column;
+        gap: .5rem;
+    }
+
+    .bf-evo-metric-content {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-evo-budget-card,
+    .bf-evo-track > div,
+    .bf-evo-budget-progress {
+        animation: none;
+        transition: none;
+        transform: none;
+    }
+}
+
+@media print {
+    .bf-evo-track > div,
+    .bf-evo-budget-progress {
+        animation: none;
+    }
+}
+
+
+/* Ocean Blue 2.0 — Visual refinement */
+
+.bf-dashboard .bf-evo-hero .bf-dashboard-month-toolbar {
+    margin-bottom: .85rem;
+    padding-bottom: .85rem;
+}
+
+.bf-dashboard .bf-evo-balance {
+    padding-top: 0;
+}
+
+.bf-dashboard .bf-evo-hero .bf-flow-panel {
+    margin-top: 1.15rem;
+    margin-bottom: 1rem;
+    max-width: 680px;
+}
+
+.bf-evo-hero .bf-flow-title {
+    font-size: .95rem;
+}
+
+.bf-evo-hero .bf-flow-caption {
+    margin-bottom: .4rem;
+}
+
+.bf-evo-hero .bf-evo-metrics {
+    margin-top: 1rem;
+}
+
+.bf-dashboard .bf-evo-budget-card.normal.bf-evo-category {
+    --bf-budget-accent: var(--bf-evo-category-light);
+}
+
+.bf-dashboard .bf-category-row.bf-evo-category {
+    --bf-category-color: var(--bf-evo-category-light);
+}
+
+[data-bs-theme="dark"] .bf-dashboard
+.bf-evo-budget-card.normal.bf-evo-category {
+    --bf-budget-accent: var(--bf-evo-category-dark);
+}
+
+[data-bs-theme="dark"] .bf-dashboard
+.bf-category-row.bf-evo-category {
+    --bf-category-color: var(--bf-evo-category-dark);
+}
+
+.bf-dashboard .bf-chart-center strong {
+    font-size: clamp(1rem, 2.5vw, 1.45rem);
+    font-weight: 720;
+    letter-spacing: -.045em;
+    font-variant-numeric: tabular-nums;
+}
+
+.bf-dashboard .bf-expense-card {
+    border-radius: 22px;
+}
+
+/* Wider desktop composition */
+
+@media (min-width: 1200px) {
+
+    .bf-dashboard .bf-evo-hero {
+        display: grid;
+        grid-template-columns:
+            minmax(0, .8fr) minmax(0, 1.2fr);
+        column-gap: 2rem;
+        align-items: center;
+    }
+
+    .bf-evo-hero .bf-dashboard-month-toolbar,
+    .bf-evo-hero .bf-evo-metrics,
+    .bf-evo-hero .bf-evo-share,
+    .bf-evo-hero > .alert,
+    .bf-evo-hero > p {
+        grid-column: 1 / -1;
+    }
+
+    .bf-dashboard .bf-evo-hero .bf-flow-panel {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+}
+
+
+/* Ocean Blue 2.0 — Chart interaction */
+
+.bf-flow-interactive {
+    position: relative;
+    min-width: 0;
+    border-radius: 12px;
+}
+
+.bf-flow-interactive:focus-visible {
+    outline: 2px solid #9BC9FA;
+    outline-offset: 6px;
+}
+
+.bf-flow-interactive .bf-flow-svg {
+    touch-action: pan-y;
+    cursor: crosshair;
+    animation: bf-flow-entrance 550ms ease-out both;
+}
+
+#bf-flow-selection {
+    pointer-events: none;
+}
+
+.bf-flow-tooltip {
+    position: absolute;
+    z-index: 3;
+    width: 218px;
+    max-width: 100%;
+    padding: .85rem;
+    color: #FFFFFF;
+
+    background: rgba(15, 30, 55, .94);
+    border: 1px solid rgba(155, 201, 250, .32);
+    border-radius: 14px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, .22),
+        inset 0 1px 0 rgba(255, 255, 255, .06);
+
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.bf-flow-tooltip[hidden] {
+    display: none;
+}
+
+.bf-flow-tooltip-date {
+    color: #C0D3EB;
+    font-size: .7rem;
+    margin-bottom: .6rem;
+}
+
+.bf-flow-tooltip-label {
+    color: #C0D3EB;
+    font-size: .7rem;
+}
+
+.bf-flow-tooltip-balance {
+    display: block;
+    font-size: 1.25rem;
+    letter-spacing: -.035em;
+    margin-top: .2rem;
+    overflow-wrap: anywhere;
+}
+
+.bf-flow-tooltip-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, .12);
+    margin: .65rem 0;
+}
+
+.bf-flow-tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .5rem;
+    font-size: .72rem;
+    margin-top: .45rem;
+}
+
+.bf-flow-tooltip-row span {
+    color: #C0D3EB;
+}
+
+.bf-flow-tooltip-income {
+    color: #9CE4C6;
+}
+
+.bf-flow-tooltip-expense {
+    color: #FFB6AD;
+}
+
+@keyframes bf-flow-entrance {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-flow-interactive .bf-flow-svg {
+        animation: none;
+    }
+}
+
+@media print {
+    .bf-flow-tooltip,
+    #bf-flow-selection {
+        display: none !important;
+    }
+
+    .bf-flow-interactive .bf-flow-svg {
+        animation: none;
+    }
+}
+
+
+/* Ocean Blue 2.0 — Tooltip refinement */
+
+.bf-flow-tooltip {
+    width: 180px;
+    padding: .65rem .75rem;
+    border-radius: 12px;
+
+    background: rgba(15, 30, 55, .91);
+    border-color: rgba(155, 201, 250, .24);
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, .17),
+        inset 0 1px 0 rgba(255, 255, 255, .05);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px) scale(.98);
+
+    transition:
+        opacity 220ms ease,
+        transform 220ms cubic-bezier(.2, .8, .2, 1),
+        visibility 0s linear 220ms;
+}
+
+.bf-flow-tooltip.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    transition-delay: 0s;
+}
+
+.bf-flow-tooltip-date {
+    font-size: .7rem;
+    margin-bottom: .35rem;
+}
+
+.bf-flow-tooltip-label {
+    font-size: .7rem;
+}
+
+.bf-flow-tooltip-balance {
+    font-size: 1.1rem;
+    margin-top: .1rem;
+}
+
+.bf-flow-tooltip-divider {
+    margin: .45rem 0;
+}
+
+.bf-flow-tooltip-row {
+    font-size: .7rem;
+    margin-top: .3rem;
+}
+
+.bf-flow-tooltip-row strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-flow-tooltip {
+        transition: none;
+        transform: none;
+    }
+}
+
+
+/* Ocean Blue 2.0 — Premium navigation */
+
+.bf-sidebar {
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(55, 105, 198, .23),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(55, 105, 198, .14),
+            transparent 55%
+        ),
+        linear-gradient(
+            165deg,
+            #182844,
+            #101E37
+        ) !important;
+
+    border-right: 1px solid rgba(155, 201, 250, .10);
+}
+
+.bf-sidebar .bf-nav {
+    gap: .45rem;
+}
+
+.bf-sidebar .bf-nav-link {
+    position: relative;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    transition:
+        background 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease,
+        color 220ms ease;
+}
+
+.bf-sidebar .bf-nav-link .bf-icon {
+    transition:
+        transform 220ms ease,
+        color 220ms ease;
+}
+
+.bf-sidebar .bf-nav-link.active {
+    color: #FFFFFF;
+
+    background: linear-gradient(
+        100deg,
+        rgba(55, 105, 198, .42),
+        rgba(102, 150, 232, .09)
+    );
+
+    border-color: rgba(155, 201, 250, .16);
+
+    box-shadow:
+        0 4px 18px rgba(0, 0, 0, .12),
+        inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+.bf-sidebar .bf-nav-link.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 24%;
+    bottom: 24%;
+    width: 3px;
+    border-radius: 4px;
+
+    background: #9BC9FA;
+    box-shadow: 0 0 9px rgba(155, 201, 250, .55);
+}
+
+.bf-sidebar .bf-nav-link.active .bf-icon {
+    color: #9BC9FA;
+}
+
+@media (hover: hover) {
+    .bf-sidebar .bf-nav-link:not(.active):hover {
+        background: rgba(155, 201, 250, .07);
+        border-color: rgba(155, 201, 250, .10);
+        color: #FFFFFF;
+    }
+
+    .bf-sidebar .bf-nav-link:hover .bf-icon {
+        transform: translateX(2px);
+        color: #9BC9FA;
+    }
+}
+
+.bf-sidebar .bf-nav-link:focus-visible {
+    outline: 2px solid #9BC9FA;
+    outline-offset: 3px;
+}
+
+.bf-sidebar .bf-brand img {
+    filter: drop-shadow(
+        0 3px 8px rgba(102, 150, 232, .22)
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-sidebar .bf-nav-link,
+    .bf-sidebar .bf-nav-link .bf-icon {
+        transition: none;
+    }
+
+    .bf-sidebar .bf-nav-link:hover .bf-icon {
+        transform: none;
+    }
+}
+
+
+/* Ocean Blue 2.0 — Shared category identity */
+
+.bf-budget-item .bf-shared-category-icon {
+    --bf-shared-icon-color: var(--bf-evo-category-light);
+
+    color: var(--bf-shared-icon-color);
+    border-color: color-mix(
+        in srgb,
+        var(--bf-shared-icon-color) 20%,
+        transparent
+    );
+
+    background-color: color-mix(
+        in srgb,
+        var(--bf-shared-icon-color) 12%,
+        transparent
+    );
+}
+
+[data-bs-theme="dark"]
+.bf-budget-item .bf-shared-category-icon {
+    --bf-shared-icon-color: var(--bf-evo-category-dark);
+}
+
+.bf-budget-item .bf-shared-category-icon .bf-icon {
+    color: var(--bf-shared-icon-color);
+    stroke: currentColor;
+}

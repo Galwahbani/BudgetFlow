@@ -2,6 +2,7 @@
 @model BudgetFlow.Web.Pages.Budgets.IndexModel
 @using System.Globalization
 @using System.Linq
+@using BudgetFlow.Web.Design
 
 @{
     ViewData["Title"] = "Budgets";
@@ -328,11 +329,20 @@
 
                     var overall = !budget.CategoryId.HasValue;
 
+                    var visual = overall
+                        ? null
+                        : CategoryVisuals.CategoryVisual(
+                            budget.CategoryName);
+
+                    var iconPath = visual?.Icon
+                        ?? CategoryVisuals.DefaultCategoryIcon;
+
                     <article class="bf-budget-item @statusClass @(overall ? "bf-budget-overall" : "")">
 
                         <div class="bf-budget-item-heading">
 
-                            <span class="bf-category-icon">
+                            <span class="bf-category-icon @(visual.HasValue ? "bf-shared-category-icon" : "")"
+                                  style="@CategoryVisuals.VisualStyle(visual)">
 
                                 <svg class="bf-icon"
                                      viewBox="0 0 24 24"
@@ -346,7 +356,7 @@
                                     }
                                     else
                                     {
-                                        <path d="M3 4h9l9 9-8 8-10-10z M7 8h.01"/>
+                                        <path d="@iconPath"/>
                                     }
 
                                 </svg>

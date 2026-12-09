@@ -14,7 +14,7 @@ public class IndexModel(
     public int Month { get; set; } = DateTime.Today.Month;
 
     [BindProperty(SupportsGet = true)]
-    public string ViewMode { get; set; } = "table";
+    public string? ViewMode { get; set; } = "table";
 
     public OverviewDto? Overview { get; private set; }
 

@@ -1,9 +1,28 @@
 @page
 @model BudgetFlow.Web.Pages.Categories.IndexModel
 @using System.Linq
+@using System.Globalization
+@using BudgetFlow.Web.Design
 
 @{
     ViewData["Title"] = "Kategorien";
+
+    var culture = CultureInfo.GetCultureInfo("de-DE");
+    var invariant = CultureInfo.InvariantCulture;
+
+    var selectedMonth = Model.SelectedMonth;
+
+    DateOnly? previousMonth =
+        selectedMonth > new DateOnly(1, 1, 1)
+            ? selectedMonth.AddMonths(-1)
+            : null;
+
+    DateOnly? nextMonth =
+        selectedMonth < new DateOnly(9999, 12, 1)
+            ? selectedMonth.AddMonths(1)
+            : null;
+
+    var today = DateTime.Today;
 
     var editing = Model.CategoryId.HasValue;
     var formOpen = editing || !ViewData.ModelState.IsValid;
@@ -14,19 +33,19 @@
     <h1 class="mb-2">Kategorien</h1>
 
     <p class="text-muted mb-0">
-        Verwalte deine Einnahmen- und Ausgabenkategorien.
+        Struktur für deine Finanzen.
     </p>
 
 </div>
 
-<section class="card bf-categories-card">
+<section class="card bf-categories-card bf-evo-categories">
 
     <div class="bf-tx-toolbar">
 
         <div class="bf-categories-heading">
 
             <div>
-                <h2 class="h5 mb-1">Vorhandene Kategorien</h2>
+
 
                 <span class="bf-list-count">
                     @Model.Categories.Count() Kategorien
@@ -55,6 +74,83 @@
 
         </div>
 
+        <div class="bf-evo-category-period">
+
+            @if (previousMonth is { } previous)
+            {
+                <a asp-page="/Categories/Index"
+                   asp-route-month="@previous.Month"
+                   asp-route-year="@previous.Year"
+                   class="btn bf-icon-action bf-month-arrow"
+                   aria-label="Vorheriger Monat">
+
+                    <svg class="bf-icon" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path d="M15 6l-6 6 6 6"/>
+                    </svg>
+                </a>
+            }
+
+            <form method="get"
+                  asp-page="/Categories/Index"
+                  class="bf-evo-category-month-form">
+
+                <select name="month"
+                        class="form-select"
+                        aria-label="Monat">
+
+                    @for (var month = 1; month <= 12; month++)
+                    {
+                        <option value="@month"
+                                selected="@(month == selectedMonth.Month)">
+                            @culture.DateTimeFormat.GetMonthName(month)
+                        </option>
+                    }
+
+                </select>
+
+                <input type="number"
+                       name="year"
+                       class="form-control"
+                       min="1"
+                       max="9999"
+                       value="@selectedMonth.Year"
+                       aria-label="Jahr"
+                       required/>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Anzeigen
+                </button>
+
+            </form>
+
+            @if (nextMonth is { } next)
+            {
+                <a asp-page="/Categories/Index"
+                   asp-route-month="@next.Month"
+                   asp-route-year="@next.Year"
+                   class="btn bf-icon-action bf-month-arrow"
+                   aria-label="Nächster Monat">
+
+                    <svg class="bf-icon" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path d="M9 6l6 6-6 6"/>
+                    </svg>
+                </a>
+            }
+
+            @if (selectedMonth.Month != today.Month
+                || selectedMonth.Year != today.Year)
+            {
+                <a asp-page="/Categories/Index"
+                   class="bf-evo-category-reset">
+                    Aktueller Monat
+                </a>
+            }
+
+        </div>
+
         @if (!ViewData.ModelState.IsValid)
         {
             <div asp-validation-summary="All"
@@ -76,6 +172,14 @@
                 <form method="post" asp-page="/Categories/Index">
 
                     <input type="hidden" asp-for="CategoryId"/>
+
+                    <input type="hidden"
+                           name="Month"
+                           value="@selectedMonth.Month"/>
+
+                    <input type="hidden"
+                           name="Year"
+                           value="@selectedMonth.Year"/>
 
                     <div class="row g-3">
 
@@ -121,6 +225,8 @@
                             @if (editing)
                             {
                                 <a asp-page="/Categories/Index"
+                                   asp-route-month="@selectedMonth.Month"
+                                   asp-route-year="@selectedMonth.Year"
                                    class="btn btn-outline-secondary">
                                     Abbrechen
                                 </a>
@@ -160,177 +266,229 @@
 
     </div>
 
-    <div class="table-responsive"
-         tabindex="0"
-         role="region"
-         aria-label="Vorhandene Kategorien">
+    <div class="bf-evo-category-groups">
 
-        <table class="table bf-categories-table align-middle mb-0">
+        @foreach (var type in new[] { 0, 1 })
+        {
+            var income = type == 0;
 
-            <thead>
-                <tr>
-                    <th scope="col">Name</th>
-                    <th scope="col">Typ</th>
-                    <th scope="col">Herkunft</th>
-                    <th scope="col" class="text-end">Aktionen</th>
-                </tr>
-            </thead>
+            var total = income
+                ? Model.MonthlyIncome
+                : Model.MonthlyExpenses;
 
-            <tbody>
+            var categories = Model.Categories
+                .Where(category => category.Type == type)
+                .OrderBy(category => category.Name)
+                .ToArray();
 
-                @foreach (var category in Model.Categories
-                    .OrderBy(c => c.Type)
-                    .ThenBy(c => c.Name))
-                {
-                    var income = category.Type == 0;
+            <section class="bf-evo-category-group">
 
-                    var categoryIcon = category.Name switch
+                <header class="bf-evo-category-group-heading">
+
+                    <div>
+
+                        <h2 class="@(income
+                            ? "text-success"
+                            : "text-body")">
+
+                            @(income ? "Einnahmen" : "Ausgaben")
+
+                        </h2>
+
+                        <span class="text-body-secondary">
+                            @categories.Length Kategorien
+                        </span>
+
+                    </div>
+
+                    <strong class="@(income
+                        ? "text-success"
+                        : "text-body")">
+
+                        @total.ToString("C", culture)
+
+                    </strong>
+
+                </header>
+
+                <div class="bf-evo-category-grid">
+
+                    @foreach (var category in categories)
                     {
-                        "Gehalt" =>
-                            "M3 7h18v13H3z M8 7V4h8v3 M3 12h18",
-                        "Sozialleistungen" =>
-                            "M12 20S3 14 3 8a5 5 0 0 1 9-2 5 5 0 0 1 9 2c0 6-9 12-9 12Z",
-                        "Wohnen" =>
-                            "M3 10l9-7 9 7 M5 9v12h14V9 M10 21v-7h4v7",
-                        "Lebensmittel" =>
-                            "M3 3h2l3 13h11l3-10H6 M9 21h.01 M18 21h.01",
-                        "Mobilität" =>
-                            "M5 10l2-6h10l2 6 M3 10h18v8H3z M6 18v3 M18 18v3 M6 14h2 M16 14h2",
-                        "Gesundheit" =>
-                            "M9 3h6v6h6v6h-6v6H9v-6H3V9h6z",
-                        "Freizeit" =>
-                            "M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z",
-                        _ =>
-                            "M3 4h9l9 9-8 8-10-10z M7 8h.01"
-                    };
+                        var visual =
+                            CategoryVisuals.CategoryVisual(
+                                category.Name);
 
-                    <tr>
+                        var iconPath = visual?.Icon
+                            ?? CategoryVisuals.DefaultCategoryIcon;
 
-                        <td>
+                        var amount = Model.AmountFor(category.Id);
 
-                            <div class="bf-table-category">
+                        var share = total > 0
+                            ? amount / total * 100m
+                            : 0m;
 
-                                <span class="bf-category-icon">
+                        var width = Math.Clamp(share, 0m, 100m)
+                            .ToString("0.####", invariant);
+
+                        <article class="bf-evo-category-tile"
+                                 style="@CategoryVisuals.VisualStyle(visual)">
+
+                            <div class="bf-evo-category-tile-top">
+
+                                <span class="bf-evo-category-icon">
 
                                     <svg class="bf-icon"
                                          viewBox="0 0 24 24"
                                          aria-hidden="true">
-                                        <path d="@categoryIcon"/>
+
+                                        <path d="@iconPath"/>
+
                                     </svg>
 
                                 </span>
 
-                                <span>@category.Name</span>
-
-                            </div>
-
-                        </td>
-
-                        <td>
-
-                            <span class="bf-type-pill @(income ? "bf-type-income" : "bf-type-expense")">
-
-                                <svg class="bf-icon"
-                                     viewBox="0 0 24 24"
-                                     aria-hidden="true">
-
-                                    @if (income)
-                                    {
-                                        <path d="M18 6L6 18M6 8v10h10"/>
-                                    }
-                                    else
-                                    {
-                                        <path d="M6 18L18 6M8 6h10v10"/>
-                                    }
-
-                                </svg>
-
-                                @(income ? "Einnahme" : "Ausgabe")
-
-                            </span>
-
-                        </td>
-
-                        <td class="bf-category-origin">
-
-                            @(category.IsPredefined
-                                ? "Vordefiniert"
-                                : "Benutzerdefiniert")
-
-                        </td>
-
-                        <td class="text-end text-nowrap">
-
-                            @if (category.IsPredefined)
-                            {
-                                <span class="bf-category-protected"
-                                      title="Vordefinierte Kategorie">
-
-                                    <svg class="bf-icon"
-                                         viewBox="0 0 24 24"
-                                         aria-hidden="true">
-
-                                        <rect x="5" y="10"
-                                              width="14" height="11"
-                                              rx="2"/>
-
-                                        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
-
-                                    </svg>
-
-                                    <span class="visually-hidden">
-                                        Geschützt
-                                    </span>
-
-                                </span>
-                            }
-                            else
-                            {
-                                <a asp-page="/Categories/Index"
-                                   asp-route-editId="@category.Id"
-                                   class="btn bf-icon-action bf-action-edit"
-                                   title="Bearbeiten"
-                                   aria-label="Bearbeiten">
-
-                                    <svg class="bf-icon"
-                                         viewBox="0 0 24 24"
-                                         aria-hidden="true">
-                                        <path d="M13 6l5 5 M4 20l5-1 12-12-5-5L4 14z"/>
-                                    </svg>
-
-                                </a>
-
-                                <form method="post"
-                                      asp-page="/Categories/Index"
-                                      asp-page-handler="Delete"
-                                      asp-route-id="@category.Id"
-                                      class="d-inline"
-                                      onsubmit="return confirm('Kategorie wirklich löschen?');">
-
-                                    <button type="submit"
-                                            class="btn bf-icon-action bf-action-delete"
-                                            title="Löschen"
-                                            aria-label="Löschen">
+                                @if (category.IsPredefined)
+                                {
+                                    <span class="bf-evo-category-origin"
+                                          title="Vordefinierte Kategorie">
 
                                         <svg class="bf-icon"
                                              viewBox="0 0 24 24"
                                              aria-hidden="true">
-                                            <path d="M3 6h18M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7M14 10v7"/>
+
+                                            <rect x="5" y="10"
+                                                  width="14" height="11"
+                                                  rx="2"/>
+
+                                            <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+
                                         </svg>
 
-                                    </button>
+                                        <span>Vordefiniert</span>
 
-                                </form>
-                            }
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="bf-evo-category-custom">
+                                        Eigene Kategorie
+                                    </span>
+                                }
 
-                        </td>
+                            </div>
 
-                    </tr>
-                }
+                            <h3>@category.Name</h3>
 
-            </tbody>
+                            <strong class="bf-evo-category-amount @(income ? "text-success" : "text-body")">
 
-        </table>
+                                @amount.ToString("C", culture)
+
+                            </strong>
+
+                            <div class="bf-evo-category-track"
+                                 role="progressbar"
+                                 aria-label="Anteil von @category.Name"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100"
+                                 aria-valuenow="@width">
+
+                                <div class="bf-evo-category-progress"
+                                     style="width: @(width)%;"></div>
+
+                            </div>
+
+                            <span class="bf-evo-category-share">
+
+                                @share.ToString("0.0", culture) %
+                                der @(income ? "Einnahmen" : "Ausgaben")
+
+                            </span>
+
+                            <div class="bf-evo-category-tile-footer">
+
+                                <a asp-page="/Transactions/Index"
+                                   asp-route-FilterCategoryId="@category.Id"
+                                   asp-route-FilterType="@category.Type"
+                                   asp-route-FilterFrom="@selectedMonth.ToString("yyyy-MM-dd", invariant)"
+                                   asp-route-FilterTo="@Model.SelectedMonthEnd.ToString("yyyy-MM-dd", invariant)"
+                                   class="bf-evo-category-link">
+
+                                    Transaktionen ansehen
+
+                                    <svg class="bf-icon"
+                                         viewBox="0 0 24 24"
+                                         aria-hidden="true">
+
+                                        <path d="M5 12h14M13 6l6 6-6 6"/>
+
+                                    </svg>
+
+                                </a>
+
+                                @if (!category.IsPredefined)
+                                {
+                                    <div class="bf-evo-category-actions">
+
+                                        <a asp-page="/Categories/Index"
+                                           asp-route-editId="@category.Id"
+                                           asp-route-month="@selectedMonth.Month"
+                                           asp-route-year="@selectedMonth.Year"
+                                           class="btn bf-icon-action bf-action-edit"
+                                           aria-label="Bearbeiten">
+
+                                            <svg class="bf-icon"
+                                                 viewBox="0 0 24 24"
+                                                 aria-hidden="true">
+
+                                                <path d="M13 6l5 5 M4 20l5-1 12-12-5-5L4 14z"/>
+
+                                            </svg>
+
+                                        </a>
+
+                                        <form method="post"
+                                              asp-page="/Categories/Index"
+                                              asp-page-handler="Delete"
+                                              asp-route-id="@category.Id"
+                                              onsubmit="return confirm('Kategorie wirklich löschen?');">
+
+                                            <input type="hidden"
+                                                   name="Month"
+                                                   value="@selectedMonth.Month"/>
+
+                                            <input type="hidden"
+                                                   name="Year"
+                                                   value="@selectedMonth.Year"/>
+
+                                            <button type="submit"
+                                                    class="btn bf-icon-action bf-action-delete"
+                                                    aria-label="Löschen">
+
+                                                <svg class="bf-icon"
+                                                     viewBox="0 0 24 24"
+                                                     aria-hidden="true">
+
+                                                    <path d="M3 6h18M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7M14 10v7"/>
+
+                                                </svg>
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                }
+
+                            </div>
+
+                        </article>
+                    }
+
+                </div>
+
+            </section>
+        }
 
     </div>
 

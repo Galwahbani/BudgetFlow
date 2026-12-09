@@ -3960,3 +3960,355 @@ a {
         transition: none;
     }
 }
+
+
+/* Ocean Blue 2.0 — Category management */
+
+.bf-evo-categories {
+    --bf-category-surface: #FFFFFF;
+
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+[data-bs-theme="dark"] .bf-evo-categories {
+    --bf-category-surface: #1B283D;
+}
+
+.bf-evo-categories .bf-tx-toolbar {
+    padding: 0 0 1.5rem;
+}
+
+.bf-evo-category-period {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+
+    padding: .85rem;
+    margin-top: 1rem;
+
+    background: var(--bf-category-surface);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 16px;
+}
+
+.bf-evo-category-month-form {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-width: 0;
+}
+
+.bf-evo-category-month-form .form-select {
+    min-width: 125px;
+}
+
+.bf-evo-category-month-form input {
+    width: 95px;
+}
+
+.bf-evo-category-month-form .form-select,
+.bf-evo-category-month-form .form-control,
+.bf-evo-category-month-form .btn {
+    min-height: 40px;
+    border-radius: 10px;
+    font-size: .82rem;
+}
+
+.bf-evo-category-reset {
+    color: var(--bs-link-color);
+    font-size: .75rem;
+    text-decoration: none;
+}
+
+.bf-evo-category-groups {
+    display: grid;
+    gap: 2rem;
+}
+
+.bf-evo-category-group-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    margin: 0 .2rem .85rem;
+}
+
+.bf-evo-category-group-heading h2 {
+    font-size: 1rem;
+    font-weight: 680;
+    margin: 0 0 .25rem;
+}
+
+.bf-evo-category-group-heading span {
+    font-size: .75rem;
+}
+
+.bf-evo-category-group-heading > strong {
+    font-size: 1.2rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.03em;
+}
+
+.bf-evo-category-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: .85rem;
+}
+
+.bf-evo-category-tile {
+    --bf-tile-color:
+        var(--bf-evo-category-light, #64748B);
+
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    min-width: 0;
+    padding: 1.15rem;
+
+    background: var(--bf-category-surface);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 19px;
+
+    box-shadow: 0 3px 14px rgba(24, 40, 68, .035);
+
+    transition:
+        transform 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+[data-bs-theme="dark"] .bf-evo-category-tile {
+    --bf-tile-color:
+        var(--bf-evo-category-dark, #A9BAD3);
+}
+
+@media (hover: hover) {
+    .bf-evo-category-tile:hover {
+        transform: translateY(-3px);
+
+        border-color: color-mix(
+            in srgb, var(--bf-tile-color) 35%,
+            var(--bs-border-color)
+        );
+
+        box-shadow:
+            0 10px 24px rgba(24, 40, 68, .09);
+    }
+}
+
+.bf-evo-category-tile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .2rem;
+}
+
+.bf-evo-category-icon {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 13px;
+    color: var(--bf-tile-color);
+
+    background: color-mix(
+        in srgb, var(--bf-tile-color) 12%, transparent
+    );
+
+    border: 1px solid color-mix(
+        in srgb, var(--bf-tile-color) 15%, transparent
+    );
+}
+
+.bf-evo-category-icon .bf-icon {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+}
+
+.bf-evo-category-origin,
+.bf-evo-category-custom {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    font-size: .65rem;
+    color: var(--bs-secondary-color);
+}
+
+.bf-evo-category-origin .bf-icon {
+    width: 12px;
+    height: 12px;
+}
+
+.bf-evo-category-custom {
+    color: var(--bf-tile-color);
+    font-weight: 600;
+}
+
+.bf-evo-category-tile h3 {
+    font-size: .93rem;
+    font-weight: 650;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.bf-evo-category-amount {
+    font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+    font-weight: 720;
+    letter-spacing: -.045em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.bf-evo-category-track {
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--bs-tertiary-bg);
+}
+
+.bf-evo-category-progress {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--bf-tile-color);
+
+    animation:
+        bf-category-progress-enter
+        850ms cubic-bezier(.2, .8, .2, 1) both;
+
+    transform-origin: left center;
+}
+
+@keyframes bf-category-progress-enter {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.bf-evo-category-share {
+    font-size: .72rem;
+    color: var(--bs-secondary-color);
+}
+
+.bf-evo-category-tile-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .6rem;
+
+    margin-top: auto;
+    padding-top: .75rem;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.bf-evo-category-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+
+    font-size: .73rem;
+    font-weight: 600;
+    color: var(--bs-link-color);
+    text-decoration: none;
+}
+
+.bf-evo-category-link:hover {
+    text-decoration: underline;
+}
+
+.bf-evo-category-link .bf-icon {
+    width: 14px;
+    height: 14px;
+    transition: transform 220ms ease;
+}
+
+.bf-evo-category-link:hover .bf-icon {
+    transform: translateX(3px);
+}
+
+.bf-evo-category-actions {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.bf-evo-categories .bf-category-note {
+    margin-top: 1.25rem;
+}
+
+@media (max-width: 600px) {
+    .bf-evo-category-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: .6rem;
+    }
+
+    .bf-evo-category-tile {
+        padding: .85rem;
+    }
+
+    .bf-evo-category-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .bf-evo-category-origin > span {
+        display: none;
+    }
+
+    .bf-evo-category-month-form {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .bf-evo-category-period {
+        padding: .65rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .bf-evo-category-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-evo-category-progress {
+        animation: none;
+    }
+
+    .bf-evo-category-tile,
+    .bf-evo-category-link .bf-icon {
+        transition: none;
+        transform: none;
+    }
+}
+
+@media print {
+    .bf-evo-category-period,
+    .bf-evo-category-actions,
+    .bf-evo-category-link {
+        display: none !important;
+    }
+
+    .bf-evo-category-tile {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+    .bf-evo-category-progress {
+        animation: none;
+    }
+}

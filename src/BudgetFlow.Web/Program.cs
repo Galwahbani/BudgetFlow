@@ -19,6 +19,18 @@ var connectionString = new SqliteConnectionStringBuilder
 builder.Services.AddDbContext<BudgetFlowDbContext>(options =>
     options.UseSqlite(connectionString));
 
+// Authentication data is stored separately from financial data.
+var accountConnectionString = new SqliteConnectionStringBuilder
+{
+    DataSource = Path.Combine(
+        builder.Environment.ContentRootPath,
+        "App_Data", "accounts.db"),
+    ForeignKeys = true
+}.ToString();
+
+builder.Services.AddDbContext<AccountDbContext>(options =>
+    options.UseSqlite(accountConnectionString));
+
 builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IBudgetRepository, BudgetRepository>();

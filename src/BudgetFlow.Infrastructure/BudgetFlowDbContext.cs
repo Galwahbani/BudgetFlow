@@ -16,6 +16,11 @@ public class BudgetFlowDbContext : DbContext
     public DbSet<Transaction> Transactions => Set<Transaction>();
     public DbSet<Budget> Budgets => Set<Budget>();
 
+    public DbSet<SavingsGoal> SavingsGoals => Set<SavingsGoal>();
+
+    public DbSet<SavingsContribution> SavingsContributions
+        => Set<SavingsContribution>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         var categories = modelBuilder.Entity<Category>();
@@ -84,6 +89,62 @@ public class BudgetFlowDbContext : DbContext
             .IsUnique()
             .HasFilter("CategoryId IS NULL")
             .HasDatabaseName("UX_Budgets_Total_Month");
+
+        var goals = modelBuilder.Entity<SavingsGoal>();
+
+        goals.ToTable("SavingsGoals", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_SavingsGoals_Name",
+                "length(trim(Name)) BETWEEN 1 AND 100");
+
+            table.HasCheckConstraint(
+                "CK_SavingsGoals_Target", "TargetCents > 0");
+
+            table.HasCheckConstraint(
+                "CK_SavingsGoals_Initial", "InitialCents >= 0");
+
+            table.HasCheckConstraint(
+                "CK_SavingsGoals_Rate", "RateCents >= 0");
+
+            table.HasCheckConstraint(
+                "CK_SavingsGoals_Frequency", "Frequency IN (0, 1)");
+
+            table.HasCheckConstraint(
+                "CK_SavingsGoals_Priority", "Priority BETWEEN 1 AND 999");
+
+            table.HasCheckConstraint(
+                "CK_SavingsGoals_TargetDate",
+                "TargetDate IS NULL OR TargetDate >= StartDate");
+        });
+
+        goals.Property(g => g.Name).IsRequired().HasMaxLength(100);
+
+        goals.Ignore(g => g.SavedCents);
+        goals.Ignore(g => g.RemainingCents);
+        goals.Ignore(g => g.IsCompleted);
+
+        goals.HasIndex(g => g.Priority);
+
+        goals.HasMany(g => g.Contributions)
+            .WithOne()
+            .HasForeignKey(c => c.SavingsGoalId)
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Cascade);
+
+        goals.Navigation(g => g.Contributions)
+            .HasField("_contributions")
+            .UsePropertyAccessMode(PropertyAccessMode.Field);
+
+        var contributions = modelBuilder.Entity<SavingsContribution>();
+
+        contributions.ToTable("SavingsContributions", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_SavingsContributions_Amount", "AmountCents > 0");
+        });
+
+        contributions.HasIndex(c => new { c.SavingsGoalId, c.Date });
     }
 
     private static object Seed(int id, string name, TransactionType type)

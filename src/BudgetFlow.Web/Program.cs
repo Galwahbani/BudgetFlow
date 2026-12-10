@@ -22,6 +22,7 @@ builder.Services.AddDbContext<BudgetFlowDbContext>(options =>
 builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IBudgetRepository, BudgetRepository>();
+builder.Services.AddScoped<ISavingsGoalRepository, SavingsGoalRepository>();
 
 // Register application services.
 builder.Services.AddScoped<TransactionService>();

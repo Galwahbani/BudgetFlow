@@ -5549,3 +5549,340 @@ a {
         -webkit-print-color-adjust: exact;
     }
 }
+
+
+/* Ocean Blue 2.0 — Savings Plan */
+
+.bf-plan-page {
+    --plan-accent: #3769C6;
+    --plan-positive: #117D65;
+    --plan-warning: #986509;
+}
+
+[data-bs-theme="dark"] .bf-plan-page {
+    --plan-accent: #9BC9FA;
+    --plan-positive: #9CE4C6;
+    --plan-warning: #FCD77D;
+}
+
+.bf-plan-heading,
+.bf-plan-goal-header,
+.bf-plan-goal-amount,
+.bf-plan-progress-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.bf-plan-hero {
+    padding: clamp(1.3rem, 3vw, 2rem);
+    border-radius: 24px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 100% 0%,
+            rgba(102,150,232,.28), transparent 58%),
+        linear-gradient(135deg,#101E37,#1A345E,#244E90);
+    box-shadow: 0 12px 32px rgba(16,30,55,.16);
+}
+
+.bf-plan-eyebrow,
+.bf-plan-hero p,
+.bf-plan-hero small {
+    color: #C0D3EB;
+}
+
+.bf-plan-hero-amount {
+    display: block;
+    font-size: clamp(2.2rem,5vw,3.8rem);
+    letter-spacing: -.05em;
+    color: #9CE4C6;
+    overflow-wrap: anywhere;
+}
+
+.bf-plan-track {
+    height: 9px;
+    border-radius: 99px;
+    overflow: hidden;
+    background: rgba(255,255,255,.16);
+}
+
+.bf-plan-track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #9CE4C6;
+    animation: bf-plan-grow 850ms ease-out both;
+    transform-origin: left center;
+}
+
+@keyframes bf-plan-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.bf-plan-hero-grid,
+.bf-plan-capacity-summary {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 1rem;
+    margin: 1.3rem 0;
+}
+
+.bf-plan-hero-grid {
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding-top: 1.3rem;
+}
+
+.bf-plan-hero-grid span,
+.bf-plan-capacity-summary span,
+.bf-plan-goal-facts span {
+    display: block;
+    font-size: .75rem;
+    color: var(--bs-secondary-color);
+}
+
+.bf-plan-hero-grid span {
+    color: #C0D3EB;
+}
+
+.bf-plan-hero-grid strong,
+.bf-plan-capacity-summary strong {
+    display: block;
+    font-size: clamp(1.05rem,2.4vw,1.5rem);
+    overflow-wrap: anywhere;
+}
+
+.bf-plan-panel {
+    padding: clamp(1rem,2.5vw,1.4rem);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 3px 14px rgba(24,40,68,.035);
+    min-width: 0;
+}
+
+[data-bs-theme="dark"] .bf-plan-panel {
+    background: #1B283D;
+}
+
+.bf-plan-capacity-amount {
+    font-size: clamp(1.6rem,3vw,2.4rem);
+    color: var(--plan-accent);
+    font-weight: 720;
+    letter-spacing: -.04em;
+}
+
+.bf-plan-capacity-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: .65rem;
+}
+
+.bf-plan-capacity-form > label {
+    flex: 1 1 220px;
+}
+
+.bf-plan-track-light {
+    background: var(--bs-tertiary-bg);
+}
+
+.bf-plan-track-light > span {
+    background: var(--plan-accent);
+}
+
+.bf-plan-goal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr));
+    align-items: start;
+    gap: 1rem;
+}
+
+.bf-plan-goal {
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+}
+
+.bf-plan-goal-header {
+    justify-content: flex-start;
+}
+
+.bf-plan-goal-header > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.bf-plan-goal-header h3 {
+    font-size: 1.05rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.bf-plan-goal-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    color: var(--plan-accent);
+    background: color-mix(in srgb,var(--plan-accent) 12%,transparent);
+}
+
+.bf-plan-goal-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.bf-plan-goal.completed .bf-plan-track > span {
+    background: var(--plan-positive);
+}
+
+.bf-plan-completed {
+    color: var(--plan-positive);
+    font-size: .78rem;
+    font-weight: 650;
+}
+
+.bf-plan-goal-amount strong {
+    font-size: clamp(1.5rem,3vw,2rem);
+    letter-spacing: -.04em;
+    overflow-wrap: anywhere;
+}
+
+.bf-plan-goal-amount > span,
+.bf-plan-progress-info {
+    color: var(--bs-secondary-color);
+    font-size: .78rem;
+}
+
+.bf-plan-goal-facts,
+.bf-plan-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: .85rem;
+}
+
+.bf-plan-goal-facts {
+    border-top: 1px solid var(--bs-border-color);
+    padding-top: 1rem;
+}
+
+.bf-plan-goal-facts strong {
+    display: block;
+    font-size: .88rem;
+    margin-top: .25rem;
+    overflow-wrap: anywhere;
+}
+
+.bf-plan-field {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    min-width: 0;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.bf-plan-deadline {
+    padding: .65rem .8rem;
+    border-radius: 10px;
+    color: var(--plan-positive);
+    background: color-mix(in srgb,var(--plan-positive) 9%,transparent);
+    font-size: .8rem;
+}
+
+.bf-plan-deadline.off-track {
+    color: var(--plan-warning);
+    background: color-mix(in srgb,var(--plan-warning) 10%,transparent);
+}
+
+.bf-plan-details {
+    padding-top: .8rem;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.bf-plan-page summary {
+    cursor: pointer;
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.bf-plan-details > summary,
+.bf-plan-create > summary {
+    color: var(--plan-accent);
+}
+
+.bf-plan-contribution {
+    padding: .7rem;
+    margin-bottom: .5rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 10px;
+}
+
+.bf-plan-contribution summary {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.bf-plan-contribution summary strong {
+    color: var(--plan-positive);
+}
+
+@media (max-width: 500px) {
+    .bf-plan-hero-grid,
+    .bf-plan-capacity-summary,
+    .bf-plan-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bf-plan-heading {
+        align-items: flex-start;
+    }
+
+    .bf-plan-goal-facts {
+        gap: .65rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-plan-track > span {
+        animation: none;
+    }
+}
+
+@media print {
+    .bf-plan-page form,
+    .bf-plan-heading > a {
+        display: none;
+    }
+
+    .bf-plan-panel,
+    .bf-plan-hero {
+        break-inside: avoid;
+        box-shadow: none;
+        print-color-adjust: exact;
+    }
+}
+
+
+.bf-plan-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.bf-plan-add svg {
+    width: 24px;
+    height: 24px;
+}

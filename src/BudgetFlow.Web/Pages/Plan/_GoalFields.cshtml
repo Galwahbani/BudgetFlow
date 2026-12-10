@@ -1,0 +1,69 @@
+@model BudgetFlow.Web.Pages.Plan.GoalFields
+@using BudgetFlow.Domain
+@using System.Globalization
+
+@{
+    var g = Model.Goal;
+    var culture = CultureInfo.GetCultureInfo("de-DE");
+}
+
+<div class="bf-plan-form-grid">
+
+    <label class="bf-plan-field">
+        <span>Name des Sparziels</span>
+        <input name="name" class="form-control"
+               value="@g?.Name" maxlength="100"
+               placeholder="z. B. Urlaub" required />
+    </label>
+
+    <label class="bf-plan-field">
+        <span>Zielbetrag (€)</span>
+        <input name="target" class="form-control"
+               inputmode="decimal"
+               value="@(g?.Target.ToString("F2", culture))"
+               placeholder="1800,00" required />
+    </label>
+
+    <label class="bf-plan-field">
+        <span>Startguthaben (€)</span>
+        <input name="initial" class="form-control"
+               inputmode="decimal"
+               value="@((g?.Initial ?? 0).ToString("F2", culture))"
+               required />
+    </label>
+
+    <label class="bf-plan-field">
+        <span>Gewünschtes Zieldatum (optional)</span>
+        <input name="deadline" class="form-control" type="date"
+               value="@(g?.TargetDate?.ToString("yyyy-MM-dd"))" />
+    </label>
+
+    <label class="bf-plan-field">
+        <span>Geplante Sparrate (€)</span>
+        <input name="rate" class="form-control"
+               inputmode="decimal"
+               value="@((g?.Rate ?? 0).ToString("F2", culture))"
+               required />
+    </label>
+
+    <label class="bf-plan-field">
+        <span>Sparintervall</span>
+        <select name="frequency" class="form-select">
+            <option value="Monthly"
+                    selected="@(g?.Frequency != SavingsFrequency.Weekly)">
+                Monatlich
+            </option>
+            <option value="Weekly"
+                    selected="@(g?.Frequency == SavingsFrequency.Weekly)">
+                Wöchentlich
+            </option>
+        </select>
+    </label>
+
+    <label class="bf-plan-field">
+        <span>Priorität (1 = höchste)</span>
+        <input name="priority" class="form-control" type="number"
+               min="1" max="999" value="@(g?.Priority ?? 1)" required />
+    </label>
+
+</div>

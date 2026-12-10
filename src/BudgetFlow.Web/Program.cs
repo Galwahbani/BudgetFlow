@@ -1,3 +1,10 @@
+using System.Security.Claims;
+using System.Collections.Concurrent;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.DataProtection;
+using System.Threading.RateLimiting;
 using BudgetFlow.Application;
 using BudgetFlow.Infrastructure;
 using Microsoft.Data.Sqlite;
@@ -6,7 +13,57 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddRazorPages();
+var onlineMode = builder.Configuration.GetValue<bool>(
+    "BudgetFlow:OnlineMode");
+
+var privateData = Path.Combine(
+    builder.Environment.ContentRootPath, "App_Data");
+
+if (onlineMode)
+{
+    Directory.CreateDirectory(privateData);
+    Directory.CreateDirectory(Path.Combine(privateData, "users"));
+
+    builder.Services.AddDataProtection()
+        .PersistKeysToFileSystem(new DirectoryInfo(
+            Path.Combine(privateData, "keys")))
+        .SetApplicationName("BudgetFlow.Online");
+
+    builder.Services.AddRateLimiter(options =>
+    {
+        options.RejectionStatusCode = 429;
+
+        options.GlobalLimiter =
+            PartitionedRateLimiter.Create<HttpContext, string>(context =>
+            {
+                if (HttpMethods.IsPost(context.Request.Method) &&
+                    context.Request.Path.StartsWithSegments("/Account"))
+                {
+                    return RateLimitPartition.GetFixedWindowLimiter(
+                        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                        _ => new FixedWindowRateLimiterOptions
+                        {
+                            PermitLimit = 30,
+                            Window = TimeSpan.FromMinutes(1),
+                            QueueLimit = 0
+                        });
+                }
+
+                return RateLimitPartition.GetNoLimiter("other");
+            });
+    });
+}
+
+builder.Services.AddRazorPages(options =>
+{
+    if (onlineMode)
+    {
+        options.Conventions.AuthorizeFolder("/");
+        options.Conventions.AllowAnonymousToPage("/Account/Login");
+        options.Conventions.AllowAnonymousToPage("/Account/Register");
+        options.Conventions.AllowAnonymousToPage("/Error");
+    }
+});
 
 // Register local SQLite persistence.
 var connectionString = new SqliteConnectionStringBuilder
@@ -16,8 +73,40 @@ var connectionString = new SqliteConnectionStringBuilder
     ForeignKeys = true
 }.ToString();
 
-builder.Services.AddDbContext<BudgetFlowDbContext>(options =>
-    options.UseSqlite(connectionString));
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddDbContext<BudgetFlowDbContext>((services, options) =>
+{
+    if (!onlineMode)
+    {
+        options.UseSqlite(connectionString);
+        return;
+    }
+
+    var context = services
+        .GetRequiredService<IHttpContextAccessor>()
+        .HttpContext;
+
+    if (context?.User.Identity?.IsAuthenticated != true ||
+        !Guid.TryParse(
+            context.User.FindFirstValue(ClaimTypes.NameIdentifier),
+            out var userId) ||
+        userId == Guid.Empty)
+    {
+        throw new InvalidOperationException(
+            "An authenticated account is required.");
+    }
+
+    var personalConnection = new SqliteConnectionStringBuilder
+    {
+        DataSource = Path.Combine(
+            privateData, "users", userId.ToString("N") + ".db"),
+        ForeignKeys = true,
+        Pooling = false
+    }.ToString();
+
+    options.UseSqlite(personalConnection);
+});
 
 // Authentication data is stored separately from financial data.
 var accountConnectionString = new SqliteConnectionStringBuilder
@@ -30,6 +119,34 @@ var accountConnectionString = new SqliteConnectionStringBuilder
 
 builder.Services.AddDbContext<AccountDbContext>(options =>
     options.UseSqlite(accountConnectionString));
+
+builder.Services.AddIdentity<IdentityUser<Guid>, IdentityRole<Guid>>(options =>
+{
+    options.Password.RequiredLength = 12;
+    options.Password.RequireDigit = true;
+    options.Password.RequireUppercase = true;
+    options.Password.RequireLowercase = true;
+    options.Password.RequireNonAlphanumeric = true;
+
+    options.Lockout.AllowedForNewUsers = true;
+    options.Lockout.MaxFailedAccessAttempts = 5;
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+})
+.AddEntityFrameworkStores<AccountDbContext>()
+.AddDefaultTokenProviders();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/Login";
+    options.Cookie.Name = "__Host-BudgetFlow";
+    options.Cookie.Path = "/";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.ExpireTimeSpan = TimeSpan.FromHours(4);
+    options.SlidingExpiration = false;
+});
 
 builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
@@ -48,13 +165,28 @@ builder.Services.AddScoped<SavingsGoalService>();
 
 var app = builder.Build();
 
+// Provision each personal database once per application run.
+// Serialize initial migrations to avoid concurrent initialization.
+var initializedDatabases = new ConcurrentDictionary<Guid, byte>();
+var migrationLock = new SemaphoreSlim(1, 1);
+
 // Apply existing database migrations at startup.
 using (var scope = app.Services.CreateScope())
 {
-    var dbContext = scope.ServiceProvider
-        .GetRequiredService<BudgetFlowDbContext>();
+    if (onlineMode)
+    {
+        var accounts = scope.ServiceProvider
+            .GetRequiredService<AccountDbContext>();
 
-    await dbContext.Database.MigrateAsync();
+        await accounts.Database.MigrateAsync();
+    }
+    else
+    {
+        var dbContext = scope.ServiceProvider
+            .GetRequiredService<BudgetFlowDbContext>();
+
+        await dbContext.Database.MigrateAsync();
+    }
 }
 
 // Configure the HTTP request pipeline.
@@ -69,7 +201,152 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+if (onlineMode)
+    app.UseRateLimiter();
+
+app.UseAuthentication();
 app.UseAuthorization();
+
+var accountLocks =
+    new ConcurrentDictionary<Guid, SemaphoreSlim>();
+
+app.Use(async (context, next) =>
+{
+    if (!onlineMode ||
+        context.User.Identity?.IsAuthenticated != true ||
+        context.GetEndpoint()?.Metadata
+            .GetMetadata<PageActionDescriptor>() is null)
+    {
+        await next();
+        return;
+    }
+
+    if (!Guid.TryParse(
+        context.User.FindFirstValue(ClaimTypes.NameIdentifier),
+        out var accountId) || accountId == Guid.Empty)
+    {
+        await context.SignOutAsync(
+            IdentityConstants.ApplicationScheme);
+
+        await context.ChallengeAsync(
+            IdentityConstants.ApplicationScheme);
+
+        return;
+    }
+
+    var gate = accountLocks.GetOrAdd(
+        accountId, _ => new SemaphoreSlim(1, 1));
+
+    await gate.WaitAsync(context.RequestAborted);
+
+    try
+    {
+        var accounts = context.RequestServices
+            .GetRequiredService<AccountDbContext>();
+
+        bool exists = await accounts.Users
+            .AsNoTracking()
+            .AnyAsync(u => u.Id == accountId);
+
+        if (!exists)
+        {
+            await context.SignOutAsync(
+                IdentityConstants.ApplicationScheme);
+
+            await context.ChallengeAsync(
+                IdentityConstants.ApplicationScheme);
+
+            return;
+        }
+
+        await next();
+    }
+    finally
+    {
+        gate.Release();
+    }
+});
+
+
+app.Use(async (context, next) =>
+{
+    var page = context.GetEndpoint()?.Metadata
+        .GetMetadata<PageActionDescriptor>();
+
+    if (page is not null)
+    {
+        bool isAccountPage = page.ViewEnginePath
+            .StartsWith("/Account/", StringComparison.Ordinal);
+
+        if (!onlineMode && isAccountPage)
+        {
+            context.Response.StatusCode = 404;
+            return;
+        }
+
+        if (onlineMode)
+        {
+            context.Response.Headers.CacheControl = "no-store";
+
+            if ((!isAccountPage && page.ViewEnginePath != "/Error") ||
+                page.ViewEnginePath == "/Account/Profile")
+            {
+                if (context.User.Identity?.IsAuthenticated != true ||
+                    !Guid.TryParse(
+                        context.User.FindFirstValue(ClaimTypes.NameIdentifier),
+                        out var userId) ||
+                    userId == Guid.Empty)
+                {
+                    await context.ChallengeAsync(
+                        IdentityConstants.ApplicationScheme);
+                    return;
+                }
+
+                var users = context.RequestServices
+                    .GetRequiredService<UserManager<IdentityUser<Guid>>>();
+
+                var account = await users.GetUserAsync(context.User);
+
+                if (account is null || account.Id != userId)
+                {
+                    await context.SignOutAsync(
+                        IdentityConstants.ApplicationScheme);
+
+                    await context.ChallengeAsync(
+                        IdentityConstants.ApplicationScheme);
+
+                    return;
+                }
+
+                if (!initializedDatabases.ContainsKey(userId))
+                {
+                    await migrationLock.WaitAsync(
+                        context.RequestAborted);
+
+                    try
+                    {
+                        if (!initializedDatabases.ContainsKey(userId))
+                        {
+                            var database = context.RequestServices
+                                .GetRequiredService<BudgetFlowDbContext>();
+
+                            await database.Database.MigrateAsync(
+                                context.RequestAborted);
+
+                            initializedDatabases.TryAdd(userId, 0);
+                        }
+                    }
+                    finally
+                    {
+                        migrationLock.Release();
+                    }
+                }
+            }
+        }
+    }
+
+    await next();
+});
 
 app.MapStaticAssets();
 app.MapRazorPages()

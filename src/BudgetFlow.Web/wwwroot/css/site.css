@@ -5886,3 +5886,733 @@ a {
     width: 24px;
     height: 24px;
 }
+
+
+
+
+/* BudgetFlow — Global add button rendering correction */
+
+.btn.bf-quick-add,
+.btn.bf-category-add,
+.btn.bf-plan-add {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    box-sizing: border-box;
+    appearance: none;
+    -webkit-appearance: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    clip-path: none;
+    flex-shrink: 0;
+    border-radius: 12px;
+}
+
+.btn.bf-quick-add,
+.btn.bf-category-add {
+    border: 1px solid transparent;
+    box-shadow: none;
+}
+
+.btn.bf-quick-add::before,
+.btn.bf-category-add::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid var(--bf-border);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.btn.bf-quick-add:hover::before,
+.btn.bf-category-add:hover::before,
+.btn.bf-quick-add:active::before,
+.btn.bf-category-add:active::before,
+.btn.bf-category-add[aria-expanded="true"]::before {
+    border-color: var(--bf-secondary);
+}
+
+.btn.bf-quick-add:hover,
+.btn.bf-category-add:hover,
+.btn.bf-quick-add:active,
+.btn.bf-category-add:active,
+.btn.bf-category-add[aria-expanded="true"] {
+    border-color: transparent;
+}
+
+.btn.bf-plan-add {
+    border: 1px solid transparent;
+    background-clip: border-box;
+}
+
+.bf-tx-heading,
+.bf-categories-heading,
+.bf-plan-heading {
+    overflow: visible;
+}
+
+
+/* BudgetFlow — Account navigation */
+
+.bf-account-dropdown {
+    flex-shrink: 0;
+}
+
+.bf-account-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 3px 6px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--bf-text);
+    cursor: pointer;
+}
+
+.bf-account-trigger:hover,
+.bf-account-trigger[aria-expanded="true"] {
+    background: var(--bf-background);
+}
+
+.bf-account-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(145deg,#3769C6,#5484D6);
+    color: #FFFFFF;
+    font-size: .9rem;
+    font-weight: 650;
+}
+
+.bf-account-chevron {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: var(--bf-muted);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 180ms ease;
+}
+
+.bf-account-trigger[aria-expanded="true"]
+.bf-account-chevron {
+    transform: rotate(180deg);
+}
+
+.bf-account-menu {
+    --bs-dropdown-bg: var(--bf-surface);
+    --bs-dropdown-border-color: var(--bf-border);
+    --bs-dropdown-link-color: var(--bf-text);
+    --bs-dropdown-link-hover-bg: var(--bf-background);
+    --bs-dropdown-link-hover-color: var(--bf-text);
+    --bs-dropdown-divider-bg: var(--bf-border);
+
+    width: min(250px, calc(100vw - 32px));
+    padding: 8px;
+    border-radius: 15px;
+    box-shadow: var(--bf-shadow);
+}
+
+.bf-account-menu.show {
+    animation: bf-account-enter 160ms ease-out;
+}
+
+@keyframes bf-account-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.bf-account-menu-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 9px;
+}
+
+.bf-account-identity {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.bf-account-identity strong {
+    color: var(--bf-text);
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+}
+
+.bf-account-identity small {
+    color: var(--bf-muted);
+    font-size: .72rem;
+}
+
+.bf-account-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    font-size: .85rem;
+    font-weight: 500;
+}
+
+.bf-account-menu .dropdown-item svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bf-account-menu .bf-account-logout {
+    color: var(--bf-expense);
+}
+
+.bf-account-trigger:focus-visible {
+    outline: 2px solid var(--bf-secondary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-account-menu.show {
+        animation: none;
+    }
+
+    .bf-account-chevron {
+        transition: none;
+    }
+}
+
+
+/* BudgetFlow — Personal profile */
+
+.bf-profile-page {
+    max-width: 1150px;
+    margin-inline: auto;
+}
+
+.bf-profile-hero {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 3vw, 30px);
+    padding: clamp(24px, 4vw, 44px);
+    margin-block: 1.5rem;
+
+    border-radius: 22px;
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            #6696E84D,
+            transparent 70%
+        ),
+        linear-gradient(125deg,#142440,#244E90);
+
+    color: #FFFFFF;
+    box-shadow: var(--bf-shadow);
+}
+
+.bf-profile-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: clamp(64px, 8vw, 92px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #FFFFFF18;
+    border: 2px solid #FFFFFF30;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.bf-profile-eyebrow {
+    color: #9BC9FA;
+    font-size: .68rem;
+    font-weight: 650;
+    letter-spacing: .12em;
+}
+
+.bf-profile-hero h2 {
+    margin: .4rem 0;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: #FFFFFF;
+    overflow-wrap: anywhere;
+}
+
+.bf-profile-hero p {
+    color: #C0D4F0;
+    font-size: .9rem;
+    margin: 0;
+}
+
+.bf-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 1.2rem;
+    align-items: start;
+}
+
+.bf-profile-card {
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--bf-border);
+    border-radius: 18px;
+    background: var(--bf-surface);
+    box-shadow: var(--bf-shadow);
+}
+
+.bf-profile-card h2 {
+    color: var(--bf-text);
+    font-size: 1.1rem;
+    font-weight: 650;
+    margin-bottom: .5rem;
+}
+
+.bf-profile-card > p {
+    color: var(--bf-muted);
+    font-size: .85rem;
+    margin-bottom: 1.2rem;
+}
+
+.bf-profile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--bf-border);
+    font-size: .9rem;
+}
+
+.bf-profile-row strong {
+    overflow-wrap: anywhere;
+}
+
+.bf-profile-note {
+    background: var(--bf-background);
+    border-radius: 9px;
+    padding: 12px;
+    margin-top: 1rem;
+    font-size: .78rem;
+    line-height: 1.6;
+    color: var(--bf-muted);
+}
+
+.bf-profile-password summary {
+    color: var(--bf-link);
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bf-profile-password .validation-summary-valid {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .bf-profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.bf-profile-validation.validation-summary-valid {
+    display: none;
+}
+
+.bf-profile-hero > div {
+    min-width: 0;
+}
+
+/* BudgetFlow — Compact validation alerts */
+
+.alert.alert-danger {
+    padding: .65rem .85rem;
+    border-radius: 9px;
+    font-size: .85rem;
+    line-height: 1.45;
+    min-height: 0;
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+.alert.alert-danger > :first-child {
+    margin-top: 0;
+}
+
+.alert.alert-danger > :last-child {
+    margin-bottom: 0;
+}
+
+.alert.alert-danger ul {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+}
+
+.alert.alert-danger li + li {
+    margin-top: .25rem;
+}
+
+.alert.alert-danger p {
+    margin-bottom: 0;
+}
+
+.alert.alert-danger.validation-summary-valid {
+    display: none;
+}
+
+
+/* BudgetFlow — Responsive navigation branding */
+
+.bf-mobile-navigation {
+    align-items: center;
+    gap: 10px;
+    margin-inline-end: auto;
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+.bf-mobile-menu {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bf-mobile-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    color: var(--bf-text);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.bf-mobile-home img {
+    display: block;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    transition: transform 180ms ease;
+}
+
+.bf-mobile-wordmark {
+    font-size: 1.1rem;
+    font-weight: 750;
+    letter-spacing: -.04em;
+    white-space: nowrap;
+}
+
+.bf-mobile-wordmark span {
+    color: var(--bf-link);
+}
+
+.bf-mobile-home:hover {
+    color: var(--bf-text);
+    text-decoration: none;
+}
+
+.bf-mobile-home:hover img {
+    transform: translateY(-2px);
+}
+
+.bf-mobile-home:focus-visible {
+    outline: 2px solid var(--bf-secondary);
+    outline-offset: 3px;
+}
+
+@media (max-width: 575.98px) {
+    .bf-mobile-wordmark {
+        display: none;
+    }
+
+    .bf-mobile-navigation {
+        gap: 5px;
+    }
+
+    .bf-topbar {
+        gap: 8px;
+        padding: 10px 12px;
+        flex-wrap: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-mobile-home img {
+        transition: none;
+    }
+}
+
+
+/* BudgetFlow — Profile layout refinement */
+
+.bf-profile-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    min-width: 0;
+}
+
+.bf-profile-name-form {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.bf-profile-name-form .form-control {
+    flex: 1 1 140px;
+    width: auto;
+    min-width: 0;
+}
+
+.bf-profile-name-form .btn {
+    flex-shrink: 0;
+    padding-inline: 16px;
+}
+
+.bf-profile-card .btn-outline-primary {
+    color: var(--bf-link);
+    border-color: var(--bf-border);
+}
+
+.bf-profile-card .btn-outline-primary:hover {
+    background: var(--bf-background);
+    border-color: var(--bf-secondary);
+}
+
+.bf-profile-danger-zone {
+    padding: 14px;
+    border: 1px solid rgba(220,53,69,.28);
+    border-radius: 12px;
+    background: rgba(220,53,69,.04);
+}
+
+.bf-profile-danger-zone summary {
+    color: var(--bs-danger-text-emphasis);
+    font-size: .88rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bf-profile-danger-zone p {
+    color: var(--bf-muted);
+    font-size: .82rem;
+    line-height: 1.6;
+}
+
+.bf-profile-danger-zone[open] summary {
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(220,53,69,.18);
+}
+
+
+/* BudgetFlow — Profile icons */
+
+.bf-profile-icon {
+    display: inline-block;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+}
+
+.bf-profile-section-heading,
+.bf-profile-label,
+.bf-profile-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bf-profile-section-heading .bf-profile-icon {
+    width: 23px;
+    height: 23px;
+    color: var(--bf-link);
+}
+
+.bf-profile-label .bf-profile-icon {
+    color: var(--bf-muted);
+}
+
+.bf-profile-card button .bf-profile-icon {
+    margin-inline-end: 5px;
+}
+
+.bf-profile-password summary,
+.bf-profile-danger-zone summary {
+    padding-block: 4px;
+}
+
+.bf-profile-danger-zone .bf-profile-icon {
+    color: inherit;
+}
+
+
+/* BudgetFlow — Refined profile actions */
+
+.bf-profile-data > form {
+    margin: 0 !important;
+}
+
+.bf-profile-data > form > .btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--bf-text);
+    text-align: start;
+    font-size: .88rem;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.bf-profile-data > form > .btn:hover {
+    background: var(--bf-background);
+    color: var(--bf-text);
+}
+
+.bf-profile-data > form > .btn::after,
+.bf-profile-password summary::after,
+.bf-profile-danger-zone summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-top: 1.7px solid currentColor;
+    border-right: 1.7px solid currentColor;
+    transform: rotate(45deg);
+    margin-inline-start: auto;
+    margin-inline-end: 4px;
+    flex-shrink: 0;
+    transition: transform 160ms ease;
+}
+
+.bf-profile-data > form > small {
+    margin: 0 8px 12px 37px !important;
+    font-size: .76rem;
+    line-height: 1.5;
+}
+
+.bf-profile-data hr {
+    margin-block: 6px;
+    border-color: var(--bf-border);
+    opacity: 1;
+}
+
+.bf-profile-password summary,
+.bf-profile-danger-zone summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 8px;
+    border-radius: 8px;
+    list-style: none;
+}
+
+.bf-profile-password summary::-webkit-details-marker,
+.bf-profile-danger-zone summary::-webkit-details-marker {
+    display: none;
+}
+
+.bf-profile-password summary:hover,
+.bf-profile-danger-zone summary:hover {
+    background: var(--bf-background);
+}
+
+.bf-profile-password[open] summary::after,
+.bf-profile-danger-zone[open] summary::after {
+    transform: rotate(135deg);
+}
+
+.bf-profile-danger-zone {
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+}
+
+.bf-profile-danger-zone summary {
+    color: var(--bs-danger-text-emphasis);
+}
+
+.bf-profile-danger-zone[open] summary {
+    padding: 12px 8px;
+    border: 0;
+}
+
+.bf-profile-danger-zone[open] {
+    padding-bottom: 12px;
+}
+
+.bf-profile-danger-zone > form,
+.bf-profile-danger-zone > p {
+    margin-inline: 8px;
+}
+
+.bf-profile-action {
+    gap: 10px;
+}
+
+.bf-profile-data .bf-profile-icon {
+    margin: 0;
+}
+
+.bf-profile-data button:focus-visible,
+.bf-profile-password summary:focus-visible,
+.bf-profile-danger-zone summary:focus-visible {
+    outline: 2px solid var(--bf-secondary);
+    outline-offset: 2px;
+}
+
+[dir="rtl"] .bf-profile-data > form > .btn::after,
+[dir="rtl"] .bf-profile-password:not([open]) summary::after,
+[dir="rtl"] .bf-profile-danger-zone:not([open]) summary::after {
+    transform: rotate(-135deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-profile-data > form > .btn::after,
+    .bf-profile-password summary::after,
+    .bf-profile-danger-zone summary::after {
+        transition: none;
+    }
+}
+
+/* BudgetFlow — Theme-aware account deletion color */
+
+html[data-bs-theme="light"] .bf-profile-danger-zone summary {
+    color: #D12F42 !important;
+}
+
+html[data-bs-theme="dark"] .bf-profile-danger-zone summary {
+    color: #FF8E9E !important;
+}
+
+.bf-profile-danger-zone summary .bf-profile-icon {
+    color: inherit;
+    stroke: currentColor;
+}

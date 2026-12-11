@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Antiforgery;
 using System.Globalization;
 using System.Net;
+using System.Security.Cryptography.X509Certificates;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Localization;
 using System.Security.Claims;
@@ -86,10 +87,42 @@ if (onlineMode)
         options.Cookie.SameSite = SameSiteMode.Strict;
     });
 
-    builder.Services.AddDataProtection()
+    var dataProtection = builder.Services.AddDataProtection()
         .PersistKeysToFileSystem(new DirectoryInfo(
             Path.Combine(privateData, "keys")))
         .SetApplicationName("BudgetFlow.Online");
+
+    var certificatePath = builder.Configuration[
+        "BudgetFlow:DataProtectionCertificatePath"];
+
+    var privateKeyPath = builder.Configuration[
+        "BudgetFlow:DataProtectionPrivateKeyPath"];
+
+    var certificatePassword = builder.Configuration[
+        "BudgetFlow:DataProtectionCertificatePassword"];
+
+    bool certificateConfigured =
+        !string.IsNullOrWhiteSpace(certificatePath) ||
+        !string.IsNullOrWhiteSpace(privateKeyPath) ||
+        !string.IsNullOrEmpty(certificatePassword);
+
+    if (certificateConfigured || behindLocalProxy)
+    {
+        if (string.IsNullOrWhiteSpace(certificatePath) ||
+            string.IsNullOrWhiteSpace(privateKeyPath) ||
+            string.IsNullOrEmpty(certificatePassword))
+        {
+            throw new InvalidOperationException(
+                "Data Protection certificate configuration is incomplete.");
+        }
+
+        var certificate = X509Certificate2.CreateFromEncryptedPemFile(
+            certificatePath,
+            certificatePassword,
+            privateKeyPath);
+
+        dataProtection.ProtectKeysWithCertificate(certificate);
+    }
 
     builder.Services.AddRateLimiter(options =>
     {

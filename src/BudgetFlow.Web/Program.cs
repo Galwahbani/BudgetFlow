@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Antiforgery;
 using System.Globalization;
+using System.Net;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Localization;
 using System.Security.Claims;
 using System.Collections.Concurrent;
@@ -46,6 +48,28 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 // Add services to the container.
 var onlineMode = builder.Configuration.GetValue<bool>(
     "BudgetFlow:OnlineMode");
+
+var behindLocalProxy = onlineMode &&
+    builder.Configuration.GetValue<bool>(
+        "BudgetFlow:BehindLocalProxy");
+
+if (behindLocalProxy)
+{
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders =
+            ForwardedHeaders.XForwardedFor |
+            ForwardedHeaders.XForwardedProto;
+
+        options.ForwardLimit = 1;
+
+        options.KnownIPNetworks.Clear();
+        options.KnownProxies.Clear();
+
+        options.KnownProxies.Add(IPAddress.Loopback);
+        options.KnownProxies.Add(IPAddress.IPv6Loopback);
+    });
+}
 
 var privateData = Path.Combine(
     builder.Environment.ContentRootPath, "App_Data");
@@ -219,6 +243,22 @@ builder.Services.AddScoped<SavingsGoalService>();
 
 
 var app = builder.Build();
+
+if (behindLocalProxy)
+{
+    app.UseForwardedHeaders();
+
+    app.Use(async (context, next) =>
+    {
+        if (!context.Request.IsHttps)
+        {
+            context.Response.StatusCode = 400;
+            return;
+        }
+
+        await next();
+    });
+}
 
 // Provision each personal database once per application run.
 // Serialize initial migrations to avoid concurrent initialization.

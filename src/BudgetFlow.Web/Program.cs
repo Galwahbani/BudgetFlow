@@ -55,6 +55,13 @@ if (onlineMode)
     Directory.CreateDirectory(privateData);
     Directory.CreateDirectory(Path.Combine(privateData, "users"));
 
+    builder.Services.AddAntiforgery(options =>
+    {
+        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Strict;
+    });
+
     builder.Services.AddDataProtection()
         .PersistKeysToFileSystem(new DirectoryInfo(
             Path.Combine(privateData, "keys")))
@@ -75,6 +82,21 @@ if (onlineMode)
                         _ => new FixedWindowRateLimiterOptions
                         {
                             PermitLimit = 30,
+                            Window = TimeSpan.FromMinutes(1),
+                            QueueLimit = 0
+                        });
+                }
+
+                if (HttpMethods.IsPost(context.Request.Method) &&
+                    context.Request.Path.StartsWithSegments("/language"))
+                {
+                    return RateLimitPartition.GetFixedWindowLimiter(
+                        "language:" +
+                        (context.Connection.RemoteIpAddress?.ToString()
+                            ?? "unknown"),
+                        _ => new FixedWindowRateLimiterOptions
+                        {
+                            PermitLimit = 60,
                             Window = TimeSpan.FromMinutes(1),
                             QueueLimit = 0
                         });
@@ -234,6 +256,22 @@ app.UseRequestLocalization();
 
 app.UseRouting();
 
+app.Use(async (context, next) =>
+{
+    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    context.Response.Headers["X-Frame-Options"] = "DENY";
+    context.Response.Headers["Referrer-Policy"] = "no-referrer";
+
+    if (onlineMode &&
+        context.GetEndpoint()?.Metadata
+            .GetMetadata<PageActionDescriptor>() is not null)
+    {
+        context.Response.Headers.CacheControl = "no-store";
+    }
+
+    await next();
+});
+
 if (onlineMode)
     app.UseRateLimiter();
 
@@ -274,14 +312,13 @@ app.Use(async (context, next) =>
 
     try
     {
-        var accounts = context.RequestServices
-            .GetRequiredService<AccountDbContext>();
+        var signIn = context.RequestServices
+            .GetRequiredService<SignInManager<IdentityUser<Guid>>>();
 
-        bool exists = await accounts.Users
-            .AsNoTracking()
-            .AnyAsync(u => u.Id == accountId);
+        var account = await signIn.ValidateSecurityStampAsync(
+            context.User);
 
-        if (!exists)
+        if (account is null || account.Id != accountId)
         {
             await context.SignOutAsync(
                 IdentityConstants.ApplicationScheme);

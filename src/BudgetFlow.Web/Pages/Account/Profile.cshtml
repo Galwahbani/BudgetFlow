@@ -3,7 +3,7 @@
 @using BudgetFlow.Web.Services
 @inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment PhotoEnvironment
 @{
-    ViewData["Title"] = "Mein Profil";
+    ViewData["Title"] = BFText["Mein Profil"].Value;
     var hasPhoto = ProfilePhotoStore.HasPhoto(
         User, PhotoEnvironment);
     var username = User.Identity?.Name ?? "User";
@@ -21,14 +21,14 @@
         System.Globalization.DateTimeStyles.None,
         out var registeredDate)
         ? registeredDate.ToString("dd.MM.yyyy")
-        : "Nicht erfasst";
+        : BFText["Nicht erfasst"].Value;
 }
 
 <div class="bf-profile-page">
 
-    <h1>Mein Profil</h1>
+    <h1>@BFText["Mein Profil"]</h1>
     <p class="text-muted">
-        Verwalte dein persönliches Konto und deine Einstellungen.
+        @BFText["Verwalte dein persönliches Konto und deine Einstellungen."]
     </p>
 
     @if (!string.IsNullOrEmpty(Model.SuccessMessage))
@@ -52,9 +52,9 @@
         </span>
 
         <div>
-            <span class="bf-profile-eyebrow">PERSÖNLICHES KONTO</span>
+            <span class="bf-profile-eyebrow">@(CultureInfo.CurrentUICulture.Name == "de-DE" ? "PERSÖNLICHES KONTO" : BFText["Profile.AccountEyebrow"].Value)</span>
             <h2>@displayName</h2>
-            <p>Mitglied seit: @registrationLabel</p>
+            <p>@BFText["Mitglied seit:"] @registrationLabel</p>
 
             <details class="bf-profile-photo-settings"
                      open="@(!ViewData.ModelState.IsValid &&
@@ -73,7 +73,7 @@
                                  a2 2 0 0 1 2-2z"/>
                         <circle cx="12" cy="13" r="4"/>
                     </svg>
-                    Profilbild ändern
+                    @BFText["Profilbild ändern"]
                 </summary>
 
                 <form method="post"
@@ -83,7 +83,7 @@
 
                     <label class="form-label"
                            for="bf-profile-photo">
-                        Foto auswählen
+                        @BFText["Foto auswählen"]
                     </label>
 
                     <input type="file"
@@ -94,12 +94,12 @@
                            required />
 
                     <small class="text-muted">
-                        JPG, PNG oder WebP · Max. 2 MB
+                        @BFText["JPG, PNG oder WebP · Max. 2 MB"]
                     </small>
 
                     <button type="submit"
                             class="btn btn-primary btn-sm">
-                        Profilbild speichern
+                        @BFText["Profilbild speichern"]
                     </button>
                 </form>
 
@@ -116,7 +116,7 @@
                                          M5 6l1 15h12l1-15
                                          M10 10v7M14 10v7"/>
                             </svg>
-                            Profilbild entfernen
+                            @BFText["Profilbild entfernen"]
                         </button>
                     </form>
                 }
@@ -133,11 +133,11 @@
 
         <div class="bf-profile-column">
 <section class="bf-profile-card">
-            <h2 class="bf-profile-section-heading"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Kontoinformationen</span></h2>
-            <p>Deine persönlichen Kontodaten.</p>
+            <h2 class="bf-profile-section-heading"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>@BFText["Kontoinformationen"]</span></h2>
+            <p>@BFText["Deine persönlichen Kontodaten."]</p>
 
             <div class="bf-profile-row">
-                <span>Benutzername</span>
+                <span>@BFText["Benutzername"]</span>
                 <strong>@username</strong>
             </div>
 
@@ -149,7 +149,7 @@
 
                 <label for="displayName"
                        class="form-label">
-                    Anzeigename
+                    @BFText["Anzeigename"]
                 </label>
 
                 <div class="bf-profile-name-form">
@@ -162,7 +162,7 @@
 
                     <button type="submit"
                             class="btn btn-primary btn-sm">
-                        Speichern
+                        @BFText["Speichern"]
                     </button>
                 </div>
             </form>
@@ -172,52 +172,55 @@
 
 
             <div class="bf-profile-note">
-                Deine Finanzdaten werden getrennt von anderen
-                Benutzerkonten gespeichert.
+                @BFText["Deine Finanzdaten werden getrennt von anderen Benutzerkonten gespeichert."]
             </div>
         </section>
 <section class="bf-profile-card">
-            <h2 class="bf-profile-section-heading"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span>Einstellungen</span></h2>
-            <p>Passe BudgetFlow an deine Bedürfnisse an.</p>
+            <h2 class="bf-profile-section-heading"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span>@BFText["Einstellungen"]</span></h2>
+            <p>@BFText["Passe BudgetFlow an deine Bedürfnisse an."]</p>
 
             <div class="bf-profile-row">
-                <span class="bf-profile-label"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Sprache</span>
-                <strong>Deutsch</strong>
+                <span class="bf-profile-label"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>@BFText["Sprache"]</span>
+                <strong>@(CultureInfo.CurrentUICulture.Name switch
+                {
+                    "en-GB" => "English",
+                    "ar" => "العربية",
+                    _ => "Deutsch"
+                })</strong>
             </div>
 
             <div class="bf-profile-row">
-                <span class="bf-profile-label"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A9 9 0 0 1 8.5 4A9 9 0 1 0 20 15.5Z"/></svg>Erscheinungsbild</span>
+                <span class="bf-profile-label"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A9 9 0 0 1 8.5 4A9 9 0 1 0 20 15.5Z"/></svg>@BFText["Erscheinungsbild"]</span>
 
                 <button type="button"
                         id="bf-profile-theme"
                         class="btn btn-outline-primary btn-sm">
-                    Hell / Dunkel
+                    @BFText["Hell / Dunkel"]
                 </button>
             </div>
 
             <div class="bf-profile-row">
-                <span class="bf-profile-label"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5a8 8 0 1 0 0 14M3 10h12M3 14h10"/></svg>Währung</span>
-                <strong>EUR (€)</strong>
+                <span class="bf-profile-label"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5a8 8 0 1 0 0 14M3 10h12M3 14h10"/></svg>@BFText["Währung"]</span>
+                <strong><bdi dir="ltr">EUR (€)</bdi></strong>
             </div>
 
             <div class="bf-profile-note">
-                Das Erscheinungsbild wird auf diesem Gerät
-                gespeichert.
+                @BFText["Das Erscheinungsbild wird auf diesem Gerät gespeichert."]
             </div>
         </section>
 </div>
 
 <div class="bf-profile-column">
 <section class="bf-profile-card bf-profile-security">
-            <h2 class="bf-profile-section-heading"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m8 12 3 3 5-6"/></svg><span>Sicherheit</span></h2>
-            <p>Schütze den Zugang zu deinem Konto.</p>
+            <h2 class="bf-profile-section-heading"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m8 12 3 3 5-6"/></svg><span>@BFText["Sicherheit"]</span></h2>
+            <p>@BFText["Schütze den Zugang zu deinem Konto."]</p>
 
             <details class="bf-profile-password"
                      open="@(!ViewData.ModelState.IsValid &&
                          HttpContext.Request.Query["handler"] == "ChangePassword"
                          ? "open" : null)">
 
-                <summary><span class="bf-profile-action"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Passwort ändern</span></summary>
+                <summary><span class="bf-profile-action"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>@BFText["Passwort ändern"]</span></summary>
 
                 <form method="post"
                       asp-page-handler="ChangePassword"
@@ -225,7 +228,7 @@
 
                     <label class="form-label"
                            for="currentPassword">
-                        Aktuelles Passwort
+                        @BFText["Aktuelles Passwort"]
                     </label>
 
                     <input type="password"
@@ -238,7 +241,7 @@
 
                     <label class="form-label mt-3"
                            for="newPassword">
-                        Neues Passwort
+                        @BFText["Neues Passwort"]
                     </label>
 
                     <input type="password"
@@ -251,13 +254,12 @@
                            required />
 
                     <small class="text-muted d-block mt-2">
-                        Mindestens 12 Zeichen, Groß- und
-                        Kleinbuchstaben, Zahl und Sonderzeichen.
+                        @BFText["Mindestens 12 Zeichen, Groß- und Kleinbuchstaben, Zahl und Sonderzeichen."]
                     </small>
 
                     <label class="form-label mt-3"
                            for="confirmation">
-                        Neues Passwort wiederholen
+                        @BFText["Neues Passwort wiederholen"]
                     </label>
 
                     <input type="password"
@@ -270,15 +272,15 @@
 
                     <button class="btn btn-primary mt-4"
                             type="submit">
-                        Passwort ändern
+                        @BFText["Passwort ändern"]
                     </button>
 
                 </form>
             </details>
         </section>
 <section class="bf-profile-card bf-profile-data">
-            <h2 class="bf-profile-section-heading"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5"/><path d="M4 12a8 3 0 0 0 16 0"/></svg><span>Konto und Daten</span></h2>
-            <p>Verwalte deine Daten und deine aktuelle Sitzung.</p>
+            <h2 class="bf-profile-section-heading"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5"/><path d="M4 12a8 3 0 0 0 16 0"/></svg><span>@BFText["Konto und Daten"]</span></h2>
+            <p>@BFText["Verwalte deine Daten und deine aktuelle Sitzung."]</p>
 
             <form method="post"
                   asp-page-handler="Export"
@@ -287,12 +289,11 @@
                 <button type="submit"
                         class="btn btn-outline-primary">
                     <svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v4h16v-4"/></svg>
-                    Daten exportieren
+                    @BFText["Daten exportieren"]
                 </button>
 
                 <small class="text-muted d-block mt-2">
-                    Lade deine Finanzdaten als JSON-Datei herunter.
-                    Bewahre die Datei an einem sicheren Ort auf.
+                    @BFText["Lade deine Finanzdaten als JSON-Datei herunter. Bewahre die Datei an einem sicheren Ort auf."]
                 </small>
 
             </form>
@@ -303,7 +304,7 @@
                 <button type="submit"
                         class="btn btn-outline-danger">
                     <svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h7v18h-7"/></svg>
-                    Abmelden
+                    @BFText["Abmelden"]
                 </button>
             </form>
             <hr />
@@ -313,13 +314,10 @@
                              HttpContext.Request.Query["handler"] == "DeleteAccount"
                              ? "open" : null)">
 
-                <summary><span class="bf-profile-action"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15"/><path d="M10 10v7M14 10v7"/></svg>Konto löschen</span></summary>
+                <summary><span class="bf-profile-action"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15"/><path d="M10 10v7M14 10v7"/></svg>@BFText["Konto löschen"]</span></summary>
 
                 <p class="mt-3">
-                    Dein Konto, dein Profilbild und alle zugehörigen Finanzdaten
-                    werden gelöscht. Exportiere deine Daten
-                    vorher, falls du sie behalten möchtest.
-                    Diese Aktion kann nicht rückgängig gemacht werden.
+                    @BFText["Dein Konto, dein Profilbild und alle zugehörigen Finanzdaten werden gelöscht. Exportiere deine Daten vorher, falls du sie behalten möchtest. Diese Aktion kann nicht rückgängig gemacht werden."]
                 </p>
 
                 <form method="post"
@@ -327,7 +325,7 @@
 
                     <label class="form-label"
                            for="deletePassword">
-                        Aktuelles Passwort
+                        @BFText["Aktuelles Passwort"]
                     </label>
 
                     <input type="password"
@@ -340,7 +338,7 @@
 
                     <label class="form-label mt-3"
                            for="deleteConfirmation">
-                        Gib LÖSCHEN zur Bestätigung ein.
+                        @BFText["Gib LÖSCHEN zur Bestätigung ein."]
                     </label>
 
                     <input id="deleteConfirmation"
@@ -352,7 +350,7 @@
 
                     <button type="submit"
                             class="btn btn-danger mt-3">
-                        Konto endgültig löschen
+                        @BFText["Konto endgültig löschen"]
                     </button>
 
                 </form>

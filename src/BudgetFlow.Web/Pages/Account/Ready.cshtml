@@ -1,22 +1,23 @@
 @page
 @{
     Layout = "_AccountLayout";
-    ViewData["Title"] = "Mein Konto";
+    ViewData["Title"] = BFText["Mein Konto"].Value;
 }
 
-<h1 class="h4">Anmeldung erfolgreich</h1>
-<p>Willkommen, @User.Identity?.Name!</p>
+<h1 class="h4">@BFText["Anmeldung erfolgreich"]</h1>
+
+<p>@BFText["Willkommen, {0}!", User.Identity?.Name ?? ""]</p>
 
 <p class="text-muted">
-    Dein persönlicher Finanzbereich steht bereit.
+    @BFText["Dein persönlicher Finanzbereich steht bereit."]
 </p>
 
 <a asp-page="/Index" class="btn btn-primary w-100 mb-3">
-    Zum Dashboard
+    @BFText["Zum Dashboard"]
 </a>
 
 <form method="post" asp-page="/Account/Logout">
     <button class="btn btn-outline-primary w-100" type="submit">
-        Abmelden
+        @BFText["Abmelden"]
     </button>
 </form>

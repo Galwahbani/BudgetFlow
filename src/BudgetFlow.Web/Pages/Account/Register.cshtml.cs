@@ -12,6 +12,11 @@ public class RegisterModel(
     UserManager<IdentityUser<Guid>> users,
     IConfiguration configuration) : PageModel
 {
+    private string T(string key) =>
+        HttpContext.RequestServices.GetRequiredService<
+            Microsoft.Extensions.Localization.IStringLocalizer<
+                BudgetFlow.Web.SharedResource>>()[key].Value;
+
     public async Task<IActionResult> OnPostAsync(
         string? username,
         string? password,
@@ -25,7 +30,7 @@ public class RegisterModel(
                 Encoding.UTF8.GetBytes(expected),
                 Encoding.UTF8.GetBytes(invitation ?? "")))
         {
-            ModelState.AddModelError("", "Ungültiger Einladungscode.");
+            ModelState.AddModelError("", T("Ungültiger Einladungscode."));
             return Page();
         }
 
@@ -36,7 +41,7 @@ public class RegisterModel(
             password != confirmation)
         {
             ModelState.AddModelError("",
-                "Bitte überprüfen Sie Benutzername und Passwort.");
+                T("Bitte überprüfen Sie Benutzername und Passwort."));
             return Page();
         }
 
@@ -52,7 +57,7 @@ public class RegisterModel(
         if (!result.Succeeded)
         {
             ModelState.AddModelError("",
-                "Registrierung nicht möglich. Prüfen Sie Ihre Angaben.");
+                T("Registrierung nicht möglich. Prüfen Sie Ihre Angaben."));
             return Page();
         }
 

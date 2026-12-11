@@ -9,6 +9,11 @@ public class IndexModel(
     TransactionService transactionService,
     CategoryService categoryService) : PageModel
 {
+    private string T(string key) =>
+        HttpContext.RequestServices.GetRequiredService<
+            Microsoft.Extensions.Localization.IStringLocalizer<
+                BudgetFlow.Web.SharedResource>>()[key].Value;
+
     private static readonly CultureInfo GermanCulture =
         CultureInfo.GetCultureInfo("de-DE");
 
@@ -91,14 +96,14 @@ public class IndexModel(
         {
             ModelState.AddModelError(
                 nameof(AmountText),
-                "Bitte geben Sie einen gültigen Betrag ein.");
+                T("Bitte geben Sie einen gültigen Betrag ein."));
         }
 
         if (!TryParseDate(DateText, out var date))
         {
             ModelState.AddModelError(
                 nameof(DateText),
-                "Bitte wählen Sie ein gültiges Datum.");
+                T("Bitte wählen Sie ein gültiges Datum."));
         }
 
         var category = Categories.FirstOrDefault(
@@ -108,7 +113,7 @@ public class IndexModel(
         {
             ModelState.AddModelError(
                 nameof(CategoryId),
-                "Bitte wählen Sie eine Kategorie.");
+                T("Bitte wählen Sie eine Kategorie."));
         }
 
         if (!ModelState.IsValid || category is null)
@@ -138,7 +143,7 @@ public class IndexModel(
         catch (Exception ex) when (
             ex is ArgumentException or InvalidOperationException)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, T(ex.Message));
 
             return Page();
         }
@@ -154,7 +159,7 @@ public class IndexModel(
         }
         catch (InvalidOperationException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, T(ex.Message));
 
             await LoadAsync();
 
@@ -198,7 +203,7 @@ public class IndexModel(
                 {
                     ModelState.AddModelError(
                         nameof(FilterFrom),
-                        "Bitte wählen Sie ein gültiges Startdatum.");
+                        T("Bitte wählen Sie ein gültiges Startdatum."));
                 }
             }
 
@@ -218,7 +223,7 @@ public class IndexModel(
                 {
                     ModelState.AddModelError(
                         nameof(FilterTo),
-                        "Bitte wählen Sie ein gültiges Enddatum.");
+                        T("Bitte wählen Sie ein gültiges Enddatum."));
                 }
             }
 
@@ -246,9 +251,22 @@ public class IndexModel(
                 {
                     var search = FilterSearch;
 
+                    var text = HttpContext.RequestServices
+                        .GetRequiredService<
+                            Microsoft.Extensions.Localization.IStringLocalizer<
+                                BudgetFlow.Web.SharedResource>>();
+
+                    var matchingCategoryIds = Categories
+                        .Where(c => CategoryLabels.Display(text, c)
+                            .Contains(search, StringComparison.OrdinalIgnoreCase))
+                        .Select(c => c.Id)
+                        .ToHashSet();
+
+
                     Transactions = Transactions
-                        .Where(t =>
-                            t.CategoryName.Contains(
+                                                .Where(t =>
+                            matchingCategoryIds.Contains(t.CategoryId)
+                            || t.CategoryName.Contains(
                                 search,
                                 StringComparison.OrdinalIgnoreCase)
                             || (t.Description?.Contains(
@@ -261,7 +279,7 @@ public class IndexModel(
         }
         catch (ArgumentException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, T(ex.Message));
         }
     }
 }

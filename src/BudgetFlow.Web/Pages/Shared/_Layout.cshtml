@@ -1,34 +1,34 @@
 @using BudgetFlow.Web.Services
 @inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment PhotoEnvironment
 @{
-    // German remains active until localization is implemented.
-    var uiLanguage = "de";
+    var uiLanguage = CultureInfo.CurrentUICulture.Name;
+    var isRtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+    var direction = isRtl ? "rtl" : "ltr";
+
+    var bootstrapCss = isRtl
+        ? "~/lib/bootstrap/dist/css/bootstrap.rtl.min.css"
+        : "~/lib/bootstrap/dist/css/bootstrap.min.css";
     var hasPhoto = ProfilePhotoStore.HasPhoto(
         User, PhotoEnvironment);
 
-    var darkModeLabel = uiLanguage switch
-    {
-        "en" => "Dark mode",
-        "ar" => "الوضع الداكن",
-        _ => "Dunkler Modus"
-    };
+    var darkModeLabel = BFText["Dunkler Modus"].Value;
 
     var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
 
     var navigation = new[]
     {
-        (Page: "/Index", Label: "Übersicht", Icon: "overview"),
-        (Page: "/Transactions/Index", Label: "Transaktionen", Icon: "transactions"),
-        (Page: "/Categories/Index", Label: "Kategorien", Icon: "categories"),
-        (Page: "/Budgets/Index", Label: "Budgets", Icon: "budgets"),
-        (Page: "/Reports/Index", Label: "Auswertungen", Icon: "reports"),
-        (Page: "/Forecast/Index", Label: "Prognose", Icon: "forecast"),
-        (Page: "/Plan/Index", Label: "Plan", Icon: "budgets")
+        (Page: "/Index", Label: BFText["Übersicht"].Value, Icon: "overview"),
+        (Page: "/Transactions/Index", Label: BFText["Transaktionen"].Value, Icon: "transactions"),
+        (Page: "/Categories/Index", Label: BFText["Kategorien"].Value, Icon: "categories"),
+        (Page: "/Budgets/Index", Label: BFText["Budgets"].Value, Icon: "budgets"),
+        (Page: "/Reports/Index", Label: BFText["Auswertungen"].Value, Icon: "reports"),
+        (Page: "/Forecast/Index", Label: BFText["Prognose"].Value, Icon: "forecast"),
+        (Page: "/Plan/Index", Label: BFText["Plan"].Value, Icon: "budgets")
     };
 }
 
 <!DOCTYPE html>
-<html lang="@uiLanguage" data-bs-theme="light">
+<html lang="@uiLanguage" dir="@direction" data-bs-theme="light">
 
 <head>
     <meta charset="utf-8" />
@@ -50,7 +50,7 @@
             asp-append-version="true"></script>
 
     <link rel="stylesheet"
-          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+          href="@Url.Content(bootstrapCss)" />
 
     <link rel="stylesheet"
           href="~/css/site.css"
@@ -109,12 +109,12 @@
                aria-labelledby="bf-navigation-title">
 
             <div class="offcanvas-header">
-                <span class="text-white">Navigation</span>
+                <span class="text-white">@BFText["Navigation"]</span>
                 <button type="button"
                         class="btn-close btn-close-white"
                         data-bs-dismiss="offcanvas"
                         data-bs-target="#mainNavigation"
-                        aria-label="Navigation schließen">
+                        aria-label="@BFText["Navigation schließen"]">
                 </button>
             </div>
 
@@ -128,9 +128,9 @@
                     <span id="bf-navigation-title">Budget<span class="bf-brand-accent">Flow</span></span>
                 </a>
 
-                <div class="bf-nav-label">Finanzen</div>
+                <div class="bf-nav-label">@BFText["Finanzen"]</div>
 
-                <nav class="bf-nav" aria-label="Hauptnavigation">
+                <nav class="bf-nav" aria-label="@BFText["Hauptnavigation"]">
 
                     @foreach (var item in navigation)
                     {
@@ -151,8 +151,8 @@
                 </nav>
 
                 <div class="bf-sidebar-note">
-                    Deine Finanzen.<br />
-                    Dein Flow.
+                    @BFText["Deine Finanzen."]<br />
+                    @BFText["Dein Flow."]
                 </div>
 
             </div>
@@ -170,7 +170,7 @@
                         data-bs-toggle="offcanvas"
                         data-bs-target="#mainNavigation"
                         aria-controls="mainNavigation"
-                        aria-label="Navigation öffnen">
+                        aria-label="@BFText["Navigation öffnen"]">
 
                     <svg class="bf-icon"
                          viewBox="0 0 24 24"
@@ -182,8 +182,8 @@
 
                     <a class="bf-mobile-home"
                        asp-page="/Index"
-                       aria-label="BudgetFlow – Zur Übersicht"
-                       title="Zur Übersicht">
+                       aria-label="@BFText["Zur Übersicht"]"
+                       title="@BFText["Zur Übersicht"]">
 
                         <img src="~/images/brand/budgetflow-icon.svg"
                              asp-append-version="true"
@@ -196,6 +196,9 @@
                     </a>
 
                 </div>
+
+                @await Html.PartialAsync(
+                    "/Pages/Shared/_LanguageSelector.cshtml")
 
                 <button type="button"
                         class="bf-theme-switch"
@@ -235,7 +238,7 @@
                                 id="bf-account-menu"
                                 data-bs-toggle="dropdown"
                                 aria-expanded="false"
-                                aria-label="Kontomenü öffnen">
+                                aria-label="@BFText["Kontomenü öffnen"]">
 
                             <span class="bf-account-avatar">
                                 @if (hasPhoto)
@@ -274,7 +277,7 @@
 
                                 <div class="bf-account-identity">
                                     <strong>@username</strong>
-                                    <small>Persönliches Konto</small>
+                                    <small>@BFText["Persönliches Konto"]</small>
                                 </div>
                             </div>
 
@@ -287,7 +290,7 @@
                                     <circle cx="12" cy="8" r="4"/>
                                     <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
                                 </svg>
-                                Mein Profil
+                                @BFText["Mein Profil"]
                             </a>
 
                             <div class="dropdown-divider"></div>
@@ -301,7 +304,7 @@
                                                  M15 12H3
                                                  M14 3h7v18h-7"/>
                                     </svg>
-                                    Abmelden
+                                    @BFText["Abmelden"]
                                 </button>
                             </form>
 
@@ -316,7 +319,7 @@
             </main>
 
             <footer class="bf-footer">
-                &copy; 2026 BudgetFlow – Digitales Haushaltsbuch
+                &copy; 2026 BudgetFlow – @BFText["Digitales Haushaltsbuch"]
             </footer>
 
         </div>

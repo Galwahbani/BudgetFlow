@@ -5,9 +5,13 @@
 @using BudgetFlow.Web.Design
 
 @{
-    ViewData["Title"] = "Kategorien";
+    ViewData["Title"] = BFText["Kategorien"].Value;
 
     var culture = CultureInfo.GetCultureInfo("de-DE");
+    var monthCulture = CultureInfo.GetCultureInfo(
+        CultureInfo.CurrentUICulture.Name == "ar"
+            ? "ar-YE"
+            : CultureInfo.CurrentUICulture.Name);
     var invariant = CultureInfo.InvariantCulture;
 
     var selectedMonth = Model.SelectedMonth;
@@ -30,11 +34,9 @@
 
 <div class="mb-4">
 
-    <h1 class="mb-2">Kategorien</h1>
+    <h1 class="mb-2">@BFText["Kategorien"]</h1>
 
-    <p class="text-muted mb-0">
-        Struktur für deine Finanzen.
-    </p>
+    <p class="text-muted mb-0">@BFText["Struktur für deine Finanzen."]</p>
 
 </div>
 
@@ -48,7 +50,7 @@
 
 
                 <span class="bf-list-count">
-                    @Model.Categories.Count() Kategorien
+                    @Model.Categories.Count() @BFText["Kategorien"]
                 </span>
             </div>
 
@@ -56,8 +58,8 @@
             {
                 <button type="button"
                         class="btn bf-category-add"
-                        title="Neue Kategorie"
-                        aria-label="Neue Kategorie"
+                        title="@BFText["Neue Kategorie"]"
+                        aria-label="@BFText["Neue Kategorie"]"
                         data-bs-toggle="collapse"
                         data-bs-target="#categoryForm"
                         aria-expanded="@(formOpen ? "true" : "false")"
@@ -82,7 +84,7 @@
                    asp-route-month="@previous.Month"
                    asp-route-year="@previous.Year"
                    class="btn bf-icon-action bf-month-arrow"
-                   aria-label="Vorheriger Monat">
+                   aria-label="@BFText["Vorheriger Monat"]">
 
                     <svg class="bf-icon" viewBox="0 0 24 24"
                          aria-hidden="true">
@@ -97,13 +99,13 @@
 
                 <select name="month"
                         class="form-select"
-                        aria-label="Monat">
+                        aria-label="@BFText["Monat"]">
 
                     @for (var month = 1; month <= 12; month++)
                     {
                         <option value="@month"
                                 selected="@(month == selectedMonth.Month)">
-                            @culture.DateTimeFormat.GetMonthName(month)
+                            @monthCulture.DateTimeFormat.GetMonthName(month)
                         </option>
                     }
 
@@ -115,13 +117,11 @@
                        min="1"
                        max="9999"
                        value="@selectedMonth.Year"
-                       aria-label="Jahr"
+                       aria-label="@BFText["Jahr"]"
                        required/>
 
                 <button type="submit"
-                        class="btn btn-primary">
-                    Anzeigen
-                </button>
+                        class="btn btn-primary">@BFText["Anzeigen"]</button>
 
             </form>
 
@@ -131,7 +131,7 @@
                    asp-route-month="@next.Month"
                    asp-route-year="@next.Year"
                    class="btn bf-icon-action bf-month-arrow"
-                   aria-label="Nächster Monat">
+                   aria-label="@BFText["Nächster Monat"]">
 
                     <svg class="bf-icon" viewBox="0 0 24 24"
                          aria-hidden="true">
@@ -144,9 +144,7 @@
                 || selectedMonth.Year != today.Year)
             {
                 <a asp-page="/Categories/Index"
-                   class="bf-evo-category-reset">
-                    Aktueller Monat
-                </a>
+                   class="bf-evo-category-reset">@BFText["Aktueller Monat"]</a>
             }
 
         </div>
@@ -165,8 +163,8 @@
 
                 <h3 class="h6 mb-3">
                     @(editing
-                        ? "Kategorie bearbeiten"
-                        : "Neue Kategorie")
+                        ? BFText["Kategorie bearbeiten"].Value
+                        : BFText["Neue Kategorie"].Value)
                 </h3>
 
                 <form method="post" asp-page="/Categories/Index">
@@ -185,13 +183,11 @@
 
                         <div class="@(editing ? "col-12" : "col-md-6")">
 
-                            <label asp-for="Name" class="form-label">
-                                Kategoriename
-                            </label>
+                            <label asp-for="Name" class="form-label">@BFText["Kategoriename"]</label>
 
                             <input asp-for="Name"
                                    class="form-control"
-                                   placeholder="Kategoriename eingeben"
+                                   placeholder="@BFText["Kategoriename eingeben"]"
                                    required/>
 
                         </div>
@@ -201,19 +197,15 @@
                             <div class="col-md-6">
 
                                 <label asp-for="CategoryType"
-                                       class="form-label">
-                                    Typ
-                                </label>
+                                       class="form-label">@BFText["Typ"]</label>
 
                                 <select asp-for="CategoryType"
                                         class="form-select" required>
 
-                                    <option value="">
-                                        Bitte auswählen
-                                    </option>
+                                    <option value="">@BFText["Bitte auswählen"]</option>
 
-                                    <option value="0">Einnahme</option>
-                                    <option value="1">Ausgabe</option>
+                                    <option value="0">@BFText["Einnahme"]</option>
+                                    <option value="1">@BFText["Ausgabe"]</option>
 
                                 </select>
 
@@ -227,18 +219,14 @@
                                 <a asp-page="/Categories/Index"
                                    asp-route-month="@selectedMonth.Month"
                                    asp-route-year="@selectedMonth.Year"
-                                   class="btn btn-outline-secondary">
-                                    Abbrechen
-                                </a>
+                                   class="btn btn-outline-secondary">@BFText["Abbrechen"]</a>
                             }
                             else
                             {
                                 <button type="button"
                                         class="btn btn-outline-secondary"
                                         data-bs-toggle="collapse"
-                                        data-bs-target="#categoryForm">
-                                    Abbrechen
-                                </button>
+                                        data-bs-target="#categoryForm">@BFText["Abbrechen"]</button>
                             }
 
                             <button type="submit"
@@ -248,11 +236,7 @@
                                      viewBox="0 0 24 24"
                                      aria-hidden="true">
                                     <path d="M5 12l4 4L19 6"/>
-                                </svg>
-
-                                Speichern
-
-                            </button>
+                                </svg>@BFText["Speichern"]</button>
 
                         </div>
 
@@ -291,12 +275,12 @@
                             ? "text-success"
                             : "text-body")">
 
-                            @(income ? "Einnahmen" : "Ausgaben")
+                            @(income ? BFText["Einnahmen"].Value : BFText["Ausgaben"].Value)
 
                         </h2>
 
                         <span class="text-body-secondary">
-                            @categories.Length Kategorien
+                            @categories.Length @BFText["Kategorien"]
                         </span>
 
                     </div>
@@ -351,7 +335,7 @@
                                 @if (category.IsPredefined)
                                 {
                                     <span class="bf-evo-category-origin"
-                                          title="Vordefinierte Kategorie">
+                                          title="@BFText["Vordefinierte Kategorie"]">
 
                                         <svg class="bf-icon"
                                              viewBox="0 0 24 24"
@@ -365,20 +349,18 @@
 
                                         </svg>
 
-                                        <span>Vordefiniert</span>
+                                        <span>@BFText["Vordefiniert"]</span>
 
                                     </span>
                                 }
                                 else
                                 {
-                                    <span class="bf-evo-category-custom">
-                                        Eigene Kategorie
-                                    </span>
+                                    <span class="bf-evo-category-custom">@BFText["Eigene Kategorie"]</span>
                                 }
 
                             </div>
 
-                            <h3>@category.Name</h3>
+                            <h3>@CategoryLabels.Display(BFText, category)</h3>
 
                             <strong class="bf-evo-category-amount @(income ? "text-success" : "text-body")">
 
@@ -388,7 +370,7 @@
 
                             <div class="bf-evo-category-track"
                                  role="progressbar"
-                                 aria-label="Anteil von @category.Name"
+                                 aria-label="@BFText["Anteil von"] @CategoryLabels.Display(BFText, category)"
                                  aria-valuemin="0"
                                  aria-valuemax="100"
                                  aria-valuenow="@width">
@@ -401,7 +383,7 @@
                             <span class="bf-evo-category-share">
 
                                 @share.ToString("0.0", culture) %
-                                der @(income ? "Einnahmen" : "Ausgaben")
+                                @BFText[income ? "der Einnahmen" : "der Ausgaben"]
 
                             </span>
 
@@ -412,11 +394,7 @@
                                    asp-route-FilterType="@category.Type"
                                    asp-route-FilterFrom="@selectedMonth.ToString("yyyy-MM-dd", invariant)"
                                    asp-route-FilterTo="@Model.SelectedMonthEnd.ToString("yyyy-MM-dd", invariant)"
-                                   class="bf-evo-category-link">
-
-                                    Transaktionen ansehen
-
-                                    <svg class="bf-icon"
+                                   class="bf-evo-category-link">@BFText["Transaktionen ansehen"]<svg class="bf-icon"
                                          viewBox="0 0 24 24"
                                          aria-hidden="true">
 
@@ -435,7 +413,7 @@
                                            asp-route-month="@selectedMonth.Month"
                                            asp-route-year="@selectedMonth.Year"
                                            class="btn bf-icon-action bf-action-edit"
-                                           aria-label="Bearbeiten">
+                                           aria-label="@BFText["Bearbeiten"]">
 
                                             <svg class="bf-icon"
                                                  viewBox="0 0 24 24"
@@ -451,7 +429,7 @@
                                               asp-page="/Categories/Index"
                                               asp-page-handler="Delete"
                                               asp-route-id="@category.Id"
-                                              onsubmit="return confirm('Kategorie wirklich löschen?');">
+                                              data-confirm="@BFText["Kategorie wirklich löschen?"]" onsubmit="return confirm(this.dataset.confirm);">
 
                                             <input type="hidden"
                                                    name="Month"
@@ -463,7 +441,7 @@
 
                                             <button type="submit"
                                                     class="btn bf-icon-action bf-action-delete"
-                                                    aria-label="Löschen">
+                                                    aria-label="@BFText["Löschen"]">
 
                                                 <svg class="bf-icon"
                                                      viewBox="0 0 24 24"
@@ -500,10 +478,7 @@
             <path d="M12 11v6M12 7h.01"/>
         </svg>
 
-        <span>
-            Vordefinierte Kategorien können nicht geändert
-            oder gelöscht werden.
-        </span>
+        <span>@BFText["Vordefinierte Kategorien können nicht geändert oder gelöscht werden."]</span>
 
     </div>
 

@@ -7,6 +7,11 @@ namespace BudgetFlow.Web.Pages.Account;
 public class LoginModel(
     SignInManager<IdentityUser<Guid>> signIn) : PageModel
 {
+    private string T(string key) =>
+        HttpContext.RequestServices.GetRequiredService<
+            Microsoft.Extensions.Localization.IStringLocalizer<
+                BudgetFlow.Web.SharedResource>>()[key].Value;
+
     public async Task<IActionResult> OnPostAsync(
         string? username, string? password)
     {
@@ -25,7 +30,7 @@ public class LoginModel(
         }
 
         ModelState.AddModelError("",
-            "Anmeldung nicht möglich. Prüfen Sie Ihre Angaben oder versuchen Sie es später erneut.");
+            T("Anmeldung nicht möglich. Prüfen Sie Ihre Angaben oder versuchen Sie es später erneut."));
 
         return Page();
     }

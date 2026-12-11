@@ -1,3 +1,6 @@
+using Microsoft.AspNetCore.Antiforgery;
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
 using System.Security.Claims;
 using System.Collections.Concurrent;
 using Microsoft.AspNetCore.Authentication;
@@ -11,6 +14,34 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Localization infrastructure.
+var formattingCulture = CultureInfo.CurrentCulture;
+
+builder.Services.AddLocalization(options =>
+    options.ResourcesPath = "Resources");
+
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture(
+        formattingCulture,
+        CultureInfo.GetCultureInfo("de-DE"));
+
+    // Preserve existing financial input parsing.
+    options.SupportedCultures = new[] { formattingCulture };
+
+    options.SupportedUICultures = new[]
+    {
+        CultureInfo.GetCultureInfo("de-DE"),
+        CultureInfo.GetCultureInfo("en-GB"),
+        CultureInfo.GetCultureInfo("ar")
+    };
+
+    options.RequestCultureProviders.Clear();
+
+    options.RequestCultureProviders.Add(
+        new CookieRequestCultureProvider());
+});
 
 // Add services to the container.
 var onlineMode = builder.Configuration.GetValue<bool>(
@@ -199,6 +230,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseRequestLocalization();
+
 app.UseRouting();
 
 if (onlineMode)
@@ -351,5 +384,58 @@ app.Use(async (context, next) =>
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
+
+app.MapPost("/language", async (
+    HttpContext context, IAntiforgery antiforgery) =>
+{
+    if (!context.Request.HasFormContentType)
+        return Results.BadRequest();
+
+    try
+    {
+        await antiforgery.ValidateRequestAsync(context);
+    }
+    catch (AntiforgeryValidationException)
+    {
+        return Results.BadRequest();
+    }
+
+    var form = await context.Request.ReadFormAsync();
+    var culture = form["culture"].ToString();
+    var returnUrl = form["returnUrl"].ToString();
+
+    if (culture is not ("de-DE" or "en-GB" or "ar"))
+        return Results.BadRequest();
+
+    // Permit only local redirect destinations.
+    if (string.IsNullOrEmpty(returnUrl) ||
+        !returnUrl.StartsWith("/") ||
+        returnUrl.StartsWith("//") ||
+        returnUrl.Contains('\\') ||
+        returnUrl.Any(char.IsControl))
+    {
+        returnUrl = "/";
+    }
+
+    context.Response.Cookies.Append(
+        CookieRequestCultureProvider.DefaultCookieName,
+        CookieRequestCultureProvider.MakeCookieValue(
+            new RequestCulture(
+                CultureInfo.CurrentCulture,
+                CultureInfo.GetCultureInfo(culture))),
+        new CookieOptions
+        {
+            Path = "/",
+            Expires = DateTimeOffset.UtcNow.AddYears(1),
+            HttpOnly = true,
+            Secure = context.Request.IsHttps,
+            SameSite = SameSiteMode.Lax,
+            IsEssential = true
+        });
+
+    context.Response.Headers.CacheControl = "no-store";
+
+    return Results.LocalRedirect(returnUrl);
+}).AllowAnonymous();
 
 app.Run();

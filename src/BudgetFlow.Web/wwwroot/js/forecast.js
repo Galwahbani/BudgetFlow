@@ -115,12 +115,12 @@
 
             data: {
                 labels: [
-                    "Start",
+                    element.dataset.start,
                     ...months.map(month => month.label)
                 ],
 
                 datasets: [{
-                    label: "Prognostizierter Saldo",
+                    label: element.dataset.projected,
 
                     data: [
                         0,
@@ -179,17 +179,17 @@
                         callbacks: {
                             label(context) {
                                 if (context.dataIndex === 0)
-                                    return "Rechnerischer Ausgangswert: 0 €";
+                                    return element.dataset.initial;
 
-                                return "Kumulierter Saldo: "
+                                return (element.dataset.cumulative + ": ")
                                     + currency.format(context.parsed.y);
                             },
 
                             afterLabel(context) {
                                 if (context.dataIndex === 0)
-                                    return "Kein tatsächlicher Kontostand";
+                                    return element.dataset.notActual;
 
-                                return "Monatlicher Saldo: "
+                                return (element.dataset.monthly + ": ")
                                     + currency.format(
                                         months[context.dataIndex - 1].balance
                                     );
@@ -249,14 +249,14 @@
 
                 datasets: [
                     {
-                        label: "Erwartete Einnahmen",
+                        label: element.dataset.income,
                         data: months.map(m => m.income),
                         backgroundColor: colors.income,
                         borderRadius: 6,
                         maxBarThickness: 36
                     },
                     {
-                        label: "Erwartete Ausgaben",
+                        label: element.dataset.expenses,
                         data: months.map(m => m.expenses),
                         backgroundColor: colors.expense,
                         borderRadius: 6,

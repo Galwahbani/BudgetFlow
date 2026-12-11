@@ -5,9 +5,13 @@
 @using BudgetFlow.Web.Design
 
 @{
-    ViewData["Title"] = "Budgets";
+    ViewData["Title"] = BFText["Budgets"].Value;
 
     var culture = CultureInfo.GetCultureInfo("de-DE");
+    var monthCulture = CultureInfo.GetCultureInfo(
+        CultureInfo.CurrentUICulture.Name == "ar"
+            ? "ar-YE"
+            : CultureInfo.CurrentUICulture.Name);
     var invariant = CultureInfo.InvariantCulture;
 
     var validMonth = DateOnly.TryParseExact(
@@ -33,11 +37,9 @@
 
 <div class="mb-4">
 
-    <h1 class="mb-2">Budgets</h1>
+    <h1 class="mb-2">@BFText["Budgets"]</h1>
 
-    <p class="text-muted mb-0">
-        Deine Ausgaben. Unter Kontrolle.
-    </p>
+    <p class="text-muted mb-0">@BFText["Deine Ausgaben. Unter Kontrolle."]</p>
 
 </div>
 
@@ -52,7 +54,7 @@
 
 
                 <span class="bf-list-count">
-                    @viewMonth.ToString("MMMM yyyy", culture)
+                    @viewMonth.ToString("MMMM yyyy", monthCulture)
                 </span>
 
             </div>
@@ -61,7 +63,7 @@
             {
                 <button type="button"
                         class="btn bf-quick-add"
-                        aria-label="Neues Budget"
+                        aria-label="@BFText["Neues Budget"]"
                         data-bs-toggle="collapse"
                         data-bs-target="#budgetForm"
                         aria-expanded="@(formOpen ? "true" : "false")"
@@ -84,7 +86,7 @@
                 <a asp-page="/Budgets/Index"
                    asp-route-MonthText="@viewMonth.AddMonths(-1).ToString("MM.yyyy", invariant)"
                    class="btn bf-icon-action bf-month-arrow"
-                   aria-label="Vorheriger Monat">
+                   aria-label="@BFText["Vorheriger Monat"]">
 
                     <svg class="bf-icon" viewBox="0 0 24 24"
                          aria-hidden="true">
@@ -100,13 +102,13 @@
 
                 <select name="selectedMonth"
                         class="form-select"
-                        aria-label="Monat">
+                        aria-label="@BFText["Monat"]">
 
                     @for (var m = 1; m <= 12; m++)
                     {
                         <option value="@m"
                                 selected="@(m == viewMonth.Month)">
-                            @culture.DateTimeFormat.GetMonthName(m)
+                            @monthCulture.DateTimeFormat.GetMonthName(m)
                         </option>
                     }
 
@@ -115,16 +117,14 @@
                 <input type="number"
                        name="selectedYear"
                        class="form-control bf-budget-year"
-                       aria-label="Jahr"
+                       aria-label="@BFText["Jahr"]"
                        min="1"
                        max="9999"
                        value="@viewMonth.Year"
                        required/>
 
                 <button type="submit"
-                        class="btn btn-primary">
-                    Anzeigen
-                </button>
+                        class="btn btn-primary">@BFText["Anzeigen"]</button>
 
             </form>
 
@@ -133,7 +133,7 @@
                 <a asp-page="/Budgets/Index"
                    asp-route-MonthText="@viewMonth.AddMonths(1).ToString("MM.yyyy", invariant)"
                    class="btn bf-icon-action bf-month-arrow"
-                   aria-label="Nächster Monat">
+                   aria-label="@BFText["Nächster Monat"]">
 
                     <svg class="bf-icon" viewBox="0 0 24 24"
                          aria-hidden="true">
@@ -149,9 +149,7 @@
             || viewMonth.Year != today.Year)
         {
             <div class="bf-premium-budget-reset">
-                <a asp-page="/Budgets/Index">
-                    Aktueller Monat
-                </a>
+                <a asp-page="/Budgets/Index">@BFText["Aktueller Monat"]</a>
             </div>
         }
 
@@ -171,8 +169,8 @@
 
                     <h3 class="h6 mb-3">
                         @(editing
-                            ? "Budget bearbeiten"
-                            : "Neues Budget")
+                            ? BFText["Budget bearbeiten"].Value
+                            : BFText["Neues Budget"].Value)
                     </h3>
 
                     <form method="post" asp-page="/Budgets/Index">
@@ -185,9 +183,7 @@
                             <div class="@(editing ? "col-12" : "col-md-6")">
 
                                 <label asp-for="LimitText"
-                                       class="form-label">
-                                    Budgetbetrag (€)
-                                </label>
+                                       class="form-label">@BFText["Budgetbetrag (€)"]</label>
 
                                 <input asp-for="LimitText"
                                        class="form-control"
@@ -202,21 +198,17 @@
                                 <div class="col-md-6">
 
                                     <label asp-for="CategoryId"
-                                           class="form-label">
-                                        Kategorie
-                                    </label>
+                                           class="form-label">@BFText["Kategorie"]</label>
 
                                     <select asp-for="CategoryId"
                                             class="form-select">
 
-                                        <option value="">
-                                            Gesamtbudget
-                                        </option>
+                                        <option value="">@BFText["Gesamtbudget"]</option>
 
                                         @foreach (var category in Model.Categories)
                                         {
                                             <option value="@category.Id">
-                                                @category.Name
+                                                @CategoryLabels.Display(BFText, category)
                                             </option>
                                         }
 
@@ -231,18 +223,14 @@
                                 {
                                     <a asp-page="/Budgets/Index"
                                        asp-route-MonthText="@Model.MonthText"
-                                       class="btn btn-outline-secondary">
-                                        Abbrechen
-                                    </a>
+                                       class="btn btn-outline-secondary">@BFText["Abbrechen"]</a>
                                 }
                                 else
                                 {
                                     <button type="button"
                                             class="btn btn-outline-secondary"
                                             data-bs-toggle="collapse"
-                                            data-bs-target="#budgetForm">
-                                        Abbrechen
-                                    </button>
+                                            data-bs-target="#budgetForm">@BFText["Abbrechen"]</button>
                                 }
 
                                 <button type="submit"
@@ -252,11 +240,7 @@
                                          viewBox="0 0 24 24"
                                          aria-hidden="true">
                                         <path d="M5 12l4 4L19 6"/>
-                                    </svg>
-
-                                    Speichern
-
-                                </button>
+                                    </svg>@BFText["Speichern"]</button>
 
                             </div>
 
@@ -287,20 +271,16 @@
 
                 </div>
 
-                <h3 class="h5">Noch keine Budgets</h3>
+                <h3 class="h5">@BFText["Noch keine Budgets"]</h3>
 
-                <p class="text-muted">
-                    Für diesen Monat wurden noch keine Budgets festgelegt.
-                </p>
+                <p class="text-muted">@BFText["Für diesen Monat wurden noch keine Budgets festgelegt."]</p>
 
                 @if (!editing)
                 {
                     <button type="button"
                             class="btn btn-outline-primary"
                             data-bs-toggle="collapse"
-                            data-bs-target="#budgetForm">
-                        Budget erstellen
-                    </button>
+                            data-bs-target="#budgetForm">@BFText["Budget erstellen"]</button>
                 }
 
             </div>
@@ -334,12 +314,12 @@
                             : "bf-budget-safe";
 
                     var status = budget.IsExceeded
-                        ? "Überschritten"
+                        ? BFText["Überschritten"].Value
                         : spent == limit
-                            ? "Limit erreicht"
+                            ? BFText["Limit erreicht"].Value
                             : utilization >= 80m
-                                ? "Limit fast erreicht"
-                                : "Im Budget";
+                                ? BFText["Limit fast erreicht"].Value
+                                : BFText["Im Budget"].Value;
 
                     var statusIcon = budget.IsExceeded
                         ? "M9 9l6 6M15 9l-6 6"
@@ -368,9 +348,7 @@
                     {
                         categoryHeadingShown = true;
 
-                        <h2 class="bf-premium-budget-group-title">
-                            Kategoriebudgets
-                        </h2>
+                        <h2 class="bf-premium-budget-group-title">@BFText["Kategoriebudgets"]</h2>
                     }
 
                     <article class="bf-budget-item bf-premium-budget @statusClass @(overall ? "bf-budget-overall bf-premium-budget-hero" : "")"
@@ -403,13 +381,16 @@
                             <div class="bf-budget-name">
 
                                 <h3 class="h6 mb-1">
-                                    @(budget.CategoryName ?? "Gesamtbudget")
+                                    @(budget.CategoryId.HasValue
+            ? CategoryLabels.ForId(BFText, Model.Categories,
+                budget.CategoryId, budget.CategoryName ?? "")
+            : BFText["Gesamtbudget"].Value)
                                 </h3>
 
                                 <small class="text-muted">
                                     @(overall
-                                        ? "Monatliches Gesamtlimit"
-                                        : "Kategoriebudget")
+                                        ? BFText["Monatliches Gesamtlimit"].Value
+                                        : BFText["Kategoriebudget"].Value)
                                 </small>
 
                             </div>
@@ -420,7 +401,7 @@
                                    asp-route-editId="@budget.BudgetId"
                                    asp-route-MonthText="@Model.MonthText"
                                    class="btn bf-icon-action bf-action-edit"
-                                   aria-label="Bearbeiten">
+                                   aria-label="@BFText["Bearbeiten"]">
 
                                     <svg class="bf-icon"
                                          viewBox="0 0 24 24"
@@ -435,7 +416,7 @@
                                       asp-page-handler="Delete"
                                       asp-route-id="@budget.BudgetId"
                                       class="d-inline"
-                                      onsubmit="return confirm('Budget wirklich löschen?');">
+                                      data-confirm="@BFText["Budget wirklich löschen?"]" onsubmit="return confirm(this.dataset.confirm);">
 
                                     <input type="hidden"
                                            name="MonthText"
@@ -443,7 +424,7 @@
 
                                     <button type="submit"
                                             class="btn bf-icon-action bf-action-delete"
-                                            aria-label="Löschen">
+                                            aria-label="@BFText["Löschen"]">
 
                                         <svg class="bf-icon"
                                              viewBox="0 0 24 24"
@@ -485,7 +466,7 @@
                                             @utilization.ToString("0.0", culture) %
                                         </strong>
 
-                                        <span>Ausgeschöpft</span>
+                                        <span>@BFText["Ausgeschöpft"]</span>
 
                                     </div>
 
@@ -495,8 +476,8 @@
 
                                     <span>
                                         @(budget.IsExceeded
-                                            ? "Budget überschritten"
-                                            : "Noch verfügbar")
+                                            ? BFText["Budget überschritten"].Value
+                                            : BFText["Noch verfügbar"].Value)
                                     </span>
 
                                     <strong>
@@ -504,8 +485,7 @@
                                     </strong>
 
                                     <small>
-                                        Von @limit.ToString("C", culture)
-                                        Gesamtbudget
+                                        @BFText["Von {0} Gesamtbudget", limit.ToString("C", culture)]
                                     </small>
 
                                     <div class="bf-premium-budget-state">
@@ -538,14 +518,14 @@
                             <div class="bf-premium-hero-metrics">
 
                                 <div>
-                                    <span>Ausgegeben</span>
+                                    <span>@BFText["Bereits ausgegeben"]</span>
                                     <strong>
                                         @spent.ToString("C", culture)
                                     </strong>
                                 </div>
 
                                 <div>
-                                    <span>Budgetlimit</span>
+                                    <span>@BFText["Budgetlimit"]</span>
                                     <strong>
                                         @limit.ToString("C", culture)
                                     </strong>
@@ -569,11 +549,11 @@
 
                             <div class="bf-budget-progress-track bf-premium-budget-track"
                                  role="progressbar"
-                                 aria-label="Budgetauslastung"
+                                 aria-label="@BFText["Budgetauslastung"]"
                                  aria-valuemin="0"
                                  aria-valuemax="100"
                                  aria-valuenow="@width"
-                                 aria-valuetext="@utilization.ToString("0.0", culture) Prozent">
+                                 aria-valuetext="@utilization.ToString("0.0", culture) @BFText["Prozent"]">
 
                                 <div class="bf-budget-progress-bar bf-premium-budget-progress"
                                      style="width: @(width)%;"></div>
@@ -590,8 +570,8 @@
 
                                     <span class="bf-premium-remaining-label">
                                         @(budget.IsExceeded
-                                            ? "überschritten"
-                                            : "verfügbar")
+                                            ? BFText["Überschritten"].Value
+                                            : BFText["verfügbar"].Value)
                                     </span>
 
                                 </div>
@@ -639,10 +619,7 @@
                     <path d="M12 11v6M12 7h.01"/>
                 </svg>
 
-                <span>
-                    Gesamtbudgets und Kategoriebudgets
-                    werden unabhängig voneinander ausgewertet.
-                </span>
+                <span>@BFText["Gesamtbudgets und Kategoriebudgets werden unabhängig voneinander ausgewertet."]</span>
 
             </div>
         }

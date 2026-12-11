@@ -13,9 +13,9 @@ document.querySelectorAll(
 
     button.type = "button";
     button.className = "bf-auth-password-toggle";
-    button.textContent = "Anzeigen";
+    button.textContent = document.body.dataset.show;
     button.setAttribute("aria-controls", input.id);
-    button.setAttribute("aria-label", "Passwort anzeigen");
+    button.setAttribute("aria-label", document.body.dataset.showPassword);
 
     button.addEventListener("click", () => {
         const show = input.type === "password";
@@ -23,14 +23,14 @@ document.querySelectorAll(
         input.type = show ? "text" : "password";
 
         button.textContent = show
-            ? "Verbergen"
-            : "Anzeigen";
+            ? document.body.dataset.hide
+            : document.body.dataset.show;
 
         button.setAttribute(
             "aria-label",
             show
-                ? "Passwort verbergen"
-                : "Passwort anzeigen"
+                ? document.body.dataset.hidePassword
+                : document.body.dataset.showPassword
         );
     });
 

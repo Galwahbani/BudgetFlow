@@ -42,7 +42,10 @@ public class IndexModel(
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "Bitte wähle einen gültigen Monat und ein gültiges Jahr.");
+                    HttpContext.RequestServices.GetRequiredService<
+                        Microsoft.Extensions.Localization.IStringLocalizer<
+                            BudgetFlow.Web.SharedResource>>()
+                        ["Bitte wähle einen gültigen Monat und ein gültiges Jahr."].Value);
             }
         }
 

@@ -726,7 +726,7 @@ a {
     height: 100%;
     border-radius: inherit;
     background: var(--bf-category-color);
-    transform-origin: left center;
+    transform-origin: var(--bf-progress-origin, left) center;
     animation: bf-progress-in 750ms
                cubic-bezier(.22, 1, .36, 1) both;
 }
@@ -845,7 +845,7 @@ a {
 .bf-comparison-bar {
     height: 100%;
     border-radius: inherit;
-    transform-origin: left center;
+    transform-origin: var(--bf-progress-origin, left) center;
     animation: bf-progress-in 850ms
                cubic-bezier(.22, 1, .36, 1) both;
 }
@@ -1057,7 +1057,7 @@ a {
 }
 
 .bf-tx-card {
-    overflow: hidden;
+    overflow: visible;
 }
 
 .bf-tx-toolbar {
@@ -1444,7 +1444,7 @@ a {
 /* BudgetFlow — Category management */
 
 .bf-categories-card {
-    overflow: hidden;
+    overflow: visible;
 }
 
 .bf-categories-heading {
@@ -1781,7 +1781,7 @@ a {
     height: 100%;
     border-radius: inherit;
     background: var(--bf-budget-status-color);
-    transform-origin: left center;
+    transform-origin: var(--bf-progress-origin, left) center;
     animation: bf-progress-in 750ms
                cubic-bezier(.22, 1, .36, 1) both;
 }
@@ -2742,7 +2742,7 @@ a {
     height: 100%;
     border-radius: inherit;
     background: currentColor;
-    transform-origin: left;
+    transform-origin: var(--bf-progress-origin, left) center;
     animation: bf-evo-progress-in .9s ease-out both;
 }
 
@@ -2860,7 +2860,7 @@ a {
             #FFFFFF
         )
     );
-    transform-origin: left;
+    transform-origin: var(--bf-progress-origin, left) center;
     animation: bf-evo-progress-in 1.1s
         cubic-bezier(.2, .8, .2, 1) both;
 }
@@ -3853,7 +3853,8 @@ a {
     align-items: center;
     gap: .65rem;
 
-    padding: .4rem .55rem .4rem .85rem;
+    padding-block: .4rem;
+    padding-inline: .85rem .55rem;
     min-height: 46px;
 
     background: var(--bs-tertiary-bg);
@@ -4187,7 +4188,7 @@ a {
         bf-category-progress-enter
         850ms cubic-bezier(.2, .8, .2, 1) both;
 
-    transform-origin: left center;
+    transform-origin: var(--bf-progress-origin, left) center;
 }
 
 @keyframes bf-category-progress-enter {
@@ -4684,7 +4685,7 @@ a {
     border-radius: inherit;
     background: var(--bf-premium-progress-color);
 
-    transform-origin: left center;
+    transform-origin: var(--bf-progress-origin, left) center;
 
     animation:
         bf-premium-budget-enter
@@ -5089,7 +5090,7 @@ a {
     border-radius: inherit;
     background: var(--bf-income);
 
-    transform-origin: left center;
+    transform-origin: var(--bf-progress-origin, left) center;
     animation: bf-report-ratio-enter 850ms ease both;
 }
 
@@ -5614,7 +5615,7 @@ a {
     border-radius: inherit;
     background: #9CE4C6;
     animation: bf-plan-grow 850ms ease-out both;
-    transform-origin: left center;
+    transform-origin: var(--bf-progress-origin, left) center;
 }
 
 @keyframes bf-plan-grow {
@@ -5896,53 +5897,66 @@ a {
 .btn.bf-category-add,
 .btn.bf-plan-add {
     position: relative;
-    isolation: isolate;
-    overflow: visible;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 12px;
     box-sizing: border-box;
+    overflow: visible;
     appearance: none;
     -webkit-appearance: none;
-    -webkit-mask-image: none;
-    mask-image: none;
     clip-path: none;
-    flex-shrink: 0;
-    border-radius: 12px;
+    mask-image: none;
+    -webkit-mask-image: none;
+    transform: none;
+    direction: ltr;
 }
 
 .btn.bf-quick-add,
-.btn.bf-category-add {
-    border: 1px solid transparent;
-    box-shadow: none;
+.btn.bf-category-add,
+.btn.bf-plan-add {
+    border: 0;
+    background: transparent;
+    color: var(--bf-link);
+    box-shadow: inset 0 0 0 1px var(--bf-border);
 }
 
 .btn.bf-quick-add::before,
 .btn.bf-category-add::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border: 1px solid var(--bf-border);
-    border-radius: inherit;
-    pointer-events: none;
+    content: none;
 }
 
-.btn.bf-quick-add:hover::before,
-.btn.bf-category-add:hover::before,
-.btn.bf-quick-add:active::before,
-.btn.bf-category-add:active::before,
-.btn.bf-category-add[aria-expanded="true"]::before {
-    border-color: var(--bf-secondary);
-}
-
+.btn.bf-plan-add:hover,
+.btn.bf-plan-add:active,
 .btn.bf-quick-add:hover,
 .btn.bf-category-add:hover,
 .btn.bf-quick-add:active,
 .btn.bf-category-add:active,
 .btn.bf-category-add[aria-expanded="true"] {
-    border-color: transparent;
+    background: var(--bf-background);
+    color: var(--bf-link);
+    box-shadow: inset 0 0 0 1px var(--bf-secondary);
 }
 
 .btn.bf-plan-add {
-    border: 1px solid transparent;
+    border: 0;
     background-clip: border-box;
+}
+
+.btn.bf-quick-add svg,
+.btn.bf-category-add svg,
+.btn.bf-plan-add svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    overflow: visible;
 }
 
 .bf-tx-heading,
@@ -5950,7 +5964,6 @@ a {
 .bf-plan-heading {
     overflow: visible;
 }
-
 
 /* BudgetFlow — Account navigation */
 
@@ -6710,4 +6723,212 @@ html[data-bs-theme="dark"] .bf-profile-danger-zone summary {
     .bf-photo-upload-form {
         width: 100%;
     }
+}
+
+
+/* BudgetFlow — Language selection */
+
+.bf-language-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 7px;
+    margin: 0;
+    max-width: 100%;
+}
+
+.bf-language-form .form-select {
+    width: auto;
+    min-width: 105px;
+    font-size: .82rem;
+}
+
+.bf-language-form .btn {
+    white-space: nowrap;
+    font-size: .78rem;
+}
+
+.bf-auth-language {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.bf-footer .bf-language-form {
+    margin-top: 12px;
+    justify-content: center;
+}
+
+html[dir="rtl"] .bf-brand,
+html[dir="rtl"] .bf-auth-logo,
+html[dir="rtl"] .bf-mobile-wordmark {
+    direction: ltr;
+}
+
+@media (max-width: 575px) {
+    .bf-language-form {
+        justify-content: flex-start;
+    }
+}
+
+
+/* BudgetFlow — Flag language menu */
+
+.bf-language-menu {
+    position: relative;
+    flex-shrink: 0;
+    margin: 0;
+    direction: ltr;
+}
+
+.bf-language-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 9px;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--bs-body-color);
+    list-style: none;
+    cursor: pointer;
+}
+
+.bf-language-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.bf-language-flag {
+    display: block;
+    width: 23px;
+    height: 16px;
+    border-radius: 3px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 1px rgba(128,128,128,.15);
+}
+
+.bf-language-chevron,
+.bf-language-check {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.bf-language-menu[open] .bf-language-chevron {
+    transform: rotate(180deg);
+}
+
+.bf-language-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 1040;
+    width: 170px;
+    padding: 6px;
+    margin: 0;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px;
+    background: #fff;
+    color: #182844;
+    box-shadow: 0 10px 28px rgba(0,0,0,.14);
+}
+
+.bf-language-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 7px;
+    text-align: left;
+    background: transparent;
+    color: inherit;
+    font-size: .85rem;
+}
+
+.bf-language-option:hover,
+.bf-language-option.active {
+    background: rgba(55,105,198,.12);
+    color: #3769C6;
+}
+
+.bf-language-option .bf-language-check {
+    margin-left: auto;
+}
+
+html[data-bs-theme="dark"] .bf-language-dropdown {
+    background: #1B283B;
+    color: #DCE7F7;
+}
+
+html[data-bs-theme="dark"] .bf-language-option:hover,
+html[data-bs-theme="dark"] .bf-language-option.active {
+    background: rgba(102,150,232,.16);
+    color: #9BC9FA;
+}
+
+html[dir="rtl"] .bf-language-dropdown {
+    right: auto;
+    left: 0;
+}
+
+.bf-language-trigger:focus-visible,
+.bf-language-option:focus-visible {
+    outline: 2px solid #6696E8;
+    outline-offset: 2px;
+}
+
+/* Keep brand and appearance switch orientation. */
+
+html[dir="rtl"] .bf-mobile-home,
+html[dir="rtl"] .bf-theme-switch {
+    direction: ltr;
+}
+
+@media (max-width: 575px) {
+    .bf-language-trigger {
+        padding-inline: 6px;
+        gap: 3px;
+    }
+
+    .bf-language-trigger .bf-language-chevron {
+        width: 10px;
+    }
+
+    .bf-topbar {
+        gap: 6px;
+    }
+}
+
+
+/* BudgetFlow — RTL refinement */
+
+html[dir="rtl"] {
+    --bf-progress-origin: right;
+}
+
+html[dir="rtl"] .bf-evo-search-submit {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+}
+
+html[dir="rtl"] .bf-evo-tx-amount,
+html[dir="rtl"] .bf-evo-tx-summary-card > strong,
+html[dir="rtl"] .bf-evo-tx-day-heading > span {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .bf-evo-tx-summary-card > strong {
+    text-align: right;
 }

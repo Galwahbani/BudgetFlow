@@ -11,6 +11,11 @@ public sealed record GoalFields(SavingsGoalDto? Goal);
 
 public class IndexModel(SavingsGoalService service) : PageModel
 {
+    private string T(string key) =>
+        HttpContext.RequestServices.GetRequiredService<
+            Microsoft.Extensions.Localization.IStringLocalizer<
+                BudgetFlow.Web.SharedResource>>()[key].Value;
+
     [BindProperty(SupportsGet = true)]
     public string? Capacity { get; set; }
 
@@ -28,7 +33,7 @@ public class IndexModel(SavingsGoalService service) : PageModel
         }
         catch (ArgumentException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, T(ex.Message));
         }
 
         Plan = await service.GetPlanAsync(Today, capacity);
@@ -86,11 +91,11 @@ public class IndexModel(SavingsGoalService service) : PageModel
         }
         catch (ArgumentException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, T(ex.Message));
         }
         catch (InvalidOperationException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, T(ex.Message));
         }
 
         Plan = await service.GetPlanAsync(Today, capacity);

@@ -1,8 +1,19 @@
-﻿@page
+@page
 @model PrivacyModel
 @{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = BFText["Datenschutz"].Value;
 }
+
 <h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<section class="card mt-4">
+    <div class="card-body">
+        <h2 class="h5">@BFText["Hinweise zur Datenverarbeitung"]</h2>
+
+        <p>@BFText["BudgetFlow ist ein studentisches Softwareprojekt zur persönlichen Finanzverwaltung."]</p>
+
+        <p>@BFText["Bitte verwende während der Testphase ausschließlich fiktive Finanzdaten."]</p>
+
+        <p class="text-muted mb-0">@BFText["Die vollständigen Datenschutzhinweise werden vor der öffentlichen Bereitstellung ergänzt."]</p>
+    </div>
+</section>

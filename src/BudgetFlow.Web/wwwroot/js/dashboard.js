@@ -106,7 +106,7 @@
                                 currency.format(context.raw),
 
                             afterLabel: context =>
-                                "Anteil: " +
+                                dataElement.dataset.share + ": " +
                                 percent.format(
                                     context.raw / data.expenses
                                 )
@@ -314,12 +314,15 @@
         tooltip.classList.add("is-visible");
 
         if (announce) {
+            const labels = document.getElementById(
+                "bf-dashboard-data"
+            ).dataset;
             announcement.textContent =
                 data.date +
-                ". Kumulierter Saldo: " + data.balance +
-                ". Einnahmen: " + data.income +
-                ". Ausgaben: " + data.expenses +
-                ". Tagessaldo: " + data.net;
+                ". " + labels.balance + ": " + data.balance +
+                ". " + labels.income + ": " + data.income +
+                ". " + labels.expenses + ": " + data.expenses +
+                ". " + labels.net + ": " + data.net;
         }
     }
 

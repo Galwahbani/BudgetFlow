@@ -1,5 +1,13 @@
+@{
+    var uiLanguage = CultureInfo.CurrentUICulture.Name;
+    var isRtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+    var direction = isRtl ? "rtl" : "ltr";
+    var bootstrapCss = isRtl
+        ? "~/lib/bootstrap/dist/css/bootstrap.rtl.min.css"
+        : "~/lib/bootstrap/dist/css/bootstrap.min.css";
+}
 <!DOCTYPE html>
-<html lang="de" data-bs-theme="light">
+<html lang="@uiLanguage" dir="@direction" data-bs-theme="light">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport"
@@ -10,13 +18,17 @@
             asp-append-version="true"></script>
 
     <link rel="stylesheet"
-          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+          href="@Url.Content(bootstrapCss)" />
 
     <link rel="stylesheet"
           href="~/css/account.css"
           asp-append-version="true" />
 </head>
-<body class="bf-auth-body">
+<body class="bf-auth-body"
+      data-show="@BFText["Anzeigen"]"
+      data-hide="@BFText["Verbergen"]"
+      data-show-password="@BFText["Passwort anzeigen"]"
+      data-hide-password="@BFText["Passwort verbergen"]">
     <main class="bf-auth-shell">
 
         <section class="bf-auth-brand">
@@ -30,14 +42,13 @@
 
             <div class="bf-auth-story">
                 <div class="bf-auth-eyebrow">
-                    DEIN DIGITALES HAUSHALTSBUCH
+                    @BFText["DEIN DIGITALES HAUSHALTSBUCH"]
                 </div>
 
-                <h1>Deine Finanzen.<br/>Deine Zukunft.</h1>
+                <h1>@BFText["Deine Finanzen."]<br/>@BFText["Deine Zukunft."]</h1>
 
                 <p>
-                    Behalte den Überblick, plane dein Budget
-                    und erreiche deine persönlichen Sparziele.
+                    @BFText["Behalte den Überblick, plane dein Budget und erreiche deine persönlichen Sparziele."]
                 </p>
             </div>
 
@@ -99,7 +110,7 @@
                         <path d="M3 19V5 M3 19H21
                                  M7 14L12 9L16 12L21 5"/>
                     </svg>
-                    Finanzen im Blick
+                    @BFText["Finanzen im Blick"]
                 </span>
 
                 <span>
@@ -108,7 +119,7 @@
                         <circle cx="12" cy="12" r="5"/>
                         <circle cx="12" cy="12" r="1"/>
                     </svg>
-                    Ziele erreichen
+                    @BFText["Ziele erreichen"]
                 </span>
 
                 <span>
@@ -118,7 +129,7 @@
                                  S4 17 4 12V6Z"/>
                         <path d="M8 12L11 15L16 9"/>
                     </svg>
-                    Persönlicher Datenbereich
+                    @BFText["Persönlicher Datenbereich"]
                 </span>
             </div>
 
@@ -130,13 +141,17 @@
                 BudgetFlow
             </div>
 
+            <div class="bf-auth-language">
+                @await Html.PartialAsync("/Pages/Shared/_LanguageSelector.cshtml")
+            </div>
+
             <div class="bf-auth-form-content">
                 @RenderBody()
             </div>
 
             <footer class="bf-auth-footer">
                 © @DateTime.Now.Year BudgetFlow
-                · Digitales Haushaltsbuch
+                · @BFText["Digitales Haushaltsbuch"]
             </footer>
 
         </section>

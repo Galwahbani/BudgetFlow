@@ -8,6 +8,11 @@ public class IndexModel(
     CategoryService categoryService,
     TransactionService transactionService) : PageModel
 {
+    private string T(string key) =>
+        HttpContext.RequestServices.GetRequiredService<
+            Microsoft.Extensions.Localization.IStringLocalizer<
+                BudgetFlow.Web.SharedResource>>()[key].Value;
+
     [BindProperty]
     public int? CategoryId { get; set; }
 
@@ -65,7 +70,7 @@ public class IndexModel(
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "Vordefinierte Kategorien können nicht geändert werden.");
+                    T("Vordefinierte Kategorien können nicht geändert werden."));
 
                 return Page();
             }
@@ -88,14 +93,14 @@ public class IndexModel(
         {
             ModelState.AddModelError(
                 nameof(Name),
-                "Bitte geben Sie einen Kategorienamen ein.");
+                T("Bitte geben Sie einen Kategorienamen ein."));
         }
 
         if (!CategoryId.HasValue && CategoryType is not (0 or 1))
         {
             ModelState.AddModelError(
                 nameof(CategoryType),
-                "Bitte wählen Sie einen gültigen Kategorietyp.");
+                T("Bitte wählen Sie einen gültigen Kategorietyp."));
         }
 
         if (!ModelState.IsValid || string.IsNullOrWhiteSpace(name))
@@ -123,7 +128,7 @@ public class IndexModel(
         catch (Exception ex) when (
             ex is ArgumentException or InvalidOperationException)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, T(ex.Message));
 
             return Page();
         }
@@ -143,7 +148,7 @@ public class IndexModel(
         }
         catch (InvalidOperationException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, T(ex.Message));
 
             await LoadAsync();
 
@@ -165,7 +170,7 @@ public class IndexModel(
         {
             ModelState.AddModelError(
                 string.Empty,
-                "Bitte wählen Sie einen gültigen Monat und ein gültiges Jahr.");
+                T("Bitte wählen Sie einen gültigen Monat und ein gültiges Jahr."));
 
             month = today.Month;
             year = today.Year;

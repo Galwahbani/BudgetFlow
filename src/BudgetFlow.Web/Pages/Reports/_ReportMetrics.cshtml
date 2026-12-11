@@ -7,6 +7,10 @@
     var comparison = analytics.Comparison;
 
     var culture = CultureInfo.GetCultureInfo("de-DE");
+    var monthCulture = CultureInfo.GetCultureInfo(
+        CultureInfo.CurrentUICulture.Name == "ar"
+            ? "ar-YE"
+            : CultureInfo.CurrentUICulture.Name);
     var invariant = CultureInfo.InvariantCulture;
 
     var metrics = new[]
@@ -90,7 +94,7 @@
 
                 </span>
 
-                <span>@metric.Label</span>
+                <span>@BFText[metric.Label]</span>
 
             </div>
 
@@ -130,9 +134,7 @@
             }
             else
             {
-                <div class="bf-report-spark-empty">
-                    Keine Buchungsdaten
-                </div>
+                <div class="bf-report-spark-empty">@BFText["Keine Buchungsdaten"]</div>
             }
 
             @if (metric.Current is decimal current
@@ -180,28 +182,26 @@
 
                     <span>
                         @(Model.Month == 0
-                            ? "zum Vorjahr"
-                            : "zum Vormonat")
+                            ? BFText["zum Vorjahr"].Value
+                            : BFText["zum Vormonat"].Value)
                     </span>
 
                 </div>
 
                 <div class="bf-report-comparison-values">
                     @current.ToString("C", culture)
-                    gegenüber
+                    @BFText["gegenüber"]
                     @previousAmount.ToString("C", culture)
                 </div>
             }
             else
             {
-                <div class="bf-report-comparison-values">
-                    Keine Vergleichsdaten
-                </div>
+                <div class="bf-report-comparison-values">@BFText["Keine Vergleichsdaten"]</div>
             }
 
             <div class="bf-report-kpi-average">
 
-                <span>Monatsdurchschnitt</span>
+                <span>@BFText["Monatsdurchschnitt"]</span>
 
                 <strong>
                     @(metric.Average?.ToString("C", culture) ?? "—")
@@ -219,11 +219,11 @@
     @if (comparison is not null)
     {
         <div>
-            <strong>Vergleichszeitraum:</strong>
+            <strong>@BFText["Vergleichszeitraum:"]</strong>
             @comparison.CurrentStart.ToString("dd.MM.yyyy", culture)
             –
             @comparison.CurrentEnd.ToString("dd.MM.yyyy", culture)
-            gegenüber
+            @BFText["gegenüber"]
             @comparison.PreviousStart.ToString("dd.MM.yyyy", culture)
             –
             @comparison.PreviousEnd.ToString("dd.MM.yyyy", culture).
@@ -231,25 +231,16 @@
     }
     else
     {
-        <div>
-            Ein Periodenvergleich erfordert Buchungen in beiden Zeiträumen.
-        </div>
+        <div>@BFText["Ein Periodenvergleich erfordert Buchungen in beiden Zeiträumen."]</div>
     }
 
     <div>
-        Durchschnitte basieren auf
-        @analytics.AverageMonthCount abgeschlossenen Monaten
-        mit Buchungen im dargestellten Verlauf.
-        Monate ohne Buchungen werden als Datenlücken dargestellt.
+        @BFText["Durchschnitte basieren auf {0} abgeschlossenen Monaten mit Buchungen im dargestellten Verlauf. Monate ohne Buchungen werden als Datenlücken dargestellt.", analytics.AverageMonthCount]
     </div>
 
     @if (analytics.IncludesFutureDates)
     {
-        <div class="bf-report-future-note">
-            Die Gesamtbeträge enthalten bereits erfasste Buchungen
-            mit einem zukünftigen Datum.
-            Der laufende Periodenvergleich berücksichtigt diese nicht.
-        </div>
+        <div class="bf-report-future-note">@BFText["Die Gesamtbeträge enthalten bereits erfasste Buchungen mit einem zukünftigen Datum. Der laufende Periodenvergleich berücksichtigt diese nicht."]</div>
     }
 
 </div>
@@ -266,8 +257,8 @@
         <div class="bf-report-ratio-heading">
 
             <div>
-                <h2>Saldoquote</h2>
-                <span>Saldo im Verhältnis zu den Einnahmen</span>
+                <h2>@BFText["Saldoquote"]</h2>
+                <span>@BFText["Saldo im Verhältnis zu den Einnahmen"]</span>
             </div>
 
             <strong class="@(ratio < 0 ? "negative" : "positive")">
@@ -289,7 +280,7 @@
 {
     <details class="bf-report-history-details mb-4">
 
-        <summary>Monatliche Finanzentwicklung – Detailwerte</summary>
+        <summary>@BFText["Monatliche Finanzentwicklung – Detailwerte"]</summary>
 
         <div class="table-responsive">
 
@@ -297,10 +288,10 @@
 
                 <thead>
                     <tr>
-                        <th scope="col">Monat</th>
-                        <th scope="col" class="text-end">Einnahmen</th>
-                        <th scope="col" class="text-end">Ausgaben</th>
-                        <th scope="col" class="text-end">Saldo</th>
+                        <th scope="col">@BFText["Monat"]</th>
+                        <th scope="col" class="text-end">@BFText["Einnahmen"]</th>
+                        <th scope="col" class="text-end">@BFText["Ausgaben"]</th>
+                        <th scope="col" class="text-end">@BFText["Saldo"]</th>
                     </tr>
                 </thead>
 
@@ -309,7 +300,7 @@
                     {
                         <tr>
                             <td>
-                                @period.Month.ToString("MMMM yyyy", culture)
+                                @period.Month.ToString("MMMM yyyy", monthCulture)
                             </td>
 
                             <td class="text-end">

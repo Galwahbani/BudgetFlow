@@ -6,13 +6,11 @@
 }
 
 <section class="bf-flow-panel"
-         aria-label="Entwicklung des Monatssaldos">
+         aria-label="@BFText["Entwicklung des Monatssaldos"]">
 
-    <h2 class="bf-flow-title">Dein finanzieller Verlauf</h2>
+    <h2 class="bf-flow-title">@BFText["Dein finanzieller Verlauf"]</h2>
 
-    <p class="bf-flow-caption">
-        Kumulierter Monatssaldo
-    </p>
+    <p class="bf-flow-caption">@BFText["Kumulierter Monatssaldo"]</p>
 
     @if (Model.DailyBalances.Count == 0)
     {
@@ -28,12 +26,9 @@
                       stroke-dasharray="4 5"/>
             </svg>
 
-            <strong>Noch keine Buchungen</strong>
+            <strong>@BFText["Noch keine Buchungen"]</strong>
 
-            <small>
-                Dein finanzieller Verlauf erscheint,
-                sobald du Transaktionen erfasst.
-            </small>
+            <small>@BFText["Dein finanzieller Verlauf erscheint, sobald du Transaktionen erfasst."]</small>
         </div>
     }
     else
@@ -79,28 +74,22 @@
                    class="bf-flow-pause"/>
 
             <label for="bf-flow-pause"
-                   class="bf-flow-motion-label">
-                Animation aus
-            </label>
+                   class="bf-flow-motion-label">@BFText["Animation aus"]</label>
         }
 
         <div class="bf-flow-interactive"
              id="bf-flow-interactive"
              role="group"
-             aria-label="Interaktiver finanzieller Verlauf"
+             aria-label="@BFText["Interaktiver finanzieller Verlauf"]"
              aria-describedby="bf-flow-keyboard-help">
 
         <span id="bf-flow-keyboard-help"
-              class="visually-hidden">
-            Mit den Pfeiltasten kannst du die Tageswerte
-            erkunden. Escape blendet die Auswahl aus.
-        </span>
+              class="visually-hidden">@BFText["Mit den Pfeiltasten kannst du die Tageswerte erkunden. Escape blendet die Auswahl aus."]</span>
 
         <svg class="bf-flow-svg"
              viewBox="0 0 340 138"
              role="img"
-             aria-label="Kumulierter Monatssaldo.
-                         Tageswerte stehen unter dem Diagramm.">
+             aria-label="@BFText["Kumulierter Monatssaldo. Tageswerte stehen unter dem Diagramm."]">
 
             <defs>
                 <linearGradient id="bf-flow-area"
@@ -224,9 +213,7 @@
             <div class="bf-flow-tooltip-date"
                  data-flow-field="date"></div>
 
-            <div class="bf-flow-tooltip-label">
-                Kumulierter Saldo
-            </div>
+            <div class="bf-flow-tooltip-label">@BFText["Kumulierter Saldo"]</div>
 
             <strong class="bf-flow-tooltip-balance"
                     data-flow-field="balance"></strong>
@@ -234,19 +221,19 @@
             <div class="bf-flow-tooltip-divider"></div>
 
             <div class="bf-flow-tooltip-row">
-                <span>Einnahmen</span>
+                <span>@BFText["Einnahmen"]</span>
                 <strong class="bf-flow-tooltip-income"
                         data-flow-field="income"></strong>
             </div>
 
             <div class="bf-flow-tooltip-row">
-                <span>Ausgaben</span>
+                <span>@BFText["Ausgaben"]</span>
                 <strong class="bf-flow-tooltip-expense"
                         data-flow-field="expenses"></strong>
             </div>
 
             <div class="bf-flow-tooltip-row">
-                <span>Tagessaldo</span>
+                <span>@BFText["Tagessaldo"]</span>
                 <strong data-flow-field="net"></strong>
             </div>
 
@@ -259,31 +246,28 @@
         </div>
 
         <div class="bf-flow-axis">
-            <span>Monatsbeginn</span>
+            <span>@BFText["Monatsbeginn"]</span>
             <span>@last.Date.ToString("dd.MM.yyyy", culture)</span>
         </div>
 
         <div class="bf-flow-summary">
-            <span>Saldo am Endpunkt</span>
+            <span>@BFText["Saldo am Endpunkt"]</span>
             <strong>@last.Balance.ToString("C", culture)</strong>
         </div>
 
         @if (Model.IncludesFutureDates)
         {
-            <p class="bf-flow-caption mt-2">
-                Enthält bereits erfasste Buchungen
-                mit zukünftigen Datumsangaben.
-            </p>
+            <p class="bf-flow-caption mt-2">@BFText["Enthält bereits erfasste Buchungen mit zukünftigen Datumsangaben."]</p>
         }
 
         <details class="bf-flow-details">
-            <summary>Tageswerte anzeigen</summary>
+            <summary>@BFText["Tageswerte anzeigen"]</summary>
 
             <table class="bf-flow-table">
                 <thead>
                     <tr>
-                        <th scope="col">Datum</th>
-                        <th scope="col">Saldo</th>
+                        <th scope="col">@BFText["Datum"]</th>
+                        <th scope="col">@BFText["Saldo"]</th>
                     </tr>
                 </thead>
                 <tbody>

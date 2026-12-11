@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Budget month must begin on the first day." xml:space="preserve">
+    <value>Der Budgetmonat muss am ersten Tag beginnen.</value>
+  </data>
+  <data name="Budgets require an expense category." xml:space="preserve">
+    <value>Budgets benötigen eine Ausgabenkategorie.</value>
+  </data>
+  <data name="Invalid transaction type." xml:space="preserve">
+    <value>Ungültiger Transaktionstyp.</value>
+  </data>
+  <data name="Predefined categories cannot be renamed." xml:space="preserve">
+    <value>Vordefinierte Kategorien können nicht umbenannt werden.</value>
+  </data>
+  <data name="Amount must be positive." xml:space="preserve">
+    <value>Der Betrag muss positiv sein.</value>
+  </data>
+  <data name="Only two decimal places are allowed." xml:space="preserve">
+    <value>Es sind höchstens zwei Nachkommastellen erlaubt.</value>
+  </data>
+  <data name="Amount is too large." xml:space="preserve">
+    <value>Der Betrag ist zu groß.</value>
+  </data>
+  <data name="Savings capacity cannot be negative." xml:space="preserve">
+    <value>Das Sparpotenzial darf nicht negativ sein.</value>
+  </data>
+  <data name="Savings goal is not completed." xml:space="preserve">
+    <value>Das Sparziel wurde noch nicht erreicht.</value>
+  </data>
+  <data name="Invalid start date." xml:space="preserve">
+    <value>Ungültiges Startdatum.</value>
+  </data>
+  <data name="Name is too long." xml:space="preserve">
+    <value>Der Name ist zu lang.</value>
+  </data>
+  <data name="Initial savings cannot be negative." xml:space="preserve">
+    <value>Das Startguthaben darf nicht negativ sein.</value>
+  </data>
+  <data name="Savings rate cannot be negative." xml:space="preserve">
+    <value>Die Sparrate darf nicht negativ sein.</value>
+  </data>
+  <data name="Invalid target date." xml:space="preserve">
+    <value>Ungültiges Zieldatum.</value>
+  </data>
+  <data name="Invalid savings frequency." xml:space="preserve">
+    <value>Ungültiges Sparintervall.</value>
+  </data>
+  <data name="Invalid priority." xml:space="preserve">
+    <value>Ungültige Priorität.</value>
+  </data>
+  <data name="Invalid contribution ID." xml:space="preserve">
+    <value>Ungültige Beitrags-ID.</value>
+  </data>
+  <data name="Contribution not found." xml:space="preserve">
+    <value>Der Sparbeitrag wurde nicht gefunden.</value>
+  </data>
+  <data name="Invalid contribution date." xml:space="preserve">
+    <value>Ungültiges Beitragsdatum.</value>
+  </data>
+  <data name="Savings total is too large." xml:space="preserve">
+    <value>Das gesamte Sparguthaben ist zu groß.</value>
+  </data>
+  <data name="The transaction type cannot be changed." xml:space="preserve">
+    <value>Der Transaktionstyp darf nicht geändert werden.</value>
+  </data>
+</root>

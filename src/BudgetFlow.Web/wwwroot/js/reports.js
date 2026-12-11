@@ -134,7 +134,7 @@
 
             ctx.font = `400 12px ${fontFamily}`;
             ctx.fillStyle = colors.muted;
-            ctx.fillText("Gesamt", arc.x, arc.y + 13);
+            ctx.fillText(dataElement.dataset.total, arc.x, arc.y + 13);
 
             ctx.restore();
         }
@@ -185,11 +185,11 @@
                                 items[0]?.label ?? "",
 
                             label: context =>
-                                "Ausgaben: " +
+                                (dataElement.dataset.expenses + ": ") +
                                 currency.format(context.raw),
 
                             afterLabel: context =>
-                                "Anteil: " +
+                                (dataElement.dataset.share + ": ") +
                                 percentage.format(
                                     context.raw / data.expenses
                                 )
@@ -211,14 +211,14 @@
 
             datasets: [
                 {
-                    label: "Einnahmen",
+                    label: dataElement.dataset.income,
                     data: data.months.map(m => m.income),
                     backgroundColor: colors.income,
                     borderRadius: 6,
                     maxBarThickness: 34
                 },
                 {
-                    label: "Ausgaben",
+                    label: dataElement.dataset.expenses,
                     data: data.months.map(m => m.expenses),
                     backgroundColor: colors.expenses,
                     borderRadius: 6,
@@ -282,7 +282,7 @@
                 labels: data.months.map(m => m.name),
 
                 datasets: [{
-                    label: "Monatlicher Saldo",
+                    label: dataElement.dataset.monthlyBalance,
                     data: data.months.map(m => m.balance),
 
                     borderColor: colors.balance,
@@ -320,7 +320,7 @@
                     tooltip: {
                         callbacks: {
                             label: context =>
-                                "Saldo: " +
+                                (dataElement.dataset.balance + ": ") +
                                 currency.format(context.parsed.y)
                         }
                     }

@@ -7,6 +7,11 @@ namespace BudgetFlow.Web.Pages.Forecast;
 public class IndexModel(
     ForecastService forecastService) : PageModel
 {
+    private string T(string key) =>
+        HttpContext.RequestServices.GetRequiredService<
+            Microsoft.Extensions.Localization.IStringLocalizer<
+                BudgetFlow.Web.SharedResource>>()[key].Value;
+
     [BindProperty(SupportsGet = true)]
     public int ForecastMonths { get; set; } = 6;
 
@@ -18,7 +23,7 @@ public class IndexModel(
         {
             ModelState.AddModelError(
                 nameof(ForecastMonths),
-                "Bitte wählen Sie 3, 6 oder 12 Monate.");
+                T("Bitte wählen Sie 3, 6 oder 12 Monate."));
         }
 
         if (!ModelState.IsValid)
@@ -33,7 +38,7 @@ public class IndexModel(
         catch (ArgumentException ex)
         {
             ModelState.AddModelError(
-                string.Empty, ex.Message);
+                string.Empty, T(ex.Message));
         }
     }
 }

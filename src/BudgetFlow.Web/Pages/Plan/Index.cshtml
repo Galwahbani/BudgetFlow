@@ -5,7 +5,7 @@
 @using System.Globalization
 
 @{
-    ViewData["Title"] = "Plan";
+    ViewData["Title"] = BFText["Plan"].Value;
     var culture = CultureInfo.GetCultureInfo("de-DE");
     var plan = Model.Plan;
     var saved = plan.Goals.Sum(g => g.Saved);
@@ -26,13 +26,13 @@
 
     <div class="bf-plan-heading mb-4">
         <div>
-            <h1 class="mb-1">Plan</h1>
-            <p class="text-muted mb-0">Deine Ziele. Deine Zukunft.</p>
+            <h1 class="mb-1">@BFText["Plan"]</h1>
+            <p class="text-muted mb-0">@BFText["Deine Ziele. Deine Zukunft."]</p>
         </div>
-        <a class="btn btn-primary bf-plan-add"
+        <a class="btn bf-plan-add"
            href="#newGoal"
-           aria-label="Neues Sparziel erstellen"
-           title="Neues Sparziel erstellen">
+           aria-label="@BFText["Neues Sparziel erstellen"]"
+           title="@BFText["Neues Sparziel erstellen"]">
             <svg viewBox="0 0 24 24"
                  fill="none"
                  stroke="currentColor"
@@ -51,13 +51,13 @@
     }
 
     <section class="bf-plan-hero mb-4">
-        <div class="bf-plan-eyebrow">Dein Sparfortschritt</div>
+        <div class="bf-plan-eyebrow">@BFText["Dein Sparfortschritt"]</div>
         <strong class="bf-plan-hero-amount">@Eur(saved)</strong>
-        <p>Von insgesamt @Eur(target)</p>
+        <p>@BFText["Von insgesamt {0}", Eur(target)]</p>
 
         <div class="bf-plan-track"
              role="progressbar"
-             aria-label="Gesamter Sparfortschritt"
+             aria-label="@BFText["Gesamter Sparfortschritt"]"
              aria-valuemin="0" aria-valuemax="100"
              aria-valuenow="@Percent(progress)">
             <span style="width:@Percent(progress)%"></span>
@@ -65,53 +65,47 @@
 
         <div class="bf-plan-hero-grid">
             <div>
-                <span>Aktive Sparziele</span>
+                <span>@BFText["Aktive Sparziele"]</span>
                 <strong>@active</strong>
             </div>
             <div>
-                <span>Erreichte Sparziele</span>
+                <span>@BFText["Erreichte Sparziele"]</span>
                 <strong>@completed</strong>
             </div>
             <div>
-                <span>Geplante Sparraten</span>
+                <span>@BFText["Geplante Sparraten"]</span>
                 <strong>@Eur(plan.Requested)</strong>
             </div>
         </div>
 
-        <small>Nur bestätigte Sparbeiträge zählen als Guthaben.</small>
+        <small>@BFText["Nur bestätigte Sparbeiträge zählen als Guthaben."]</small>
     </section>
 
     <section class="bf-plan-panel mb-4">
-        <h2 class="h5">Monatliches Sparbudget</h2>
+        <h2 class="h5">@BFText["Monatliches Sparbudget"]</h2>
 
         <div class="bf-plan-capacity-amount">
             @(plan.MonthlyCapacity.HasValue
                 ? Eur(plan.MonthlyCapacity.Value)
-                : "Nicht berechenbar")
+                : BFText["Nicht berechenbar"].Value)
         </div>
 
         <p class="text-muted small">
-            Historisches Sparpotenzial:
+            @BFText["Historisches Sparpotenzial:"]
             @(plan.HistoricalCapacity.HasValue
                 ? Eur(plan.HistoricalCapacity.Value)
-                : "Unzureichende Datengrundlage")
-            <br />
-            Eine rechnerische Schätzung, kein verfügbares Bankguthaben.
-        </p>
+                : BFText["Unzureichende Datengrundlage"].Value)
+            <br />@BFText["Eine rechnerische Schätzung, kein verfügbares Bankguthaben."]</p>
 
         <form method="get" class="bf-plan-capacity-form">
             <label class="bf-plan-field">
-                <span>Eigenes monatliches Sparbudget (€)</span>
+                <span>@BFText["Eigenes monatliches Sparbudget (€)"]</span>
                 <input name="Capacity" class="form-control"
                        inputmode="decimal" value="@Model.Capacity"
-                       placeholder="Automatisch" />
+                       placeholder="@BFText["Automatisch"]" />
             </label>
-            <button type="submit" class="btn btn-primary">
-                Berechnen
-            </button>
-            <a asp-page="/Plan/Index" class="btn btn-outline-secondary">
-                Automatisch
-            </a>
+            <button type="submit" class="btn btn-primary">@BFText["Berechnen"]</button>
+            <a asp-page="/Plan/Index" class="btn btn-outline-secondary">@BFText["Automatisch"]</a>
         </form>
 
         @if (plan.MonthlyCapacity.HasValue)
@@ -123,7 +117,7 @@
 
             <div class="bf-plan-track bf-plan-track-light mt-3"
                  role="progressbar"
-                 aria-label="Verplantes Sparbudget"
+                 aria-label="@BFText["Verplantes Sparbudget"]"
                  aria-valuemin="0" aria-valuemax="100"
                  aria-valuenow="@Percent(Math.Min(100, ratio))">
                 <span style="width:@Percent(Math.Min(100, ratio))%"></span>
@@ -131,15 +125,15 @@
 
             <div class="bf-plan-capacity-summary mt-3">
                 <div>
-                    <span>Verplant</span>
+                    <span>@BFText["Verplant"]</span>
                     <strong>@Eur(allocated)</strong>
                 </div>
                 <div>
-                    <span>Noch verfügbar</span>
+                    <span>@BFText["Noch verfügbar"]</span>
                     <strong>@Eur(plan.Available ?? 0)</strong>
                 </div>
                 <div>
-                    <span>Finanzierungslücke</span>
+                    <span>@BFText["Finanzierungslücke"]</span>
                     <strong class="@(plan.FundingGap > 0 ? "text-danger" : "")">
                         @Eur(plan.FundingGap ?? 0)
                     </strong>
@@ -150,42 +144,32 @@
         @if (plan.HistoricalCapacity.HasValue &&
              plan.MonthlyCapacity > plan.HistoricalCapacity)
         {
-            <div class="alert alert-warning mt-3 mb-0">
-                Das gewählte Sparbudget liegt über dem historischen Sparpotenzial.
-            </div>
+            <div class="alert alert-warning mt-3 mb-0">@BFText["Das gewählte Sparbudget liegt über dem historischen Sparpotenzial."]</div>
         }
 
-        <p class="text-muted small mb-0 mt-3">
-            Die Verteilung erfolgt nach Priorität.
-            Erreichte Ziele geben ihr Sparbudget für weitere Ziele frei.
-            Eigene Sparbudgets dienen der Simulation.
-        </p>
+        <p class="text-muted small mb-0 mt-3">@BFText["Die Verteilung erfolgt nach Priorität. Erreichte Ziele geben ihr Sparbudget für weitere Ziele frei. Eigene Sparbudgets dienen der Simulation."]</p>
     </section>
 
     <details class="bf-plan-panel bf-plan-create mb-4" id="newGoal"
              open="@(plan.Goals.Count == 0 || !ViewData.ModelState.IsValid)">
-        <summary>Neues Sparziel erstellen</summary>
+        <summary>@BFText["Neues Sparziel erstellen"]</summary>
 
         <form method="post" asp-page-handler="Create" class="mt-3">
             <input type="hidden" name="Capacity" value="@Model.Capacity" />
 
             @await Html.PartialAsync("_GoalFields", new GoalFields(null))
 
-            <button type="submit" class="btn btn-primary mt-3">
-                Sparziel erstellen
-            </button>
+            <button type="submit" class="btn btn-primary mt-3">@BFText["Sparziel erstellen"]</button>
         </form>
     </details>
 
-    <h2 class="h5 mb-3">Meine Sparziele (@plan.Goals.Count)</h2>
+    <h2 class="h5 mb-3">@BFText["Meine Sparziele ({0})", plan.Goals.Count]</h2>
 
     @if (plan.Goals.Count == 0)
     {
         <section class="bf-plan-panel text-center mb-4">
-            <h3 class="h6">Noch keine Sparziele</h3>
-            <p class="text-muted mb-0">
-                Erstelle dein erstes Sparziel und plane deine Zukunft.
-            </p>
+            <h3 class="h6">@BFText["Noch keine Sparziele"]</h3>
+            <p class="text-muted mb-0">@BFText["Erstelle dein erstes Sparziel und plane deine Zukunft."]</p>
         </section>
     }
 
@@ -211,11 +195,11 @@
                     </div>
                     <div>
                         <h3>@g.Name</h3>
-                        <small class="text-muted">Priorität @g.Priority</small>
+                        <small class="text-muted">@BFText["Priorität {0}", g.Priority]</small>
                     </div>
                     @if (g.IsCompleted)
                     {
-                        <span class="bf-plan-completed">Erreicht</span>
+                        <span class="bf-plan-completed">@BFText["Erreicht"]</span>
                     }
                 </header>
 
@@ -225,51 +209,51 @@
                 </div>
 
                 <div class="bf-plan-track bf-plan-track-light"
-                     role="progressbar" aria-label="Sparfortschritt"
+                     role="progressbar" aria-label="@BFText["Sparfortschritt"]"
                      aria-valuemin="0" aria-valuemax="100"
                      aria-valuenow="@Percent(percentage)">
                     <span style="width:@Percent(percentage)%"></span>
                 </div>
 
                 <div class="bf-plan-progress-info">
-                    <span>@percentage.ToString("0.#", culture) % erreicht</span>
-                    <span>@Eur(g.Remaining) fehlen</span>
+                    <span>@BFText["{0} % erreicht", percentage.ToString("0.#", culture)]</span>
+                    <span>@BFText["{0} fehlen", Eur(g.Remaining)]</span>
                 </div>
 
                 <div class="bf-plan-goal-facts">
                     <div>
-                        <span>Geplante Sparrate</span>
+                        <span>@BFText["Geplante Sparrate"]</span>
                         <strong>
                             @Eur(g.Rate) /
                             @(g.Frequency == SavingsFrequency.Weekly
-                                ? "Woche" : "Monat")
+                                ? BFText["Woche"].Value : BFText["Monat"].Value)
                         </strong>
                     </div>
                     <div>
-                        <span>Zuteilung im nächsten Monat</span>
+                        <span>@BFText["Zuteilung im nächsten Monat"]</span>
                         <strong>
                             @(g.Allocation.HasValue
                                 ? Eur(g.Allocation.Value)
-                                : "Nicht berechenbar")
+                                : BFText["Nicht berechenbar"].Value)
                         </strong>
                     </div>
                     <div>
-                        <span>Gewünschtes Zieldatum</span>
+                        <span>@BFText["Gewünschtes Zieldatum"]</span>
                         <strong>
-                            @(g.TargetDate?.ToString("dd.MM.yyyy") ?? "Offen")
+                            @(g.TargetDate?.ToString("dd.MM.yyyy") ?? BFText["Offen"].Value)
                         </strong>
                     </div>
                     <div>
-                        <span>@(g.IsCompleted ? "Ziel erreicht am" : "Voraussichtliches Ziel")</span>
+                        <span>@(g.IsCompleted ? BFText["Ziel erreicht am"].Value : BFText["Voraussichtliches Ziel"].Value)</span>
                         <strong>
                             @(g.EstimatedCompletionDate?.ToString("dd.MM.yyyy")
-                                ?? "Nicht berechenbar")
+                                ?? BFText["Nicht berechenbar"].Value)
                         </strong>
                     </div>
                     @if (g.RequiredMonthlyRate.HasValue && !g.IsCompleted)
                     {
                         <div>
-                            <span>Erforderliche monatliche Sparrate</span>
+                            <span>@BFText["Erforderliche monatliche Sparrate"]</span>
                             <strong>@Eur(g.RequiredMonthlyRate.Value)</strong>
                         </div>
                     }
@@ -280,16 +264,16 @@
                     <div class="bf-plan-deadline @(g.MeetsDeadline.Value ? "on-track" : "off-track")">
                         @(g.IsCompleted
                             ? g.MeetsDeadline.Value
-                                ? "Ziel fristgerecht erreicht"
-                                : "Ziel nach dem Zieldatum erreicht"
+                                ? BFText["Ziel fristgerecht erreicht"].Value
+                                : BFText["Ziel nach dem Zieldatum erreicht"].Value
                             : g.MeetsDeadline.Value
-                                ? "Ziel voraussichtlich erreichbar"
-                                : "Zieldatum voraussichtlich nicht erreichbar")
+                                ? BFText["Ziel voraussichtlich erreichbar"].Value
+                                : BFText["Zieldatum voraussichtlich nicht erreichbar"].Value)
                     </div>
                 }
 
                 <details class="bf-plan-details">
-                    <summary>+ Sparbeitrag erfassen</summary>
+                    <summary>@BFText["+ Sparbeitrag erfassen"]</summary>
 
                     <form method="post"
                           asp-page-handler="AddContribution" class="mt-3">
@@ -298,12 +282,12 @@
 
                         <div class="bf-plan-form-grid">
                             <label class="bf-plan-field">
-                                <span>Betrag (€)</span>
+                                <span>@BFText["Betrag (€)"]</span>
                                 <input name="amount" class="form-control"
                                        inputmode="decimal" required />
                             </label>
                             <label class="bf-plan-field">
-                                <span>Datum</span>
+                                <span>@BFText["Datum"]</span>
                                 <input name="date" class="form-control"
                                        type="date" required
                                        min="@g.StartDate.ToString("yyyy-MM-dd")"
@@ -312,17 +296,15 @@
                             </label>
                         </div>
 
-                        <button class="btn btn-primary mt-3" type="submit">
-                            Beitrag bestätigen
-                        </button>
+                        <button class="btn btn-primary mt-3" type="submit">@BFText["Beitrag bestätigen"]</button>
                     </form>
                 </details>
 
                 <details class="bf-plan-details">
-                    <summary>Sparbeiträge (@g.Contributions.Count)</summary>
+                    <summary>@BFText["Sparbeiträge ({0})", g.Contributions.Count]</summary>
 
                     <p class="small text-muted mt-3">
-                        Startguthaben: @Eur(g.Initial)
+                        @BFText["Startguthaben:"] @Eur(g.Initial)
                     </p>
 
                     @foreach (var contribution in g.Contributions)
@@ -342,13 +324,13 @@
 
                                 <div class="bf-plan-form-grid">
                                     <label class="bf-plan-field">
-                                        <span>Betrag (€)</span>
+                                        <span>@BFText["Betrag (€)"]</span>
                                         <input name="amount" class="form-control"
                                                inputmode="decimal" required
                                                value="@contribution.Amount.ToString("F2", culture)" />
                                     </label>
                                     <label class="bf-plan-field">
-                                        <span>Datum</span>
+                                        <span>@BFText["Datum"]</span>
                                         <input name="date" class="form-control"
                                                type="date" required
                                                value="@contribution.Date.ToString("yyyy-MM-dd")"
@@ -357,34 +339,30 @@
                                     </label>
                                 </div>
 
-                                <button type="submit" class="btn btn-outline-primary btn-sm mt-2">
-                                    Speichern
-                                </button>
+                                <button type="submit" class="btn btn-outline-primary btn-sm mt-2">@BFText["Speichern"]</button>
                             </form>
 
                             <form method="post"
                                   asp-page-handler="DeleteContribution"
                                   class="mt-2"
-                                  onsubmit="return confirm('Sparbeitrag wirklich löschen?');">
+                                  data-confirm="@BFText["Sparbeitrag wirklich löschen?"]" onsubmit="return confirm(this.dataset.confirm);">
                                 <input type="hidden" name="goalId" value="@g.Id" />
                                 <input type="hidden" name="contributionId" value="@contribution.Id" />
                                 <input type="hidden" name="Capacity" value="@Model.Capacity" />
 
-                                <button type="submit" class="btn btn-outline-danger btn-sm">
-                                    Beitrag löschen
-                                </button>
+                                <button type="submit" class="btn btn-outline-danger btn-sm">@BFText["Beitrag löschen"]</button>
                             </form>
                         </details>
                     }
 
                     @if (g.Contributions.Count == 0)
                     {
-                        <p class="small text-muted">Noch keine Sparbeiträge.</p>
+                        <p class="small text-muted">@BFText["Noch keine Sparbeiträge."]</p>
                     }
                 </details>
 
                 <details class="bf-plan-details">
-                    <summary>Sparziel verwalten</summary>
+                    <summary>@BFText["Sparziel verwalten"]</summary>
 
                     <form method="post" asp-page-handler="Edit" class="mt-3">
                         <input type="hidden" name="goalId" value="@g.Id" />
@@ -392,19 +370,15 @@
 
                         @await Html.PartialAsync("_GoalFields", new GoalFields(g))
 
-                        <button type="submit" class="btn btn-primary mt-3">
-                            Änderungen speichern
-                        </button>
+                        <button type="submit" class="btn btn-primary mt-3">@BFText["Änderungen speichern"]</button>
                     </form>
 
                     <form method="post" asp-page-handler="Delete" class="mt-3"
-                          onsubmit="return confirm('Sparziel und alle zugehörigen Sparbeiträge wirklich löschen?');">
+                          data-confirm="@BFText["Sparziel und alle zugehörigen Sparbeiträge wirklich löschen?"]" onsubmit="return confirm(this.dataset.confirm);">
                         <input type="hidden" name="goalId" value="@g.Id" />
                         <input type="hidden" name="Capacity" value="@Model.Capacity" />
 
-                        <button type="submit" class="btn btn-outline-danger btn-sm">
-                            Sparziel löschen
-                        </button>
+                        <button type="submit" class="btn btn-outline-danger btn-sm">@BFText["Sparziel löschen"]</button>
                     </form>
                 </details>
 
@@ -414,16 +388,16 @@
     </div>
 
     <details class="bf-plan-panel mt-4">
-        <summary>Hinweise zur Sparplanung</summary>
+        <summary>@BFText["Hinweise zur Sparplanung"]</summary>
         <ul class="text-muted small mt-3 mb-0">
-            <li>Sparbeiträge werden nicht als Einnahmen oder Ausgaben verbucht.</li>
-            <li>Prognosen verändern das tatsächliche Sparguthaben nicht.</li>
-            <li>Die Berechnung beginnt im nächsten Kalendermonat.</li>
-            <li>Wöchentliche Sparraten werden mit 52 / 12 in Monatswerte umgerechnet und auf volle Cent abgerundet.</li>
-            <li>Bei gleicher Priorität werden ältere Sparziele zuerst berücksichtigt.</li>
-            <li>Prognosen erfolgen zum Monatsende und höchstens für 100 Jahre.</li>
-            <li>Das eingegebene Sparbudget ist eine Simulation und keine dauerhafte Einstellung.</li>
-            <li>Die Anwendung nimmt keine Banküberweisungen vor.</li>
+            <li>@BFText["Sparbeiträge werden nicht als Einnahmen oder Ausgaben verbucht."]</li>
+            <li>@BFText["Prognosen verändern das tatsächliche Sparguthaben nicht."]</li>
+            <li>@BFText["Die Berechnung beginnt im nächsten Kalendermonat."]</li>
+            <li>@BFText["Wöchentliche Sparraten werden mit 52 / 12 in Monatswerte umgerechnet und auf volle Cent abgerundet."]</li>
+            <li>@BFText["Bei gleicher Priorität werden ältere Sparziele zuerst berücksichtigt."]</li>
+            <li>@BFText["Prognosen erfolgen zum Monatsende und höchstens für 100 Jahre."]</li>
+            <li>@BFText["Das eingegebene Sparbudget ist eine Simulation und keine dauerhafte Einstellung."]</li>
+            <li>@BFText["Die Anwendung nimmt keine Banküberweisungen vor."]</li>
         </ul>
     </details>
 

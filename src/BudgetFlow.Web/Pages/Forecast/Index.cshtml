@@ -4,17 +4,19 @@
 @using System.Text.Json
 
 @{
-    ViewData["Title"] = "Finanzprognose";
+    ViewData["Title"] = BFText["Finanzprognose"].Value;
     var culture = CultureInfo.GetCultureInfo("de-DE");
+    var monthCulture = CultureInfo.GetCultureInfo(
+        CultureInfo.CurrentUICulture.Name == "ar"
+            ? "ar-YE"
+            : CultureInfo.CurrentUICulture.Name);
 }
 
 <div class="mb-4">
 
-    <h1 class="mb-2">Finanzprognose</h1>
+    <h1 class="mb-2">@BFText["Finanzprognose"]</h1>
 
-    <p class="text-muted mb-0">
-        Deine finanzielle Zukunft im Blick.
-    </p>
+    <p class="text-muted mb-0">@BFText["Deine finanzielle Zukunft im Blick."]</p>
 
 </div>
 
@@ -33,16 +35,14 @@
 
             <div>
 
-                <h2 class="h6 mb-1">Prognosezeitraum</h2>
+                <h2 class="h6 mb-1">@BFText["Prognosezeitraum"]</h2>
 
-                <span class="bf-list-count">
-                    Zukünftige finanzielle Entwicklung
-                </span>
+                <span class="bf-list-count">@BFText["Zukünftige finanzielle Entwicklung"]</span>
 
             </div>
 
             <nav class="bf-period-group"
-                 aria-label="Prognosezeitraum">
+                 aria-label="@BFText["Prognosezeitraum"]">
 
                 @foreach (var period in new[] { 3, 6, 12 })
                 {
@@ -52,7 +52,7 @@
                        asp-route-ForecastMonths="@period"
                        class="bf-period @(active ? "is-active" : "")"
                        aria-current="@(active ? "true" : null)">
-                        @period Monate
+                        @BFText["{0} Monate", period]
                     </a>
                 }
 
@@ -80,21 +80,15 @@
 
                 <div>
 
-                    <div class="bf-forecast-basis-title">
-                        Berechnungsgrundlage
-                    </div>
+                    <div class="bf-forecast-basis-title">@BFText["Berechnungsgrundlage"]</div>
 
                     <strong>
-                        @basis.HistoryStart.ToString("MMMM yyyy", culture)
+                        @basis.HistoryStart.ToString("MMMM yyyy", monthCulture)
                         –
-                        @basis.HistoryEnd.ToString("MMMM yyyy", culture)
+                        @basis.HistoryEnd.ToString("MMMM yyyy", monthCulture)
                     </strong>
 
-                    <p class="text-muted small mb-0 mt-1">
-                        Durchschnittliche Einnahmen und Ausgaben
-                        der letzten drei abgeschlossenen
-                        Kalendermonate.
-                    </p>
+                    <p class="text-muted small mb-0 mt-1">@BFText["Durchschnittliche Einnahmen und Ausgaben der letzten drei abgeschlossenen Kalendermonate."]</p>
 
                 </div>
 
@@ -120,10 +114,10 @@
             : "neutral";
 
     var stateLabel = forecast.MonthlyBalance > 0
-        ? "Voraussichtlicher Überschuss"
+        ? BFText["Voraussichtlicher Überschuss"].Value
         : forecast.MonthlyBalance < 0
-            ? "Voraussichtliches Defizit"
-            : "Ausgeglichene Prognose";
+            ? BFText["Voraussichtliches Defizit"].Value
+            : BFText["Ausgeglichene Prognose"].Value;
 
     <section class="bf-premium-forecast-hero @state mb-4">
 
@@ -143,18 +137,18 @@
 
             <div>
 
-                <h2>Prognostizierter Gesamtsaldo</h2>
+                <h2>@BFText["Prognostizierter Gesamtsaldo"]</h2>
 
                 <span>
-                    @forecast.Months.First().Month.ToString("MMMM yyyy", culture)
+                    @forecast.Months.First().Month.ToString("MMMM yyyy", monthCulture)
                     –
-                    @forecast.Months.Last().Month.ToString("MMMM yyyy", culture)
+                    @forecast.Months.Last().Month.ToString("MMMM yyyy", monthCulture)
                 </span>
 
             </div>
 
             <span class="bf-forecast-period-pill">
-                @Model.ForecastMonths Monate
+                @BFText["{0} Monate", Model.ForecastMonths]
             </span>
 
         </div>
@@ -194,7 +188,7 @@
 
             <canvas id="forecastBalanceChart"
                     role="img"
-                    aria-label="Prognostizierter kumulierter Saldo">
+                    aria-label="@BFText["Prognostizierter kumulierter Saldo"]">
             </canvas>
 
         </div>
@@ -202,11 +196,7 @@
         <div class="bf-forecast-hero-legend">
 
             <span class="bf-forecast-dashed-symbol"
-                  aria-hidden="true"></span>
-
-            Prognostizierte Entwicklung
-
-        </div>
+                  aria-hidden="true"></span>@BFText["Prognostizierte Entwicklung"]</div>
 
         <div class="bf-forecast-hero-disclaimer">
 
@@ -219,9 +209,7 @@
 
             </svg>
 
-            <span>
-                Rechnerische Schätzung. Kein tatsächlicher Kontostand.
-            </span>
+            <span>@BFText["Rechnerische Schätzung. Kein tatsächlicher Kontostand."]</span>
 
         </div>
 
@@ -243,13 +231,13 @@
 
             </span>
 
-            <span>Ø Monatliche Einnahmen</span>
+            <span>@BFText["Ø Monatliche Einnahmen"]</span>
 
             <strong>
                 @forecast.AverageIncome.ToString("C", culture)
             </strong>
 
-            <small>Historischer Durchschnitt</small>
+            <small>@BFText["Historischer Durchschnitt"]</small>
 
         </article>
 
@@ -267,13 +255,13 @@
 
             </span>
 
-            <span>Ø Monatliche Ausgaben</span>
+            <span>@BFText["Ø Monatliche Ausgaben"]</span>
 
             <strong>
                 @forecast.AverageExpenses.ToString("C", culture)
             </strong>
 
-            <small>Historischer Durchschnitt</small>
+            <small>@BFText["Historischer Durchschnitt"]</small>
 
         </article>
 
@@ -291,7 +279,7 @@
 
             </span>
 
-            <span>Erwarteter monatlicher Saldo</span>
+            <span>@BFText["Erwarteter monatlicher Saldo"]</span>
 
             <strong>
                 @forecast.MonthlyBalance.ToString("C", culture)
@@ -305,49 +293,45 @@
 
     var chartData = forecast.Months.Select(month => new
     {
-        label = month.Month.ToString("MMM yyyy", culture),
+        label = month.Month.ToString("MMM yyyy", monthCulture),
         income = month.Income,
         expenses = month.Expenses,
         balance = month.Balance,
         cumulativeBalance = month.CumulativeBalance
     });
 
-    <script type="application/json" id="forecastData">
+    <script type="application/json" id="forecastData"
+        data-start="@BFText["Start"]"
+        data-projected="@BFText["Prognostizierter Saldo"]"
+        data-cumulative="@BFText["Kumulierter Saldo"]"
+        data-monthly="@BFText["Monatlicher Saldo"]"
+        data-initial="@BFText["Rechnerischer Ausgangswert: 0 €"]"
+        data-not-actual="@BFText["Kein tatsächlicher Kontostand"]"
+        data-income="@BFText["Erwartete Einnahmen"]"
+        data-expenses="@BFText["Erwartete Ausgaben"]">
         @Html.Raw(JsonSerializer.Serialize(chartData))
     </script>
 
     <div id="forecastChartError"
          class="alert alert-warning d-none"
-         role="alert">
-
-        Die Diagramme konnten nicht geladen werden.
-        Die tabellarische Prognose bleibt verfügbar.
-
-    </div>
+         role="alert">@BFText["Die Diagramme konnten nicht geladen werden. Die tabellarische Prognose bleibt verfügbar."]</div>
 
     <noscript>
-        <div class="alert alert-warning">
-            Für die Diagramme muss JavaScript aktiviert sein.
-        </div>
+        <div class="alert alert-warning">@BFText["Für die Diagramme muss JavaScript aktiviert sein."]</div>
     </noscript>
 
     <div class="card mb-4">
         <div class="card-body">
 
-            <h2 class="bf-section-title">
-                Erwartete Einnahmen und Ausgaben
-            </h2>
+            <h2 class="bf-section-title">@BFText["Erwartete Einnahmen und Ausgaben"]</h2>
 
-            <p class="text-muted small">
-                Monatliche Schätzwerte auf Grundlage
-                der historischen Durchschnittswerte.
-            </p>
+            <p class="text-muted small">@BFText["Monatliche Schätzwerte auf Grundlage der historischen Durchschnittswerte."]</p>
 
             <div class="bf-report-chart-canvas bf-forecast-chart">
 
                 <canvas id="forecastComparisonChart"
                         role="img"
-                        aria-label="Erwartete Einnahmen und Ausgaben">
+                        aria-label="@BFText["Erwartete Einnahmen und Ausgaben"]">
                 </canvas>
 
             </div>
@@ -355,22 +339,22 @@
         </div>
     </div>
 
-    <h2 class="h5 mt-4 mb-3">Prognose im Detail</h2>
+    <h2 class="h5 mt-4 mb-3">@BFText["Prognose im Detail"]</h2>
 
     <div class="card table-responsive bf-report-table-card mb-4"
          tabindex="0"
          role="region"
-         aria-label="Prognose im Detail">
+         aria-label="@BFText["Prognose im Detail"]">
 
         <table class="table bf-report-table bf-forecast-table align-middle mb-0">
 
             <thead>
                 <tr>
-                    <th scope="col">Monat</th>
-                    <th scope="col" class="text-end">Einnahmen</th>
-                    <th scope="col" class="text-end">Ausgaben</th>
-                    <th scope="col" class="text-end">Saldo</th>
-                    <th scope="col" class="text-end">Kumulierter Saldo</th>
+                    <th scope="col">@BFText["Monat"]</th>
+                    <th scope="col" class="text-end">@BFText["Einnahmen"]</th>
+                    <th scope="col" class="text-end">@BFText["Ausgaben"]</th>
+                    <th scope="col" class="text-end">@BFText["Saldo"]</th>
+                    <th scope="col" class="text-end">@BFText["Kumulierter Saldo"]</th>
                 </tr>
             </thead>
 
@@ -381,7 +365,7 @@
                     <tr>
 
                         <td class="text-nowrap">
-                            @month.Month.ToString("MMMM yyyy", culture)
+                            @month.Month.ToString("MMMM yyyy", monthCulture)
                         </td>
 
                         <td class="text-end text-success text-nowrap">
@@ -408,7 +392,7 @@
             <tfoot>
                 <tr class="fw-bold">
 
-                    <td>Gesamt</td>
+                    <td>@BFText["Gesamt"]</td>
 
                     <td class="text-end text-nowrap">
                         @forecast.Months.Sum(m => m.Income).ToString("C", culture)
@@ -437,7 +421,7 @@
 
         <summary>
 
-            <span>Hinweise zur Prognose</span>
+            <span>@BFText["Hinweise zur Prognose"]</span>
 
             <svg class="bf-icon bf-notes-chevron"
                  viewBox="0 0 24 24"
@@ -451,38 +435,19 @@
 
         <div class="card-body">
 
-            <p>
-                Die Prognose ist eine rechnerische Schätzung
-                auf Basis historischer Durchschnittswerte.
-            </p>
+            <p>@BFText["Die Prognose ist eine rechnerische Schätzung auf Basis historischer Durchschnittswerte."]</p>
 
             <ul class="mb-0">
 
-                <li>
-                    Der aktuelle Monat wird nicht berücksichtigt.
-                    Die Prognose beginnt im nächsten Kalendermonat.
-                </li>
+                <li>@BFText["Der aktuelle Monat wird nicht berücksichtigt. Die Prognose beginnt im nächsten Kalendermonat."]</li>
 
-                <li>
-                    Zukünftige Transaktionen werden nicht
-                    in die Berechnung einbezogen.
-                </li>
+                <li>@BFText["Zukünftige Transaktionen werden nicht in die Berechnung einbezogen."]</li>
 
-                <li>
-                    Saisonale Schwankungen und unerwartete
-                    finanzielle Veränderungen werden nicht
-                    vorhergesagt.
-                </li>
+                <li>@BFText["Saisonale Schwankungen und unerwartete finanzielle Veränderungen werden nicht vorhergesagt."]</li>
 
-                <li>
-                    Der kumulierte Prognosesaldo entspricht
-                    keinem tatsächlichen Kontostand.
-                </li>
+                <li>@BFText["Der kumulierte Prognosesaldo entspricht keinem tatsächlichen Kontostand."]</li>
 
-                <li>
-                    Durch die Prognose werden keine
-                    Transaktionen erstellt oder verändert.
-                </li>
+                <li>@BFText["Durch die Prognose werden keine Transaktionen erstellt oder verändert."]</li>
 
             </ul>
 
@@ -510,27 +475,14 @@ else if (ViewData.ModelState.IsValid)
 
             </div>
 
-            <h2 class="h5">
-                Unzureichende Datengrundlage
-            </h2>
+            <h2 class="h5">@BFText["Unzureichende Datengrundlage"]</h2>
 
-            <p class="text-muted">
-                Eine Finanzprognose kann derzeit
-                nicht berechnet werden.
-            </p>
+            <p class="text-muted">@BFText["Eine Finanzprognose kann derzeit nicht berechnet werden."]</p>
 
-            <p class="text-muted bf-forecast-empty-description">
-                In jedem der letzten drei abgeschlossenen
-                Kalendermonate muss mindestens eine
-                Transaktion vorhanden sein.
-            </p>
+            <p class="text-muted bf-forecast-empty-description">@BFText["In jedem der letzten drei abgeschlossenen Kalendermonate muss mindestens eine Transaktion vorhanden sein."]</p>
 
             <a asp-page="/Transactions/Index"
-               class="btn btn-outline-primary">
-
-                Gespeicherte Transaktionen anzeigen
-
-            </a>
+               class="btn btn-outline-primary">@BFText["Gespeicherte Transaktionen anzeigen"]</a>
 
         </div>
 

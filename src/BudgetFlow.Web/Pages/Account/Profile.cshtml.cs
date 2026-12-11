@@ -14,6 +14,12 @@ public class ProfileModel(
     UserManager<IdentityUser<Guid>> users,
     SignInManager<IdentityUser<Guid>> signIn) : PageModel
 {
+    private string T(string key) =>
+        HttpContext.RequestServices
+            .GetRequiredService<
+                Microsoft.Extensions.Localization.IStringLocalizer<
+                    BudgetFlow.Web.SharedResource>>()[key].Value;
+
     [TempData]
     public string? SuccessMessage { get; set; }
 
@@ -64,7 +70,7 @@ public class ProfileModel(
         if (photo is null || !ModelState.IsValid)
         {
             ModelState.AddModelError("",
-                "Bitte wähle ein gültiges Profilbild aus.");
+                T("Bitte wähle ein gültiges Profilbild aus."));
 
             return Page();
         }
@@ -80,7 +86,7 @@ public class ProfileModel(
         }
         catch (InvalidDataException ex)
         {
-            ModelState.AddModelError("", ex.Message);
+            ModelState.AddModelError("", T(ex.Message));
             return Page();
         }
         catch (Exception ex) when (
@@ -92,12 +98,12 @@ public class ProfileModel(
                 .LogWarning(ex, "Profile photo upload failed.");
 
             ModelState.AddModelError("",
-                "Das Profilbild konnte nicht gespeichert werden.");
+                T("Das Profilbild konnte nicht gespeichert werden."));
 
             return Page();
         }
 
-        SuccessMessage = "Dein Profilbild wurde gespeichert.";
+        SuccessMessage = T("Dein Profilbild wurde gespeichert.");
 
         return RedirectToPage();
     }
@@ -123,12 +129,12 @@ public class ProfileModel(
             ex is IOException or UnauthorizedAccessException)
         {
             ModelState.AddModelError("",
-                "Das Profilbild konnte nicht entfernt werden.");
+                T("Das Profilbild konnte nicht entfernt werden."));
 
             return Page();
         }
 
-        SuccessMessage = "Dein Profilbild wurde entfernt.";
+        SuccessMessage = T("Dein Profilbild wurde entfernt.");
 
         return RedirectToPage();
     }
@@ -151,7 +157,7 @@ public class ProfileModel(
             !ModelState.IsValid)
         {
             ModelState.AddModelError("",
-                "Bitte bestätige die Kontolöschung vollständig.");
+                T("Bitte bestätige die Kontolöschung vollständig."));
 
             return Page();
         }
@@ -159,7 +165,7 @@ public class ProfileModel(
         if (await users.IsLockedOutAsync(user))
         {
             ModelState.AddModelError("",
-                "Bitte versuche es später erneut.");
+                T("Bitte versuche es später erneut."));
 
             return Page();
         }
@@ -169,7 +175,7 @@ public class ProfileModel(
             await users.AccessFailedAsync(user);
 
             ModelState.AddModelError("",
-                "Das aktuelle Passwort ist nicht korrekt.");
+                T("Das aktuelle Passwort ist nicht korrekt."));
 
             return Page();
         }
@@ -202,7 +208,7 @@ public class ProfileModel(
         if (!result.Succeeded)
         {
             ModelState.AddModelError("",
-                "Das Konto konnte nicht gelöscht werden.");
+                T("Das Konto konnte nicht gelöscht werden."));
 
             return Page();
         }
@@ -249,9 +255,9 @@ public class ProfileModel(
         await signIn.SignOutAsync();
 
         TempData["AccountDeletionNotice"] = filesRemoved
-            ? "Dein Konto und die zugehörigen Daten wurden gelöscht."
-            : "Dein Konto wurde gelöscht. Die vollständige Entfernung "
-              + "der gespeicherten Daten erfordert administrative Unterstützung.";
+            ? T("Dein Konto und die zugehörigen Daten wurden gelöscht.")
+            : T("Dein Konto wurde gelöscht. Die vollständige Entfernung "
+              + "der gespeicherten Daten erfordert administrative Unterstützung.");
 
         return RedirectToPage("/Account/Login");
     }
@@ -373,8 +379,8 @@ public class ProfileModel(
                 System.Globalization.UnicodeCategory.Format))
         {
             ModelState.AddModelError("",
-                "Bitte gib einen gültigen Anzeigenamen ein "
-                + "(maximal 50 Zeichen).");
+                T("Bitte gib einen gültigen Anzeigenamen ein "
+                + "(maximal 50 Zeichen)."));
 
             return Page();
         }
@@ -395,14 +401,14 @@ public class ProfileModel(
         if (!result.Succeeded)
         {
             ModelState.AddModelError("",
-                "Der Anzeigename konnte nicht gespeichert werden.");
+                T("Der Anzeigename konnte nicht gespeichert werden."));
 
             return Page();
         }
 
         await signIn.RefreshSignInAsync(user);
 
-        SuccessMessage = "Dein Anzeigename wurde gespeichert.";
+        SuccessMessage = T("Dein Anzeigename wurde gespeichert.");
 
         return RedirectToPage();
     }
@@ -428,7 +434,7 @@ public class ProfileModel(
             currentPassword == newPassword)
         {
             ModelState.AddModelError("",
-                "Bitte überprüfen Sie Ihre Passworteingaben.");
+                T("Bitte überprüfen Sie Ihre Passworteingaben."));
 
             return Page();
         }
@@ -439,16 +445,16 @@ public class ProfileModel(
         if (!result.Succeeded)
         {
             ModelState.AddModelError("",
-                "Das Passwort konnte nicht geändert werden. "
+                T("Das Passwort konnte nicht geändert werden. "
                 + "Prüfen Sie das aktuelle Passwort und die "
-                + "Passwortanforderungen.");
+                + "Passwortanforderungen."));
 
             return Page();
         }
 
         await signIn.RefreshSignInAsync(user);
 
-        SuccessMessage = "Dein Passwort wurde erfolgreich geändert.";
+        SuccessMessage = T("Dein Passwort wurde erfolgreich geändert.");
 
         return RedirectToPage();
     }

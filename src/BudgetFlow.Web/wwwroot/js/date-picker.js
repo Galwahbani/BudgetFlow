@@ -1,12 +1,34 @@
 (() => {
     "use strict";
 
+    const lang = document.documentElement.lang;
+    const labels = lang.startsWith("ar")
+        ? {
+            date: "التاريخ",
+            choose: "اختر التاريخ",
+            format: "التاريخ بصيغة DD.MM.YYYY",
+            calendar: "التقويم"
+          }
+        : lang.startsWith("en")
+        ? {
+            date: "Date",
+            choose: "Choose date",
+            format: "Date in DD.MM.YYYY format",
+            calendar: "Calendar"
+          }
+        : {
+            date: "Datum",
+            choose: "Datum wählen",
+            format: "Datum im Format TT.MM.JJJJ",
+            calendar: "Kalender"
+          };
+
     document.querySelectorAll('input[data-bf-date]')
         .forEach(field => {
 
             const initialValue = field.value;
             const label = field.labels?.[0]?.textContent.trim()
-                || "Datum";
+                || labels.date;
 
             const toGerman = value =>
                 /^\d{4}-\d{2}-\d{2}$/.test(value)
@@ -30,8 +52,8 @@
             wrapper.append(field);
 
             field.value = toGerman(initialValue);
-            field.placeholder = "Datum wählen";
-            field.title = "Datum im Format TT.MM.JJJJ";
+            field.placeholder = labels.choose;
+            field.title = labels.format;
             field.maxLength = 10;
             field.autocomplete = "off";
 
@@ -49,8 +71,8 @@
 
             picker.type = "date";
             picker.value = toIso(field.value);
-            picker.lang = "de-DE";
-            picker.setAttribute("aria-label", label + " – Kalender");
+            picker.lang = lang;
+            picker.setAttribute("aria-label", label + " – " + labels.calendar);
 
             trigger.append(picker);
             wrapper.append(trigger);

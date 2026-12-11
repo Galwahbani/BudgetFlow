@@ -7,6 +7,11 @@ namespace BudgetFlow.Web.Pages.Reports;
 public class IndexModel(
     OverviewService overviewService) : PageModel
 {
+    private string T(string key) =>
+        HttpContext.RequestServices.GetRequiredService<
+            Microsoft.Extensions.Localization.IStringLocalizer<
+                BudgetFlow.Web.SharedResource>>()[key].Value;
+
     [BindProperty(SupportsGet = true)]
     public int Year { get; set; } = DateTime.Today.Year;
 
@@ -29,14 +34,14 @@ public class IndexModel(
         {
             ModelState.AddModelError(
                 nameof(Year),
-                "Bitte geben Sie ein gültiges Jahr ein.");
+                T("Bitte geben Sie ein gültiges Jahr ein."));
         }
 
         if (Month is < 0 or > 12)
         {
             ModelState.AddModelError(
                 nameof(Month),
-                "Bitte wählen Sie einen gültigen Zeitraum.");
+                T("Bitte wählen Sie einen gültigen Zeitraum."));
         }
 
         if (!ModelState.IsValid)
@@ -52,7 +57,7 @@ public class IndexModel(
         catch (ArgumentException ex)
         {
             ModelState.AddModelError(
-                string.Empty, ex.Message);
+                string.Empty, T(ex.Message));
         }
     }
 }

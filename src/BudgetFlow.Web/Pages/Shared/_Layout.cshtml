@@ -316,6 +316,12 @@
 
             <main class="bf-content" role="main">
                 @RenderBody()
+            <footer class="mt-4 py-3 text-center small text-muted">
+                <a asp-page="/Privacy"
+                   class="text-reset text-decoration-none">
+                    @BFText["Datenschutz"]
+                </a>
+            </footer>
             </main>
 
             <footer class="bf-footer">

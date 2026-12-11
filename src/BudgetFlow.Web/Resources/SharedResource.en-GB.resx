@@ -1431,4 +1431,79 @@
   <data name="Zum Dashboard" xml:space="preserve">
     <value>Go to dashboard</value>
   </data>
+  <data name="Privacy.Introduction" xml:space="preserve">
+    <value>BudgetFlow is a student software project for personal financial management.</value>
+  </data>
+  <data name="Privacy.BetaNotice" xml:space="preserve">
+    <value>Preliminary privacy information for the development phase. Use fictional financial data only and do not enter sensitive personal information.</value>
+  </data>
+  <data name="Privacy.Online.Title" xml:space="preserve">
+    <value>Online use</value>
+  </data>
+  <data name="Privacy.Online.Body" xml:space="preserve">
+    <value>The online version uses individual user accounts. Data is processed to provide and test BudgetFlow functionality.</value>
+  </data>
+  <data name="Privacy.Account.Title" xml:space="preserve">
+    <value>User account and profile</value>
+  </data>
+  <data name="Privacy.Account.Body" xml:space="preserve">
+    <value>The account stores a username, password hash and technical account data. A display name and profile picture are optional. Passwords are not stored in plain text.</value>
+  </data>
+  <data name="Privacy.Financial.Title" xml:space="preserve">
+    <value>Financial data</value>
+  </data>
+  <data name="Privacy.Financial.Body" xml:space="preserve">
+    <value>The application processes entered income, expenses, categories, budgets, savings goals and contributions to provide summaries, calculations and forecasts.</value>
+  </data>
+  <data name="Privacy.Technical.Title" xml:space="preserve">
+    <value>Technical data</value>
+  </data>
+  <data name="Privacy.Technical.Body" xml:space="preserve">
+    <value>Online requests involve technical connection data. The IP address is used, among other purposes, to limit excessive requests.</value>
+  </data>
+  <data name="Privacy.Security.Title" xml:space="preserve">
+    <value>Data security</value>
+  </data>
+  <data name="Privacy.Security.Body" xml:space="preserve">
+    <value>The online application uses separate financial databases for each account, access controls, password hashing and protected session cookies. These measures do not constitute a complete security guarantee.</value>
+  </data>
+  <data name="Privacy.Storage.Title" xml:space="preserve">
+    <value>Cookies and browser storage</value>
+  </data>
+  <data name="Privacy.Storage.Body" xml:space="preserve">
+    <value>BudgetFlow uses cookies for sessions, form protection and language preferences. The language preference is stored for up to one year. The appearance preference is stored locally in the browser and can be removed through its settings.</value>
+  </data>
+  <data name="Privacy.Deletion.Title" xml:space="preserve">
+    <value>Data export and account deletion</value>
+  </data>
+  <data name="Privacy.Deletion.Body" xml:space="preserve">
+    <value>Financial data can be exported and the account deleted from the profile. Account deletion is designed to remove the associated financial database and profile picture. Previously exported copies are not removed.</value>
+  </data>
+  <data name="Privacy.Rights.Title" xml:space="preserve">
+    <value>Your data protection rights</value>
+  </data>
+  <data name="Privacy.Rights.Body" xml:space="preserve">
+    <value>Subject to the GDPR, individuals have rights of access, rectification, erasure, restriction and data portability, and where applicable, objection, withdrawal of consent and complaint to a supervisory authority.</value>
+  </data>
+  <data name="Privacy.Pending.Title" xml:space="preserve">
+    <value>Information pending confirmation</value>
+  </data>
+  <data name="Privacy.Pending.Body" xml:space="preserve">
+    <value>Controller and contact details, legal bases, recipients, hosting, potential international transfers and retention periods must be completed before access is provided to external testers.</value>
+  </data>
+  <data name="Privacy.Local.Title" xml:space="preserve">
+    <value>Local use</value>
+  </data>
+  <data name="Privacy.Local.Body" xml:space="preserve">
+    <value>When used locally as intended, financial data is stored in a SQLite database on your device. No online account is required.</value>
+  </data>
+  <data name="Privacy.LocalDeletion.Title" xml:space="preserve">
+    <value>Local data management</value>
+  </data>
+  <data name="Privacy.LocalDeletion.Body" xml:space="preserve">
+    <value>You manage your local database and its backups yourself. Close the application before backing up or removing database files.</value>
+  </data>
+  <data name="Privacy.BackToLogin" xml:space="preserve">
+    <value>Back to login</value>
+  </data>
 </root>

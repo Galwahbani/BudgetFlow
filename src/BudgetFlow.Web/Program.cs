@@ -115,6 +115,7 @@ builder.Services.AddRazorPages(options =>
         options.Conventions.AllowAnonymousToPage("/Account/Login");
         options.Conventions.AllowAnonymousToPage("/Account/Register");
         options.Conventions.AllowAnonymousToPage("/Error");
+        options.Conventions.AllowAnonymousToPage("/Privacy");
     }
 });
 
@@ -358,7 +359,7 @@ app.Use(async (context, next) =>
         {
             context.Response.Headers.CacheControl = "no-store";
 
-            if ((!isAccountPage && page.ViewEnginePath != "/Error") ||
+            if ((!isAccountPage && page.ViewEnginePath is not ("/Error" or "/Privacy")) ||
                 page.ViewEnginePath == "/Account/Profile")
             {
                 if (context.User.Identity?.IsAuthenticated != true ||

@@ -75,4 +75,79 @@
   <data name="The transaction type cannot be changed." xml:space="preserve">
     <value>Der Transaktionstyp darf nicht geändert werden.</value>
   </data>
+  <data name="Privacy.Introduction" xml:space="preserve">
+    <value>BudgetFlow ist ein studentisches Softwareprojekt zur persönlichen Finanzverwaltung.</value>
+  </data>
+  <data name="Privacy.BetaNotice" xml:space="preserve">
+    <value>Vorläufige Datenschutzhinweise für die Entwicklungsphase. Verwende ausschließlich fiktive Finanzdaten und keine sensiblen personenbezogenen Angaben.</value>
+  </data>
+  <data name="Privacy.Online.Title" xml:space="preserve">
+    <value>Online-Nutzung</value>
+  </data>
+  <data name="Privacy.Online.Body" xml:space="preserve">
+    <value>Die Online-Version verwendet persönliche Benutzerkonten. Die Verarbeitung dient der Bereitstellung und Erprobung der Funktionen von BudgetFlow.</value>
+  </data>
+  <data name="Privacy.Account.Title" xml:space="preserve">
+    <value>Benutzerkonto und Profil</value>
+  </data>
+  <data name="Privacy.Account.Body" xml:space="preserve">
+    <value>Für das Benutzerkonto werden Benutzername, Passwort-Hash und technische Kontodaten gespeichert. Anzeigename und Profilbild sind freiwillige Angaben. Passwörter werden nicht im Klartext gespeichert.</value>
+  </data>
+  <data name="Privacy.Financial.Title" xml:space="preserve">
+    <value>Finanzdaten</value>
+  </data>
+  <data name="Privacy.Financial.Body" xml:space="preserve">
+    <value>Die Anwendung verarbeitet eingegebene Einnahmen, Ausgaben, Kategorien, Budgets, Sparziele und Sparbeiträge. Diese Daten werden für Übersichten, Berechnungen und Prognosen verwendet.</value>
+  </data>
+  <data name="Privacy.Technical.Title" xml:space="preserve">
+    <value>Technische Daten</value>
+  </data>
+  <data name="Privacy.Technical.Body" xml:space="preserve">
+    <value>Bei Online-Anfragen werden technisch erforderliche Verbindungsdaten verarbeitet. Die IP-Adresse wird unter anderem zur Begrenzung übermäßiger Anfragen verwendet.</value>
+  </data>
+  <data name="Privacy.Security.Title" xml:space="preserve">
+    <value>Datensicherheit</value>
+  </data>
+  <data name="Privacy.Security.Body" xml:space="preserve">
+    <value>Die Online-Anwendung verwendet getrennte Finanzdatenbanken pro Benutzerkonto, Zugriffskontrollen, Passwort-Hashing und geschützte Sitzungscookies. Diese Maßnahmen ersetzen keine vollständige Sicherheitsgarantie.</value>
+  </data>
+  <data name="Privacy.Storage.Title" xml:space="preserve">
+    <value>Cookies und Browserspeicher</value>
+  </data>
+  <data name="Privacy.Storage.Body" xml:space="preserve">
+    <value>BudgetFlow verwendet Cookies für Sitzungen, Formularschutz und Spracheinstellungen. Die Spracheinstellung wird bis zu einem Jahr gespeichert. Die Darstellungseinstellung wird lokal im Browser gespeichert und kann über dessen Einstellungen entfernt werden.</value>
+  </data>
+  <data name="Privacy.Deletion.Title" xml:space="preserve">
+    <value>Datenexport und Kontolöschung</value>
+  </data>
+  <data name="Privacy.Deletion.Body" xml:space="preserve">
+    <value>Im Profil können Finanzdaten exportiert und das Benutzerkonto gelöscht werden. Die Kontolöschung sieht auch die Entfernung der zugehörigen Finanzdatenbank und des Profilbildes vor. Bereits exportierte Kopien werden dadurch nicht gelöscht.</value>
+  </data>
+  <data name="Privacy.Rights.Title" xml:space="preserve">
+    <value>Deine Datenschutzrechte</value>
+  </data>
+  <data name="Privacy.Rights.Body" xml:space="preserve">
+    <value>Nach Maßgabe der DSGVO bestehen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie gegebenenfalls Widerspruch, Widerruf einer Einwilligung und Beschwerde bei einer Aufsichtsbehörde.</value>
+  </data>
+  <data name="Privacy.Pending.Title" xml:space="preserve">
+    <value>Noch offene Angaben</value>
+  </data>
+  <data name="Privacy.Pending.Body" xml:space="preserve">
+    <value>Angaben zum Verantwortlichen, zur Kontaktstelle, zu Rechtsgrundlagen, Empfängern, Hosting, möglichen Drittlandübermittlungen und Aufbewahrungsfristen müssen vor der Freigabe für externe Testpersonen ergänzt werden.</value>
+  </data>
+  <data name="Privacy.Local.Title" xml:space="preserve">
+    <value>Lokale Nutzung</value>
+  </data>
+  <data name="Privacy.Local.Body" xml:space="preserve">
+    <value>Bei bestimmungsgemäßer lokaler Nutzung werden Finanzdaten in einer SQLite-Datenbank auf deinem Gerät gespeichert. Ein Online-Benutzerkonto ist dafür nicht erforderlich.</value>
+  </data>
+  <data name="Privacy.LocalDeletion.Title" xml:space="preserve">
+    <value>Lokale Datenverwaltung</value>
+  </data>
+  <data name="Privacy.LocalDeletion.Body" xml:space="preserve">
+    <value>Du verwaltest deine lokale Datenbank und deren Sicherungskopien selbst. Beende die Anwendung, bevor du Datenbankdateien sicherst oder entfernst.</value>
+  </data>
+  <data name="Privacy.BackToLogin" xml:space="preserve">
+    <value>Zur Anmeldung</value>
+  </data>
 </root>

@@ -38,3 +38,5 @@
 
 <p class="mt-3 mb-0 text-center small">@BFText["Bereits registriert?"]<a asp-page="/Account/Login">@BFText["Anmelden"]</a>
 </p>
+
+@await Html.PartialAsync("/Pages/Shared/_QuickHelp.cshtml", new[] { "Free", "Invitation", "Fictional" })

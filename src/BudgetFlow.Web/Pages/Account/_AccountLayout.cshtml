@@ -23,6 +23,8 @@
     <link rel="stylesheet"
           href="~/css/account.css"
           asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/help.css"
+          asp-append-version="true" />
 </head>
 <body class="bf-auth-body"
       data-show="@BFText["Anzeigen"]"
@@ -152,6 +154,10 @@
             <footer class="bf-auth-footer">
                 © @DateTime.Now.Year BudgetFlow
                 · @BFText["Digitales Haushaltsbuch"]
+                · <a asp-page="/Help"
+                     class="text-reset text-decoration-underline">
+                    @BFText["Help.Title"]
+                </a>
                 · <a asp-page="/Privacy"
                      class="text-reset text-decoration-underline">
                     @BFText["Datenschutz"]

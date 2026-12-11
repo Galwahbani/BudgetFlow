@@ -6932,3 +6932,44 @@ html[dir="rtl"] .bf-evo-tx-day-heading > span {
 html[dir="rtl"] .bf-evo-tx-summary-card > strong {
     text-align: right;
 }
+
+
+/* BudgetFlow — Compact navigation and support */
+
+.bf-sidebar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.bf-sidebar .bf-support-label {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(155, 201, 250, .12);
+}
+
+.bf-sidebar-close {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    padding: .75rem;
+}
+
+@media (max-width: 991.98px) {
+    .bf-sidebar-heading {
+        margin-bottom: 1.75rem;
+    }
+
+    .bf-sidebar-heading .bf-brand {
+        margin: 0;
+        font-size: 1.15rem;
+        gap: .4rem;
+        direction: ltr;
+    }
+
+    .bf-sidebar-heading .bf-brand img {
+        width: 32px;
+        height: auto;
+    }
+}

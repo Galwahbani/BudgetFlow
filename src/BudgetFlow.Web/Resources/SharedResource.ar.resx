@@ -1506,4 +1506,148 @@
   <data name="Privacy.BackToLogin" xml:space="preserve">
     <value>العودة إلى تسجيل الدخول</value>
   </data>
+  <data name="Help.Title" xml:space="preserve">
+    <value>المساعدة والأسئلة الشائعة</value>
+  </data>
+  <data name="Help.Support" xml:space="preserve">
+    <value>الدعم</value>
+  </data>
+  <data name="Help.Quick" xml:space="preserve">
+    <value>مساعدة سريعة</value>
+  </data>
+  <data name="Help.AllQuestions" xml:space="preserve">
+    <value>عرض جميع الأسئلة</value>
+  </data>
+  <data name="Help.Heading" xml:space="preserve">
+    <value>كيف يمكننا مساعدتك؟</value>
+  </data>
+  <data name="Help.Introduction" xml:space="preserve">
+    <value>اعثر على إجابات للأسئلة الشائعة حول BudgetFlow.</value>
+  </data>
+  <data name="Help.Search" xml:space="preserve">
+    <value>ابحث في الأسئلة...</value>
+  </data>
+  <data name="Help.Empty" xml:space="preserve">
+    <value>لم يتم العثور على أسئلة مطابقة.</value>
+  </data>
+  <data name="Help.Group.GettingStarted" xml:space="preserve">
+    <value>البدء</value>
+  </data>
+  <data name="Help.Group.Accounts" xml:space="preserve">
+    <value>الحساب والأمان</value>
+  </data>
+  <data name="Help.Group.Finance" xml:space="preserve">
+    <value>الإدارة المالية</value>
+  </data>
+  <data name="Help.Group.Personalization" xml:space="preserve">
+    <value>البيانات والتخصيص</value>
+  </data>
+  <data name="Help.About.Q" xml:space="preserve">
+    <value>ما هو BudgetFlow؟</value>
+  </data>
+  <data name="Help.About.A" xml:space="preserve">
+    <value>BudgetFlow تطبيق لإدارة الشؤون المالية الشخصية تم تطويره كمشروع جامعي.</value>
+  </data>
+  <data name="Help.Free.Q" xml:space="preserve">
+    <value>هل BudgetFlow مجاني؟</value>
+  </data>
+  <data name="Help.Free.A" xml:space="preserve">
+    <value>المشاركة في المرحلة التجريبية الحالية مجانية.</value>
+  </data>
+  <data name="Help.Invitation.Q" xml:space="preserve">
+    <value>لماذا أحتاج إلى رمز دعوة؟</value>
+  </data>
+  <data name="Help.Invitation.A" xml:space="preserve">
+    <value>يقتصر التسجيل عبر الإنترنت على المختبرين المدعوين خلال المرحلة التجريبية.</value>
+  </data>
+  <data name="Help.Offline.Q" xml:space="preserve">
+    <value>هل يمكنني استخدام BudgetFlow دون إنترنت؟</value>
+  </data>
+  <data name="Help.Offline.A" xml:space="preserve">
+    <value>نعم. تحفظ النسخة المحلية البيانات المالية على جهازك ولا تتطلب حسابا إلكترونيا.</value>
+  </data>
+  <data name="Help.Password.Q" xml:space="preserve">
+    <value>ماذا يحدث إذا نسيت كلمة المرور؟</value>
+  </data>
+  <data name="Help.Password.A" xml:space="preserve">
+    <value>استعادة كلمة المرور تلقائيا غير متاحة حاليا. احتفظ بكلمة المرور في مكان آمن.</value>
+  </data>
+  <data name="Help.Isolation.Q" xml:space="preserve">
+    <value>هل يستطيع المستخدمون الآخرون رؤية بياناتي المالية؟</value>
+  </data>
+  <data name="Help.Isolation.A" xml:space="preserve">
+    <value>تستخدم الحسابات الإلكترونية قواعد بيانات مالية منفصلة. لا يستطيع المستخدمون العاديون الآخرون الوصول إلى بياناتك عبر حساباتهم.</value>
+  </data>
+  <data name="Help.Profile.Q" xml:space="preserve">
+    <value>هل يمكنني تغيير اسم المستخدم أو كلمة المرور؟</value>
+  </data>
+  <data name="Help.Profile.A" xml:space="preserve">
+    <value>يمكنك تغيير اسم العرض وكلمة المرور من ملفك الشخصي. يبقى اسم المستخدم لتسجيل الدخول دون تغيير.</value>
+  </data>
+  <data name="Help.Delete.Q" xml:space="preserve">
+    <value>هل يمكنني حذف حسابي؟</value>
+  </data>
+  <data name="Help.Delete.A" xml:space="preserve">
+    <value>نعم. يمكن حذف الحساب الإلكتروني من الملف الشخصي بعد تأكيد كلمة المرور. راجع صفحة الخصوصية للمزيد من المعلومات.</value>
+  </data>
+  <data name="Help.Bank.Q" xml:space="preserve">
+    <value>هل يمكنني ربط حسابي البنكي؟</value>
+  </data>
+  <data name="Help.Bank.A" xml:space="preserve">
+    <value>لا. يتم إدخال المعاملات يدويا حاليا.</value>
+  </data>
+  <data name="Help.Categories.Q" xml:space="preserve">
+    <value>هل يمكنني إنشاء فئات خاصة بي؟</value>
+  </data>
+  <data name="Help.Categories.A" xml:space="preserve">
+    <value>نعم. يمكنك إنشاء فئات مخصصة للإيرادات والمصروفات.</value>
+  </data>
+  <data name="Help.Budget.Q" xml:space="preserve">
+    <value>ماذا يحدث إذا تجاوزت الميزانية؟</value>
+  </data>
+  <data name="Help.Budget.A" xml:space="preserve">
+    <value>يعرض BudgetFlow قيمة التجاوز دون منع تسجيل مصروفات إضافية.</value>
+  </data>
+  <data name="Help.Forecast.Q" xml:space="preserve">
+    <value>كيف يتم حساب التوقعات المالية؟</value>
+  </data>
+  <data name="Help.Forecast.A" xml:space="preserve">
+    <value>تستخدم التوقعات البيانات المالية التاريخية للأشهر المكتملة. وهي تقديرات وليست ضمانا للنتائج المستقبلية.</value>
+  </data>
+  <data name="Help.Savings.Q" xml:space="preserve">
+    <value>هل تعتبر مساهمات الادخار مصروفات؟</value>
+  </data>
+  <data name="Help.Savings.A" xml:space="preserve">
+    <value>لا. تسجل مساهمات الادخار بصورة منفصلة ولا تنشئ معاملات مصروفات تلقائيا.</value>
+  </data>
+  <data name="Help.Currency.Q" xml:space="preserve">
+    <value>هل يدعم BudgetFlow عملات أخرى؟</value>
+  </data>
+  <data name="Help.Currency.A" xml:space="preserve">
+    <value>تتم إدارة جميع المبالغ باليورو حاليا.</value>
+  </data>
+  <data name="Help.Export.Q" xml:space="preserve">
+    <value>هل يمكنني تصدير بياناتي المالية؟</value>
+  </data>
+  <data name="Help.Export.A" xml:space="preserve">
+    <value>يمكن لمستخدمي النسخة الإلكترونية تصدير بياناتهم المالية بصيغة JSON من الملف الشخصي.</value>
+  </data>
+  <data name="Help.Language.Q" xml:space="preserve">
+    <value>هل يمكنني تغيير اللغة؟</value>
+  </data>
+  <data name="Help.Language.A" xml:space="preserve">
+    <value>نعم. يدعم BudgetFlow اللغات الألمانية والإنجليزية والعربية.</value>
+  </data>
+  <data name="Help.Theme.Q" xml:space="preserve">
+    <value>هل يمكنني التبديل بين الوضع الفاتح والداكن؟</value>
+  </data>
+  <data name="Help.Theme.A" xml:space="preserve">
+    <value>نعم. يتم حفظ تفضيل المظهر محليا في متصفحك.</value>
+  </data>
+  <data name="Help.Fictional.Q" xml:space="preserve">
+    <value>هل ينبغي إدخال بيانات مالية حقيقية؟</value>
+  </data>
+  <data name="Help.Fictional.A" xml:space="preserve">
+    <value>استخدم بيانات مالية افتراضية فقط خلال المرحلة التجريبية وتجنب إدخال معلومات شخصية حساسة.</value>
+  </data>
 </root>

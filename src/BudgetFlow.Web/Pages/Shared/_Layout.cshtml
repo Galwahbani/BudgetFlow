@@ -59,6 +59,8 @@
     <link rel="stylesheet"
           href="~/BudgetFlow.Web.styles.css"
           asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/help.css"
+          asp-append-version="true" />
 </head>
 
 <body>
@@ -94,6 +96,17 @@
             <path d="M7 17v-6M12 17V6M17 17V9"/>
         </symbol>
 
+        <symbol id="bf-help" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9 9a3 3 0 1 1 5 2.2c-1.3.8-2 1.5-2 3"/>
+            <circle cx="12" cy="17.5" r=".6"/>
+        </symbol>
+
+        <symbol id="bf-privacy" viewBox="0 0 24 24">
+            <path d="M12 3 20 6v6c0 5-8 9-8 9s-8-4-8-9V6z"/>
+            <path d="m8 12 3 3 5-6"/>
+        </symbol>
+
         <symbol id="bf-forecast" viewBox="0 0 24 24">
             <path d="m3 17 6-7 5 4 7-10"/>
             <path d="M15 4h6v6"/>
@@ -106,20 +119,11 @@
         <aside class="offcanvas-lg offcanvas-start bf-sidebar"
                tabindex="-1"
                id="mainNavigation"
-               aria-labelledby="bf-navigation-title">
-
-            <div class="offcanvas-header">
-                <span class="text-white">@BFText["Navigation"]</span>
-                <button type="button"
-                        class="btn-close btn-close-white"
-                        data-bs-dismiss="offcanvas"
-                        data-bs-target="#mainNavigation"
-                        aria-label="@BFText["Navigation schließen"]">
-                </button>
-            </div>
+               aria-label="@BFText["Hauptnavigation"]">
 
             <div class="offcanvas-body">
 
+                <div class="bf-sidebar-heading">
                 <a class="bf-brand" asp-page="/Index">
                     <img src="~/images/brand/budgetflow-icon.svg"
                          asp-append-version="true"
@@ -127,6 +131,14 @@
 
                     <span id="bf-navigation-title">Budget<span class="bf-brand-accent">Flow</span></span>
                 </a>
+
+                    <button type="button"
+                        class="btn-close btn-close-white bf-sidebar-close d-lg-none"
+                        data-bs-dismiss="offcanvas"
+                        data-bs-target="#mainNavigation"
+                        aria-label="@BFText["Navigation schließen"]">
+                    </button>
+                </div>
 
                 <div class="bf-nav-label">@BFText["Finanzen"]</div>
 
@@ -148,6 +160,29 @@
                         </a>
                     }
 
+                </nav>
+
+                <div class="bf-nav-label bf-support-label">
+                    @BFText["Help.Support"]
+                </div>
+
+                <nav class="bf-nav" aria-label="@BFText["Help.Support"]">
+                    @foreach (var item in new[] {
+                        (Page: "/Help", Label: BFText["Help.Title"].Value, Icon: "help"),
+                        (Page: "/Privacy", Label: BFText["Datenschutz"].Value, Icon: "privacy")
+                    })
+                    {
+                        var active = currentPage == item.Page;
+
+                        <a class="bf-nav-link @(active ? "active" : "")"
+                           asp-page="@item.Page"
+                           aria-current="@(active ? "page" : null)">
+                            <svg class="bf-icon" aria-hidden="true">
+                                <use href="@($"#bf-{item.Icon}")"></use>
+                            </svg>
+                            @item.Label
+                        </a>
+                    }
                 </nav>
 
                 <div class="bf-sidebar-note">

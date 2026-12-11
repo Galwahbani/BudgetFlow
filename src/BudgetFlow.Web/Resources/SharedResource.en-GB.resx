@@ -1506,4 +1506,148 @@
   <data name="Privacy.BackToLogin" xml:space="preserve">
     <value>Back to login</value>
   </data>
+  <data name="Help.Title" xml:space="preserve">
+    <value>Help &amp; FAQ</value>
+  </data>
+  <data name="Help.Support" xml:space="preserve">
+    <value>Support</value>
+  </data>
+  <data name="Help.Quick" xml:space="preserve">
+    <value>Quick help</value>
+  </data>
+  <data name="Help.AllQuestions" xml:space="preserve">
+    <value>View all questions</value>
+  </data>
+  <data name="Help.Heading" xml:space="preserve">
+    <value>How can we help you?</value>
+  </data>
+  <data name="Help.Introduction" xml:space="preserve">
+    <value>Find answers to frequently asked questions about BudgetFlow.</value>
+  </data>
+  <data name="Help.Search" xml:space="preserve">
+    <value>Search questions...</value>
+  </data>
+  <data name="Help.Empty" xml:space="preserve">
+    <value>No matching questions found.</value>
+  </data>
+  <data name="Help.Group.GettingStarted" xml:space="preserve">
+    <value>Getting started</value>
+  </data>
+  <data name="Help.Group.Accounts" xml:space="preserve">
+    <value>Accounts &amp; security</value>
+  </data>
+  <data name="Help.Group.Finance" xml:space="preserve">
+    <value>Financial management</value>
+  </data>
+  <data name="Help.Group.Personalization" xml:space="preserve">
+    <value>Data &amp; personalization</value>
+  </data>
+  <data name="Help.About.Q" xml:space="preserve">
+    <value>What is BudgetFlow?</value>
+  </data>
+  <data name="Help.About.A" xml:space="preserve">
+    <value>BudgetFlow is a personal finance application developed as a university software project.</value>
+  </data>
+  <data name="Help.Free.Q" xml:space="preserve">
+    <value>Is BudgetFlow free?</value>
+  </data>
+  <data name="Help.Free.A" xml:space="preserve">
+    <value>Participation in the current beta is free.</value>
+  </data>
+  <data name="Help.Invitation.Q" xml:space="preserve">
+    <value>Why do I need an invitation code?</value>
+  </data>
+  <data name="Help.Invitation.A" xml:space="preserve">
+    <value>Online registration is restricted to invited beta testers.</value>
+  </data>
+  <data name="Help.Offline.Q" xml:space="preserve">
+    <value>Can I use BudgetFlow offline?</value>
+  </data>
+  <data name="Help.Offline.A" xml:space="preserve">
+    <value>Yes. The standalone version stores financial data on your device and requires no online account.</value>
+  </data>
+  <data name="Help.Password.Q" xml:space="preserve">
+    <value>What happens if I forget my password?</value>
+  </data>
+  <data name="Help.Password.A" xml:space="preserve">
+    <value>Automatic password recovery is not currently available. Keep your password safe.</value>
+  </data>
+  <data name="Help.Isolation.Q" xml:space="preserve">
+    <value>Can other users see my financial data?</value>
+  </data>
+  <data name="Help.Isolation.A" xml:space="preserve">
+    <value>Online accounts use separate financial databases. Other ordinary users cannot access your records through their accounts.</value>
+  </data>
+  <data name="Help.Profile.Q" xml:space="preserve">
+    <value>Can I change my username or password?</value>
+  </data>
+  <data name="Help.Profile.A" xml:space="preserve">
+    <value>You can change your display name and password in your profile. Your login username remains unchanged.</value>
+  </data>
+  <data name="Help.Delete.Q" xml:space="preserve">
+    <value>Can I delete my account?</value>
+  </data>
+  <data name="Help.Delete.A" xml:space="preserve">
+    <value>Yes. Online accounts can be deleted from the profile after password confirmation. See Privacy for more information.</value>
+  </data>
+  <data name="Help.Bank.Q" xml:space="preserve">
+    <value>Can I connect my bank account?</value>
+  </data>
+  <data name="Help.Bank.A" xml:space="preserve">
+    <value>No. Transactions are currently entered manually.</value>
+  </data>
+  <data name="Help.Categories.Q" xml:space="preserve">
+    <value>Can I create my own categories?</value>
+  </data>
+  <data name="Help.Categories.A" xml:space="preserve">
+    <value>Yes. You can create custom income and expense categories.</value>
+  </data>
+  <data name="Help.Budget.Q" xml:space="preserve">
+    <value>What happens when I exceed a budget?</value>
+  </data>
+  <data name="Help.Budget.A" xml:space="preserve">
+    <value>BudgetFlow displays the overrun without preventing additional expense entries.</value>
+  </data>
+  <data name="Help.Forecast.Q" xml:space="preserve">
+    <value>How is my financial forecast calculated?</value>
+  </data>
+  <data name="Help.Forecast.A" xml:space="preserve">
+    <value>The forecast uses historical financial data from completed months. It is an estimate, not a guarantee of future results.</value>
+  </data>
+  <data name="Help.Savings.Q" xml:space="preserve">
+    <value>Do savings contributions count as expenses?</value>
+  </data>
+  <data name="Help.Savings.A" xml:space="preserve">
+    <value>No. Savings contributions are tracked separately and do not automatically create expense transactions.</value>
+  </data>
+  <data name="Help.Currency.Q" xml:space="preserve">
+    <value>Does BudgetFlow support other currencies?</value>
+  </data>
+  <data name="Help.Currency.A" xml:space="preserve">
+    <value>Currently, all financial amounts are managed in euros.</value>
+  </data>
+  <data name="Help.Export.Q" xml:space="preserve">
+    <value>Can I export my financial data?</value>
+  </data>
+  <data name="Help.Export.A" xml:space="preserve">
+    <value>Online users can export their financial records as a JSON file from their profile.</value>
+  </data>
+  <data name="Help.Language.Q" xml:space="preserve">
+    <value>Can I change the language?</value>
+  </data>
+  <data name="Help.Language.A" xml:space="preserve">
+    <value>Yes. BudgetFlow supports German, English and Arabic.</value>
+  </data>
+  <data name="Help.Theme.Q" xml:space="preserve">
+    <value>Can I switch between light and dark mode?</value>
+  </data>
+  <data name="Help.Theme.A" xml:space="preserve">
+    <value>Yes. Your appearance preference is saved locally in your browser.</value>
+  </data>
+  <data name="Help.Fictional.Q" xml:space="preserve">
+    <value>Should I enter real financial information?</value>
+  </data>
+  <data name="Help.Fictional.A" xml:space="preserve">
+    <value>During the beta, use fictional financial data only and avoid sensitive personal information.</value>
+  </data>
 </root>

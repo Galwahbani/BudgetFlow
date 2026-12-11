@@ -6616,3 +6616,98 @@ html[data-bs-theme="dark"] .bf-profile-danger-zone summary {
     color: inherit;
     stroke: currentColor;
 }
+
+
+/* BudgetFlow — Personal profile pictures */
+
+.bf-profile-avatar,
+.bf-account-avatar {
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.bf-avatar-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+.bf-profile-hero > div {
+    min-width: 0;
+}
+
+.bf-profile-photo-settings {
+    margin-top: 12px;
+}
+
+.bf-profile-photo-settings summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--bf-link);
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.bf-profile-photo-settings summary::-webkit-details-marker {
+    display: none;
+}
+
+.bf-profile-photo-settings summary:hover {
+    text-decoration: underline;
+}
+
+.bf-photo-upload-form {
+    display: grid;
+    gap: 9px;
+    margin-top: 14px;
+    max-width: 340px;
+}
+
+.bf-photo-upload-form .form-label {
+    margin-bottom: 0;
+    font-size: .82rem;
+}
+
+.bf-photo-upload-form input {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.bf-photo-upload-form .btn {
+    justify-self: start;
+}
+
+.bf-photo-remove {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    padding: 8px 0;
+    margin-top: 8px;
+    background: transparent;
+    color: #D12F42;
+    font-size: .82rem;
+}
+
+[data-bs-theme="dark"] .bf-photo-remove {
+    color: #FF8E9E;
+}
+
+.bf-photo-remove:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 575px) {
+    .bf-profile-photo-settings {
+        max-width: 100%;
+    }
+
+    .bf-photo-upload-form {
+        width: 100%;
+    }
+}

@@ -1,3 +1,4 @@
+using BudgetFlow.Web.Services;
 using System.Text.Json;
 using BudgetFlow.Infrastructure;
 using Microsoft.EntityFrameworkCore;
@@ -8,6 +9,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BudgetFlow.Web.Pages.Account;
 
+[RequestSizeLimit(3 * 1024 * 1024)]
 public class ProfileModel(
     UserManager<IdentityUser<Guid>> users,
     SignInManager<IdentityUser<Guid>> signIn) : PageModel
@@ -24,6 +26,111 @@ public class ProfileModel(
         }
 
         return Page();
+    }
+
+    public async Task<IActionResult> OnGetPhotoAsync()
+    {
+        var user = await users.GetUserAsync(User);
+
+        if (user is null)
+            return Unauthorized();
+
+        var environment = HttpContext.RequestServices
+            .GetRequiredService<IWebHostEnvironment>();
+
+        var content = await ProfilePhotoStore.ReadAsync(
+            environment, user.Id, HttpContext.RequestAborted);
+
+        if (content is null)
+            return NotFound();
+
+        Response.Headers.CacheControl = "private, no-store";
+        Response.Headers["X-Content-Type-Options"] = "nosniff";
+
+        return File(content, "image/jpeg");
+    }
+
+    public async Task<IActionResult> OnPostUploadPhotoAsync(
+        IFormFile? photo)
+    {
+        var user = await users.GetUserAsync(User);
+
+        if (user is null)
+        {
+            await signIn.SignOutAsync();
+            return RedirectToPage("/Account/Login");
+        }
+
+        if (photo is null || !ModelState.IsValid)
+        {
+            ModelState.AddModelError("",
+                "Bitte wähle ein gültiges Profilbild aus.");
+
+            return Page();
+        }
+
+        var environment = HttpContext.RequestServices
+            .GetRequiredService<IWebHostEnvironment>();
+
+        try
+        {
+            await ProfilePhotoStore.SaveAsync(
+                environment, user.Id, photo,
+                HttpContext.RequestAborted);
+        }
+        catch (InvalidDataException ex)
+        {
+            ModelState.AddModelError("", ex.Message);
+            return Page();
+        }
+        catch (Exception ex) when (
+            ex is IOException or UnauthorizedAccessException
+                or ArgumentException)
+        {
+            HttpContext.RequestServices
+                .GetRequiredService<ILogger<ProfileModel>>()
+                .LogWarning(ex, "Profile photo upload failed.");
+
+            ModelState.AddModelError("",
+                "Das Profilbild konnte nicht gespeichert werden.");
+
+            return Page();
+        }
+
+        SuccessMessage = "Dein Profilbild wurde gespeichert.";
+
+        return RedirectToPage();
+    }
+
+    public async Task<IActionResult> OnPostRemovePhotoAsync()
+    {
+        var user = await users.GetUserAsync(User);
+
+        if (user is null)
+        {
+            await signIn.SignOutAsync();
+            return RedirectToPage("/Account/Login");
+        }
+
+        var environment = HttpContext.RequestServices
+            .GetRequiredService<IWebHostEnvironment>();
+
+        try
+        {
+            ProfilePhotoStore.Remove(environment, user.Id);
+        }
+        catch (Exception ex) when (
+            ex is IOException or UnauthorizedAccessException)
+        {
+            ModelState.AddModelError("",
+                "Das Profilbild konnte nicht entfernt werden.");
+
+            return Page();
+        }
+
+        SuccessMessage = "Dein Profilbild wurde entfernt.";
+
+        return RedirectToPage();
     }
 
     public async Task<IActionResult> OnPostDeleteAccountAsync(
@@ -123,12 +230,28 @@ public class ProfileModel(
             }
         }
 
+        try
+        {
+            ProfilePhotoStore.Remove(environment, user.Id);
+        }
+        catch (Exception ex) when (
+            ex is IOException or UnauthorizedAccessException)
+        {
+            filesRemoved = false;
+
+            HttpContext.RequestServices
+                .GetRequiredService<ILogger<ProfileModel>>()
+                .LogError(ex,
+                    "Account {AccountId}: photo cleanup failed.",
+                    user.Id);
+        }
+
         await signIn.SignOutAsync();
 
         TempData["AccountDeletionNotice"] = filesRemoved
-            ? "Dein Konto und deine Finanzdaten wurden gelöscht."
+            ? "Dein Konto und die zugehörigen Daten wurden gelöscht."
             : "Dein Konto wurde gelöscht. Die vollständige Entfernung "
-              + "der Finanzdaten erfordert administrative Unterstützung.";
+              + "der gespeicherten Daten erfordert administrative Unterstützung.";
 
         return RedirectToPage("/Account/Login");
     }

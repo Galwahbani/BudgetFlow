@@ -1,7 +1,11 @@
 @page
 @model BudgetFlow.Web.Pages.Account.ProfileModel
+@using BudgetFlow.Web.Services
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment PhotoEnvironment
 @{
     ViewData["Title"] = "Mein Profil";
+    var hasPhoto = ProfilePhotoStore.HasPhoto(
+        User, PhotoEnvironment);
     var username = User.Identity?.Name ?? "User";
 
     var displayName = User.FindFirst(
@@ -36,13 +40,88 @@
 
     <section class="bf-profile-hero">
         <span class="bf-profile-avatar">
-            @displayName.Substring(0, 1).ToUpperInvariant()
+            @if (hasPhoto)
+            {
+                <img src="@Url.Page("/Account/Profile", "Photo")"
+                     alt="" class="bf-avatar-photo" />
+            }
+            else
+            {
+                @displayName.Substring(0, 1).ToUpperInvariant()
+            }
         </span>
 
         <div>
             <span class="bf-profile-eyebrow">PERSÖNLICHES KONTO</span>
             <h2>@displayName</h2>
             <p>Mitglied seit: @registrationLabel</p>
+
+            <details class="bf-profile-photo-settings"
+                     open="@(!ViewData.ModelState.IsValid &&
+                         (HttpContext.Request.Query["handler"] == "UploadPhoto" ||
+                          HttpContext.Request.Query["handler"] == "RemovePhoto")
+                         ? "open" : null)">
+
+                <summary>
+                    <svg class="bf-profile-icon"
+                         viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path d="M4 6h4l2-3h4l2 3h4
+                                 a2 2 0 0 1 2 2v11
+                                 a2 2 0 0 1-2 2H4
+                                 a2 2 0 0 1-2-2V8
+                                 a2 2 0 0 1 2-2z"/>
+                        <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                    Profilbild ändern
+                </summary>
+
+                <form method="post"
+                      enctype="multipart/form-data"
+                      asp-page-handler="UploadPhoto"
+                      class="bf-photo-upload-form">
+
+                    <label class="form-label"
+                           for="bf-profile-photo">
+                        Foto auswählen
+                    </label>
+
+                    <input type="file"
+                           name="photo"
+                           id="bf-profile-photo"
+                           class="form-control form-control-sm"
+                           accept="image/jpeg,image/png,image/webp"
+                           required />
+
+                    <small class="text-muted">
+                        JPG, PNG oder WebP · Max. 2 MB
+                    </small>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-sm">
+                        Profilbild speichern
+                    </button>
+                </form>
+
+                @if (hasPhoto)
+                {
+                    <form method="post"
+                          asp-page-handler="RemovePhoto">
+                        <button type="submit"
+                                class="bf-photo-remove">
+                            <svg class="bf-profile-icon"
+                                 viewBox="0 0 24 24"
+                                 aria-hidden="true">
+                                <path d="M3 6h18M9 6V3h6v3
+                                         M5 6l1 15h12l1-15
+                                         M10 10v7M14 10v7"/>
+                            </svg>
+                            Profilbild entfernen
+                        </button>
+                    </form>
+                }
+            </details>
+
         </div>
     </section>
 
@@ -237,7 +316,7 @@
                 <summary><span class="bf-profile-action"><svg class="bf-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15"/><path d="M10 10v7M14 10v7"/></svg>Konto löschen</span></summary>
 
                 <p class="mt-3">
-                    Dein Konto und alle zugehörigen Finanzdaten
+                    Dein Konto, dein Profilbild und alle zugehörigen Finanzdaten
                     werden gelöscht. Exportiere deine Daten
                     vorher, falls du sie behalten möchtest.
                     Diese Aktion kann nicht rückgängig gemacht werden.

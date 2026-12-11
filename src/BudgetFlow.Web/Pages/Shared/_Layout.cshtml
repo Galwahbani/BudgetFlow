@@ -1,6 +1,10 @@
+@using BudgetFlow.Web.Services
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment PhotoEnvironment
 @{
     // German remains active until localization is implemented.
     var uiLanguage = "de";
+    var hasPhoto = ProfilePhotoStore.HasPhoto(
+        User, PhotoEnvironment);
 
     var darkModeLabel = uiLanguage switch
     {
@@ -234,7 +238,15 @@
                                 aria-label="Kontomenü öffnen">
 
                             <span class="bf-account-avatar">
-                                @username.Substring(0, 1).ToUpperInvariant()
+                                @if (hasPhoto)
+                                {
+                                    <img src="@Url.Page("/Account/Profile", "Photo")"
+                                         alt="" class="bf-avatar-photo" />
+                                }
+                                else
+                                {
+                                    @username.Substring(0, 1).ToUpperInvariant()
+                                }
                             </span>
 
                             <svg class="bf-account-chevron"
@@ -249,7 +261,15 @@
 
                             <div class="bf-account-menu-heading">
                                 <span class="bf-account-avatar">
-                                    @username.Substring(0, 1).ToUpperInvariant()
+                                    @if (hasPhoto)
+                                    {
+                                        <img src="@Url.Page("/Account/Profile", "Photo")"
+                                             alt="" class="bf-avatar-photo" />
+                                    }
+                                    else
+                                    {
+                                        @username.Substring(0, 1).ToUpperInvariant()
+                                    }
                                 </span>
 
                                 <div class="bf-account-identity">

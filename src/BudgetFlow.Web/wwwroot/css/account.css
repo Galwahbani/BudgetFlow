@@ -617,3 +617,45 @@ html[dir="rtl"] .bf-theme-switch {
         gap: 6px;
     }
 }
+
+
+/* Account theme switch */
+.bf-auth-language {
+    align-items: center;
+    gap: 12px;
+}
+
+.bf-auth-language .bf-theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 999px;
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+    cursor: pointer;
+}
+
+.bf-auth-language .bf-theme-switch .bf-icon {
+    width: 26px;
+    height: 26px;
+    padding: 5px;
+    border-radius: 50%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bf-auth-language .bf-theme-switch[aria-checked="false"] svg:first-child,
+.bf-auth-language .bf-theme-switch[aria-checked="true"] svg:last-child {
+    background: var(--bs-body-bg);
+    color: var(--bs-body-color);
+}
+
+.bf-auth-language .bf-theme-switch:focus-visible {
+    outline: 2px solid #6696E8;
+    outline-offset: 3px;
+}

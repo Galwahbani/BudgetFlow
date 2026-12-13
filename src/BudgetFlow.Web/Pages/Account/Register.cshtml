@@ -36,7 +36,7 @@
     <button class="btn btn-primary w-100 mt-4" type="submit">@BFText["Registrieren"]</button>
 </form>
 
-<p class="mt-3 mb-0 text-center small">@BFText["Bereits registriert?"]<a asp-page="/Account/Login">@BFText["Anmelden"]</a>
+<p class="mt-3 mb-0 text-center small">@BFText["Bereits registriert?"]<a class="ms-1" asp-page="/Account/Login">@BFText["Anmelden"]</a>
 </p>
 
 @await Html.PartialAsync("/Pages/Shared/_QuickHelp.cshtml", new[] { "Free", "Invitation", "Fictional" })

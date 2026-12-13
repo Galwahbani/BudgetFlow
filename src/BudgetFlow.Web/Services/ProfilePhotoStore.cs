@@ -51,8 +51,17 @@ public static class ProfilePhotoStore
         IWebHostEnvironment environment, Guid userId)
     {
         var path = PhotoPath(environment, userId);
-        File.Delete(path + ".tmp");
-        File.Delete(path);
+
+        try
+        {
+            File.Delete(path + ".tmp");
+            File.Delete(path);
+        }
+        catch (DirectoryNotFoundException)
+        {
+            // No avatar directory exists if no photo has been uploaded.
+            // There is nothing to remove.
+        }
     }
 
     public static async Task SaveAsync(

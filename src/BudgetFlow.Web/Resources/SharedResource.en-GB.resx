@@ -1435,62 +1435,87 @@
     <value>BudgetFlow is a student software project for personal financial management.</value>
   </data>
   <data name="Privacy.BetaNotice" xml:space="preserve">
-    <value>Preliminary privacy information for the development phase. Use fictional financial data only and do not enter sensitive personal information.</value>
+    <value>Draft before external release. Voluntary beta: use fictional financial data only and do not enter sensitive personal information or other people’s data.</value>
   </data>
   <data name="Privacy.Online.Title" xml:space="preserve">
     <value>Online use</value>
   </data>
   <data name="Privacy.Online.Body" xml:space="preserve">
-    <value>The online version uses individual user accounts. Data is processed to provide and test BudgetFlow functionality.</value>
+    <value>BudgetFlow is provided as a voluntary, invitation-only test of a student software project. Its purpose is to evaluate functionality, usability and security. A username, password and invitation code are required for online features. Without these details an online account cannot be created; the local version does not require an online account.</value>
   </data>
   <data name="Privacy.Account.Title" xml:space="preserve">
-    <value>User account and profile</value>
+    <value>Account and profile</value>
   </data>
   <data name="Privacy.Account.Body" xml:space="preserve">
-    <value>The account stores a username, password hash and technical account data. A display name and profile picture are optional. Passwords are not stored in plain text.</value>
+    <value>The username, password hash, account ID, registration date (where recorded) and technical account security data, including failed sign-in attempts and lockout information, are stored. A display name and profile picture are optional. Use a fictional name and, if desired, an image without identifiable people. Passwords are not stored in plain text.</value>
   </data>
   <data name="Privacy.Financial.Title" xml:space="preserve">
     <value>Financial data</value>
   </data>
   <data name="Privacy.Financial.Body" xml:space="preserve">
-    <value>The application processes entered income, expenses, categories, budgets, savings goals and contributions to provide summaries, calculations and forecasts.</value>
+    <value>Entered income, expenses, categories, budgets, savings goals and contributions are processed for summaries, calculations and forecasts. The fictional-data restriction applies to the online beta.</value>
   </data>
   <data name="Privacy.Technical.Title" xml:space="preserve">
-    <value>Technical data</value>
+    <value>Technical data and logs</value>
   </data>
   <data name="Privacy.Technical.Body" xml:space="preserve">
-    <value>Online requests involve technical connection data. The IP address is used, among other purposes, to limit excessive requests.</value>
+    <value>Access involves processing IP addresses, timestamps, requested addresses, HTTP status codes and, where applicable, browser identifiers and referrers, as well as technical error and security information. IP addresses are used, among other things, to limit excessive requests. Logs support troubleshooting, operation and abuse prevention. An account ID may be logged if file cleanup fails.</value>
   </data>
   <data name="Privacy.Security.Title" xml:space="preserve">
     <value>Data security</value>
   </data>
   <data name="Privacy.Security.Body" xml:space="preserve">
-    <value>The online application uses separate financial databases for each account, access controls, password hashing and protected session cookies. These measures do not constitute a complete security guarantee.</value>
+    <value>The online application uses HTTPS, separate financial databases for each account, access controls, password hashing, protected session cookies and encrypted backup archives. Keys used to protect application cookies are stored in encrypted form. These measures do not guarantee complete security; live SQLite databases do not have additional database-level encryption.</value>
   </data>
   <data name="Privacy.Storage.Title" xml:space="preserve">
     <value>Cookies and browser storage</value>
   </data>
   <data name="Privacy.Storage.Body" xml:space="preserve">
-    <value>BudgetFlow uses cookies for sessions, form protection and language preferences. The language preference is stored for up to one year. The appearance preference is stored locally in the browser and can be removed through its settings.</value>
+    <value>BudgetFlow uses cookies for sign-in, form protection, temporary status messages and the selected language. The online authentication ticket is valid for four hours; form protection and temporary messages are tied to the session or relevant operation. The selected language is stored for up to one year. A deliberately selected light or dark theme is stored locally in the browser under budgetflow-theme until you or the browser clear site data. Storage supports explicitly requested features (section 25(2)(2) TDDDG, insofar as strictly necessary). You can clear site data in your browser, which may remove your sign-in and preferences. Advertising and analytics tracking are not intended.</value>
   </data>
   <data name="Privacy.Deletion.Title" xml:space="preserve">
     <value>Data export and account deletion</value>
   </data>
   <data name="Privacy.Deletion.Body" xml:space="preserve">
-    <value>Financial data can be exported and the account deleted from the profile. Account deletion is designed to remove the associated financial database and profile picture. Previously exported copies are not removed.</value>
+    <value>In your profile, you can export financial data as a JSON file and delete your account after confirming with your password. The application removes the account and attempts to remove the personal database, its associated journal files and the profile picture. If file cleanup fails, the application indicates that administrative assistance is required. Contact the operator in that case. Exported copies on your device and temporarily retained backups are not automatically deleted.</value>
   </data>
   <data name="Privacy.Rights.Title" xml:space="preserve">
-    <value>Your data protection rights</value>
+    <value>Your privacy rights</value>
   </data>
   <data name="Privacy.Rights.Body" xml:space="preserve">
-    <value>Subject to the GDPR, individuals have rights of access, rectification, erasure, restriction and data portability, and where applicable, objection, withdrawal of consent and complaint to a supervisory authority.</value>
+    <value>Subject to the GDPR, you have rights including access, rectification, erasure and restriction, and data portability where applicable. You may object to processing based on Article 6(1)(f) GDPR on grounds relating to your particular situation (Article 21 GDPR). You may complain to a data protection supervisory authority, including the Independent Centre for Privacy Protection Schleswig-Holstein (ULD): https://www.datenschutzzentrum.de/. Decisions producing legal or similarly significant effects within the meaning of Article 22 GDPR are not intended during the beta.</value>
   </data>
-  <data name="Privacy.Pending.Title" xml:space="preserve">
-    <value>Information pending confirmation</value>
+  <data name="Privacy.Controller.Title" xml:space="preserve">
+    <value>Controller</value>
   </data>
-  <data name="Privacy.Pending.Body" xml:space="preserve">
-    <value>Controller and contact details, legal bases, recipients, hosting, potential international transfers and retention periods must be completed before access is provided to external testers.</value>
+  <data name="Privacy.Controller.Body" xml:space="preserve">
+    <value>Ghaleb Al-Wahbani, operator of the BudgetFlow student software project. Privacy contact: asesvalley@gmail.com. Last updated: 13 December 2026.</value>
   </data>
+  <data name="Privacy.Legal.Title" xml:space="preserve">
+    <value>Purposes and legal bases</value>
+  </data>
+  <data name="Privacy.Legal.Body" xml:space="preserve">
+    <value>Providing and evaluating the application, administering accounts, maintaining security, diagnosing errors and recovering from backups serve the operator’s legitimate interest in a functional and secure student beta (Article 6(1)(f) GDPR), insofar as processing is necessary for these purposes. The legal bases for optional profile features and email correspondence will be assessed separately before external release. Article 6(1)(c) GDPR applies where processing is necessary to fulfil statutory data protection obligations.</value>
+  </data>
+  <data name="Privacy.Hosting.Title" xml:space="preserve">
+    <value>Hosting and recipients</value>
+  </data>
+  <data name="Privacy.Hosting.Body" xml:space="preserve">
+    <value>The online application runs on a server operated by Hetzner Online GmbH in Nuremberg, Germany. Hosting is covered by a data processing agreement under Article 28 GDPR. The operator administers the application and may access stored data when necessary for technical support. An encrypted backup is kept on the operator’s private computer in Germany. Disclosure for advertising is not intended. Email processing is described separately.</value>
+  </data>
+  <data name="Privacy.Retention.Title" xml:space="preserve">
+    <value>Retention and backups</value>
+  </data>
+  <data name="Privacy.Retention.Body" xml:space="preserve">
+    <value>Accounts and associated test data are stored for the test period or until earlier account deletion. Routine web, application and security logs are configured for approximately seven days; rotation and administrative logs may differ. Encrypted backups may still contain previously deleted account data until the backups are deleted. Tester data, including relevant backup copies, is intended to be deleted by 31 December 2026 unless a statutory retention obligation or necessary legal defence requires otherwise. Deletions made since a backup must be accounted for if it is restored.</value>
+  </data>
+  <data name="Privacy.Contact.Title" xml:space="preserve">
+    <value>Contact by email</value>
+  </data>
+  <data name="Privacy.Contact.Body" xml:space="preserve">
+    <value>If you contact the operator by email, your email address, message and necessary communication data are processed to handle your enquiry. The intended contact uses a consumer Gmail account. Google may process data outside the EEA; see https://policies.google.com/privacy and https://policies.google.com/privacy/frameworks. Google does not offer a data processing agreement for consumer Gmail. The provider’s specific role and transfer basis will be assessed before external release. The operator will delete general enquiries no later than 30 days after resolution unless necessary statutory retention or legal defence requires otherwise. Google’s own retention is subject to its own policies. Do not send passwords or real financial data by email.</value>
+  </data>
+
   <data name="Privacy.Local.Title" xml:space="preserve">
     <value>Local use</value>
   </data>

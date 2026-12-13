@@ -79,62 +79,87 @@
     <value>BudgetFlow ist ein studentisches Softwareprojekt zur persönlichen Finanzverwaltung.</value>
   </data>
   <data name="Privacy.BetaNotice" xml:space="preserve">
-    <value>Vorläufige Datenschutzhinweise für die Entwicklungsphase. Verwende ausschließlich fiktive Finanzdaten und keine sensiblen personenbezogenen Angaben.</value>
+    <value>Entwurf vor externer Freigabe. Freiwilliger Testbetrieb: Verwende ausschließlich fiktive Finanzdaten und keine sensiblen personenbezogenen Angaben oder Daten Dritter.</value>
   </data>
   <data name="Privacy.Online.Title" xml:space="preserve">
     <value>Online-Nutzung</value>
   </data>
   <data name="Privacy.Online.Body" xml:space="preserve">
-    <value>Die Online-Version verwendet persönliche Benutzerkonten. Die Verarbeitung dient der Bereitstellung und Erprobung der Funktionen von BudgetFlow.</value>
+    <value>BudgetFlow wird als freiwilliger, einladungsgeschützter Test im Rahmen eines studentischen Softwareprojekts bereitgestellt. Ziel ist die Erprobung der Funktionen, Benutzerfreundlichkeit und Sicherheit. Für die Nutzung der Online-Funktionen sind ein Benutzername, ein Passwort und der Einladungscode erforderlich. Ohne diese Angaben ist kein Online-Konto möglich; die lokale Version benötigt kein Online-Konto.</value>
   </data>
   <data name="Privacy.Account.Title" xml:space="preserve">
     <value>Benutzerkonto und Profil</value>
   </data>
   <data name="Privacy.Account.Body" xml:space="preserve">
-    <value>Für das Benutzerkonto werden Benutzername, Passwort-Hash und technische Kontodaten gespeichert. Anzeigename und Profilbild sind freiwillige Angaben. Passwörter werden nicht im Klartext gespeichert.</value>
+    <value>Gespeichert werden Benutzername, Passwort-Hash, Konto-ID, Registrierungsdatum (soweit erfasst) und technische Sicherheitsdaten des Kontos, einschließlich fehlgeschlagener Anmeldeversuche und Sperrinformationen. Anzeigename und Profilbild sind freiwillig. Nutze einen fiktiven Namen und gegebenenfalls ein Bild ohne erkennbare Personen. Passwörter werden nicht im Klartext gespeichert.</value>
   </data>
   <data name="Privacy.Financial.Title" xml:space="preserve">
     <value>Finanzdaten</value>
   </data>
   <data name="Privacy.Financial.Body" xml:space="preserve">
-    <value>Die Anwendung verarbeitet eingegebene Einnahmen, Ausgaben, Kategorien, Budgets, Sparziele und Sparbeiträge. Diese Daten werden für Übersichten, Berechnungen und Prognosen verwendet.</value>
+    <value>Eingegebene Einnahmen, Ausgaben, Kategorien, Budgets, Sparziele und Sparbeiträge werden für Übersichten, Berechnungen und Prognosen verarbeitet. Für den Online-Testbetrieb gelten die Hinweise zu fiktiven Testdaten.</value>
   </data>
   <data name="Privacy.Technical.Title" xml:space="preserve">
-    <value>Technische Daten</value>
+    <value>Technische Daten und Protokolle</value>
   </data>
   <data name="Privacy.Technical.Body" xml:space="preserve">
-    <value>Bei Online-Anfragen werden technisch erforderliche Verbindungsdaten verarbeitet. Die IP-Adresse wird unter anderem zur Begrenzung übermäßiger Anfragen verwendet.</value>
+    <value>Bei Zugriffen werden IP-Adresse, Zeitpunkt, angeforderte Adresse, HTTP-Status und gegebenenfalls Browserkennung und Referrer sowie technische Fehler- und Sicherheitsinformationen verarbeitet. IP-Adressen dienen unter anderem der Begrenzung übermäßiger Anfragen. Protokolle unterstützen die Fehleranalyse, den Betrieb und die Missbrauchsabwehr. Bei fehlgeschlagener Dateibereinigung kann die Konto-ID protokolliert werden.</value>
   </data>
   <data name="Privacy.Security.Title" xml:space="preserve">
     <value>Datensicherheit</value>
   </data>
   <data name="Privacy.Security.Body" xml:space="preserve">
-    <value>Die Online-Anwendung verwendet getrennte Finanzdatenbanken pro Benutzerkonto, Zugriffskontrollen, Passwort-Hashing und geschützte Sitzungscookies. Diese Maßnahmen ersetzen keine vollständige Sicherheitsgarantie.</value>
+    <value>Die Online-Anwendung nutzt HTTPS, getrennte Finanzdatenbanken je Konto, Zugriffskontrollen, Passwort-Hashing, geschützte Sitzungscookies und verschlüsselte Sicherungsarchive. Die Schlüssel zum Schutz der Anwendungscookies werden verschlüsselt gespeichert. Diese Maßnahmen bieten keine vollständige Sicherheitsgarantie; die laufenden SQLite-Datenbanken sind nicht zusätzlich auf Datenbankebene verschlüsselt.</value>
   </data>
   <data name="Privacy.Storage.Title" xml:space="preserve">
     <value>Cookies und Browserspeicher</value>
   </data>
   <data name="Privacy.Storage.Body" xml:space="preserve">
-    <value>BudgetFlow verwendet Cookies für Sitzungen, Formularschutz und Spracheinstellungen. Die Spracheinstellung wird bis zu einem Jahr gespeichert. Die Darstellungseinstellung wird lokal im Browser gespeichert und kann über dessen Einstellungen entfernt werden.</value>
+    <value>BudgetFlow nutzt Cookies für Anmeldung, Formularschutz, vorübergehende Statusmeldungen und die gewählte Sprache. Das Online-Anmeldeticket ist vier Stunden gültig; Formularschutz und vorübergehende Meldungen sind an die Sitzung beziehungsweise den jeweiligen Vorgang gebunden. Die gewählte Sprache wird bis zu einem Jahr gespeichert. Die bewusst gewählte helle oder dunkle Darstellung wird unter budgetflow-theme lokal im Browser gespeichert, bis du die Website-Daten entfernst oder der Browser sie löscht. Die Speicherung dient den ausdrücklich gewünschten Funktionen (§ 25 Abs. 2 Nr. 2 TDDDG, soweit unbedingt erforderlich). Du kannst Website-Daten über den Browser löschen; dabei können Anmeldung und Einstellungen verloren gehen. Werbe- und Analyse-Tracking ist nicht vorgesehen.</value>
   </data>
   <data name="Privacy.Deletion.Title" xml:space="preserve">
     <value>Datenexport und Kontolöschung</value>
   </data>
   <data name="Privacy.Deletion.Body" xml:space="preserve">
-    <value>Im Profil können Finanzdaten exportiert und das Benutzerkonto gelöscht werden. Die Kontolöschung sieht auch die Entfernung der zugehörigen Finanzdatenbank und des Profilbildes vor. Bereits exportierte Kopien werden dadurch nicht gelöscht.</value>
+    <value>Im Profil kannst du deine Finanzdaten als JSON-Datei exportieren und nach Bestätigung mit deinem Passwort das Konto löschen. Die Anwendung entfernt das Konto und versucht, die persönliche Datenbank einschließlich zugehöriger Journaldateien und das Profilbild zu löschen. Scheitert die Dateibereinigung, weist die Anwendung auf erforderliche administrative Unterstützung hin. Kontaktiere in diesem Fall den Betreiber. Bereits exportierte Kopien auf deinem Gerät und zeitweise aufbewahrte Sicherungen werden nicht automatisch gelöscht.</value>
   </data>
   <data name="Privacy.Rights.Title" xml:space="preserve">
     <value>Deine Datenschutzrechte</value>
   </data>
   <data name="Privacy.Rights.Body" xml:space="preserve">
-    <value>Nach Maßgabe der DSGVO bestehen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie gegebenenfalls Widerspruch, Widerruf einer Einwilligung und Beschwerde bei einer Aufsichtsbehörde.</value>
+    <value>Nach Maßgabe der DSGVO hast du insbesondere Rechte auf Auskunft, Berichtigung, Löschung und Einschränkung sowie, soweit anwendbar, Datenübertragbarkeit. Gegen eine Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO kannst du aus Gründen deiner besonderen Situation Widerspruch einlegen (Art. 21 DSGVO). Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere beim Unabhängigen Landeszentrum für Datenschutz Schleswig-Holstein (ULD): https://www.datenschutzzentrum.de/. Entscheidungen mit rechtlicher oder vergleichbar erheblicher Wirkung im Sinne von Art. 22 DSGVO sind im Testbetrieb nicht vorgesehen.</value>
   </data>
-  <data name="Privacy.Pending.Title" xml:space="preserve">
-    <value>Noch offene Angaben</value>
+  <data name="Privacy.Controller.Title" xml:space="preserve">
+    <value>Verantwortlicher</value>
   </data>
-  <data name="Privacy.Pending.Body" xml:space="preserve">
-    <value>Angaben zum Verantwortlichen, zur Kontaktstelle, zu Rechtsgrundlagen, Empfängern, Hosting, möglichen Drittlandübermittlungen und Aufbewahrungsfristen müssen vor der Freigabe für externe Testpersonen ergänzt werden.</value>
+  <data name="Privacy.Controller.Body" xml:space="preserve">
+    <value>Ghaleb Al-Wahbani, Betreiber des studentischen Softwareprojekts BudgetFlow. Datenschutzkontakt: asesvalley@gmail.com. Stand: 13.12.2026.</value>
   </data>
+  <data name="Privacy.Legal.Title" xml:space="preserve">
+    <value>Zwecke und Rechtsgrundlagen</value>
+  </data>
+  <data name="Privacy.Legal.Body" xml:space="preserve">
+    <value>Die Bereitstellung und Erprobung der Anwendung, Kontoverwaltung, technische Sicherheit, Fehleranalyse und Wiederherstellung durch Sicherungen dienen dem berechtigten Interesse des Betreibers an einem funktionsfähigen und sicheren studentischen Testbetrieb (Art. 6 Abs. 1 lit. f DSGVO), soweit die Verarbeitung hierfür erforderlich ist. Die Rechtsgrundlagen optionaler Profilfunktionen und der E-Mail-Kommunikation werden vor der externen Freigabe gesondert geprüft. Soweit gesetzliche Datenschutzpflichten erfüllt werden müssen, gilt Art. 6 Abs. 1 lit. c DSGVO.</value>
+  </data>
+  <data name="Privacy.Hosting.Title" xml:space="preserve">
+    <value>Hosting und Empfänger</value>
+  </data>
+  <data name="Privacy.Hosting.Body" xml:space="preserve">
+    <value>Die Online-Anwendung wird auf einem Server der Hetzner Online GmbH in Nürnberg (Deutschland) betrieben. Für das Hosting besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO. Der Betreiber verwaltet die Anwendung und kann bei erforderlicher technischer Unterstützung auf gespeicherte Daten zugreifen. Eine verschlüsselte Sicherung wird auf dem privaten Rechner des Betreibers in Deutschland aufbewahrt. Eine Weitergabe zu Werbezwecken ist nicht vorgesehen. E-Mail-Verarbeitung ist gesondert beschrieben.</value>
+  </data>
+  <data name="Privacy.Retention.Title" xml:space="preserve">
+    <value>Speicherdauer und Sicherungen</value>
+  </data>
+  <data name="Privacy.Retention.Body" xml:space="preserve">
+    <value>Konten und zugehörige Testdaten werden für die Dauer des Testbetriebs oder bis zur vorherigen Kontolöschung gespeichert. Routinemäßige Web-, Anwendungs- und Sicherheitsprotokolle sind auf ungefähr sieben Tage Aufbewahrung konfiguriert; technische Rotation und administrative Protokolle können abweichen. Verschlüsselte Sicherungen können bis zu ihrer Löschung noch bereits gelöschte Kontodaten enthalten. Testerdaten einschließlich entsprechender Sicherungskopien sollen spätestens am 31.12.2026 gelöscht werden, sofern keine gesetzliche Aufbewahrungspflicht oder erforderliche Rechtsverteidigung entgegensteht. Bei Wiederherstellung müssen zwischenzeitliche Löschungen berücksichtigt werden.</value>
+  </data>
+  <data name="Privacy.Contact.Title" xml:space="preserve">
+    <value>Kontakt per E-Mail</value>
+  </data>
+  <data name="Privacy.Contact.Body" xml:space="preserve">
+    <value>Bei einer Kontaktaufnahme per E-Mail werden deine E-Mail-Adresse, Nachricht und erforderliche Kommunikationsdaten zur Bearbeitung verarbeitet. Der vorgesehene Kontakt nutzt ein Gmail-Verbraucherkonto. Google kann Daten außerhalb des EWR verarbeiten; siehe https://policies.google.com/privacy und https://policies.google.com/privacy/frameworks. Google bietet für Verbraucher-Gmail keinen Auftragsverarbeitungsvertrag an. Die konkrete Anbieterrolle und Übermittlungsgrundlage werden vor externer Freigabe abschließend geprüft. Allgemeine Anfragen werden vom Betreiber spätestens 30 Tage nach abschließender Bearbeitung gelöscht, soweit keine erforderliche gesetzliche Aufbewahrung oder Rechtsverteidigung entgegensteht. Die Aufbewahrung durch Google richtet sich nach dessen eigenen Regelungen. Sende keine Passwörter oder echten Finanzdaten per E-Mail.</value>
+  </data>
+
   <data name="Privacy.Local.Title" xml:space="preserve">
     <value>Lokale Nutzung</value>
   </data>

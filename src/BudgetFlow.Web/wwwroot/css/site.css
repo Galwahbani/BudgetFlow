@@ -2337,41 +2337,67 @@ a {
 
     .bf-dashboard-month-controls {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        grid-template-rows: 44px 44px;
+        gap: .5rem;
         width: 100%;
     }
 
     .bf-dashboard-month-form {
         display: grid;
         grid-column: 1 / -1;
-        grid-row: 1;
+        grid-row: 1 / 3;
         grid-template-columns: minmax(0, 1fr) 85px;
+        grid-template-rows: 44px 44px;
+        gap: .5rem;
+        width: 100%;
+        min-width: 0;
     }
 
     .bf-dashboard-month-form .form-select,
     .bf-dashboard-month-form .form-control {
         width: 100%;
         min-width: 0;
+        min-height: 44px;
     }
 
     .bf-dashboard-month-form .btn {
         grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+        width: calc(100% - 88px - 1rem);
+        min-width: 0;
+        min-height: 44px;
+    }
+
+    .bf-dashboard-prev,
+    .bf-dashboard-next {
+        grid-row: 2;
+        align-self: center;
+        width: 44px;
+        height: 44px;
+        z-index: 1;
     }
 
     .bf-dashboard-prev {
-        grid-row: 2;
         grid-column: 1;
         justify-self: start;
     }
 
     .bf-dashboard-next {
-        grid-row: 2;
-        grid-column: 2;
+        grid-column: 3;
         justify-self: end;
     }
 
     .bf-dashboard-current {
         grid-column: 1 / -1;
+        grid-row: 3;
+        min-height: 44px;
+    }
+
+    html[dir="rtl"] .bf-dashboard-month-controls
+        > .bf-month-arrow .bf-icon {
+        transform: scaleX(-1);
     }
 }
 
@@ -4269,13 +4295,63 @@ a {
         display: none;
     }
 
-    .bf-evo-category-month-form {
-        flex-wrap: wrap;
-        justify-content: center;
+    .bf-evo-category-period {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        gap: .5rem;
+        padding: .65rem;
     }
 
-    .bf-evo-category-period {
-        padding: .65rem;
+    .bf-evo-category-month-form {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .5rem;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .bf-evo-category-month-form .form-select {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(100% - 88px - 1rem);
+        min-width: 0;
+        min-height: 44px;
+    }
+
+    .bf-evo-category-month-form input,
+    .bf-evo-category-month-form .btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+    }
+
+    .bf-evo-category-period > .bf-month-arrow {
+        grid-row: 1;
+        align-self: start;
+        width: 44px;
+        height: 44px;
+        z-index: 1;
+    }
+
+    .bf-evo-category-period > .bf-month-arrow:first-child {
+        grid-column: 1;
+    }
+
+    .bf-evo-category-period > form + .bf-month-arrow {
+        grid-column: 3;
+    }
+
+    .bf-evo-category-period > .bf-evo-category-reset {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        text-align: center;
+    }
+
+    html[dir="rtl"] .bf-evo-category-period
+        > .bf-month-arrow .bf-icon {
+        transform: scaleX(-1);
     }
 }
 
@@ -6971,5 +7047,67 @@ html[dir="rtl"] .bf-evo-tx-summary-card > strong {
     .bf-sidebar-heading .bf-brand img {
         width: 32px;
         height: auto;
+    }
+}
+
+
+/* BudgetFlow — Compact mobile budget month selection */
+
+@media screen and (max-width: 575px) {
+
+    .bf-evo-budget-page .bf-budget-month-toolbar {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        grid-template-rows: 44px 44px;
+        gap: .5rem;
+    }
+
+    .bf-budget-month-toolbar > .bf-budget-month-form {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-row: 1 / 3;
+        grid-template-columns: minmax(0, 1fr) 85px;
+        grid-template-rows: 44px 44px;
+        gap: .5rem;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .bf-budget-month-form .form-select,
+    .bf-budget-month-form .form-control,
+    .bf-budget-month-form .bf-budget-year {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+    }
+
+    .bf-budget-month-form .btn {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+        width: calc(100% - 88px - 1rem);
+        min-width: 0;
+        min-height: 44px;
+    }
+
+    .bf-budget-month-toolbar > .bf-month-arrow {
+        grid-row: 2;
+        align-self: center;
+        width: 44px;
+        height: 44px;
+        z-index: 1;
+    }
+
+    .bf-budget-month-toolbar > .bf-month-arrow:first-child {
+        grid-column: 1;
+    }
+
+    .bf-budget-month-toolbar > form + .bf-month-arrow {
+        grid-column: 3;
+    }
+
+    html[dir="rtl"] .bf-budget-month-toolbar
+        > .bf-month-arrow .bf-icon {
+        transform: scaleX(-1);
     }
 }

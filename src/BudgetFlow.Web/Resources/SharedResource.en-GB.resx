@@ -1489,19 +1489,19 @@
     <value>Controller</value>
   </data>
   <data name="Privacy.Controller.Body" xml:space="preserve">
-    <value>Ghaleb Al-Wahbani, operator of the BudgetFlow student software project. Privacy contact: asesvalley@gmail.com. Last updated: 13 December 2026.</value>
+    <value>Ghaleb Al-Wahbani, operator of the BudgetFlow student software project. Contact details are provided directly to testers before registration. Last updated: 13 December 2026.</value>
   </data>
   <data name="Privacy.Legal.Title" xml:space="preserve">
     <value>Purposes and legal bases</value>
   </data>
   <data name="Privacy.Legal.Body" xml:space="preserve">
-    <value>Providing and evaluating the application, administering accounts, maintaining security, diagnosing errors and recovering from backups serve the operator’s legitimate interest in a functional and secure student beta (Article 6(1)(f) GDPR), insofar as processing is necessary for these purposes. The legal bases for optional profile features and email correspondence will be assessed separately before external release. Article 6(1)(c) GDPR applies where processing is necessary to fulfil statutory data protection obligations.</value>
+    <value>Providing and evaluating the application, administering accounts, maintaining security, diagnosing errors and recovering from backups serve the operator’s legitimate interest in a functional and secure student beta (Article 6(1)(f) GDPR), insofar as processing is necessary for these purposes. The legal bases for optional profile features are assessed separately. Article 6(1)(c) GDPR applies where processing is necessary to fulfil statutory data protection obligations.</value>
   </data>
   <data name="Privacy.Hosting.Title" xml:space="preserve">
     <value>Hosting and recipients</value>
   </data>
   <data name="Privacy.Hosting.Body" xml:space="preserve">
-    <value>The online application runs on a server operated by Hetzner Online GmbH in Nuremberg, Germany. Hosting is covered by a data processing agreement under Article 28 GDPR. The operator administers the application and may access stored data when necessary for technical support. An encrypted backup is kept on the operator’s private computer in Germany. Disclosure for advertising is not intended. Email processing is described separately.</value>
+    <value>The online application runs on a server operated by Hetzner Online GmbH in Nuremberg, Germany. Hosting is covered by a data processing agreement under Article 28 GDPR. The operator administers the application and may access stored data when necessary for technical support. An encrypted backup is kept on the operator’s private computer in Germany. Disclosure for advertising is not intended.</value>
   </data>
   <data name="Privacy.Retention.Title" xml:space="preserve">
     <value>Retention and backups</value>
@@ -1510,10 +1510,10 @@
     <value>Accounts and associated test data are stored for the test period or until earlier account deletion. Routine web, application and security logs are configured for approximately seven days; rotation and administrative logs may differ. Encrypted backups may still contain previously deleted account data until the backups are deleted. Tester data, including relevant backup copies, is intended to be deleted by 31 December 2026 unless a statutory retention obligation or necessary legal defence requires otherwise. Deletions made since a backup must be accounted for if it is restored.</value>
   </data>
   <data name="Privacy.Contact.Title" xml:space="preserve">
-    <value>Contact by email</value>
+    <value>Direct contact</value>
   </data>
   <data name="Privacy.Contact.Body" xml:space="preserve">
-    <value>If you contact the operator by email, your email address, message and necessary communication data are processed to handle your enquiry. The intended contact uses a consumer Gmail account. Google may process data outside the EEA; see https://policies.google.com/privacy and https://policies.google.com/privacy/frameworks. Google does not offer a data processing agreement for consumer Gmail. The provider’s specific role and transfer basis will be assessed before external release. The operator will delete general enquiries no later than 30 days after resolution unless necessary statutory retention or legal defence requires otherwise. Google’s own retention is subject to its own policies. Do not send passwords or real financial data by email.</value>
+    <value>For privacy questions or to exercise your data protection rights, you can contact the project operator directly. Contact details are provided personally as part of your invitation before registration.</value>
   </data>
 
   <data name="Privacy.Local.Title" xml:space="preserve">

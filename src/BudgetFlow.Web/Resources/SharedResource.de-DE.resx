@@ -133,19 +133,19 @@
     <value>Verantwortlicher</value>
   </data>
   <data name="Privacy.Controller.Body" xml:space="preserve">
-    <value>Ghaleb Al-Wahbani, Betreiber des studentischen Softwareprojekts BudgetFlow. Datenschutzkontakt: asesvalley@gmail.com. Stand: 13.12.2026.</value>
+    <value>Ghaleb Al-Wahbani, Betreiber des studentischen Softwareprojekts BudgetFlow. Die Kontaktdaten werden den Testpersonen vor der Registrierung persönlich mitgeteilt. Stand: 13.12.2026.</value>
   </data>
   <data name="Privacy.Legal.Title" xml:space="preserve">
     <value>Zwecke und Rechtsgrundlagen</value>
   </data>
   <data name="Privacy.Legal.Body" xml:space="preserve">
-    <value>Die Bereitstellung und Erprobung der Anwendung, Kontoverwaltung, technische Sicherheit, Fehleranalyse und Wiederherstellung durch Sicherungen dienen dem berechtigten Interesse des Betreibers an einem funktionsfähigen und sicheren studentischen Testbetrieb (Art. 6 Abs. 1 lit. f DSGVO), soweit die Verarbeitung hierfür erforderlich ist. Die Rechtsgrundlagen optionaler Profilfunktionen und der E-Mail-Kommunikation werden vor der externen Freigabe gesondert geprüft. Soweit gesetzliche Datenschutzpflichten erfüllt werden müssen, gilt Art. 6 Abs. 1 lit. c DSGVO.</value>
+    <value>Die Bereitstellung und Erprobung der Anwendung, Kontoverwaltung, technische Sicherheit, Fehleranalyse und Wiederherstellung durch Sicherungen dienen dem berechtigten Interesse des Betreibers an einem funktionsfähigen und sicheren studentischen Testbetrieb (Art. 6 Abs. 1 lit. f DSGVO), soweit die Verarbeitung hierfür erforderlich ist. Die Rechtsgrundlagen optionaler Profilfunktionen werden gesondert geprüft. Soweit gesetzliche Datenschutzpflichten erfüllt werden müssen, gilt Art. 6 Abs. 1 lit. c DSGVO.</value>
   </data>
   <data name="Privacy.Hosting.Title" xml:space="preserve">
     <value>Hosting und Empfänger</value>
   </data>
   <data name="Privacy.Hosting.Body" xml:space="preserve">
-    <value>Die Online-Anwendung wird auf einem Server der Hetzner Online GmbH in Nürnberg (Deutschland) betrieben. Für das Hosting besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO. Der Betreiber verwaltet die Anwendung und kann bei erforderlicher technischer Unterstützung auf gespeicherte Daten zugreifen. Eine verschlüsselte Sicherung wird auf dem privaten Rechner des Betreibers in Deutschland aufbewahrt. Eine Weitergabe zu Werbezwecken ist nicht vorgesehen. E-Mail-Verarbeitung ist gesondert beschrieben.</value>
+    <value>Die Online-Anwendung wird auf einem Server der Hetzner Online GmbH in Nürnberg (Deutschland) betrieben. Für das Hosting besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO. Der Betreiber verwaltet die Anwendung und kann bei erforderlicher technischer Unterstützung auf gespeicherte Daten zugreifen. Eine verschlüsselte Sicherung wird auf dem privaten Rechner des Betreibers in Deutschland aufbewahrt. Eine Weitergabe zu Werbezwecken ist nicht vorgesehen.</value>
   </data>
   <data name="Privacy.Retention.Title" xml:space="preserve">
     <value>Speicherdauer und Sicherungen</value>
@@ -154,10 +154,10 @@
     <value>Konten und zugehörige Testdaten werden für die Dauer des Testbetriebs oder bis zur vorherigen Kontolöschung gespeichert. Routinemäßige Web-, Anwendungs- und Sicherheitsprotokolle sind auf ungefähr sieben Tage Aufbewahrung konfiguriert; technische Rotation und administrative Protokolle können abweichen. Verschlüsselte Sicherungen können bis zu ihrer Löschung noch bereits gelöschte Kontodaten enthalten. Testerdaten einschließlich entsprechender Sicherungskopien sollen spätestens am 31.12.2026 gelöscht werden, sofern keine gesetzliche Aufbewahrungspflicht oder erforderliche Rechtsverteidigung entgegensteht. Bei Wiederherstellung müssen zwischenzeitliche Löschungen berücksichtigt werden.</value>
   </data>
   <data name="Privacy.Contact.Title" xml:space="preserve">
-    <value>Kontakt per E-Mail</value>
+    <value>Persönlicher Kontakt</value>
   </data>
   <data name="Privacy.Contact.Body" xml:space="preserve">
-    <value>Bei einer Kontaktaufnahme per E-Mail werden deine E-Mail-Adresse, Nachricht und erforderliche Kommunikationsdaten zur Bearbeitung verarbeitet. Der vorgesehene Kontakt nutzt ein Gmail-Verbraucherkonto. Google kann Daten außerhalb des EWR verarbeiten; siehe https://policies.google.com/privacy und https://policies.google.com/privacy/frameworks. Google bietet für Verbraucher-Gmail keinen Auftragsverarbeitungsvertrag an. Die konkrete Anbieterrolle und Übermittlungsgrundlage werden vor externer Freigabe abschließend geprüft. Allgemeine Anfragen werden vom Betreiber spätestens 30 Tage nach abschließender Bearbeitung gelöscht, soweit keine erforderliche gesetzliche Aufbewahrung oder Rechtsverteidigung entgegensteht. Die Aufbewahrung durch Google richtet sich nach dessen eigenen Regelungen. Sende keine Passwörter oder echten Finanzdaten per E-Mail.</value>
+    <value>Bei Fragen zum Datenschutz oder zur Ausübung deiner Betroffenenrechte kannst du dich direkt an den Projektverantwortlichen wenden. Die Kontaktdaten werden dir im Rahmen der persönlichen Einladung vor der Registrierung mitgeteilt.</value>
   </data>
 
   <data name="Privacy.Local.Title" xml:space="preserve">

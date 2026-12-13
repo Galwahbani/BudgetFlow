@@ -34,16 +34,15 @@ Die Testpersonen können bei transparenter Information vor der Registrierung ein
 - Testkonten und zugehörige Daten: bis zur Kontolöschung bzw. spätestens 31.12.2026, soweit keine konkret erforderliche gesetzliche Aufbewahrung oder Rechtsverteidigung entgegensteht.
 - Routinemäßige Web-, Anwendungs- und Sicherheitsprotokolle: auf ca. sieben Tage konfiguriert; tatsächliche Rotation sowie abweichende administrative Protokolle prüfen.
 - Sicherungen mit Testerdaten: spätestens 31.12.2026 entfernen; Löschungen seit Erstellung einer Sicherung bei Wiederherstellung berücksichtigen. Keine automatische Hetzner-Sicherung eingerichtet. Ein verschlüsselter externer Wiederherstellungspunkt mit erfolgreicher Integritätsprüfung beider SQLite-Datenbanken liegt vor; keine vollständige Wiederherstellung auf einem Ersatzserver getestet.
-- Allgemeine E-Mail-Anfragen: spätestens 30 Tage nach abschließender Bearbeitung aus den vom Verantwortlichen kontrollierten Ablagen (einschließlich gesendeter Nachrichten und Papierkorb) entfernen. Manuelles Verfahren, nicht automatisiert. Bei rechtlich erforderlicher Dokumentation nur notwendige Angaben zweckgebunden länger speichern und die Frist begründen. Aufbewahrung durch Google ist hiervon zu unterscheiden.
+- Allgemeine Anfragen: Nur erforderliche Angaben dokumentieren und spätestens 30 Tage nach abschließender Bearbeitung löschen, sofern keine gesetzliche Aufbewahrung oder erforderliche Rechtsverteidigung entgegensteht.
 
-## 5. Datenschutzkontakt und offene Anbieterprüfung
+## 5. Datenschutzkontakt
 
-Vorgesehener Kontakt: asesvalley@gmail.com (Gmail-Verbraucherkonto). Die Anwendung nutzt keinen E-Mail-Versand zur Registrierung oder Anmeldung. Google stellt für Verbraucher-Gmail keinen Auftragsverarbeitungsvertrag bereit. Die reine Übermittlung von Nachrichten und die darüber hinausgehende Speicherung/Verarbeitung von Mailbox-Inhalten müssen hinsichtlich der Rollen nach Art. 4, 28 DSGVO getrennt betrachtet werden. Die Auswahl des bestehenden Kontos ersetzt diese Prüfung nicht. Google beschreibt mögliche weltweite Verarbeitung sowie Angemessenheitsbeschlüsse, EU-US Data Privacy Framework und Standardvertragsklauseln. Die konkrete Anwendbarkeit für den vorgesehenen Einsatz muss vor externer Freigabe geklärt werden. Keine Passwörter, echten Finanzdaten oder Ausweiskopien per gewöhnlicher E-Mail anfordern; bei Bedarf einen geeigneten sicheren Kommunikationsweg vorsehen. Betroffenenrechte dürfen dadurch nicht eingeschränkt werden.
+Die Testpersonen stammen aus dem persönlichen Umfeld des Projektverantwortlichen. Die Kontaktdaten werden ihnen im Rahmen der persönlichen Einladung vor der Registrierung mitgeteilt. Datenschutzanfragen und Betroffenenrechte können direkt mit dem Verantwortlichen geklärt werden. Ein gesondertes E-Mail-Konto ist nicht vorgesehen.
 
 ## 6. Vor externer Freigabe
 
-- Anbieterrolle, ggf. Vertrag nach Art. 28 und Übermittlungsgrundlagen nach Kapitel V DSGVO klären; bei Bedarf geeigneten alternativen Kontakt wählen.
-- Rechtsgrundlagen optionaler Profilfunktionen und E-Mail-Kommunikation abschließend prüfen; erforderliche Informationen nach Art. 13 in allen drei Sprachen vervollständigen.
+- Rechtsgrundlagen optionaler Profilfunktionen abschließend prüfen; erforderliche Informationen nach Art. 13 in allen drei Sprachen vervollständigen.
 - Browser-Speicherung nach § 25 TDDDG zweckbezogen prüfen; Abnahme der Kontotrennung, Löschung und Protokollrotation durchführen.
 - Keine echte personenbezogene Finanzinformation im Testbetrieb. Externe Freigabe erst nach Abschluss der offenen Punkte.
 
@@ -51,9 +50,6 @@ Vorgesehener Kontakt: asesvalley@gmail.com (Gmail-Verbraucherkonto). Die Anwendu
 
 - [DSGVO, insbesondere Art. 5, 6, 13, 21, 28 und 44 ff.](https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu)
 - [EDSA, Leitlinien 1/2024 zu Art. 6 Abs. 1 lit. f DSGVO](https://www.edpb.europa.eu/documents/guideline/guidelines-12024-on-processing-of-personal-data-based-on-article-61f-gdpr_en)
-- [Google Privacy Help Center – kein AVV für Verbraucher-Gmail](https://support.google.com/policies/answer/9581826?hl=en)
-- [Google-Datenschutzerklärung](https://policies.google.com/privacy?hl=de)
-- [Google – Rechtsgrundlagen internationaler Datenübermittlungen](https://policies.google.com/privacy/frameworks?hl=de)
 - [§ 25 TDDDG](https://www.gesetze-im-internet.de/ttdsg/__25.html)
 
 Diese projektbezogene Bewertung ist keine rechtliche Zertifizierung.

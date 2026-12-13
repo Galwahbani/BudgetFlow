@@ -1,8 +1,11 @@
 # BudgetFlow – Interessenabwägung und Datenschutzentscheidungen
 
-**Stand:** 13.12.2026  
-**Verantwortlicher:** Ghaleb Al-Wahbani  
-**Geltungsbereich:** freiwilliger, einladungsgeschützter Online-Betatest des studentischen Softwareprojekts BudgetFlow.  
+**Stand:** 13.12.2026
+
+**Verantwortlicher:** Ghaleb Al-Wahbani
+
+**Geltungsbereich:** freiwilliger, einladungsgeschützter Online-Betatest des studentischen Softwareprojekts BudgetFlow.
+
 **Status:** Kernverarbeitung vom Verantwortlichen am 13.12.2026 gebilligt; offene Prüfpunkte vor externer Freigabe.
 
 ## 1. Berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO)

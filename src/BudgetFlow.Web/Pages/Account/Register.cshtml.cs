@@ -17,47 +17,63 @@ public class RegisterModel(
             Microsoft.Extensions.Localization.IStringLocalizer<
                 BudgetFlow.Web.SharedResource>>()[key].Value;
 
+    public string EnteredUsername { get; private set; } = "";
+
     public async Task<IActionResult> OnPostAsync(
         string? username,
         string? password,
         string? confirmation,
         string? invitation)
     {
+        EnteredUsername = username is { Length: <= 128 } ? username : "";
+
+        if (string.IsNullOrWhiteSpace(username))
+            ModelState.AddModelError("username", T("Auth.UsernameRequired"));
+        else if (!Regex.IsMatch(username, @"\A[a-zA-Z0-9._-]{3,30}\z"))
+            ModelState.AddModelError("username", T("Auth.UsernameFormat"));
+
+        if (string.IsNullOrEmpty(password))
+            ModelState.AddModelError("password", T("Auth.PasswordRequired"));
+        else if (password.Length is < 12 or > 128)
+            ModelState.AddModelError("password", T("Auth.PasswordLength"));
+        else if (!password.Any(c => c is >= 'A' and <= 'Z') ||
+                 !password.Any(c => c is >= 'a' and <= 'z') ||
+                 !password.Any(c => c is >= '0' and <= '9') ||
+                 !password.Any(c => !(c is >= 'A' and <= 'Z' or >= 'a' and <= 'z' or >= '0' and <= '9')))
+            ModelState.AddModelError("password", T("Auth.PasswordPolicy"));
+
+        if (string.IsNullOrEmpty(confirmation))
+            ModelState.AddModelError("confirmation", T("Auth.ConfirmationRequired"));
+        else if (password != confirmation)
+            ModelState.AddModelError("confirmation", T("Auth.PasswordMismatch"));
+
         var expected = configuration["BudgetFlow:InvitationCode"];
+        if (string.IsNullOrEmpty(invitation))
+            ModelState.AddModelError("invitation", T("Auth.InvitationRequired"));
+        else if (invitation.Length > 128 || string.IsNullOrEmpty(expected) ||
+                 !CryptographicOperations.FixedTimeEquals(
+                     Encoding.UTF8.GetBytes(expected), Encoding.UTF8.GetBytes(invitation)))
+            ModelState.AddModelError("invitation", T("Auth.InvitationInvalid"));
 
-        if (string.IsNullOrEmpty(expected) ||
-            !CryptographicOperations.FixedTimeEquals(
-                Encoding.UTF8.GetBytes(expected),
-                Encoding.UTF8.GetBytes(invitation ?? "")))
-        {
-            ModelState.AddModelError("", T("Ungültiger Einladungscode."));
+        // All independent field errors are collected before any account-store operation.
+        if (!ModelState.IsValid)
             return Page();
-        }
-
-        if (username is null ||
-            !Regex.IsMatch(username, @"^[a-zA-Z0-9._-]{3,30}$") ||
-            password is null ||
-            password.Length is < 12 or > 128 ||
-            password != confirmation)
-        {
-            ModelState.AddModelError("",
-                T("Bitte überprüfen Sie Benutzername und Passwort."));
-            return Page();
-        }
 
         var user = new IdentityUser<Guid>
         {
             Id = Guid.NewGuid(),
-            UserName = username,
+            UserName = username!,
             LockoutEnabled = true
         };
 
-        var result = await users.CreateAsync(user, password);
+        var result = await users.CreateAsync(user, password!);
 
         if (!result.Succeeded)
         {
-            ModelState.AddModelError("",
-                T("Registrierung nicht möglich. Prüfen Sie Ihre Angaben."));
+            if (result.Errors.Any() && result.Errors.All(error => error.Code == "DuplicateUserName"))
+                ModelState.AddModelError("username", T("Auth.UsernameUnavailable"));
+            else
+                ModelState.AddModelError("", T("Registrierung nicht möglich. Prüfen Sie Ihre Angaben."));
             return Page();
         }
 
@@ -77,6 +93,7 @@ public class RegisterModel(
                     "Registration date could not be recorded.");
         }
 
+        TempData["Auth.RegistrationSuccess"] = true;
         return RedirectToPage("/Account/Login");
     }
 }

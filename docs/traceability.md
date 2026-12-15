@@ -34,6 +34,7 @@ Die vollständigen 67 ursprünglichen Kriterien mit Ist-Ergebnissen stehen in [a
 | EV-05 | SavingsGoalService, Plan-View | SavingsLimitAndOverfundingPreserveActualAmounts; V5 130 EUR bei Ziel 100 EUR; V6 Szenarien 09/16 |
 | EV-06 | Forecast-/Plan-Views, unveränderte Prognoselogik | V5 12-Monats-Prognose, unklarer Termin und Null-Simulation; V6 Szenario 08 |
 | EV-07 | MoneyDisplay, Ressourcen, dashboard.js/reports.js/forecast.js | V5 84 Layoutprüfungen und Währungs-/Eingabeprüfungen; V6 Szenario 12 |
-| EV-08 | Online-Registrierung/Anmeldung, getrennte Kontodaten und Export/Löschung | V6 Szenarien 00, 01, 10–16 einschließlich Zwei-Konten-Isolation und Löschung |
+| EV-08 | Online-Registrierung/Anmeldung, getrennte Kontodaten und Export/Löschung | V6 und V8 Szenarien 00, 01, 10–16 einschließlich Zwei-Konten-Isolation und Löschung |
+| EV-09 | Login-/Register-PageModels und Views, ASP.NET Core Identity, auth-validation.js, account.css, DE/EN/AR-Ressourcen; bestehende Online-Architektur (EV-08) | V8 Szenario 17 DE/EN/AR, 18 Livefeedback, 19 fehlende Anmeldedaten, 20 Registrierung/Namenskonflikt/Anmeldung/Löschung |
 
 Alle genannten aktuellen Prüfungen bestanden im jeweiligen lokalen Lauf. Details, Grenzen und Reproduzierbarkeit: [Evolutionsbericht](evolution/beta-2026-12-15.md). Diese Zuordnung ist keine vollständige Quellcodeabdeckung. Die endgültige Abgabeversion muss über ihren Commit/Tag identifizierbar sein; diese Zuordnung ist nach Auswahl des v1.0-Stands zu bestätigen.

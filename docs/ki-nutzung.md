@@ -247,4 +247,12 @@ oder produktive Konten gehabt. Der Entwickler hat die Befehle ausgeführt;
 KI-Vorschläge und diese Dokumentation bedürfen der fachlichen und
 persönlichen Prüfung durch den Entwickler. Die Testquote ist kein
 Nachweis vollständiger Abdeckung, Sicherheit oder Fehlerfreiheit.
-Die abschließende CI- und Produktionsprüfung steht noch aus.
+CI und produktive Basisprüfung für `020cf00` sind erfolgreich abgeschlossen.
+
+## Authentifizierungsvalidierung V8 – 15.12.2026
+
+**Werkzeug:** ChatGPT (OpenAI). Die KI hat auf Grundlage der vorhandenen Authentifizierung und des externen Testberichts das Änderungsskript, mehrsprachige Ressourcen, Razor-/C#-/JavaScript-/CSS-Änderungen und einen erweiterten Playwright-Runner vorbereitet sowie die bereitgestellte Quellcode-Differenz und Testausgabe ausgewertet.
+
+**Arbeitsaufträge (sinngemäß):** Richtige Fehlermeldungen am betroffenen Feld, Fokus/Scrollen und Erhalt nicht sensibler Eingaben; Live-Passwortregeln und Bestätigung; alle drei Sprachen; bestehende Einladung und generische Anmeldefehler beibehalten; automatisierte Regression ohne produktive Daten.
+
+**Prüfung:** Der Entwickler hat die Skripte lokal ausgeführt. Tatsächliche Ergebnisse: 109 Unit-Tests, 79 Integrationstests, 23 Online-Szenarien bestanden, keine fehlgeschlagenen oder nicht ausgeführten Prüfungen. Die KI hat keinen direkten Zugriff auf die lokale Entwicklungsumgebung oder produktive Konten. Der Entwickler prüft Code, Entscheidungen und Dokumentation selbst. Die 140 früheren Browserprüfungen wurden in V8 nicht erneut ausgeführt. CI und produktive Freigabe von V8 stehen noch aus; keine vollständige Sicherheits- oder Barrierefreiheitsprüfung.

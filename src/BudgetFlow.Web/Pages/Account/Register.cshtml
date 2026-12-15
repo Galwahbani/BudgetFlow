@@ -5,33 +5,68 @@
     ViewData["Title"] = BFText["Registrieren"].Value;
 }
 
+@{
+    string FieldError(string key) => ViewData.ModelState.TryGetValue(key, out var state)
+        ? string.Join(" ", state.Errors.Select(error => error.ErrorMessage)) : "";
+    bool HasFieldError(string key) => !string.IsNullOrEmpty(FieldError(key));
+}
+
 <h1 class="h4">@BFText["Konto erstellen"]</h1>
 <p class="text-muted">@BFText["Willkommen zur BudgetFlow-Beta."]</p>
 
-<div asp-validation-summary="All"
-     class="alert alert-danger" role="alert"></div>
+@if (HasFieldError(""))
+{
+    <div id="auth-summary" tabindex="-1" data-bf-auth-summary class="alert alert-danger validation-summary-errors" role="alert">@FieldError("")</div>
+}
 
-<form method="post">
+<form method="post" class="bf-auth-form" novalidate data-bf-auth="register"
+      data-username-required="@BFText["Auth.UsernameRequired"]"
+      data-username-format="@BFText["Auth.UsernameFormat"]"
+      data-password-required="@BFText["Auth.PasswordRequired"]"
+      data-password-length="@BFText["Auth.PasswordLength"]"
+      data-password-too-long="@BFText["Auth.PasswordTooLong"]"
+      data-password-policy="@BFText["Auth.PasswordPolicy"]"
+      data-confirmation-required="@BFText["Auth.ConfirmationRequired"]"
+      data-password-mismatch="@BFText["Auth.PasswordMismatch"]"
+      data-invitation-required="@BFText["Auth.InvitationRequired"]"
+      data-invitation-invalid="@BFText["Auth.InvitationInvalid"]">
     <label class="form-label mt-2" for="username">@BFText["Benutzername"]</label>
-    <input id="username" name="username" class="form-control"
+    <input id="username" name="username" class="form-control @(HasFieldError("username") ? "is-invalid" : "")"
            autocomplete="username" minlength="3" maxlength="30"
-           pattern="[a-zA-Z0-9._-]+" required />
+           pattern="[a-zA-Z0-9._-]+" required
+           aria-describedby="username-error username-hint" aria-invalid="@(HasFieldError("username") ? "true" : "false")" value="@Model.EnteredUsername" />
+    <div id="username-error" class="bf-auth-field-error" aria-live="polite" hidden="@(!HasFieldError("username"))">@FieldError("username")</div>
+    <small id="username-hint" class="text-muted d-block">@BFText["Auth.UsernameFormat"]</small>
 
     <label class="form-label mt-3" for="password">@BFText["Passwort"]</label>
-    <input id="password" name="password" class="form-control"
+    <input id="password" name="password" class="form-control @(HasFieldError("password") ? "is-invalid" : "")"
            type="password" autocomplete="new-password"
-           minlength="12" maxlength="128" required />
+           minlength="12" maxlength="128" required
+           aria-describedby="password-error password-rules" aria-invalid="@(HasFieldError("password") ? "true" : "false")" />
+    <div id="password-error" class="bf-auth-field-error" aria-live="polite" hidden="@(!HasFieldError("password"))">@FieldError("password")</div>
 
-    <small class="text-muted">@BFText["Mindestens 12 Zeichen, Groß- und Kleinbuchstaben, Zahl und Sonderzeichen."]</small>
+    <ul id="password-rules" class="bf-auth-rules" aria-label="@BFText["Auth.Rules"]"
+        data-met="@BFText["Auth.RuleMet"]" data-not-met="@BFText["Auth.RuleNotMet"]">
+        <li data-rule="length"><span class="bf-auth-rule-icon" aria-hidden="true">○</span> @BFText["Auth.RuleLength"] <span class="visually-hidden" data-rule-state>@BFText["Auth.RuleNotMet"]</span></li>
+        <li data-rule="upper"><span class="bf-auth-rule-icon" aria-hidden="true">○</span> @BFText["Auth.RuleUpper"] <span class="visually-hidden" data-rule-state>@BFText["Auth.RuleNotMet"]</span></li>
+        <li data-rule="lower"><span class="bf-auth-rule-icon" aria-hidden="true">○</span> @BFText["Auth.RuleLower"] <span class="visually-hidden" data-rule-state>@BFText["Auth.RuleNotMet"]</span></li>
+        <li data-rule="digit"><span class="bf-auth-rule-icon" aria-hidden="true">○</span> @BFText["Auth.RuleDigit"] <span class="visually-hidden" data-rule-state>@BFText["Auth.RuleNotMet"]</span></li>
+        <li data-rule="special"><span class="bf-auth-rule-icon" aria-hidden="true">○</span> @BFText["Auth.RuleSpecial"] <span class="visually-hidden" data-rule-state>@BFText["Auth.RuleNotMet"]</span></li>
+    </ul>
 
     <label class="form-label mt-3" for="confirmation">@BFText["Passwort wiederholen"]</label>
-    <input id="confirmation" name="confirmation" class="form-control"
+    <input id="confirmation" name="confirmation" class="form-control @(HasFieldError("confirmation") ? "is-invalid" : "")"
            type="password" autocomplete="new-password"
-           maxlength="128" required />
+           maxlength="128" required
+           aria-describedby="confirmation-error confirmation-match" aria-invalid="@(HasFieldError("confirmation") ? "true" : "false")" />
+    <div id="confirmation-error" class="bf-auth-field-error" aria-live="polite" hidden="@(!HasFieldError("confirmation"))">@FieldError("confirmation")</div>
+    <div id="confirmation-match" class="bf-auth-match" aria-live="polite" hidden>@BFText["Auth.PasswordMatch"]</div>
 
     <label class="form-label mt-3" for="invitation">@BFText["Einladungscode"]</label>
-    <input id="invitation" name="invitation" class="form-control"
-           type="password" autocomplete="off" maxlength="128" required />
+    <input id="invitation" name="invitation" class="form-control @(HasFieldError("invitation") ? "is-invalid" : "")"
+           type="password" autocomplete="off" maxlength="128" required
+           aria-describedby="invitation-error" aria-invalid="@(HasFieldError("invitation") ? "true" : "false")" />
+    <div id="invitation-error" class="bf-auth-field-error" aria-live="polite" hidden="@(!HasFieldError("invitation"))">@FieldError("invitation")</div>
 
     <button class="btn btn-primary w-100 mt-4" type="submit">@BFText["Registrieren"]</button>
 </form>
@@ -40,3 +75,5 @@
 </p>
 
 @await Html.PartialAsync("/Pages/Shared/_QuickHelp.cshtml", new[] { "Free", "Invitation", "Fictional" })
+
+<script src="~/js/auth-validation.js" asp-append-version="true" defer></script>

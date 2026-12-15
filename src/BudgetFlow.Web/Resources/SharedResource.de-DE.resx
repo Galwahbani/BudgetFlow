@@ -355,4 +355,70 @@
   <data name="Der Prognosesaldo berücksichtigt keine Sparzuteilungen." xml:space="preserve">
     <value>Der Prognosesaldo berücksichtigt keine Sparzuteilungen.</value>
   </data>
+  <data name="Auth.UsernameRequired" xml:space="preserve">
+    <value>Bitte gib deinen Benutzernamen ein.</value>
+  </data>
+  <data name="Auth.UsernameFormat" xml:space="preserve">
+    <value>3–30 Zeichen: Buchstaben A–Z, Zahlen, Punkte, Unterstriche oder Bindestriche. Keine Leerzeichen.</value>
+  </data>
+  <data name="Auth.UsernameUnavailable" xml:space="preserve">
+    <value>Dieser Benutzername kann nicht verwendet werden. Bitte wähle einen anderen.</value>
+  </data>
+  <data name="Auth.PasswordRequired" xml:space="preserve">
+    <value>Bitte gib dein Passwort ein.</value>
+  </data>
+  <data name="Auth.PasswordLength" xml:space="preserve">
+    <value>Das Passwort muss 12–128 Zeichen enthalten.</value>
+  </data>
+  <data name="Auth.PasswordTooLong" xml:space="preserve">
+    <value>Das Passwort darf höchstens 128 Zeichen enthalten.</value>
+  </data>
+  <data name="Auth.PasswordPolicy" xml:space="preserve">
+    <value>Das Passwort muss alle unten aufgeführten Anforderungen erfüllen.</value>
+  </data>
+  <data name="Auth.ConfirmationRequired" xml:space="preserve">
+    <value>Bitte wiederhole dein Passwort.</value>
+  </data>
+  <data name="Auth.PasswordMismatch" xml:space="preserve">
+    <value>Die Passwörter stimmen nicht überein.</value>
+  </data>
+  <data name="Auth.PasswordMatch" xml:space="preserve">
+    <value>Die Passwörter stimmen überein.</value>
+  </data>
+  <data name="Auth.InvitationRequired" xml:space="preserve">
+    <value>Bitte gib deinen Einladungscode ein.</value>
+  </data>
+  <data name="Auth.InvitationInvalid" xml:space="preserve">
+    <value>Der Einladungscode ist ungültig.</value>
+  </data>
+  <data name="Auth.Rules" xml:space="preserve">
+    <value>Passwortanforderungen</value>
+  </data>
+  <data name="Auth.RuleLength" xml:space="preserve">
+    <value>12–128 Zeichen</value>
+  </data>
+  <data name="Auth.RuleUpper" xml:space="preserve">
+    <value>Mindestens ein Großbuchstabe (A–Z)</value>
+  </data>
+  <data name="Auth.RuleLower" xml:space="preserve">
+    <value>Mindestens ein Kleinbuchstabe (a–z)</value>
+  </data>
+  <data name="Auth.RuleDigit" xml:space="preserve">
+    <value>Mindestens eine Zahl (0–9)</value>
+  </data>
+  <data name="Auth.RuleSpecial" xml:space="preserve">
+    <value>Mindestens ein Sonderzeichen</value>
+  </data>
+  <data name="Auth.RuleMet" xml:space="preserve">
+    <value>Erfüllt</value>
+  </data>
+  <data name="Auth.RuleNotMet" xml:space="preserve">
+    <value>Noch nicht erfüllt</value>
+  </data>
+  <data name="Auth.RegistrationSuccess" xml:space="preserve">
+    <value>Dein Konto wurde erfolgreich erstellt. Du kannst dich jetzt anmelden.</value>
+  </data>
+  <data name="Auth.SignInToContinue" xml:space="preserve">
+    <value>Bitte melde dich an, um fortzufahren. Falls deine Sitzung abgelaufen ist, melde dich erneut an.</value>
+  </data>
 </root>

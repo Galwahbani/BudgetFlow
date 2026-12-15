@@ -66,3 +66,7 @@ Akzeptanztests oder Usability-Prüfungen.
 ## 6. Nachvollziehbarkeit
 
 Zugehöriges GitHub Issue: #43.
+
+## 7. Beta-Korrekturen am 15.12.2026
+
+Commit `020cf00`, manuell ausgelöster [Workflow 49620683251](https://github.com/Galwahbani/BudgetFlow/actions/runs/49620683251): erfolgreich. Der lokale V8-Prüflauf umfasst 188 .NET-Tests und 23 Online-Szenarien; die CI für V8 steht noch aus. Die lokalen Playwright-Prüfungen sind nicht als Teil dieses CI-Laufs ausgewiesen.

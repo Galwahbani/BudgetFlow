@@ -659,3 +659,18 @@ html[dir="rtl"] .bf-theme-switch {
     outline: 2px solid #6696E8;
     outline-offset: 3px;
 }
+
+/* BudgetFlow: field-specific authentication feedback. */
+.bf-auth-form .bf-auth-field-error { color: var(--bs-danger-text-emphasis, #b02a37); font-size: .82rem; margin-top: .35rem; overflow-wrap: anywhere; }
+.bf-auth-form .form-control.is-invalid,
+.bf-auth-form.bf-auth-credentials-failed #username,
+.bf-auth-form.bf-auth-credentials-failed #password { border-color: var(--bs-danger, #dc3545); }
+.bf-auth-form .form-control.is-invalid { background-image: none; }
+.bf-auth-form .bf-auth-rules { padding-inline-start: 0; list-style: none; margin: .55rem 0 0; font-size: .78rem; color: var(--auth-muted); }
+.bf-auth-form .bf-auth-rules li { display: flex; align-items: baseline; gap: .45rem; margin-block: .2rem; }
+.bf-auth-form .bf-auth-rule-icon { flex: 0 0 1rem; text-align: center; }
+.bf-auth-form .bf-rule-met, .bf-auth-form .bf-auth-match { color: var(--bs-success-text-emphasis, #146c43); }
+.bf-auth-form .bf-rule-unmet { color: var(--bs-danger-text-emphasis, #b02a37); }
+.bf-auth-form .bf-auth-match { font-size: .82rem; margin-top: .35rem; }
+.bf-auth-form [hidden], [data-bf-auth-summary][hidden], [data-bf-auth-summary].validation-summary-valid { display: none !important; }
+[data-bf-auth-summary]:focus { outline: 2px solid currentColor; outline-offset: 3px; }

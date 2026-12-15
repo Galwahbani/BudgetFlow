@@ -60,6 +60,8 @@ bis zur Implementierung, Qualitätssicherung und Evolution.
 - Nicht blockierende Planungshinweise bei Budgetkonflikten
 - Optionaler einladungsgeschützter Online-Betabetrieb mit Anmeldung,
   kontogetrennter Datenhaltung, JSON-Export und Kontolöschung
+- Feldbezogene, mehrsprachige Validierung und Rückmeldungen bei Registrierung
+  und Anmeldung (V8); bestehendes Einladungs- und Anmeldeverfahren bleibt erhalten
 
 Die [Anforderungsdokumentation](docs/requirements/) beschreibt die
 ursprüngliche lokale akademische Basis. Der zusätzliche Funktionsumfang
@@ -157,26 +159,28 @@ Die Darstellungs- und Interaktionskonzepte sind im
 ## Projektstatus
 
 Stand 15.12.2026 – Entwicklungszweig `feature/ocean-blue-2`,
-Ausgangscommit `2b78377` mit lokal geprüften Beta-Korrekturen.
+Beta-Korrekturen in `020cf00` (CI und produktive Bereitstellung erfolgreich);
+V8-Authentifizierungsverbesserungen auf diesem Stand lokal geprüft.
 
 Die akademische Basis wurde zuvor anhand von 67 Akzeptanzkriterien
 und acht Qualitätsanforderungen geprüft. Die Online-Beta hat ergänzende
 Rückmeldungen geliefert. Die daraus abgeleiteten Korrekturen sind lokal
-implementiert und regressionsgeprüft. Der aktuelle Stand ist noch nicht
-als v1.0 freigegeben; Commit, CI, Abgleich des Abgabeumfangs und
-Bereitstellungsprüfung stehen aus.
+implementiert und regressionsgeprüft. Für V8 stehen Commit, CI und
+produktive Freigabe noch aus. Der Abgabeumfang und der v1.0-Tag
+sind noch festzulegen.
 
-| Aktueller lokaler Prüfumfang | Bestanden |
+| Lokale Prüfungen V5–V8 (jeweils letzter Lauf pro Gruppe) | Bestanden |
 |---|---:|
 | Unit-Tests | 109/109 |
 | Integrationstests | 79/79 |
-| Browser-Prüfungen im Standalone-Modus | 140/140 |
-| Online-Akzeptanzszenarien | 17/17 |
+| Browser-Prüfungen im Standalone-Modus (V5, nicht in V8 wiederholt) | 140/140 |
+| Online-Akzeptanzszenarien (V8) | 23/23 |
 
-Die 188 .NET-Tests wurden in beiden abschließenden Läufen erfolgreich
-wiederholt; sie werden nicht doppelt gezählt. Insgesamt 345 ausgeführte
-Prüfungen bzw. Szenarien bestanden. Dies ist keine Aussage über
-vollständige Codeabdeckung oder Fehlerfreiheit.
+V8: 211 von 211 Prüfungen (.NET und Online-Szenarien) bestanden.
+Zusammen mit den 140 früheren Standalone-Prüfungen ergibt sich ein
+kumulativer Prüfumfang von 351 erfolgreichen Prüfungen bzw. Szenarien,
+keine einzelne neu ausgeführte 351er-Suite. Wiederholte Tests werden
+nicht doppelt gezählt. Keine Aussage über vollständige Abdeckung.
 
 - [Aktueller Evolutions- und Prüfbericht](docs/evolution/beta-2026-12-15.md)
 - [Traceability-Matrix](docs/traceability.md)
@@ -282,7 +286,8 @@ Die CI-Pipeline kompiliert die Solution in der
 Release-Konfiguration und führt sämtliche
 Unit- und Integrationstests aus.
 
-Die erste CI-Ausführung war erfolgreich. Die CI für die aktuellen lokalen Beta-Korrekturen steht noch aus.
+Die CI für `020cf00` war erfolgreich ([Run 49620683251](https://github.com/Galwahbani/BudgetFlow/actions/runs/49620683251)).
+Die CI für die lokal geprüften V8-Änderungen steht noch aus.
 
 - [CI-Dokumentation](docs/testing/continuous-integration.md)
 - [GitHub Actions](https://github.com/Galwahbani/BudgetFlow/actions)

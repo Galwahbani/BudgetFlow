@@ -1711,4 +1711,70 @@
   <data name="Der Prognosesaldo berücksichtigt keine Sparzuteilungen." xml:space="preserve">
     <value>لا يشمل الرصيد المتوقع مخصصات الادخار.</value>
   </data>
+  <data name="Auth.UsernameRequired" xml:space="preserve">
+    <value>أدخل اسم المستخدم.</value>
+  </data>
+  <data name="Auth.UsernameFormat" xml:space="preserve">
+    <value>استخدم من 3 إلى 30 حرفًا: الحروف اللاتينية A–Z والأرقام والنقاط والشرطة السفلية والواصلة. دون مسافات.</value>
+  </data>
+  <data name="Auth.UsernameUnavailable" xml:space="preserve">
+    <value>لا يمكن استخدام اسم المستخدم هذا. اختر اسمًا آخر.</value>
+  </data>
+  <data name="Auth.PasswordRequired" xml:space="preserve">
+    <value>أدخل كلمة المرور.</value>
+  </data>
+  <data name="Auth.PasswordLength" xml:space="preserve">
+    <value>يجب أن تتكون كلمة المرور من 12 إلى 128 حرفًا.</value>
+  </data>
+  <data name="Auth.PasswordTooLong" xml:space="preserve">
+    <value>يجب ألا تتجاوز كلمة المرور 128 حرفًا.</value>
+  </data>
+  <data name="Auth.PasswordPolicy" xml:space="preserve">
+    <value>يجب أن تستوفي كلمة المرور جميع المتطلبات الموضحة أدناه.</value>
+  </data>
+  <data name="Auth.ConfirmationRequired" xml:space="preserve">
+    <value>أعد إدخال كلمة المرور.</value>
+  </data>
+  <data name="Auth.PasswordMismatch" xml:space="preserve">
+    <value>كلمتا المرور غير متطابقتين.</value>
+  </data>
+  <data name="Auth.PasswordMatch" xml:space="preserve">
+    <value>كلمتا المرور متطابقتان.</value>
+  </data>
+  <data name="Auth.InvitationRequired" xml:space="preserve">
+    <value>أدخل رمز الدعوة.</value>
+  </data>
+  <data name="Auth.InvitationInvalid" xml:space="preserve">
+    <value>رمز الدعوة غير صالح.</value>
+  </data>
+  <data name="Auth.Rules" xml:space="preserve">
+    <value>متطلبات كلمة المرور</value>
+  </data>
+  <data name="Auth.RuleLength" xml:space="preserve">
+    <value>من 12 إلى 128 حرفًا</value>
+  </data>
+  <data name="Auth.RuleUpper" xml:space="preserve">
+    <value>حرف لاتيني كبير واحد على الأقل (A–Z)</value>
+  </data>
+  <data name="Auth.RuleLower" xml:space="preserve">
+    <value>حرف لاتيني صغير واحد على الأقل (a–z)</value>
+  </data>
+  <data name="Auth.RuleDigit" xml:space="preserve">
+    <value>رقم واحد على الأقل (0–9)</value>
+  </data>
+  <data name="Auth.RuleSpecial" xml:space="preserve">
+    <value>رمز خاص واحد على الأقل</value>
+  </data>
+  <data name="Auth.RuleMet" xml:space="preserve">
+    <value>تم الاستيفاء</value>
+  </data>
+  <data name="Auth.RuleNotMet" xml:space="preserve">
+    <value>لم يتم الاستيفاء بعد</value>
+  </data>
+  <data name="Auth.RegistrationSuccess" xml:space="preserve">
+    <value>تم إنشاء حسابك بنجاح. يمكنك الآن تسجيل الدخول.</value>
+  </data>
+  <data name="Auth.SignInToContinue" xml:space="preserve">
+    <value>سجّل الدخول للمتابعة. إذا انتهت جلستك، سجّل الدخول مجددًا.</value>
+  </data>
 </root>

@@ -5,6 +5,21 @@ des Softwareprojekts BudgetFlow.
 
 ## [Unreleased]
 
+### Authentifizierungs-UX (V8, 15.12.2026)
+
+- Feldbezogene serverseitige Fehlermeldungen, Eingabemarkierung, Fokus und
+  Scrollen zur ersten fehlerhaften Eingabe; mehrere unabhängige Fehler gemeinsam.
+- Benutzernamen bei Fehlern im Formular erhalten; Passwort, Bestätigung und
+  Einladungscode nach Serverablehnung nicht erneut ausgeben oder speichern.
+- Live-Prüfung der fünf Passwortregeln, Passwortbestätigung, zugängliche
+  Fehlerzuordnung und Übersetzungen in DE/EN/AR.
+- Registrierungserfolg als Hinweis; generische Anmeldefehler bleiben erhalten.
+- Einladungsprüfung vor Kontooperationen, Identity und Kontosperren unverändert;
+  keine neue Datenbankmigration.
+- V8 lokal: 109 Unit-Tests, 79 Integrationstests, 23 Online-Szenarien bestanden
+  (211/211; keine fehlgeschlagenen oder nicht ausgeführten Prüfungen).
+  CI und produktive Freigabe für V8 stehen aus.
+
 ### Beta-Korrekturen und Regression (15.12.2026)
 
 - Gemeinsamer Parser `MoneyInput` für Dezimalkomma, Dezimalpunkt und
@@ -27,7 +42,8 @@ des Softwareprojekts BudgetFlow.
   übersprungenen .NET-Tests, keine fehlgeschlagenen Browserprüfungen.
 - Keine neue Datenbankmigration durch diese Korrekturen.
 - [Evolutions- und Prüfbericht](docs/evolution/beta-2026-12-15.md).
-  CI und Freigabe des neuen Stands sind noch offen.
+  `020cf00`: CI erfolgreich (Run 49620683251); produktiv bereitgestellt
+  am 15.12.2026, 20:17 MEZ; Basisprüfungen erfolgreich.
 
 ### Benutzeroberfläche und Design (#45)
 

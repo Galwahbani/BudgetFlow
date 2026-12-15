@@ -220,3 +220,31 @@ Ausführung über GitHub Actions und Überprüfung der
 tatsächlichen Build- und Testergebnisse.
 
 Die erste CI-Ausführung war erfolgreich.
+
+## Externe Beta-Auswertung und Regression – 15.12.2026
+
+**Werkzeug:** ChatGPT (OpenAI). Die KI hat den externen Testbericht
+fachlich eingeordnet, Fehler von Erweiterungswünschen unterschieden,
+Änderungsskripte für C#, Razor, JavaScript und Ressourcen erstellt,
+xUnit- und Playwright-Tests vorbereitet, Konsolenausgaben ausgewertet
+und Dokumentationsentwürfe erstellt.
+
+**Beispielhafte Arbeitsaufträge (sinngemäß):** Zunächst die Gültigkeit
+der Beta-Bedenken bewerten, ohne Änderungen vorzunehmen; anschließend
+die bestätigten Korrekturen umsetzen und automatisiert testen.
+
+**Nachvollziehbarkeit und Prüfung:** Die erzeugten Skripte wurden vom
+Entwickler lokal ausgeführt. Eine falsche Annahme der KI über den
+Ressourcenschlüssel `Category.Sonstige` führte zum kontrollierten
+Abbruch von V3 vor der Änderung. V4 verwendete die getrennten Schlüssel
+für sonstige Einnahmen und Ausgaben. V4, V5 und V6 wurden anschließend
+anhand der tatsächlichen lokalen Build- und Testausgaben überprüft.
+Die finalen Läufe ergaben 188 bestandene .NET-Tests, 140 bestandene
+Standalone-Browserprüfungen und 17 bestandene Online-Szenarien.
+
+Die KI hat keinen direkten Zugriff auf die lokale Entwicklungsumgebung
+oder produktive Konten gehabt. Der Entwickler hat die Befehle ausgeführt;
+KI-Vorschläge und diese Dokumentation bedürfen der fachlichen und
+persönlichen Prüfung durch den Entwickler. Die Testquote ist kein
+Nachweis vollständiger Abdeckung, Sicherheit oder Fehlerfreiheit.
+Die abschließende CI- und Produktionsprüfung steht noch aus.

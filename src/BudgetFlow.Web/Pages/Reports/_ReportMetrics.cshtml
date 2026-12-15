@@ -6,7 +6,7 @@
     var overview = analytics.Overview;
     var comparison = analytics.Comparison;
 
-    var culture = CultureInfo.GetCultureInfo("de-DE");
+    var culture = BudgetFlow.Web.MoneyDisplay.Culture;
     var monthCulture = CultureInfo.GetCultureInfo(
         CultureInfo.CurrentUICulture.Name == "ar"
             ? "ar-YE"
@@ -153,9 +153,8 @@
                 var change = metric.Kind != "balance"
                     && previousAmount > 0
                         ? (difference / previousAmount * 100m)
-                            .ToString("+0.0;-0.0;0.0", culture) + " %"
-                        : difference.ToString(
-                            "+#,##0.00;-#,##0.00;0.00", culture) + " €";
+                            .ToString("+0.0;-0.0;0.0", culture) + BudgetFlow.Web.MoneyDisplay.PercentSuffix
+                        : difference.ToString(BudgetFlow.Web.MoneyDisplay.SignedCurrencyFormat, culture);
 
                 <div class="bf-report-kpi-change @changeClass">
 
@@ -220,13 +219,13 @@
     {
         <div>
             <strong>@BFText["Vergleichszeitraum:"]</strong>
-            @comparison.CurrentStart.ToString("dd.MM.yyyy", culture)
+            @comparison.CurrentStart.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture)
             –
-            @comparison.CurrentEnd.ToString("dd.MM.yyyy", culture)
+            @comparison.CurrentEnd.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture)
             @BFText["gegenüber"]
-            @comparison.PreviousStart.ToString("dd.MM.yyyy", culture)
+            @comparison.PreviousStart.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture)
             –
-            @comparison.PreviousEnd.ToString("dd.MM.yyyy", culture).
+            @comparison.PreviousEnd.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture).
         </div>
     }
     else
@@ -262,7 +261,7 @@
             </div>
 
             <strong class="@(ratio < 0 ? "negative" : "positive")">
-                @ratio.ToString("0.0", culture) %
+                @(BudgetFlow.Web.MoneyDisplay.PercentPoints(System.Convert.ToDecimal(ratio)))
             </strong>
 
         </div>

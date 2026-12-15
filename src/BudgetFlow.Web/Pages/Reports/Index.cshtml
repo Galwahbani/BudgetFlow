@@ -8,7 +8,7 @@
 @{
     var categoryList = await CategoryService.ListAsync();
     ViewData["Title"] = BFText["Auswertungen"].Value;
-    var culture = CultureInfo.GetCultureInfo("de-DE");
+    var culture = BudgetFlow.Web.MoneyDisplay.Culture;
     var monthCulture = CultureInfo.GetCultureInfo(
         CultureInfo.CurrentUICulture.Name == "ar"
             ? "ar-YE"

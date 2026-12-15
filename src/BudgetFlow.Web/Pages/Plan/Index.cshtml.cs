@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text.RegularExpressions;
 using BudgetFlow.Application;
 using BudgetFlow.Domain;
 using Microsoft.AspNetCore.Mvc;
@@ -139,20 +138,11 @@ public class IndexModel(SavingsGoalService service) : PageModel
 
     private static decimal ReadMoney(string? raw, bool allowZero)
     {
-        raw = raw?.Trim();
-
-        if (string.IsNullOrEmpty(raw) ||
-            !Regex.IsMatch(raw, @"^[0-9]+([.,][0-9]{1,2})?$") ||
-            !decimal.TryParse(
-                raw.Replace(',', '.'),
-                NumberStyles.AllowDecimalPoint,
-                CultureInfo.InvariantCulture,
-                out var amount) ||
-            amount > long.MaxValue / 100m ||
-            (!allowZero && amount == 0))
+        if (!MoneyInput.TryParse(raw, allowZero, out var amount))
             throw new ArgumentException(
                 "Bitte geben Sie einen gültigen Betrag mit höchstens zwei Nachkommastellen ein.");
 
+        Money.ValidateEntryAmount(amount);
         return amount;
     }
 

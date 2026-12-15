@@ -1675,4 +1675,40 @@
   <data name="Help.Fictional.A" xml:space="preserve">
     <value>استخدم بيانات مالية افتراضية فقط خلال المرحلة التجريبية وتجنب إدخال معلومات شخصية حساسة.</value>
   </data>
+  <data name="Ein Einzelbetrag darf höchstens 1.000.000 Euro betragen." xml:space="preserve">
+    <value>لا يجوز أن يتجاوز المبلغ الفردي 1,000,000 يورو.</value>
+  </data>
+  <data name="Zielabdeckung: {0} von {1}" xml:space="preserve">
+    <value>تغطية الأهداف: {0} من {1}</value>
+  </data>
+  <data name="Über den Sparzielen: {0}" xml:space="preserve">
+    <value>المبلغ الزائد عن أهداف الادخار: {0}</value>
+  </data>
+  <data name="Über dem Sparziel: {0}" xml:space="preserve">
+    <value>المبلغ الزائد عن هدف الادخار: {0}</value>
+  </data>
+  <data name="Geplante Sparrate (inaktiv)" xml:space="preserve">
+    <value>معدل الادخار المخطط (غير نشط)</value>
+  </data>
+  <data name="Das Gesamtbudget übersteigt die erfassten Einnahmen des ausgewählten Monats um {0}." xml:space="preserve">
+    <value>تتجاوز الميزانية الإجمالية الدخل المسجل للشهر المحدد بمقدار {0}.</value>
+  </data>
+  <data name="Die Summe der Kategoriebudgets übersteigt das Gesamtbudget um {0}." xml:space="preserve">
+    <value>يتجاوز مجموع ميزانيات الفئات الميزانية الإجمالية بمقدار {0}.</value>
+  </data>
+  <data name="Dies ist ein Planungshinweis. Budgets bleiben unabhängig von Einnahmen und verfügbarem Bankguthaben." xml:space="preserve">
+    <value>هذا تنبيه للتخطيط. تظل الميزانيات مستقلة عن الدخل والرصيد البنكي المتاح.</value>
+  </data>
+  <data name="Nicht verplantes Sparbudget" xml:space="preserve">
+    <value>ميزانية الادخار غير المخصصة</value>
+  </data>
+  <data name="Sparzuteilungen sind Planwerte. Bestätigte Sparbeiträge verändern den Monatssaldo nicht." xml:space="preserve">
+    <value>مخصصات الادخار مبالغ مخططة. لا تغير مساهمات الادخار المؤكدة الرصيد الشهري.</value>
+  </data>
+  <data name="Das Zieldatum kann mit den aktuellen Daten und dem Prognosezeitraum nicht beurteilt werden. Ein eigenes Sparbudget ermöglicht eine Simulation." xml:space="preserve">
+    <value>لا يمكن تقييم تاريخ الهدف بناءً على البيانات الحالية وأفق التوقع. يمكن إدخال ميزانية ادخار خاصة للمحاكاة.</value>
+  </data>
+  <data name="Der Prognosesaldo berücksichtigt keine Sparzuteilungen." xml:space="preserve">
+    <value>لا يشمل الرصيد المتوقع مخصصات الادخار.</value>
+  </data>
 </root>

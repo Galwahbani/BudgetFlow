@@ -9,7 +9,7 @@
 @{
     ViewData["Title"] = BFText["Übersicht"].Value;
 
-    var culture = CultureInfo.GetCultureInfo("de-DE");
+    var culture = BudgetFlow.Web.MoneyDisplay.Culture;
     var monthCulture = CultureInfo.GetCultureInfo(
         CultureInfo.CurrentUICulture.Name == "ar"
             ? "ar-YE"
@@ -295,7 +295,7 @@
             </div>
 
             <a asp-page="/Budgets/Index"
-               asp-route-MonthText="@(selectedMonth.ToString("MM.yyyy", culture))"
+               asp-route-MonthText="@(selectedMonth.ToString("MM.yyyy", CultureInfo.InvariantCulture))"
                class="bf-evo-section-link">@BFText["Alle ansehen"]<span aria-hidden="true">→</span>
             </a>
 
@@ -310,13 +310,15 @@
                 <p class="text-muted mt-2 mb-3">@BFText["Lege ein Budget fest und behalte deine Ausgaben im Blick."]</p>
 
                 <a asp-page="/Budgets/Index"
-                   asp-route-MonthText="@(selectedMonth.ToString("MM.yyyy", culture))"
+                   asp-route-MonthText="@(selectedMonth.ToString("MM.yyyy", CultureInfo.InvariantCulture))"
                    class="btn btn-primary">@BFText["Budgets verwalten"]</a>
 
             </div>
         }
         else
         {
+            @await Html.PartialAsync("_BudgetPlanningWarnings", BudgetFlow.Application.BudgetPlanningWarnings.Calculate(income, Model.Budgets))
+
             <div class="bf-evo-budget-grid">
 
                 @foreach (var budget in Model.Budgets
@@ -527,7 +529,7 @@
                                             </div>
 
                                             <small class="text-muted">
-                                                @share.ToString("0.0", culture) %
+                                                @(BudgetFlow.Web.MoneyDisplay.PercentPoints(System.Convert.ToDecimal(share)))
                                             </small>
                                         </td>
                                     </tr>

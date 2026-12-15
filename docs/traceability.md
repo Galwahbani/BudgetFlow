@@ -1,0 +1,39 @@
+# Traceability-Matrix – BudgetFlow
+
+Stand 15.12.2026. Die ursprünglichen IDs und Testnachweise bleiben erhalten. Die Matrix verknüpft die akademische Basis mit den nachträglichen EV-Erweiterungen; historische Prüfungen sind nicht als neu ausgeführte Einzeltests zu verstehen.
+
+## 1. Akademische Basis
+
+| Anforderung | Use Case / User Story | Umsetzung | Historischer Testnachweis |
+|---|---|---|---|
+| REQ-01/02 | UC-01 / US-01/02 | TransactionService, Transaction, Money | AC-01/02, TransactionServiceTests, TransactionTests, MoneyTests |
+| REQ-03 | UC-02 / US-03 | TransactionService.UpdateAsync | AC-03, TransactionServiceTests |
+| REQ-04 | UC-03 / US-04 | TransactionService | AC-04, TransactionServiceTests |
+| REQ-05 | UC-05 / US-05 | Category, CategoryService, CategoryRepository | AC-05, CategoryTests, CategoryServiceTests, DatabaseTests |
+| REQ-06 | UC-06 / US-06 | OverviewService, FinancialCalculator | AC-06, FinancialCalculatorTests, ReportingServiceTests |
+| REQ-07 | UC-07 / US-07 | Budget, BudgetService | AC-07, BudgetTests, BudgetServiceTests |
+| REQ-08 | UC-08 / US-08 | BudgetService, FinancialCalculator | AC-08, FinancialCalculatorTests, BudgetServiceTests |
+| REQ-09 | UC-04 / US-09 | TransactionService, TransactionRepository | AC-09, TransactionServiceTests |
+| REQ-10 | UC-06 / US-10 | OverviewService, Reports, Chart.js | AC-10, ReportingServiceTests |
+| REQ-11/12 | Zurückgestellt | CSV-Export / automatische wiederkehrende Transaktionen nicht vorgesehen | Nicht anwendbar im ursprünglichen v1.0-Umfang |
+| REQ-13 | UC-06 / US-11 | OverviewService, FinancialCalculator | AC-11, ReportingServiceTests |
+| REQ-14 | UC-07 / US-12 | BudgetService, Budget | AC-12, BudgetServiceTests, DatabaseTests |
+| REQ-15 | UC-04 / US-13 | Transactions, TransactionRepository | AC-13, TransactionServiceTests, DatabaseTests |
+| REQ-16 | UC-09 / US-14 | ForecastService, ForecastCalculator | AC-14, ForecastCalculatorTests, ReportingServiceTests |
+
+Die vollständigen 67 ursprünglichen Kriterien mit Ist-Ergebnissen stehen in [acceptance-tests.md](testing/acceptance-tests.md). NFR-01 bis NFR-08 sind in [quality-tests.md](testing/quality-tests.md) mit den damaligen Prüfbedingungen nachverfolgbar. CON-01 bis CON-15 sind in [constraints.md](requirements/constraints.md) beschrieben; insbesondere die lokalen Betriebsbedingungen und die noch offenen Tags sind nicht durch Online-Tests bzw. Testquoten ersetzt.
+
+## 2. Ergänzungen und aktuelle Regression
+
+| ID | Implementierung | Aktueller Nachweis (15.12.2026) |
+|---|---|---|
+| EV-01 | MoneyInput; Transaction-/Budget-/Plan-PageModels | MoneyInputTests (32), V5 Dezimal-/Ablehnungs-/Summenprüfungen |
+| EV-02 | Money.ValidateEntryAmount; TransactionService, BudgetService, SavingsGoalService | BetaAdjustmentTests: EntryLimitAppliesToTransactionsAndBudgetsOnCreateAndUpdate, SavingsLimitAndOverfundingPreserveActualAmounts; V5 Grenzwerte; V6 Szenario 16 |
+| EV-03 | PredefinedCategoryAliases, CategoryService | BetaAdjustmentTests.LocalizedPredefinedNameCannotBeCreatedOrRenamed (18); V5 EN/AR-Konflikte |
+| EV-04 | BudgetPlanningWarnings; _BudgetPlanningWarnings; Budget-/Dashboard-Views | BudgetPlanningWarningTests (5 inkl. Aggregat); V5 exakte Hinweise und Rücknahme; V6 Szenario 16 |
+| EV-05 | SavingsGoalService, Plan-View | SavingsLimitAndOverfundingPreserveActualAmounts; V5 130 EUR bei Ziel 100 EUR; V6 Szenarien 09/16 |
+| EV-06 | Forecast-/Plan-Views, unveränderte Prognoselogik | V5 12-Monats-Prognose, unklarer Termin und Null-Simulation; V6 Szenario 08 |
+| EV-07 | MoneyDisplay, Ressourcen, dashboard.js/reports.js/forecast.js | V5 84 Layoutprüfungen und Währungs-/Eingabeprüfungen; V6 Szenario 12 |
+| EV-08 | Online-Registrierung/Anmeldung, getrennte Kontodaten und Export/Löschung | V6 Szenarien 00, 01, 10–16 einschließlich Zwei-Konten-Isolation und Löschung |
+
+Alle genannten aktuellen Prüfungen bestanden im jeweiligen lokalen Lauf. Details, Grenzen und Reproduzierbarkeit: [Evolutionsbericht](evolution/beta-2026-12-15.md). Diese Zuordnung ist keine vollständige Quellcodeabdeckung. Die endgültige Abgabeversion muss über ihren Commit/Tag identifizierbar sein; diese Zuordnung ist nach Auswahl des v1.0-Stands zu bestätigen.

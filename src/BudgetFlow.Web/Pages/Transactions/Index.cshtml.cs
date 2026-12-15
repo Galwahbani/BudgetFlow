@@ -14,9 +14,6 @@ public class IndexModel(
             Microsoft.Extensions.Localization.IStringLocalizer<
                 BudgetFlow.Web.SharedResource>>()[key].Value;
 
-    private static readonly CultureInfo GermanCulture =
-        CultureInfo.GetCultureInfo("de-DE");
-
     [BindProperty]
     public int? TransactionId { get; set; }
 
@@ -71,7 +68,7 @@ public class IndexModel(
             TransactionId = transaction.Id;
 
             AmountText = transaction.Amount.ToString(
-                "0.00", GermanCulture);
+                "0.00", BudgetFlow.Web.MoneyDisplay.Culture);
 
             DateText = transaction.Date.ToString(
                 "yyyy-MM-dd", CultureInfo.InvariantCulture);
@@ -87,12 +84,8 @@ public class IndexModel(
     {
         await LoadAsync();
 
-        if (!decimal.TryParse(
-                AmountText?.Trim(),
-                NumberStyles.AllowDecimalPoint |
-                NumberStyles.AllowLeadingSign,
-                GermanCulture,
-                out var amount))
+        if (!BudgetFlow.Domain.MoneyInput.TryParse(
+                AmountText, false, out var amount))
         {
             ModelState.AddModelError(
                 nameof(AmountText),

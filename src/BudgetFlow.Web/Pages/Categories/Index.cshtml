@@ -7,7 +7,7 @@
 @{
     ViewData["Title"] = BFText["Kategorien"].Value;
 
-    var culture = CultureInfo.GetCultureInfo("de-DE");
+    var culture = BudgetFlow.Web.MoneyDisplay.Culture;
     var monthCulture = CultureInfo.GetCultureInfo(
         CultureInfo.CurrentUICulture.Name == "ar"
             ? "ar-YE"
@@ -382,7 +382,7 @@
 
                             <span class="bf-evo-category-share">
 
-                                @share.ToString("0.0", culture) %
+                                @(BudgetFlow.Web.MoneyDisplay.PercentPoints(System.Convert.ToDecimal(share)))
                                 @BFText[income ? "der Einnahmen" : "der Ausgaben"]
 
                             </span>

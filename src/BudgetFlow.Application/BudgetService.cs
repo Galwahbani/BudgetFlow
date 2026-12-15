@@ -14,6 +14,7 @@ public class BudgetService(
     {
         InputValidation.ValidateMonth(input.Month);
 
+        Money.ValidateEntryAmount(input.Limit);
         var limit = InputValidation.ToCents(input.Limit);
 
         Category? category = null;
@@ -43,6 +44,7 @@ public class BudgetService(
     {
         var budget = await FindAsync(id);
 
+        Money.ValidateEntryAmount(limit);
         budget.UpdateLimit(InputValidation.ToCents(limit));
 
         await budgets.UpdateAsync(budget);

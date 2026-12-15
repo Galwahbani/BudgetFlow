@@ -5,7 +5,7 @@
 
 @{
     ViewData["Title"] = BFText["Finanzprognose"].Value;
-    var culture = CultureInfo.GetCultureInfo("de-DE");
+    var culture = BudgetFlow.Web.MoneyDisplay.Culture;
     var monthCulture = CultureInfo.GetCultureInfo(
         CultureInfo.CurrentUICulture.Name == "ar"
             ? "ar-YE"
@@ -209,7 +209,7 @@
 
             </svg>
 
-            <span>@BFText["Rechnerische Schätzung. Kein tatsächlicher Kontostand."]</span>
+            <span>@BFText["Rechnerische Schätzung. Kein tatsächlicher Kontostand."] @BFText["Der Prognosesaldo berücksichtigt keine Sparzuteilungen."]</span>
 
         </div>
 

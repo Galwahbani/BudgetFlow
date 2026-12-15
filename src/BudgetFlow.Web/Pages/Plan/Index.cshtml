@@ -6,10 +6,12 @@
 
 @{
     ViewData["Title"] = BFText["Plan"].Value;
-    var culture = CultureInfo.GetCultureInfo("de-DE");
+    var culture = BudgetFlow.Web.MoneyDisplay.Culture;
     var plan = Model.Plan;
     var saved = plan.Goals.Sum(g => g.Saved);
     var target = plan.Goals.Sum(g => g.Target);
+    var fulfilled = plan.Goals.Sum(g => Math.Min(g.Saved, g.Target));
+    var surplus = plan.Goals.Sum(g => Math.Max(0m, g.Saved - g.Target));
     var active = plan.Goals.Count(g => !g.IsCompleted);
     var completed = plan.Goals.Count(g => g.IsCompleted);
     var progress = target > 0
@@ -53,7 +55,11 @@
     <section class="bf-plan-hero mb-4">
         <div class="bf-plan-eyebrow">@BFText["Dein Sparfortschritt"]</div>
         <strong class="bf-plan-hero-amount">@Eur(saved)</strong>
-        <p>@BFText["Von insgesamt {0}", Eur(target)]</p>
+        <p>@BFText["Zielabdeckung: {0} von {1}", Eur(fulfilled), Eur(target)]</p>
+        @if (surplus > 0)
+        {
+            <p class="bf-plan-total-surplus" data-testid="total-savings-surplus">@BFText["Über den Sparzielen: {0}", Eur(surplus)]</p>
+        }
 
         <div class="bf-plan-track"
              role="progressbar"
@@ -129,7 +135,7 @@
                     <strong>@Eur(allocated)</strong>
                 </div>
                 <div>
-                    <span>@BFText["Noch verfügbar"]</span>
+                    <span>@BFText["Nicht verplantes Sparbudget"]</span>
                     <strong>@Eur(plan.Available ?? 0)</strong>
                 </div>
                 <div>
@@ -147,6 +153,7 @@
             <div class="alert alert-warning mt-3 mb-0">@BFText["Das gewählte Sparbudget liegt über dem historischen Sparpotenzial."]</div>
         }
 
+        <p class="text-muted small mt-3 mb-0">@BFText["Sparzuteilungen sind Planwerte. Bestätigte Sparbeiträge verändern den Monatssaldo nicht."]</p>
         <p class="text-muted small mb-0 mt-3">@BFText["Die Verteilung erfolgt nach Priorität. Erreichte Ziele geben ihr Sparbudget für weitere Ziele frei. Eigene Sparbudgets dienen der Simulation."]</p>
     </section>
 
@@ -217,12 +224,17 @@
 
                 <div class="bf-plan-progress-info">
                     <span>@BFText["{0} % erreicht", percentage.ToString("0.#", culture)]</span>
-                    <span>@BFText["{0} fehlen", Eur(g.Remaining)]</span>
+                    <span>@(g.IsCompleted ? BFText["Erreicht"].Value : BFText["{0} fehlen", Eur(g.Remaining)].Value)</span>
                 </div>
+
+                @if (g.Saved > g.Target)
+                {
+                    <p class="small mb-2" data-testid="goal-savings-surplus">@BFText["Über dem Sparziel: {0}", Eur(g.Saved - g.Target)]</p>
+                }
 
                 <div class="bf-plan-goal-facts">
                     <div>
-                        <span>@BFText["Geplante Sparrate"]</span>
+                        <span>@(g.IsCompleted ? BFText["Geplante Sparrate (inaktiv)"].Value : BFText["Geplante Sparrate"].Value)</span>
                         <strong>
                             @Eur(g.Rate) /
                             @(g.Frequency == SavingsFrequency.Weekly
@@ -232,7 +244,7 @@
                     <div>
                         <span>@BFText["Zuteilung im nächsten Monat"]</span>
                         <strong>
-                            @(g.Allocation.HasValue
+                            @(g.IsCompleted ? Eur(0m) : g.Allocation.HasValue
                                 ? Eur(g.Allocation.Value)
                                 : BFText["Nicht berechenbar"].Value)
                         </strong>
@@ -270,6 +282,11 @@
                                 ? BFText["Ziel voraussichtlich erreichbar"].Value
                                 : BFText["Zieldatum voraussichtlich nicht erreichbar"].Value)
                     </div>
+                }
+
+                @if (!g.IsCompleted && g.TargetDate.HasValue && !g.MeetsDeadline.HasValue)
+                {
+                    <p class="small text-muted" data-testid="deadline-unassessed">@BFText["Das Zieldatum kann mit den aktuellen Daten und dem Prognosezeitraum nicht beurteilt werden. Ein eigenes Sparbudget ermöglicht eine Simulation."]</p>
                 }
 
                 <details class="bf-plan-details">

@@ -35,12 +35,12 @@
         return;
     }
 
-    const currency = new Intl.NumberFormat("de-DE", {
+    const currency = new Intl.NumberFormat((document.documentElement.lang === "de-DE" ? "de-DE" : "en-GB"), {
         style: "currency",
         currency: "EUR"
     });
 
-    const percent = new Intl.NumberFormat("de-DE", {
+    const percent = new Intl.NumberFormat((document.documentElement.lang === "de-DE" ? "de-DE" : "en-GB"), {
         style: "percent",
         minimumFractionDigits: 1,
         maximumFractionDigits: 1
@@ -144,7 +144,7 @@
 
     if (document.visibilityState !== "visible") return;
 
-    const currency = new Intl.NumberFormat("de-DE", {
+    const currency = new Intl.NumberFormat((document.documentElement.lang === "de-DE" ? "de-DE" : "en-GB"), {
         style: "currency",
         currency: "EUR"
     });

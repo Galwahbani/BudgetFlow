@@ -1,5 +1,7 @@
 # UI/UX-Entwurf und visuelle Identität
 
+> Dieses Dokument beschreibt die ursprüngliche akademische Basis bzw. den damaligen Entwurfsstand. Ergänzungen und die Abgrenzung des optionalen Online-Betabetriebs siehe [Evolutionsbericht (15.12.2026)](../evolution/beta-2026-12-15.md). Historische Anforderungen und Nachweise bleiben erhalten.
+
 ## 1. Zielsetzung
 
 Die Benutzeroberfläche von BudgetFlow wurde im Rahmen

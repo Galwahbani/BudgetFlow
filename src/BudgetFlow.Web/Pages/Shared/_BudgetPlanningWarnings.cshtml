@@ -1,0 +1,18 @@
+@model BudgetFlow.Application.BudgetPlanningWarnings
+@{
+    var culture = BudgetFlow.Web.MoneyDisplay.Culture;
+}
+@if (Model.IncomeGap > 0m || Model.CategoryGap > 0m)
+{
+    <div class="alert alert-warning mx-3 mt-3" role="status" data-testid="budget-planning-warnings">
+        @if (Model.IncomeGap > 0m)
+        {
+            <p class="mb-1" data-testid="budget-income-gap">@BFText["Das Gesamtbudget übersteigt die erfassten Einnahmen des ausgewählten Monats um {0}.", Model.IncomeGap.ToString("C", culture)]</p>
+        }
+        @if (Model.CategoryGap > 0m)
+        {
+            <p class="mb-1" data-testid="budget-category-gap">@BFText["Die Summe der Kategoriebudgets übersteigt das Gesamtbudget um {0}.", Model.CategoryGap.ToString("C", culture)]</p>
+        }
+        <small>@BFText["Dies ist ein Planungshinweis. Budgets bleiben unabhängig von Einnahmen und verfügbarem Bankguthaben."]</small>
+    </div>
+}

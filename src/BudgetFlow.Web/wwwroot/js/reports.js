@@ -15,12 +15,12 @@
 
     const data = JSON.parse(dataElement.textContent);
 
-    const currency = new Intl.NumberFormat("de-DE", {
+    const currency = new Intl.NumberFormat((document.documentElement.lang === "de-DE" ? "de-DE" : "en-GB"), {
         style: "currency",
         currency: "EUR"
     });
 
-    const percentage = new Intl.NumberFormat("de-DE", {
+    const percentage = new Intl.NumberFormat((document.documentElement.lang === "de-DE" ? "de-DE" : "en-GB"), {
         style: "percent",
         minimumFractionDigits: 1,
         maximumFractionDigits: 1
@@ -75,7 +75,7 @@
         );
     }
 
-    Chart.defaults.locale = "de-DE";
+    Chart.defaults.locale = (document.documentElement.lang === "de-DE" ? "de-DE" : "en-GB");
     Chart.defaults.color = colors.muted;
     Chart.defaults.borderColor = colors.border;
 

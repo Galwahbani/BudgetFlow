@@ -1675,4 +1675,40 @@
   <data name="Help.Fictional.A" xml:space="preserve">
     <value>During the beta, use fictional financial data only and avoid sensitive personal information.</value>
   </data>
+  <data name="Ein Einzelbetrag darf höchstens 1.000.000 Euro betragen." xml:space="preserve">
+    <value>An individual amount must not exceed €1,000,000.</value>
+  </data>
+  <data name="Zielabdeckung: {0} von {1}" xml:space="preserve">
+    <value>Target coverage: {0} of {1}</value>
+  </data>
+  <data name="Über den Sparzielen: {0}" xml:space="preserve">
+    <value>Above savings targets: {0}</value>
+  </data>
+  <data name="Über dem Sparziel: {0}" xml:space="preserve">
+    <value>Above savings target: {0}</value>
+  </data>
+  <data name="Geplante Sparrate (inaktiv)" xml:space="preserve">
+    <value>Planned savings rate (inactive)</value>
+  </data>
+  <data name="Das Gesamtbudget übersteigt die erfassten Einnahmen des ausgewählten Monats um {0}." xml:space="preserve">
+    <value>The overall budget exceeds recorded income for the selected month by {0}.</value>
+  </data>
+  <data name="Die Summe der Kategoriebudgets übersteigt das Gesamtbudget um {0}." xml:space="preserve">
+    <value>The sum of category budgets exceeds the overall budget by {0}.</value>
+  </data>
+  <data name="Dies ist ein Planungshinweis. Budgets bleiben unabhängig von Einnahmen und verfügbarem Bankguthaben." xml:space="preserve">
+    <value>This is a planning notice. Budgets remain independent of income and available bank funds.</value>
+  </data>
+  <data name="Nicht verplantes Sparbudget" xml:space="preserve">
+    <value>Unallocated savings budget</value>
+  </data>
+  <data name="Sparzuteilungen sind Planwerte. Bestätigte Sparbeiträge verändern den Monatssaldo nicht." xml:space="preserve">
+    <value>Savings allocations are planned amounts. Confirmed savings contributions do not change the monthly balance.</value>
+  </data>
+  <data name="Das Zieldatum kann mit den aktuellen Daten und dem Prognosezeitraum nicht beurteilt werden. Ein eigenes Sparbudget ermöglicht eine Simulation." xml:space="preserve">
+    <value>The target date cannot be assessed with the current data and projection horizon. A custom savings budget allows a simulation.</value>
+  </data>
+  <data name="Der Prognosesaldo berücksichtigt keine Sparzuteilungen." xml:space="preserve">
+    <value>The projected balance excludes savings allocations.</value>
+  </data>
 </root>

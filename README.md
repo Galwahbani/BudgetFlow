@@ -48,16 +48,23 @@ bis zur Implementierung, Qualitätssicherung und Evolution.
 - Wechsel zwischen Tabellen- und Diagrammansicht
 - Interaktive Diagramme mit Detailinformationen
 - Finanzprognose für 3, 6 oder 12 Monate
-- Deutschsprachige Benutzeroberfläche
+- Benutzeroberfläche in Deutsch, Englisch und Arabisch (RTL), mit EUR als einziger Währung
 - Responsive Benutzeroberfläche mit einheitlichem Design
 - Heller und dunkler Darstellungsmodus
 - Visuelle Budgetüberwachung mit Fortschrittsanzeigen
 - Gemeinsame Tooltips und deutsche Kalenderauswahl
 - Monatsauswahl auf der Startseite
 - Farbige Kennzeichnung positiver, ausgeglichener und negativer Salden
+- Sparziele, Sparbeiträge, priorisierte Sparplanung und Simulation
+- Mehrsprachige Betragseingabe und Prüfung übersetzter Standardkategorien
+- Nicht blockierende Planungshinweise bei Budgetkonflikten
+- Optionaler einladungsgeschützter Online-Betabetrieb mit Anmeldung,
+  kontogetrennter Datenhaltung, JSON-Export und Kontolöschung
 
-Der Funktionsumfang und seine Priorisierung sind in der
-[Anforderungsdokumentation](docs/requirements/) festgelegt.
+Die [Anforderungsdokumentation](docs/requirements/) beschreibt die
+ursprüngliche lokale akademische Basis. Der zusätzliche Funktionsumfang
+und der aktuelle Prüfstand des Entwicklungszweigs werden im
+[Evolutionsbericht vom 15.12.2026](docs/evolution/beta-2026-12-15.md) abgegrenzt.
 
 ## Technologien
 
@@ -99,7 +106,7 @@ dotnet build BudgetFlow.slnx
 ### Anwendung starten
 
 ```bash
-dotnet run --project src/BudgetFlow.Web --launch-profile https
+BudgetFlow__OnlineMode=false dotnet run --project src/BudgetFlow.Web --launch-profile https
 ```
 
 Anschließend kann BudgetFlow im Browser unter
@@ -125,6 +132,15 @@ ist die Anwendung ohne Internetverbindung nutzbar.
   als Tabellen oder interaktive Diagramme anzeigen.
 - Prognose: Zukünftige Einnahmen, Ausgaben und Salden
   anhand historischer Durchschnittswerte schätzen.
+- Plan: Sparziele und tatsächliche Sparbeiträge verwalten; geplante
+  Zuteilungen simulieren. Sparbeiträge ändern den Transaktionssaldo nicht.
+- Budgets: Planungshinweise vergleichen Gesamtbudget, erfasste Einnahmen
+  und Summe der Kategoriegrenzen, ohne das Speichern zu verbieten.
+
+Geldbeträge: ungruppierte Eingaben mit höchstens zwei Dezimalstellen,
+Komma oder Punkt sowie arabische Dezimalziffern; bei neu erfassten und
+bearbeiteten Einzelbeträgen gilt eine Obergrenze von 1.000.000 EUR.
+Gesamtsummen sind davon nicht auf 1.000.000 EUR begrenzt.
 
 ## Benutzeroberfläche und Design
 
@@ -140,35 +156,32 @@ Die Darstellungs- und Interaktionskonzepte sind im
 
 ## Projektstatus
 
-Die funktionale Implementierung, die systematische
-Akzeptanzprüfung und die Überprüfung der
-Qualitätsanforderungen sind abgeschlossen.
-Die externe Beta-Testphase und die finale
-Freigabe stehen noch aus.
+Stand 15.12.2026 – Entwicklungszweig `feature/ocean-blue-2`,
+Ausgangscommit `2b78377` mit lokal geprüften Beta-Korrekturen.
 
-- Requirements Engineering abgeschlossen (v0.1).
-- Softwarearchitektur und Detailentwurf abgeschlossen (v0.2).
-- .NET-Projektstruktur, Fachklassen und Finanzberechnungen implementiert.
-- SQLite-Persistenz, Repositories und Initialmigration implementiert.
-- Anwendungsservices implementiert.
-- Deutschsprachige Benutzeroberfläche implementiert.
-- Interaktive Finanzdiagramme implementiert.
-- Finanzprognose implementiert und manuell geprüft.
-- Erste manuelle Funktionsprüfungen durchgeführt.
-- 53 Unit-Tests und 25 Integrationstests erfolgreich ausgeführt.
-- Continuous Integration mit GitHub Actions eingerichtet.
-- UI/UX-Redesign aller sechs Hauptseiten abgeschlossen.
-- Manuelle responsive und tastaturbezogene Prüfungen durchgeführt.
-- Systematische Akzeptanzprüfung aller 67 Akzeptanzkriterien
-  erfolgreich abgeschlossen.
-- Monatsauswahl und farbige Saldodarstellung auf der
-  Startseite implementiert und überprüft.
-- Release-Build und alle 78 Regressionstests erfolgreich.
-- Alle acht Qualitätsanforderungen erfolgreich überprüft.
-- Browserkompatibilität in Safari, Chrome und Firefox bestätigt.
-- Offline-Funktionalität und lokaler Zugriffsschutz überprüft.
-- Performance-Test mit 1.000 Transaktionen erfolgreich.
-- Externe Beta-Testphase und finale Freigabe stehen noch aus.
+Die akademische Basis wurde zuvor anhand von 67 Akzeptanzkriterien
+und acht Qualitätsanforderungen geprüft. Die Online-Beta hat ergänzende
+Rückmeldungen geliefert. Die daraus abgeleiteten Korrekturen sind lokal
+implementiert und regressionsgeprüft. Der aktuelle Stand ist noch nicht
+als v1.0 freigegeben; Commit, CI, Abgleich des Abgabeumfangs und
+Bereitstellungsprüfung stehen aus.
+
+| Aktueller lokaler Prüfumfang | Bestanden |
+|---|---:|
+| Unit-Tests | 109/109 |
+| Integrationstests | 79/79 |
+| Browser-Prüfungen im Standalone-Modus | 140/140 |
+| Online-Akzeptanzszenarien | 17/17 |
+
+Die 188 .NET-Tests wurden in beiden abschließenden Läufen erfolgreich
+wiederholt; sie werden nicht doppelt gezählt. Insgesamt 345 ausgeführte
+Prüfungen bzw. Szenarien bestanden. Dies ist keine Aussage über
+vollständige Codeabdeckung oder Fehlerfreiheit.
+
+- [Aktueller Evolutions- und Prüfbericht](docs/evolution/beta-2026-12-15.md)
+- [Traceability-Matrix](docs/traceability.md)
+- [Änderungsanalyse](docs/change-request.md)
+- [Reflexion (Entwurf zur persönlichen Prüfung)](docs/reflexion.md)
 
 ## Änderungsprotokoll
 
@@ -189,12 +202,10 @@ Processes, and Tools*, Hochschule Flensburg, WS 2026/2027.
 
 ## Automatisierte Tests
 
-Die automatisierte Testsuite umfasst:
-
-- 53 Unit-Tests für die Fachlogik.
-- 25 Integrationstests für Anwendungsservices und SQLite.
-
-Alle 78 Testfälle wurden erfolgreich ausgeführt.
+Die aktuelle automatisierte Testsuite umfasst 109 Unit-Tests und
+79 Integrationstests. Alle 188 Testfälle bestanden am 15.12.2026
+in Release-Konfiguration. Die ursprünglichen Testberichte mit 53/25
+Tests bleiben als historische Meilensteinnachweise erhalten.
 
 Ausführung:
 
@@ -208,7 +219,7 @@ Weiterführende Dokumentation:
 - [Unit-Tests](docs/testing/unit-tests.md)
 - [Integrationstests](docs/testing/integration-tests.md)
 
-## Akzeptanztests
+## Akzeptanztests der akademischen Basis
 
 Die 14 User Stories wurden anhand von 67
 Akzeptanzkriterien systematisch überprüft.
@@ -223,7 +234,7 @@ Testumgebung mit ausschließlich fiktiven Finanzdaten.
 
 [Dokumentation der Akzeptanztests](docs/testing/acceptance-tests.md)
 
-## Prüfung der Qualitätsanforderungen
+## Historische Prüfung der Qualitätsanforderungen
 
 Alle acht definierten Qualitätsanforderungen wurden
 systematisch unter den dokumentierten
@@ -254,9 +265,11 @@ Alle acht überprüften statischen CSS- und
 JavaScript-Ressourcen wurden korrekt ausgeliefert.
 Die 78 automatisierten Regressionstests bestanden.
 
-Die Ergebnisse gelten für die dokumentierten
-Prüfbedingungen und den vorgesehenen lokalen
-Einzelnutzerbetrieb.
+Die Ergebnisse gelten für den damals geprüften Commit, die dokumentierten
+Prüfbedingungen und den lokalen Einzelnutzerbetrieb. Die ursprüngliche
+Performance- und Mehrbrowser-Messreihe wurde am 15.12.2026 nicht erneut
+vollständig ausgeführt. Die ergänzenden aktuellen Prüfungen sind im
+[Evolutionsbericht](docs/evolution/beta-2026-12-15.md) dokumentiert.
 
 [Dokumentation der Qualitätsprüfungen](docs/testing/quality-tests.md)
 
@@ -269,7 +282,7 @@ Die CI-Pipeline kompiliert die Solution in der
 Release-Konfiguration und führt sämtliche
 Unit- und Integrationstests aus.
 
-Die erste CI-Ausführung war erfolgreich.
+Die erste CI-Ausführung war erfolgreich. Die CI für die aktuellen lokalen Beta-Korrekturen steht noch aus.
 
 - [CI-Dokumentation](docs/testing/continuous-integration.md)
 - [GitHub Actions](https://github.com/Galwahbani/BudgetFlow/actions)

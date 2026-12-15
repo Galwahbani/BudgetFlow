@@ -15,12 +15,12 @@
         return;
     }
 
-    const currency = new Intl.NumberFormat("de-DE", {
+    const currency = new Intl.NumberFormat((document.documentElement.lang === "de-DE" ? "de-DE" : "en-GB"), {
         style: "currency",
         currency: "EUR"
     });
 
-    const compactCurrency = new Intl.NumberFormat("de-DE", {
+    const compactCurrency = new Intl.NumberFormat((document.documentElement.lang === "de-DE" ? "de-DE" : "en-GB"), {
         style: "currency",
         currency: "EUR",
         notation: "compact",
@@ -57,7 +57,7 @@
 
         let colors = readTheme();
 
-        Chart.defaults.locale = "de-DE";
+        Chart.defaults.locale = (document.documentElement.lang === "de-DE" ? "de-DE" : "en-GB");
 
         Chart.defaults.font.family =
             getComputedStyle(document.body).fontFamily;

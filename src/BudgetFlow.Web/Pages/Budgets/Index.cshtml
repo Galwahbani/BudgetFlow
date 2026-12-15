@@ -7,7 +7,7 @@
 @{
     ViewData["Title"] = BFText["Budgets"].Value;
 
-    var culture = CultureInfo.GetCultureInfo("de-DE");
+    var culture = BudgetFlow.Web.MoneyDisplay.Culture;
     var monthCulture = CultureInfo.GetCultureInfo(
         CultureInfo.CurrentUICulture.Name == "ar"
             ? "ar-YE"
@@ -188,7 +188,7 @@
                                 <input asp-for="LimitText"
                                        class="form-control"
                                        inputmode="decimal"
-                                       placeholder="0,00"
+                                       placeholder="@(0m.ToString("F2", culture))"
                                        required/>
 
                             </div>
@@ -287,6 +287,8 @@
         }
         else
         {
+            @await Html.PartialAsync("_BudgetPlanningWarnings", Model.PlanningWarnings)
+
             <div class="bf-budget-grid bf-premium-budget-grid">
 
                 @{
@@ -463,7 +465,7 @@
                                     <div class="bf-premium-gauge-center">
 
                                         <strong>
-                                            @utilization.ToString("0.0", culture) %
+                                            @(BudgetFlow.Web.MoneyDisplay.PercentPoints(System.Convert.ToDecimal(utilization)))
                                         </strong>
 
                                         <span>@BFText["Ausgeschöpft"]</span>
@@ -577,7 +579,7 @@
                                 </div>
 
                                 <strong class="bf-premium-utilization">
-                                    @utilization.ToString("0.0", culture) %
+                                    @(BudgetFlow.Web.MoneyDisplay.PercentPoints(System.Convert.ToDecimal(utilization)))
                                 </strong>
 
                             </div>

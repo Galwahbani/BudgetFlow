@@ -227,6 +227,7 @@ public class SavingsGoalService(
 
     private static long ToCents(decimal amount, bool allowZero)
     {
+        Money.ValidateEntryAmount(amount);
         if (allowZero && amount == 0)
             return 0;
 

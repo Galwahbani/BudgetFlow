@@ -319,4 +319,40 @@
   <data name="Help.Fictional.A" xml:space="preserve">
     <value>Verwende während der Beta ausschließlich fiktive Finanzdaten und keine sensiblen personenbezogenen Angaben.</value>
   </data>
+  <data name="Ein Einzelbetrag darf höchstens 1.000.000 Euro betragen." xml:space="preserve">
+    <value>Ein Einzelbetrag darf höchstens 1.000.000 Euro betragen.</value>
+  </data>
+  <data name="Zielabdeckung: {0} von {1}" xml:space="preserve">
+    <value>Zielabdeckung: {0} von {1}</value>
+  </data>
+  <data name="Über den Sparzielen: {0}" xml:space="preserve">
+    <value>Über den Sparzielen: {0}</value>
+  </data>
+  <data name="Über dem Sparziel: {0}" xml:space="preserve">
+    <value>Über dem Sparziel: {0}</value>
+  </data>
+  <data name="Geplante Sparrate (inaktiv)" xml:space="preserve">
+    <value>Geplante Sparrate (inaktiv)</value>
+  </data>
+  <data name="Das Gesamtbudget übersteigt die erfassten Einnahmen des ausgewählten Monats um {0}." xml:space="preserve">
+    <value>Das Gesamtbudget übersteigt die erfassten Einnahmen des ausgewählten Monats um {0}.</value>
+  </data>
+  <data name="Die Summe der Kategoriebudgets übersteigt das Gesamtbudget um {0}." xml:space="preserve">
+    <value>Die Summe der Kategoriebudgets übersteigt das Gesamtbudget um {0}.</value>
+  </data>
+  <data name="Dies ist ein Planungshinweis. Budgets bleiben unabhängig von Einnahmen und verfügbarem Bankguthaben." xml:space="preserve">
+    <value>Dies ist ein Planungshinweis. Budgets bleiben unabhängig von Einnahmen und verfügbarem Bankguthaben.</value>
+  </data>
+  <data name="Nicht verplantes Sparbudget" xml:space="preserve">
+    <value>Nicht verplantes Sparbudget</value>
+  </data>
+  <data name="Sparzuteilungen sind Planwerte. Bestätigte Sparbeiträge verändern den Monatssaldo nicht." xml:space="preserve">
+    <value>Sparzuteilungen sind Planwerte. Bestätigte Sparbeiträge verändern den Monatssaldo nicht.</value>
+  </data>
+  <data name="Das Zieldatum kann mit den aktuellen Daten und dem Prognosezeitraum nicht beurteilt werden. Ein eigenes Sparbudget ermöglicht eine Simulation." xml:space="preserve">
+    <value>Das Zieldatum kann mit den aktuellen Daten und dem Prognosezeitraum nicht beurteilt werden. Ein eigenes Sparbudget ermöglicht eine Simulation.</value>
+  </data>
+  <data name="Der Prognosesaldo berücksichtigt keine Sparzuteilungen." xml:space="preserve">
+    <value>Der Prognosesaldo berücksichtigt keine Sparzuteilungen.</value>
+  </data>
 </root>

@@ -7,7 +7,8 @@ namespace BudgetFlow.Web.Pages.Budgets;
 
 public class IndexModel(
     BudgetService budgetService,
-    CategoryService categoryService) : PageModel
+    CategoryService categoryService,
+    OverviewService overviewService) : PageModel
 {
     private string T(string key) =>
         HttpContext.RequestServices.GetRequiredService<
@@ -31,6 +32,8 @@ public class IndexModel(
 
     public IReadOnlyList<BudgetStatusDto> Budgets { get; private set; }
         = Array.Empty<BudgetStatusDto>();
+
+    public BudgetPlanningWarnings PlanningWarnings { get; private set; } = new(0m, 0m);
 
     public async Task<IActionResult> OnGetAsync(
         int? editId,
@@ -80,7 +83,7 @@ public class IndexModel(
             CategoryId = budget.CategoryId;
 
             LimitText = budget.Limit.ToString(
-                "0.00", CultureInfo.GetCultureInfo("de-DE"));
+                "0.00", BudgetFlow.Web.MoneyDisplay.Culture);
         }
 
         return Page();
@@ -91,14 +94,8 @@ public class IndexModel(
         if (!await LoadAsync())
             return Page();
 
-        var culture = CultureInfo.GetCultureInfo("de-DE");
-
-        if (!decimal.TryParse(
-                LimitText?.Trim(),
-                NumberStyles.AllowDecimalPoint |
-                NumberStyles.AllowLeadingSign,
-                culture,
-                out var limit))
+        if (!BudgetFlow.Domain.MoneyInput.TryParse(
+                LimitText, false, out var limit))
         {
             ModelState.AddModelError(
                 nameof(LimitText),
@@ -188,6 +185,11 @@ public class IndexModel(
         }
 
         Budgets = await budgetService.GetStatusAsync(month);
+        if (Budgets.Any(b => b.CategoryId == null))
+        {
+            var overview = await overviewService.GetMonthlyAsync(month);
+            PlanningWarnings = BudgetPlanningWarnings.Calculate(overview.Income, Budgets);
+        }
 
         return true;
     }

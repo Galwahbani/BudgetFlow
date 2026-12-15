@@ -5,7 +5,7 @@
 @using BudgetFlow.Web.Design
 
 @{
-    var culture = CultureInfo.GetCultureInfo("de-DE");
+    var culture = BudgetFlow.Web.MoneyDisplay.Culture;
     var monthCulture = CultureInfo.GetCultureInfo(
         CultureInfo.CurrentUICulture.Name == "ar"
             ? "ar-YE"
@@ -40,7 +40,7 @@
             CultureInfo.InvariantCulture,
             DateTimeStyles.None,
             out var date)
-            ? date.ToString("dd.MM.yyyy", culture)
+            ? date.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture)
             : value ?? "";
 
     var presets = new (string Label, string? From, string? To)[]
@@ -112,7 +112,7 @@
                         <input asp-for="AmountText"
                                class="form-control"
                                inputmode="decimal"
-                               placeholder="0,00"
+                               placeholder="@(0m.ToString("F2", culture))"
                                required/>
 
                     </div>
@@ -799,7 +799,7 @@ else
                                                 <dt>@BFText["Datum"]</dt>
                                                 <dd>
                                                     @item.Date.ToString(
-                                                        "dd.MM.yyyy", culture)
+                                                        "dd.MM.yyyy", CultureInfo.InvariantCulture)
                                                 </dd>
 
                                                 <dt>@BFText["Buchungsart"]</dt>

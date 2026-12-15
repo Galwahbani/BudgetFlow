@@ -5,6 +5,30 @@ des Softwareprojekts BudgetFlow.
 
 ## [Unreleased]
 
+### Beta-Korrekturen und Regression (15.12.2026)
+
+- Gemeinsamer Parser `MoneyInput` für Dezimalkomma, Dezimalpunkt und
+  arabische/persische Ziffern; keine Tausendertrennzeichen in Eingaben.
+- Sprachabhängige EUR- und Prozentdarstellung über `MoneyDisplay` und
+  entsprechende JavaScript-Formatierung.
+- Prüfung übersetzter Namen vordefinierter Kategorien beim Anlegen und
+  Umbenennen; getrennt nach Einnahmen und Ausgaben.
+- Obergrenze von 1.000.000 EUR pro neu erfasstem bzw. bearbeitetem
+  Einzelbetrag; keine automatische Änderung bestehender Daten.
+- Getrennte Darstellung tatsächlicher Sparbeträge, Zielabdeckung und
+  Überschuss; inaktive Sparraten abgeschlossener Ziele gekennzeichnet.
+- Nicht blockierende Hinweise zu Gesamtbudget, erfassten Einnahmen und
+  Summe der Kategoriegrenzen; bestehende Budgetstatuslogik bleibt erhalten.
+- Erläuterung unklarer Zieldaten und Abgrenzung des Prognosesaldos von
+  Sparzuteilungen; Prognosealgorithmus unverändert.
+- Lokale Regression: 109 Unit- und 79 Integrationstests, 140
+  Standalone-Browserprüfungen (davon 84 Layoutprüfungen) sowie 17
+  Online-Akzeptanzszenarien bestanden. Keine fehlgeschlagenen oder
+  übersprungenen .NET-Tests, keine fehlgeschlagenen Browserprüfungen.
+- Keine neue Datenbankmigration durch diese Korrekturen.
+- [Evolutions- und Prüfbericht](docs/evolution/beta-2026-12-15.md).
+  CI und Freigabe des neuen Stands sind noch offen.
+
 ### Benutzeroberfläche und Design (#45)
 
 - Einführung der visuellen Identität Ocean Blue

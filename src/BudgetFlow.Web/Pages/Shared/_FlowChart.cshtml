@@ -2,7 +2,7 @@
 @using System.Globalization
 
 @{
-    var culture = CultureInfo.GetCultureInfo("de-DE");
+    var culture = BudgetFlow.Web.MoneyDisplay.Culture;
 }
 
 <section class="bf-flow-panel"
@@ -143,13 +143,13 @@
                         cy="@F(Y(point.Balance))"
                         r="6"
                         fill="transparent"
-                        data-date="@point.Date.ToString("dd.MM.yyyy", culture)"
+                        data-date="@point.Date.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture)"
                         data-balance="@point.Balance.ToString("C", culture)"
                         data-income="@point.Income.ToString("C", culture)"
                         data-expenses="@point.Expenses.ToString("C", culture)"
                         data-net="@((point.Income - point.Expenses).ToString("C", culture))">
                     <title>
-                        @point.Date.ToString("dd.MM.yyyy", culture)
+                        @point.Date.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture)
                         – @point.Balance.ToString("C", culture)
                     </title>
                 </circle>
@@ -247,7 +247,7 @@
 
         <div class="bf-flow-axis">
             <span>@BFText["Monatsbeginn"]</span>
-            <span>@last.Date.ToString("dd.MM.yyyy", culture)</span>
+            <span>@last.Date.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture)</span>
         </div>
 
         <div class="bf-flow-summary">
@@ -276,7 +276,7 @@
                         <tr>
                             <td>
                                 @point.Date.ToString(
-                                    "dd.MM.yyyy", culture)
+                                    "dd.MM.yyyy", CultureInfo.InvariantCulture)
                             </td>
                             <td>
                                 @point.Balance.ToString("C", culture)

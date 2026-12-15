@@ -3005,6 +3005,136 @@ a {
     border-radius: 22px;
 }
 
+/* Bound the canvas while Chart.js catches up with viewport changes. */
+.bf-dashboard .bf-chart-wrap canvas {
+    max-width: 100%;
+}
+
+/* Dashboard privacy and recent transactions */
+
+.bf-dashboard .bf-hero-label {
+    margin-top: 0;
+}
+
+.bf-dashboard.bf-private .bf-sensitive,
+.bf-dashboard:not(.bf-private) .bf-masked,
+.bf-privacy-toggle[aria-pressed="false"] .bf-eye-slash {
+    display: none !important;
+}
+
+.bf-dashboard .bf-privacy-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+}
+
+.bf-dashboard .bf-privacy-toggle .bf-icon {
+    width: 21px;
+    height: 21px;
+}
+
+.bf-dashboard .bf-privacy-toggle:is(:focus-visible, :hover, [aria-pressed="true"]) {
+    background: #dcedff;
+    color: #182844;
+}
+
+.bf-recent {
+    position: relative;
+    margin-block: 1.25rem .5rem;
+    padding: clamp(.85rem, 2vw, 1.35rem);
+    color: var(--bf-text);
+    background: var(--bf-surface);
+    border: 1px solid var(--bf-border);
+    border-radius: 18px;
+}
+
+.bf-recent-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .65rem;
+    margin-bottom: .75rem;
+}
+
+.bf-recent-header h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.bf-recent-header a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    text-decoration: none;
+}
+
+.bf-recent-header .stretched-link {
+    color: inherit;
+}
+
+.bf-recent-header .stretched-link:is(:hover, :focus-visible) {
+    color: var(--bf-link);
+    text-decoration: underline;
+}
+
+html[dir="rtl"] .bf-recent-header .stretched-link svg {
+    transform: scaleX(-1);
+}
+
+.bf-recent-header .bf-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.bf-recent-add {
+    position: relative;
+    z-index: 2;
+    min-height: 42px;
+    font-size: .85rem;
+}
+
+.bf-recent-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .8rem;
+    border-top: 1px solid var(--bf-border);
+    padding-block: .75rem;
+}
+
+.bf-recent-row:last-child {
+    padding-bottom: 0;
+}
+
+.bf-recent-row .bf-evo-tx-information > strong {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 575px) {
+    .bf-recent-header .bf-recent-add {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .bf-recent-row {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: .2rem .65rem;
+    }
+
+    .bf-recent-row .bf-evo-tx-icon {
+        grid-row: span 2;
+    }
+
+    .bf-recent-row .bf-evo-tx-amount {
+        grid-column: 2;
+        justify-self: start;
+    }
+}
+
 /* Wider desktop composition */
 
 @media (min-width: 1200px) {
@@ -3018,7 +3148,8 @@ a {
     }
 
     .bf-evo-hero .bf-dashboard-month-toolbar,
-    .bf-evo-hero .bf-evo-metrics,
+    .bf-evo-hero .bf-recent,
+    .bf-evo-hero .bf-flow-panel,
     .bf-evo-hero .bf-evo-share,
     .bf-evo-hero > .alert,
     .bf-evo-hero > p {
@@ -3028,7 +3159,7 @@ a {
     .bf-dashboard .bf-evo-hero .bf-flow-panel {
         width: 100%;
         min-width: 0;
-        margin: 0;
+        margin: 1rem auto 0;
     }
 }
 

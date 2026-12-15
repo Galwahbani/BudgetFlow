@@ -115,7 +115,7 @@
     <value>Cookies und Browserspeicher</value>
   </data>
   <data name="Privacy.Storage.Body" xml:space="preserve">
-    <value>BudgetFlow nutzt Cookies für Anmeldung, Formularschutz, vorübergehende Statusmeldungen und die gewählte Sprache. Das Online-Anmeldeticket ist vier Stunden gültig; Formularschutz und vorübergehende Meldungen sind an die Sitzung beziehungsweise den jeweiligen Vorgang gebunden. Die gewählte Sprache wird bis zu einem Jahr gespeichert. Die bewusst gewählte helle oder dunkle Darstellung wird unter budgetflow-theme lokal im Browser gespeichert, bis du die Website-Daten entfernst oder der Browser sie löscht. Die Speicherung dient den ausdrücklich gewünschten Funktionen (§ 25 Abs. 2 Nr. 2 TDDDG, soweit unbedingt erforderlich). Du kannst Website-Daten über den Browser löschen; dabei können Anmeldung und Einstellungen verloren gehen. Werbe- und Analyse-Tracking ist nicht vorgesehen.</value>
+    <value>BudgetFlow nutzt Cookies für Anmeldung, Formularschutz, vorübergehende Statusmeldungen und die gewählte Sprache. Das Online-Anmeldeticket ist vier Stunden gültig; Formularschutz und vorübergehende Meldungen sind an die Sitzung beziehungsweise den jeweiligen Vorgang gebunden. Die gewählte Sprache wird bis zu einem Jahr gespeichert. Die bewusst gewählte helle oder dunkle Darstellung wird unter budgetflow-theme lokal im Browser gespeichert, bis du die Website-Daten entfernst oder der Browser sie löscht. Die Speicherung dient den ausdrücklich gewünschten Funktionen (§ 25 Abs. 2 Nr. 2 TDDDG, soweit unbedingt erforderlich). Du kannst Website-Daten über den Browser löschen; dabei können Anmeldung und Einstellungen verloren gehen. Werbe- und Analyse-Tracking ist nicht vorgesehen. Die Übersicht speichert auf Wunsch nur den Sichtschutz für diesen Tab im Sitzungsspeicher (budgetflow-dashboard-private). Er blendet Finanzdaten auf dem Bildschirm aus und bietet keinen Zugriffsschutz.</value>
   </data>
   <data name="Privacy.Deletion.Title" xml:space="preserve">
     <value>Datenexport und Kontolöschung</value>
@@ -420,5 +420,17 @@
   </data>
   <data name="Auth.SignInToContinue" xml:space="preserve">
     <value>Bitte melde dich an, um fortzufahren. Falls deine Sitzung abgelaufen ist, melde dich erneut an.</value>
+  </data>
+  <data name="Dashboard.HideDetails" xml:space="preserve">
+    <value>Finanzdaten ausblenden</value>
+  </data>
+  <data name="Dashboard.Recent" xml:space="preserve">
+    <value>Zuletzt erfasste Transaktionen</value>
+  </data>
+  <data name="Dashboard.Hidden" xml:space="preserve">
+    <value>Finanzdaten sind ausgeblendet.</value>
+  </data>
+  <data name="Dashboard.Empty" xml:space="preserve">
+    <value>Noch keine Transaktionen erfasst.</value>
   </data>
 </root>

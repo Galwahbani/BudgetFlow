@@ -58,6 +58,12 @@ public class TransactionService(
         return transaction is null ? null : ToDto(transaction);
     }
 
+    public async Task<IReadOnlyList<TransactionDto>> GetRecentForDashboardAsync()
+    {
+        var items = await transactions.ListRecentlyAddedAsync(3);
+        return items.Select(ToDto).ToList();
+    }
+
     public async Task<IReadOnlyList<TransactionDto>> ListAsync(
         TransactionQuery filter)
     {

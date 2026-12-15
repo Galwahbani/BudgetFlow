@@ -5,6 +5,16 @@ des Softwareprojekts BudgetFlow.
 
 ## [Unreleased]
 
+### Übersicht (V9)
+
+- Die drei zuletzt erfassten Transaktionen erscheinen unabhängig von der
+  Monatsauswahl. Die Karte öffnet die Liste, die Plus-Schaltfläche das Formular.
+- Der interaktive Saldoverlauf folgt direkt unter der Karte. Budgets und
+  Ausgabendiagramm behalten ihren Monatsbezug.
+- Das Augensymbol blendet Finanzdetails auf der Übersicht aus. Nur die
+  Einstellung wird für den Tab gespeichert. Keine Datenbankmigration.
+- [Änderungsumfang und Prüfung](docs/evolution/dashboard-v9.md)
+
 ### Authentifizierungs-UX (V8, 15.12.2026)
 
 - Feldbezogene serverseitige Fehlermeldungen, Eingabemarkierung, Fokus und
@@ -18,7 +28,8 @@ des Softwareprojekts BudgetFlow.
   keine neue Datenbankmigration.
 - V8 lokal: 109 Unit-Tests, 79 Integrationstests, 23 Online-Szenarien bestanden
   (211/211; keine fehlgeschlagenen oder nicht ausgeführten Prüfungen).
-  CI und produktive Freigabe für V8 stehen aus.
+  Nachtrag: [CI für `48d29a0`](https://github.com/Galwahbani/BudgetFlow/actions/runs/49636702646)
+  erfolgreich, Bereitstellung laut Übergabe am 15.12.2026.
 
 ### Beta-Korrekturen und Regression (15.12.2026)
 

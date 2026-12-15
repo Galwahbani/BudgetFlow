@@ -191,9 +191,21 @@
 
         <div class="bf-evo-balance">
 
-            <div class="bf-hero-label">@BFText["Dein Monatssaldo"]</div>
+            <div class="d-flex align-items-center gap-2">
+                <div class="bf-hero-label">@BFText["Dein Monatssaldo"]</div>
+                <button type="button" class="btn bf-icon-action bf-privacy-toggle"
+                        aria-label="@BFText["Dashboard.HideDetails"]"
+                        aria-pressed="false" hidden>
+                    <svg class="bf-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <path class="bf-eye-slash" d="M3 3L21 21"/>
+                    </svg>
+                </button>
+            </div>
 
-            <div class="bf-hero-amount @balanceClass">
+            <script src="~/js/dashboard-privacy.js" asp-append-version="true"></script>
+            <div class="bf-hero-amount bf-sensitive @balanceClass">
                 <span class="visually-hidden">
                     @balance.ToString("C", culture)
                 </span>
@@ -203,11 +215,10 @@
                 </span>
             </div>
 
+            <div class="bf-hero-amount bf-masked" aria-hidden="true">••••</div>
             <div class="bf-hero-caption">@BFText["Einnahmen abzüglich Ausgaben"]</div>
 
         </div>
-
-        <partial name="_FlowChart" model="Model.Dashboard"/>
 
         <div class="bf-evo-metrics">
 
@@ -224,7 +235,8 @@
 
                     <div class="bf-evo-metric-label">@BFText["Einnahmen"]</div>
 
-                    <div class="bf-evo-metric-value">
+                    <div class="bf-evo-metric-value bf-masked" aria-hidden="true">••••</div>
+                    <div class="bf-evo-metric-value bf-sensitive">
                         <span class="visually-hidden">
                             @income.ToString("C", culture)
                         </span>
@@ -234,7 +246,7 @@
                         </span>
                     </div>
 
-                    <div class="bf-evo-track" aria-hidden="true">
+                    <div class="bf-evo-track bf-sensitive" aria-hidden="true">
                         <div style="width: @(incomeWidth)%"></div>
                     </div>
 
@@ -254,7 +266,8 @@
 
                     <div class="bf-evo-metric-label">@BFText["Ausgaben"]</div>
 
-                    <div class="bf-evo-metric-value">
+                    <div class="bf-evo-metric-value bf-masked" aria-hidden="true">••••</div>
+                    <div class="bf-evo-metric-value bf-sensitive">
                         <span class="visually-hidden">
                             @expenses.ToString("C", culture)
                         </span>
@@ -264,7 +277,7 @@
                         </span>
                     </div>
 
-                    <div class="bf-evo-track" aria-hidden="true">
+                    <div class="bf-evo-track bf-sensitive" aria-hidden="true">
                         <div style="width: @(expenseWidth)%"></div>
                     </div>
 
@@ -273,15 +286,74 @@
 
         </div>
 
-        <div class="bf-evo-share">
+        <div class="bf-evo-share bf-sensitive">
             <span>@shareLabel</span>
             <strong>@remainingShare</strong>
         </div>
 
         @if (income == 0)
         {
-            <p class="bf-flow-caption mt-2 mb-0">@BFText["Ohne Einnahmen ist kein prozentualer Anteil berechenbar."]</p>
+            <p class="bf-flow-caption bf-sensitive mt-2 mb-0">@BFText["Ohne Einnahmen ist kein prozentualer Anteil berechenbar."]</p>
         }
+
+        <section class="bf-recent" aria-labelledby="bf-recent-title">
+            <div class="bf-recent-header">
+                <h2 id="bf-recent-title">
+                    <a asp-page="/Transactions/Index" class="stretched-link">
+                        @BFText["Dashboard.Recent"]
+                        <svg class="bf-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 6l6 6-6 6"/>
+                        </svg>
+                    </a>
+                </h2>
+                <a asp-page="/Transactions/Index" asp-route-mode="new"
+                   class="btn btn-primary bf-recent-add">
+                    <svg class="bf-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    @BFText["Neue Transaktion"]
+                </a>
+            </div>
+            <p class="bf-masked mb-0">@BFText["Dashboard.Hidden"]</p>
+            @if (Model.RecentTransactions.Count == 0)
+            {
+                <p class="bf-sensitive text-muted mb-0">@BFText["Dashboard.Empty"]</p>
+            }
+            else
+            {
+                <ul class="bf-sensitive list-unstyled mb-0">
+                    @foreach (var item in Model.RecentTransactions)
+                    {
+                        var incomeEntry = item.Type == 0;
+                        var category = CategoryLabels.ForId(BFText, categoryList, item.CategoryId, item.CategoryName);
+                        var visual = CategoryVisuals.TransactionVisual(item.CategoryName, item.Description);
+                        var hasDescription = !string.IsNullOrWhiteSpace(item.Description);
+                        <li class="bf-recent-row">
+                            <span class="bf-evo-tx-icon" style="@CategoryVisuals.VisualStyle(visual)">
+                                <svg class="bf-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="@(visual?.Icon ?? CategoryVisuals.DefaultCategoryIcon)"/>
+                                </svg>
+                            </span>
+                            <span class="bf-evo-tx-information">
+                                <strong><bdi>@(hasDescription ? item.Description : category)</bdi></strong>
+                                <small>
+                                    @if (hasDescription)
+                                    {
+                                        <bdi>@category</bdi><span aria-hidden="true"> · </span>
+                                    }
+                                    <time datetime="@item.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">@item.Date.ToString("d MMM yyyy", monthCulture)</time>
+                                </small>
+                            </span>
+                            <strong class="bf-evo-tx-amount @(incomeEntry ? "text-success" : "text-danger")">
+                                @((incomeEntry ? "+" : "−") + item.Amount.ToString("C", culture))
+                            </strong>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+
+        <partial name="_FlowChart" model="Model.Dashboard"/>
 
     </div>
 
@@ -303,7 +375,7 @@
 
         @if (Model.Budgets.Count == 0)
         {
-            <div class="bf-evo-budget-card">
+            <div class="bf-evo-budget-card bf-sensitive">
 
                 <strong>@BFText["Noch keine Budgets"]</strong>
 
@@ -317,9 +389,11 @@
         }
         else
         {
-            @await Html.PartialAsync("_BudgetPlanningWarnings", BudgetFlow.Application.BudgetPlanningWarnings.Calculate(income, Model.Budgets))
+            <div class="bf-sensitive">
+                @await Html.PartialAsync("_BudgetPlanningWarnings", BudgetFlow.Application.BudgetPlanningWarnings.Calculate(income, Model.Budgets))
+            </div>
 
-            <div class="bf-evo-budget-grid">
+            <div class="bf-evo-budget-grid bf-sensitive">
 
                 @foreach (var budget in Model.Budgets
                     .OrderBy(b => b.CategoryId.HasValue)
@@ -416,7 +490,7 @@
 
     </section>
 
-    <section class="card bf-expense-card">
+    <section class="card bf-expense-card bf-sensitive">
 
         <div class="card-body">
 

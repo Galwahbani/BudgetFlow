@@ -5,9 +5,13 @@ namespace BudgetFlow.Web.Pages;
 
 public class IndexModel(
     OverviewService overviewService,
+    TransactionService transactionService,
     BudgetService budgetService) : PageModel
 {
     public DateOnly Month { get; private set; }
+
+    public IReadOnlyList<TransactionDto> RecentTransactions
+        { get; private set; } = Array.Empty<TransactionDto>();
 
     public IReadOnlyList<BudgetStatusDto> Budgets
         { get; private set; } = Array.Empty<BudgetStatusDto>();
@@ -56,5 +60,6 @@ public class IndexModel(
         Overview = Dashboard.Overview;
 
         Budgets = await budgetService.GetStatusAsync(Month);
+        RecentTransactions = await transactionService.GetRecentForDashboardAsync();
     }
 }

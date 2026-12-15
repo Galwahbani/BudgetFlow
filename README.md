@@ -54,6 +54,8 @@ bis zur Implementierung, Qualitätssicherung und Evolution.
 - Visuelle Budgetüberwachung mit Fortschrittsanzeigen
 - Gemeinsame Tooltips und deutsche Kalenderauswahl
 - Monatsauswahl auf der Startseite
+- Drei zuletzt erfasste Transaktionen über alle Monate, Direkteinstieg
+  ins Erfassungsformular und optionaler Sichtschutz auf der Übersicht (V9)
 - Farbige Kennzeichnung positiver, ausgeglichener und negativer Salden
 - Sparziele, Sparbeiträge, priorisierte Sparplanung und Simulation
 - Mehrsprachige Betragseingabe und Prüfung übersetzter Standardkategorien
@@ -158,15 +160,16 @@ Die Darstellungs- und Interaktionskonzepte sind im
 
 ## Projektstatus
 
-Stand 15.12.2026 – Entwicklungszweig `feature/ocean-blue-2`,
-Beta-Korrekturen in `020cf00` (CI und produktive Bereitstellung erfolgreich);
-V8-Authentifizierungsverbesserungen auf diesem Stand lokal geprüft.
+V9 baut auf V8 (`48d29a0`) auf. Die [Dashboard-Erweiterung](docs/evolution/dashboard-v9.md)
+ist für die lokale Anwendung und den optionalen Online-Modus vorgesehen.
+Das Augensymbol blendet Finanzdetails auf der Übersicht für diesen Tab aus.
+Die Daten bleiben im Seitenquelltext und auf anderen Seiten verfügbar.
 
 Die akademische Basis wurde zuvor anhand von 67 Akzeptanzkriterien
 und acht Qualitätsanforderungen geprüft. Die Online-Beta hat ergänzende
 Rückmeldungen geliefert. Die daraus abgeleiteten Korrekturen sind lokal
-implementiert und regressionsgeprüft. Für V8 stehen Commit, CI und
-produktive Freigabe noch aus. Der Abgabeumfang und der v1.0-Tag
+implementiert und regressionsgeprüft. Laut Übergabe wurde V8 am
+15.12.2026 bereitgestellt. Der Abgabeumfang und der v1.0-Tag
 sind noch festzulegen.
 
 | Lokale Prüfungen V5–V8 (jeweils letzter Lauf pro Gruppe) | Bestanden |
@@ -207,7 +210,7 @@ Processes, and Tools*, Hochschule Flensburg, WS 2026/2027.
 ## Automatisierte Tests
 
 Die aktuelle automatisierte Testsuite umfasst 109 Unit-Tests und
-79 Integrationstests. Alle 188 Testfälle bestanden am 15.12.2026
+81 Integrationstests. Alle 190 Testfälle bestanden für V9
 in Release-Konfiguration. Die ursprünglichen Testberichte mit 53/25
 Tests bleiben als historische Meilensteinnachweise erhalten.
 
@@ -287,7 +290,7 @@ Release-Konfiguration und führt sämtliche
 Unit- und Integrationstests aus.
 
 Die CI für `020cf00` war erfolgreich ([Run 49620683251](https://github.com/Galwahbani/BudgetFlow/actions/runs/49620683251)).
-Die CI für die lokal geprüften V8-Änderungen steht noch aus.
+Die CI für V8 (`48d29a0`) war erfolgreich ([Run 49636702646](https://github.com/Galwahbani/BudgetFlow/actions/runs/49636702646)).
 
 - [CI-Dokumentation](docs/testing/continuous-integration.md)
 - [GitHub Actions](https://github.com/Galwahbani/BudgetFlow/actions)

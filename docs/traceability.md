@@ -38,3 +38,12 @@ Die vollständigen 67 ursprünglichen Kriterien mit Ist-Ergebnissen stehen in [a
 | EV-09 | Login-/Register-PageModels und Views, ASP.NET Core Identity, auth-validation.js, account.css, DE/EN/AR-Ressourcen; bestehende Online-Architektur (EV-08) | V8 Szenario 17 DE/EN/AR, 18 Livefeedback, 19 fehlende Anmeldedaten, 20 Registrierung/Namenskonflikt/Anmeldung/Löschung |
 
 Alle genannten aktuellen Prüfungen bestanden im jeweiligen lokalen Lauf. Details, Grenzen und Reproduzierbarkeit: [Evolutionsbericht](evolution/beta-2026-12-15.md). Diese Zuordnung ist keine vollständige Quellcodeabdeckung. Die endgültige Abgabeversion muss über ihren Commit/Tag identifizierbar sein; diese Zuordnung ist nach Auswahl des v1.0-Stands zu bestätigen.
+
+## 3. Übersicht V9
+
+| Ergänzung | Bezug und Umsetzung | Nachweis |
+|---|---|---|
+| EV-10 – Zuletzt erfasste Transaktionen und Direkteinstieg | REQ-01/02/06/15, TransactionRepository, TransactionService, IndexModel, Razor-Übersicht | TransactionServiceTests: beide Fälle mit Präfix `RecentForDashboard_`, Browserprüfung der Karte und Navigation |
+| EV-11 – Sichtschutz | NFR-02/04, Übersicht, dashboard-privacy.js, site.css, drei Sprachressourcen | Browserprüfung von Maskierung, Tabwechsel, Neuladen und Diagrammbedienung |
+
+[Anforderungen, Entwurf und Testbedingungen](evolution/dashboard-v9.md)

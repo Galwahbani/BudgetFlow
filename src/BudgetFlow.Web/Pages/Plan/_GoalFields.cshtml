@@ -1,0 +1,65 @@
+@model BudgetFlow.Web.Pages.Plan.GoalFields
+@using BudgetFlow.Domain
+@using System.Globalization
+
+@{
+    var g = Model.Goal;
+    var culture = BudgetFlow.Web.MoneyDisplay.Culture;
+}
+
+<div class="bf-plan-form-grid">
+
+    <label class="bf-plan-field">
+        <span>@BFText["Name des Sparziels"]</span>
+        <input name="name" class="form-control"
+               value="@g?.Name" maxlength="100"
+               placeholder="@BFText["z. B. Urlaub"]" required />
+    </label>
+
+    <label class="bf-plan-field">
+        <span>@BFText["Zielbetrag (€)"]</span>
+        <input name="target" class="form-control"
+               inputmode="decimal"
+               value="@(g?.Target.ToString("F2", culture))"
+               placeholder="@(1800m.ToString("F2", culture))" required />
+    </label>
+
+    <label class="bf-plan-field">
+        <span>@BFText["Startguthaben (€)"]</span>
+        <input name="initial" class="form-control"
+               inputmode="decimal"
+               value="@((g?.Initial ?? 0).ToString("F2", culture))"
+               required />
+    </label>
+
+    <label class="bf-plan-field">
+        <span>@BFText["Gewünschtes Zieldatum (optional)"]</span>
+        <input name="deadline" class="form-control" type="date"
+               value="@(g?.TargetDate?.ToString("yyyy-MM-dd"))" />
+    </label>
+
+    <label class="bf-plan-field">
+        <span>@BFText["Geplante Sparrate (€)"]</span>
+        <input name="rate" class="form-control"
+               inputmode="decimal"
+               value="@((g?.Rate ?? 0).ToString("F2", culture))"
+               required />
+    </label>
+
+    <label class="bf-plan-field">
+        <span>@BFText["Sparintervall"]</span>
+        <select name="frequency" class="form-select">
+            <option value="Monthly"
+                    selected="@(g?.Frequency != SavingsFrequency.Weekly)">@BFText["Monatlich"]</option>
+            <option value="Weekly"
+                    selected="@(g?.Frequency == SavingsFrequency.Weekly)">@BFText["Wöchentlich"]</option>
+        </select>
+    </label>
+
+    <label class="bf-plan-field">
+        <span>@BFText["Priorität (1 = höchste)"]</span>
+        <input name="priority" class="form-control" type="number"
+               min="1" max="999" value="@(g?.Priority ?? 1)" required />
+    </label>
+
+</div>

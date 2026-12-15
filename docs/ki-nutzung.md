@@ -220,3 +220,39 @@ Ausführung über GitHub Actions und Überprüfung der
 tatsächlichen Build- und Testergebnisse.
 
 Die erste CI-Ausführung war erfolgreich.
+
+## Externe Beta-Auswertung und Regression – 15.12.2026
+
+**Werkzeug:** ChatGPT (OpenAI). Die KI hat den externen Testbericht
+fachlich eingeordnet, Fehler von Erweiterungswünschen unterschieden,
+Änderungsskripte für C#, Razor, JavaScript und Ressourcen erstellt,
+xUnit- und Playwright-Tests vorbereitet, Konsolenausgaben ausgewertet
+und Dokumentationsentwürfe erstellt.
+
+**Beispielhafte Arbeitsaufträge (sinngemäß):** Zunächst die Gültigkeit
+der Beta-Bedenken bewerten, ohne Änderungen vorzunehmen; anschließend
+die bestätigten Korrekturen umsetzen und automatisiert testen.
+
+**Nachvollziehbarkeit und Prüfung:** Die erzeugten Skripte wurden vom
+Entwickler lokal ausgeführt. Eine falsche Annahme der KI über den
+Ressourcenschlüssel `Category.Sonstige` führte zum kontrollierten
+Abbruch von V3 vor der Änderung. V4 verwendete die getrennten Schlüssel
+für sonstige Einnahmen und Ausgaben. V4, V5 und V6 wurden anschließend
+anhand der tatsächlichen lokalen Build- und Testausgaben überprüft.
+Die finalen Läufe ergaben 188 bestandene .NET-Tests, 140 bestandene
+Standalone-Browserprüfungen und 17 bestandene Online-Szenarien.
+
+Die KI hat keinen direkten Zugriff auf die lokale Entwicklungsumgebung
+oder produktive Konten gehabt. Der Entwickler hat die Befehle ausgeführt;
+KI-Vorschläge und diese Dokumentation bedürfen der fachlichen und
+persönlichen Prüfung durch den Entwickler. Die Testquote ist kein
+Nachweis vollständiger Abdeckung, Sicherheit oder Fehlerfreiheit.
+CI und produktive Basisprüfung für `020cf00` sind erfolgreich abgeschlossen.
+
+## Authentifizierungsvalidierung V8 – 15.12.2026
+
+**Werkzeug:** ChatGPT (OpenAI). Die KI hat auf Grundlage der vorhandenen Authentifizierung und des externen Testberichts das Änderungsskript, mehrsprachige Ressourcen, Razor-/C#-/JavaScript-/CSS-Änderungen und einen erweiterten Playwright-Runner vorbereitet sowie die bereitgestellte Quellcode-Differenz und Testausgabe ausgewertet.
+
+**Arbeitsaufträge (sinngemäß):** Richtige Fehlermeldungen am betroffenen Feld, Fokus/Scrollen und Erhalt nicht sensibler Eingaben; Live-Passwortregeln und Bestätigung; alle drei Sprachen; bestehende Einladung und generische Anmeldefehler beibehalten; automatisierte Regression ohne produktive Daten.
+
+**Prüfung:** Der Entwickler hat die Skripte lokal ausgeführt. Tatsächliche Ergebnisse: 109 Unit-Tests, 79 Integrationstests, 23 Online-Szenarien bestanden, keine fehlgeschlagenen oder nicht ausgeführten Prüfungen. Die KI hat keinen direkten Zugriff auf die lokale Entwicklungsumgebung oder produktive Konten. Der Entwickler prüft Code, Entscheidungen und Dokumentation selbst. Die 140 früheren Browserprüfungen wurden in V8 nicht erneut ausgeführt. CI und produktive Freigabe von V8 stehen noch aus; keine vollständige Sicherheits- oder Barrierefreiheitsprüfung.

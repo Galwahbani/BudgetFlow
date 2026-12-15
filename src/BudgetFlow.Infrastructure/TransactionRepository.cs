@@ -17,6 +17,17 @@ public class TransactionRepository(BudgetFlowDbContext db)
             .FirstOrDefaultAsync(t => t.Id == id);
     }
 
+    public async Task<IReadOnlyList<Transaction>> ListRecentlyAddedAsync(int count)
+    {
+        // The generated ID preserves insertion order even for backdated entries.
+        return await db.Transactions
+            .AsNoTracking()
+            .Include(t => t.Category)
+            .OrderByDescending(t => t.Id)
+            .Take(count)
+            .ToListAsync();
+    }
+
     public async Task<IReadOnlyList<Transaction>> ListAsync(
         TransactionFilter filter)
     {

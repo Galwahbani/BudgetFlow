@@ -1,0 +1,64 @@
+
+.bf-help-page {
+    max-width: 860px;
+    margin-inline: auto;
+}
+
+.bf-help-item,
+.bf-quick-help {
+    border: 1px solid var(--auth-border, var(--bs-border-color));
+    border-radius: 12px;
+    padding: .85rem 1rem;
+    margin-bottom: .65rem;
+}
+
+.bf-help-item summary,
+.bf-quick-help summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.bf-help-item summary::-webkit-details-marker,
+.bf-quick-help summary::-webkit-details-marker {
+    display: none;
+}
+
+.bf-help-item summary::after,
+.bf-quick-help summary::after {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    flex-shrink: 0;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 180ms ease;
+}
+
+.bf-help-item[open] summary::after,
+.bf-quick-help[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.bf-help-answer {
+    margin-top: .8rem;
+    color: var(--auth-muted, var(--bs-secondary-color));
+    line-height: 1.7;
+}
+
+.bf-help-item[hidden],
+.bf-help-group[hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-help-item summary::after,
+    .bf-quick-help summary::after {
+        transition: none;
+    }
+}

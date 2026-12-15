@@ -1,0 +1,37 @@
+@model string
+
+<svg class="bf-language-flag"
+     viewBox="0 0 60 40"
+     aria-hidden="true"
+     focusable="false">
+
+    @if (Model == "en-GB")
+    {
+        <rect width="60" height="40" fill="#012169"/>
+        <path d="M0 0L60 40M60 0L0 40"
+              stroke="#fff" stroke-width="9"/>
+        <path d="M0 0L30 20M60 40L30 20
+                 M60 0L30 20M0 40L30 20"
+              stroke="#C8102E" stroke-width="3"/>
+        <path d="M30 0V40M0 20H60"
+              stroke="#fff" stroke-width="13"/>
+        <path d="M30 0V40M0 20H60"
+              stroke="#C8102E" stroke-width="7"/>
+    }
+    else if (Model == "ar")
+    {
+        <rect width="60" height="40" fill="#fff"/>
+        <rect width="60" height="13.334" fill="#CE1126"/>
+        <rect y="26.666" width="60" height="13.334"
+              fill="#000"/>
+    }
+    else
+    {
+        <rect width="60" height="40" fill="#000"/>
+        <rect y="13.333" width="60" height="13.334"
+              fill="#DD0000"/>
+        <rect y="26.667" width="60" height="13.333"
+              fill="#FFCE00"/>
+    }
+
+</svg>

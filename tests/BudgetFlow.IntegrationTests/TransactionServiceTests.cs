@@ -10,6 +10,44 @@ public class TransactionServiceTests
         new(2026, 12, 1);
 
     [Fact]
+    public async Task RecentForDashboard_ReturnsLastThreeInsertionsAcrossMonths()
+    {
+        using var database = new TestDatabase();
+        using var context = database.CreateContext();
+        var service = new TransactionService(
+            new TransactionRepository(context), new CategoryRepository(context));
+
+        var first = await service.CreateAsync(new TransactionInput(1m, Month, 5, 1));
+        var second = await service.CreateAsync(new TransactionInput(2m, Month, 1, 0));
+        var third = await service.CreateAsync(new TransactionInput(3m, Month, 5, 1));
+        var fourth = await service.CreateAsync(
+            new TransactionInput(4.25m, Month.AddMonths(-1), 5, 1, "Markt"));
+        await service.UpdateAsync(first.Id, new TransactionInput(9m, Month.AddDays(1), 5, 1));
+        context.ChangeTracker.Clear();
+
+        var recent = await service.GetRecentForDashboardAsync();
+        Assert.Equal(new[] { fourth, third, second }, recent);
+        var byDate = await service.ListAsync(new TransactionQuery());
+        Assert.Equal(first.Id, byDate[0].Id);
+        Assert.Equal(fourth.Id, byDate[^1].Id);
+    }
+
+    [Fact]
+    public async Task RecentForDashboard_HandlesEmptyAndPartialListsAfterDeletion()
+    {
+        using var database = new TestDatabase();
+        using var context = database.CreateContext();
+        var service = new TransactionService(
+            new TransactionRepository(context), new CategoryRepository(context));
+
+        Assert.Empty(await service.GetRecentForDashboardAsync());
+        var kept = await service.CreateAsync(new TransactionInput(10m, Month, 1, 0));
+        var deleted = await service.CreateAsync(new TransactionInput(1m, Month, 5, 1));
+        await service.DeleteAsync(deleted.Id);
+        Assert.Equal(kept, Assert.Single(await service.GetRecentForDashboardAsync()));
+    }
+
+    [Fact]
     public async Task TransactionLifecycle_CreateUpdateDelete_Works()
     {
         using var database = new TestDatabase();

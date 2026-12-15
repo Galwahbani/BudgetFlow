@@ -7,8 +7,14 @@ namespace BudgetFlow.Web.Pages.Budgets;
 
 public class IndexModel(
     BudgetService budgetService,
-    CategoryService categoryService) : PageModel
+    CategoryService categoryService,
+    OverviewService overviewService) : PageModel
 {
+    private string T(string key) =>
+        HttpContext.RequestServices.GetRequiredService<
+            Microsoft.Extensions.Localization.IStringLocalizer<
+                BudgetFlow.Web.SharedResource>>()[key].Value;
+
     [BindProperty(SupportsGet = true)]
     public string? MonthText { get; set; }
 
@@ -27,6 +33,8 @@ public class IndexModel(
     public IReadOnlyList<BudgetStatusDto> Budgets { get; private set; }
         = Array.Empty<BudgetStatusDto>();
 
+    public BudgetPlanningWarnings PlanningWarnings { get; private set; } = new(0m, 0m);
+
     public async Task<IActionResult> OnGetAsync(
         int? editId,
         int? selectedMonth = null,
@@ -42,7 +50,7 @@ public class IndexModel(
 
                 ModelState.AddModelError(
                     nameof(MonthText),
-                    "Bitte wählen Sie einen gültigen Monat und ein gültiges Jahr.");
+                    T("Bitte wählen Sie einen gültigen Monat und ein gültiges Jahr."));
 
                 return Page();
             }
@@ -75,7 +83,7 @@ public class IndexModel(
             CategoryId = budget.CategoryId;
 
             LimitText = budget.Limit.ToString(
-                "0.00", CultureInfo.GetCultureInfo("de-DE"));
+                "0.00", BudgetFlow.Web.MoneyDisplay.Culture);
         }
 
         return Page();
@@ -86,18 +94,12 @@ public class IndexModel(
         if (!await LoadAsync())
             return Page();
 
-        var culture = CultureInfo.GetCultureInfo("de-DE");
-
-        if (!decimal.TryParse(
-                LimitText?.Trim(),
-                NumberStyles.AllowDecimalPoint |
-                NumberStyles.AllowLeadingSign,
-                culture,
-                out var limit))
+        if (!BudgetFlow.Domain.MoneyInput.TryParse(
+                LimitText, false, out var limit))
         {
             ModelState.AddModelError(
                 nameof(LimitText),
-                "Bitte geben Sie einen gültigen Budgetbetrag ein.");
+                T("Bitte geben Sie einen gültigen Budgetbetrag ein."));
         }
 
         if (!ModelState.IsValid)
@@ -126,7 +128,7 @@ public class IndexModel(
         catch (Exception ex) when (
             ex is ArgumentException or InvalidOperationException)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, T(ex.Message));
 
             return Page();
         }
@@ -148,7 +150,7 @@ public class IndexModel(
         }
         catch (InvalidOperationException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, T(ex.Message));
 
             return Page();
         }
@@ -177,12 +179,17 @@ public class IndexModel(
         {
             ModelState.AddModelError(
                 nameof(MonthText),
-                "Bitte geben Sie einen gültigen Monat im Format MM.JJJJ ein.");
+                T("Bitte geben Sie einen gültigen Monat im Format MM.JJJJ ein."));
 
             return false;
         }
 
         Budgets = await budgetService.GetStatusAsync(month);
+        if (Budgets.Any(b => b.CategoryId == null))
+        {
+            var overview = await overviewService.GetMonthlyAsync(month);
+            PlanningWarnings = BudgetPlanningWarnings.Calculate(overview.Income, Budgets);
+        }
 
         return true;
     }

@@ -15,12 +15,12 @@
 
     const data = JSON.parse(dataElement.textContent);
 
-    const currency = new Intl.NumberFormat("de-DE", {
+    const currency = new Intl.NumberFormat((document.documentElement.lang === "de-DE" ? "de-DE" : "en-GB"), {
         style: "currency",
         currency: "EUR"
     });
 
-    const percentage = new Intl.NumberFormat("de-DE", {
+    const percentage = new Intl.NumberFormat((document.documentElement.lang === "de-DE" ? "de-DE" : "en-GB"), {
         style: "percent",
         minimumFractionDigits: 1,
         maximumFractionDigits: 1
@@ -38,6 +38,7 @@
             root.getAttribute("data-bs-theme") === "dark";
 
         return {
+            dark,
             income: color("--bf-income"),
             expenses: color("--bf-expense"),
             balance: color("--bf-link"),
@@ -68,12 +69,13 @@
     let colors = readTheme();
 
     function getCategoryColors() {
-        return data.categories.map((_, index) =>
-            colors.categories[index % colors.categories.length]
+        return data.categories.map((category, index) =>
+            (colors.dark ? category.dark : category.light)
+            || colors.categories[index % colors.categories.length]
         );
     }
 
-    Chart.defaults.locale = "de-DE";
+    Chart.defaults.locale = (document.documentElement.lang === "de-DE" ? "de-DE" : "en-GB");
     Chart.defaults.color = colors.muted;
     Chart.defaults.borderColor = colors.border;
 
@@ -132,7 +134,7 @@
 
             ctx.font = `400 12px ${fontFamily}`;
             ctx.fillStyle = colors.muted;
-            ctx.fillText("Gesamt", arc.x, arc.y + 13);
+            ctx.fillText(dataElement.dataset.total, arc.x, arc.y + 13);
 
             ctx.restore();
         }
@@ -183,11 +185,11 @@
                                 items[0]?.label ?? "",
 
                             label: context =>
-                                "Ausgaben: " +
+                                (dataElement.dataset.expenses + ": ") +
                                 currency.format(context.raw),
 
                             afterLabel: context =>
-                                "Anteil: " +
+                                (dataElement.dataset.share + ": ") +
                                 percentage.format(
                                     context.raw / data.expenses
                                 )
@@ -204,48 +206,26 @@
 
     if (comparisonCanvas) {
 
-        const comparisonData = data.isYearly
-            ? {
-                labels: data.months.map(m => m.name),
+        const comparisonData = {
+            labels: data.months.map(m => m.name),
 
-                datasets: [
-                    {
-                        label: "Einnahmen",
-                        data: data.months.map(m => m.income),
-                        backgroundColor: colors.income,
-                        borderRadius: 6
-                    },
-                    {
-                        label: "Ausgaben",
-                        data: data.months.map(m => m.expenses),
-                        backgroundColor: colors.expenses,
-                        borderRadius: 6
-                    }
-                ]
-            }
-            : {
-                labels: ["Einnahmen", "Ausgaben", "Saldo"],
-
-                datasets: [{
-                    label: "Betrag",
-
-                    data: [
-                        data.income,
-                        data.expenses,
-                        data.balance
-                    ],
-
-                    backgroundColor: [
-                        colors.income,
-                        colors.expenses,
-                        data.balance < 0
-                            ? colors.expenses
-                            : colors.balance
-                    ],
-
-                    borderRadius: 6
-                }]
-            };
+            datasets: [
+                {
+                    label: dataElement.dataset.income,
+                    data: data.months.map(m => m.income),
+                    backgroundColor: colors.income,
+                    borderRadius: 6,
+                    maxBarThickness: 34
+                },
+                {
+                    label: dataElement.dataset.expenses,
+                    data: data.months.map(m => m.expenses),
+                    backgroundColor: colors.expenses,
+                    borderRadius: 6,
+                    maxBarThickness: 34
+                }
+            ]
+        };
 
         new Chart(comparisonCanvas, {
             type: "bar",
@@ -262,7 +242,7 @@
 
                 plugins: {
                     legend: {
-                        display: data.isYearly,
+                        display: true,
                         position: "bottom"
                     },
 
@@ -302,7 +282,7 @@
                 labels: data.months.map(m => m.name),
 
                 datasets: [{
-                    label: "Monatlicher Saldo",
+                    label: dataElement.dataset.monthlyBalance,
                     data: data.months.map(m => m.balance),
 
                     borderColor: colors.balance,
@@ -317,7 +297,8 @@
                     pointRadius: 4,
                     pointHoverRadius: 7,
                     borderWidth: 2,
-                    tension: 0.2,
+                    tension: 0,
+                    spanGaps: false,
                     fill: true
                 }]
             },
@@ -339,7 +320,7 @@
                     tooltip: {
                         callbacks: {
                             label: context =>
-                                "Saldo: " +
+                                (dataElement.dataset.balance + ": ") +
                                 currency.format(context.parsed.y)
                         }
                     }
@@ -391,18 +372,8 @@
 
             const datasets = comparisonChart.data.datasets;
 
-            if (data.isYearly) {
-                datasets[0].backgroundColor = colors.income;
-                datasets[1].backgroundColor = colors.expenses;
-            } else {
-                datasets[0].backgroundColor = [
-                    colors.income,
-                    colors.expenses,
-                    data.balance < 0
-                        ? colors.expenses
-                        : colors.balance
-                ];
-            }
+            datasets[0].backgroundColor = colors.income;
+            datasets[1].backgroundColor = colors.expenses;
         }
 
         const balanceChart = Chart.getChart("balanceChart");

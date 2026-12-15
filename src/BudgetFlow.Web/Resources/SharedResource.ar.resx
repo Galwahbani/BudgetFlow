@@ -1,0 +1,1792 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Übersicht" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="Transaktionen" xml:space="preserve">
+    <value>المعاملات</value>
+  </data>
+  <data name="Kategorien" xml:space="preserve">
+    <value>الفئات</value>
+  </data>
+  <data name="Budgets" xml:space="preserve">
+    <value>الميزانيات</value>
+  </data>
+  <data name="Auswertungen" xml:space="preserve">
+    <value>التقارير</value>
+  </data>
+  <data name="Prognose" xml:space="preserve">
+    <value>التوقعات</value>
+  </data>
+  <data name="Plan" xml:space="preserve">
+    <value>التخطيط</value>
+  </data>
+  <data name="Finanzen" xml:space="preserve">
+    <value>الشؤون المالية</value>
+  </data>
+  <data name="Navigation" xml:space="preserve">
+    <value>التنقل</value>
+  </data>
+  <data name="Hauptnavigation" xml:space="preserve">
+    <value>القائمة الرئيسية</value>
+  </data>
+  <data name="Navigation öffnen" xml:space="preserve">
+    <value>فتح القائمة</value>
+  </data>
+  <data name="Navigation schließen" xml:space="preserve">
+    <value>إغلاق القائمة</value>
+  </data>
+  <data name="Dunkler Modus" xml:space="preserve">
+    <value>الوضع الداكن</value>
+  </data>
+  <data name="Deine Finanzen." xml:space="preserve">
+    <value>أموالك.</value>
+  </data>
+  <data name="Dein Flow." xml:space="preserve">
+    <value>تدفقك المالي.</value>
+  </data>
+  <data name="Deine Zukunft." xml:space="preserve">
+    <value>مستقبلك.</value>
+  </data>
+  <data name="Zur Übersicht" xml:space="preserve">
+    <value>العودة إلى النظرة العامة</value>
+  </data>
+  <data name="Kontomenü öffnen" xml:space="preserve">
+    <value>فتح قائمة الحساب</value>
+  </data>
+  <data name="Persönliches Konto" xml:space="preserve">
+    <value>حساب شخصي</value>
+  </data>
+  <data name="Mein Profil" xml:space="preserve">
+    <value>ملفي الشخصي</value>
+  </data>
+  <data name="Abmelden" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="Anmelden" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Registrieren" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="Digitales Haushaltsbuch" xml:space="preserve">
+    <value>إدارة الميزانية الرقمية</value>
+  </data>
+  <data name="DEIN DIGITALES HAUSHALTSBUCH" xml:space="preserve">
+    <value>مدير ميزانيتك الرقمي</value>
+  </data>
+  <data name="Behalte den Überblick, plane dein Budget und erreiche deine persönlichen Sparziele." xml:space="preserve">
+    <value>تابع أموالك، وخطط لميزانيتك، وحقق أهدافك الادخارية.</value>
+  </data>
+  <data name="Finanzen im Blick" xml:space="preserve">
+    <value>تابع أموالك</value>
+  </data>
+  <data name="Ziele erreichen" xml:space="preserve">
+    <value>حقق أهدافك</value>
+  </data>
+  <data name="Persönlicher Datenbereich" xml:space="preserve">
+    <value>مساحة بيانات خاصة</value>
+  </data>
+  <data name="Sprache" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Sprache auswählen" xml:space="preserve">
+    <value>اختر اللغة</value>
+  </data>
+  <data name="Übernehmen" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="Verwalte dein persönliches Konto und deine Einstellungen." xml:space="preserve">
+    <value>إدارة حسابك الشخصي وإعداداتك.</value>
+  </data>
+  <data name="Mitglied seit:" xml:space="preserve">
+    <value>عضو منذ:</value>
+  </data>
+  <data name="Nicht erfasst" xml:space="preserve">
+    <value>غير مسجل</value>
+  </data>
+  <data name="Profilbild ändern" xml:space="preserve">
+    <value>تغيير الصورة الشخصية</value>
+  </data>
+  <data name="Foto auswählen" xml:space="preserve">
+    <value>اختر صورة</value>
+  </data>
+  <data name="Profilbild speichern" xml:space="preserve">
+    <value>حفظ الصورة الشخصية</value>
+  </data>
+  <data name="Profilbild entfernen" xml:space="preserve">
+    <value>إزالة الصورة الشخصية</value>
+  </data>
+  <data name="JPG, PNG oder WebP · Max. 2 MB" xml:space="preserve">
+    <value>JPG أو PNG أو WebP · الحد الأقصى 2 ميغابايت</value>
+  </data>
+  <data name="Kontoinformationen" xml:space="preserve">
+    <value>معلومات الحساب</value>
+  </data>
+  <data name="Deine persönlichen Kontodaten." xml:space="preserve">
+    <value>بيانات حسابك الشخصي.</value>
+  </data>
+  <data name="Benutzername" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="Anzeigename" xml:space="preserve">
+    <value>الاسم المعروض</value>
+  </data>
+  <data name="Speichern" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Deine Finanzdaten werden getrennt von anderen Benutzerkonten gespeichert." xml:space="preserve">
+    <value>تُحفظ بياناتك المالية بشكل منفصل عن حسابات المستخدمين الآخرين.</value>
+  </data>
+  <data name="Einstellungen" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="Passe BudgetFlow an deine Bedürfnisse an." xml:space="preserve">
+    <value>خصص BudgetFlow بما يناسب احتياجاتك.</value>
+  </data>
+  <data name="Erscheinungsbild" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="Hell / Dunkel" xml:space="preserve">
+    <value>فاتح / داكن</value>
+  </data>
+  <data name="Währung" xml:space="preserve">
+    <value>العملة</value>
+  </data>
+  <data name="Das Erscheinungsbild wird auf diesem Gerät gespeichert." xml:space="preserve">
+    <value>يُحفظ تفضيل المظهر على هذا الجهاز.</value>
+  </data>
+  <data name="Sicherheit" xml:space="preserve">
+    <value>الأمان</value>
+  </data>
+  <data name="Schütze den Zugang zu deinem Konto." xml:space="preserve">
+    <value>احمِ الوصول إلى حسابك.</value>
+  </data>
+  <data name="Passwort ändern" xml:space="preserve">
+    <value>تغيير كلمة المرور</value>
+  </data>
+  <data name="Aktuelles Passwort" xml:space="preserve">
+    <value>كلمة المرور الحالية</value>
+  </data>
+  <data name="Neues Passwort" xml:space="preserve">
+    <value>كلمة المرور الجديدة</value>
+  </data>
+  <data name="Mindestens 12 Zeichen, Groß- und Kleinbuchstaben, Zahl und Sonderzeichen." xml:space="preserve">
+    <value>12 حرفًا على الأقل، تشمل أحرفًا لاتينية كبيرة وصغيرة ورقمًا ورمزًا خاصًا.</value>
+  </data>
+  <data name="Neues Passwort wiederholen" xml:space="preserve">
+    <value>تأكيد كلمة المرور الجديدة</value>
+  </data>
+  <data name="Konto und Daten" xml:space="preserve">
+    <value>الحساب والبيانات</value>
+  </data>
+  <data name="Verwalte deine Daten und deine aktuelle Sitzung." xml:space="preserve">
+    <value>إدارة بياناتك وجلستك الحالية.</value>
+  </data>
+  <data name="Daten exportieren" xml:space="preserve">
+    <value>تصدير البيانات</value>
+  </data>
+  <data name="Lade deine Finanzdaten als JSON-Datei herunter. Bewahre die Datei an einem sicheren Ort auf." xml:space="preserve">
+    <value>نزّل بياناتك المالية بصيغة JSON واحتفظ بالملف في مكان آمن.</value>
+  </data>
+  <data name="Konto löschen" xml:space="preserve">
+    <value>حذف الحساب</value>
+  </data>
+  <data name="Dein Konto, dein Profilbild und alle zugehörigen Finanzdaten werden gelöscht. Exportiere deine Daten vorher, falls du sie behalten möchtest. Diese Aktion kann nicht rückgängig gemacht werden." xml:space="preserve">
+    <value>سيتم حذف حسابك وصورتك الشخصية وجميع البيانات المالية المرتبطة به. صدّر بياناتك أولاً إذا أردت الاحتفاظ بها. لا يمكن التراجع عن هذا الإجراء.</value>
+  </data>
+  <data name="Gib LÖSCHEN zur Bestätigung ein." xml:space="preserve">
+    <value>أدخل كلمة LÖSCHEN للتأكيد.</value>
+  </data>
+  <data name="Konto endgültig löschen" xml:space="preserve">
+    <value>حذف الحساب نهائيًا</value>
+  </data>
+  <data name="Bitte bestätige die Kontolöschung vollständig." xml:space="preserve">
+    <value>يرجى إكمال تأكيد حذف الحساب.</value>
+  </data>
+  <data name="Bitte versuche es später erneut." xml:space="preserve">
+    <value>يرجى المحاولة لاحقًا.</value>
+  </data>
+  <data name="Das aktuelle Passwort ist nicht korrekt." xml:space="preserve">
+    <value>كلمة المرور الحالية غير صحيحة.</value>
+  </data>
+  <data name="Das Konto konnte nicht gelöscht werden." xml:space="preserve">
+    <value>تعذر حذف الحساب.</value>
+  </data>
+  <data name="Dein Konto und die zugehörigen Daten wurden gelöscht." xml:space="preserve">
+    <value>تم حذف حسابك والبيانات المرتبطة به.</value>
+  </data>
+  <data name="Dein Konto wurde gelöscht. Die vollständige Entfernung der gespeicherten Daten erfordert administrative Unterstützung." xml:space="preserve">
+    <value>تم حذف حسابك. تتطلب إزالة جميع البيانات المخزنة مساعدة المسؤول.</value>
+  </data>
+  <data name="Bitte gib einen gültigen Anzeigenamen ein (maximal 50 Zeichen)." xml:space="preserve">
+    <value>أدخل اسمًا صالحًا لا يتجاوز 50 حرفًا.</value>
+  </data>
+  <data name="Der Anzeigename konnte nicht gespeichert werden." xml:space="preserve">
+    <value>تعذر حفظ الاسم المعروض.</value>
+  </data>
+  <data name="Dein Anzeigename wurde gespeichert." xml:space="preserve">
+    <value>تم حفظ الاسم المعروض.</value>
+  </data>
+  <data name="Bitte überprüfen Sie Ihre Passworteingaben." xml:space="preserve">
+    <value>يرجى التحقق من كلمات المرور المدخلة.</value>
+  </data>
+  <data name="Das Passwort konnte nicht geändert werden. Prüfen Sie das aktuelle Passwort und die Passwortanforderungen." xml:space="preserve">
+    <value>تعذر تغيير كلمة المرور. تحقق من كلمة المرور الحالية ومتطلبات كلمة المرور الجديدة.</value>
+  </data>
+  <data name="Dein Passwort wurde erfolgreich geändert." xml:space="preserve">
+    <value>تم تغيير كلمة المرور بنجاح.</value>
+  </data>
+  <data name="Bitte wähle ein gültiges Profilbild aus." xml:space="preserve">
+    <value>يرجى اختيار صورة شخصية صالحة.</value>
+  </data>
+  <data name="Das Profilbild darf maximal 2 MB groß sein." xml:space="preserve">
+    <value>يجب ألا يتجاوز حجم الصورة الشخصية 2 ميغابايت.</value>
+  </data>
+  <data name="Bitte wähle ein gültiges JPG-, PNG- oder WebP-Bild." xml:space="preserve">
+    <value>اختر صورة صالحة بصيغة JPG أو PNG أو WebP.</value>
+  </data>
+  <data name="Die Bildauflösung ist zu groß." xml:space="preserve">
+    <value>دقة الصورة كبيرة جدًا.</value>
+  </data>
+  <data name="Das Bild konnte nicht gelesen werden." xml:space="preserve">
+    <value>تعذرت قراءة الصورة.</value>
+  </data>
+  <data name="Das Profilbild konnte nicht verarbeitet werden." xml:space="preserve">
+    <value>تعذرت معالجة الصورة الشخصية.</value>
+  </data>
+  <data name="Das Profilbild konnte nicht gespeichert werden." xml:space="preserve">
+    <value>تعذر حفظ الصورة الشخصية.</value>
+  </data>
+  <data name="Dein Profilbild wurde gespeichert." xml:space="preserve">
+    <value>تم حفظ الصورة الشخصية.</value>
+  </data>
+  <data name="Das Profilbild konnte nicht entfernt werden." xml:space="preserve">
+    <value>تعذرت إزالة الصورة الشخصية.</value>
+  </data>
+  <data name="Dein Profilbild wurde entfernt." xml:space="preserve">
+    <value>تمت إزالة الصورة الشخصية.</value>
+  </data>
+  <data name="Willkommen zurück" xml:space="preserve">
+    <value>مرحبًا بعودتك</value>
+  </data>
+  <data name="Melde dich bei BudgetFlow an." xml:space="preserve">
+    <value>سجّل الدخول إلى BudgetFlow.</value>
+  </data>
+  <data name="Passwort" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="Noch kein Konto?" xml:space="preserve">
+    <value>ليس لديك حساب؟</value>
+  </data>
+  <data name="Konto erstellen" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="Willkommen zur BudgetFlow-Beta." xml:space="preserve">
+    <value>مرحبًا بك في النسخة التجريبية من BudgetFlow.</value>
+  </data>
+  <data name="Passwort wiederholen" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="Einladungscode" xml:space="preserve">
+    <value>رمز الدعوة</value>
+  </data>
+  <data name="Bereits registriert?" xml:space="preserve">
+    <value>لديك حساب بالفعل؟</value>
+  </data>
+  <data name="Anmeldung nicht möglich. Prüfen Sie Ihre Angaben oder versuchen Sie es später erneut." xml:space="preserve">
+    <value>تعذر تسجيل الدخول. تحقق من بياناتك أو حاول مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="Ungültiger Einladungscode." xml:space="preserve">
+    <value>رمز الدعوة غير صالح.</value>
+  </data>
+  <data name="Bitte überprüfen Sie Benutzername und Passwort." xml:space="preserve">
+    <value>يرجى التحقق من اسم المستخدم وكلمة المرور.</value>
+  </data>
+  <data name="Registrierung nicht möglich. Prüfen Sie Ihre Angaben." xml:space="preserve">
+    <value>تعذر إنشاء الحساب. تحقق من بياناتك.</value>
+  </data>
+  <data name="Anzeigen" xml:space="preserve">
+    <value>إظهار</value>
+  </data>
+  <data name="Verbergen" xml:space="preserve">
+    <value>إخفاء</value>
+  </data>
+  <data name="Passwort anzeigen" xml:space="preserve">
+    <value>إظهار كلمة المرور</value>
+  </data>
+  <data name="Passwort verbergen" xml:space="preserve">
+    <value>إخفاء كلمة المرور</value>
+  </data>
+  <data name="Profile.AccountEyebrow" xml:space="preserve">
+    <value>حساب شخصي</value>
+  </data>
+  <data name="Monatsübersicht" xml:space="preserve">
+    <value>النظرة الشهرية</value>
+  </data>
+  <data name="Vorheriger Monat" xml:space="preserve">
+    <value>الشهر السابق</value>
+  </data>
+  <data name="Nächster Monat" xml:space="preserve">
+    <value>الشهر التالي</value>
+  </data>
+  <data name="Monat" xml:space="preserve">
+    <value>الشهر</value>
+  </data>
+  <data name="Jahr" xml:space="preserve">
+    <value>السنة</value>
+  </data>
+  <data name="Aktueller Monat" xml:space="preserve">
+    <value>الشهر الحالي</value>
+  </data>
+  <data name="Dein Monatssaldo" xml:space="preserve">
+    <value>رصيدك الشهري</value>
+  </data>
+  <data name="Einnahmen abzüglich Ausgaben" xml:space="preserve">
+    <value>الإيرادات مطروحًا منها المصروفات</value>
+  </data>
+  <data name="Einnahmen" xml:space="preserve">
+    <value>الإيرادات</value>
+  </data>
+  <data name="Ausgaben" xml:space="preserve">
+    <value>المصروفات</value>
+  </data>
+  <data name="Fehlbetrag" xml:space="preserve">
+    <value>العجز</value>
+  </data>
+  <data name="Verbleibender Anteil" xml:space="preserve">
+    <value>النسبة المتبقية</value>
+  </data>
+  <data name="Ohne Einnahmen ist kein prozentualer Anteil berechenbar." xml:space="preserve">
+    <value>لا يمكن حساب النسبة المئوية دون إيرادات.</value>
+  </data>
+  <data name="Deine Budgets" xml:space="preserve">
+    <value>ميزانياتك</value>
+  </data>
+  <data name="Behalte deinen finanziellen Spielraum im Blick." xml:space="preserve">
+    <value>تابع المبالغ المالية المتاحة لديك.</value>
+  </data>
+  <data name="Alle ansehen" xml:space="preserve">
+    <value>عرض الكل</value>
+  </data>
+  <data name="Noch keine Budgets" xml:space="preserve">
+    <value>لا توجد ميزانيات بعد</value>
+  </data>
+  <data name="Lege ein Budget fest und behalte deine Ausgaben im Blick." xml:space="preserve">
+    <value>حدد ميزانية وتابع مصروفاتك.</value>
+  </data>
+  <data name="Budgets verwalten" xml:space="preserve">
+    <value>إدارة الميزانيات</value>
+  </data>
+  <data name="Gesamtbudget" xml:space="preserve">
+    <value>الميزانية الإجمالية</value>
+  </data>
+  <data name="Budget überschritten" xml:space="preserve">
+    <value>تم تجاوز الميزانية</value>
+  </data>
+  <data name="Budget ausgeschöpft" xml:space="preserve">
+    <value>تم استنفاد الميزانية</value>
+  </data>
+  <data name="Noch verfügbar" xml:space="preserve">
+    <value>المبلغ المتبقي</value>
+  </data>
+  <data name="ausgegeben" xml:space="preserve">
+    <value>تم إنفاقه</value>
+  </data>
+  <data name="Ausgaben nach Kategorie" xml:space="preserve">
+    <value>المصروفات حسب الفئة</value>
+  </data>
+  <data name="Verteilung deiner monatlichen Ausgaben" xml:space="preserve">
+    <value>توزيع مصروفاتك الشهرية</value>
+  </data>
+  <data name="Noch keine Ausgaben" xml:space="preserve">
+    <value>لا توجد مصروفات بعد</value>
+  </data>
+  <data name="Für diesen Monat liegen noch keine Ausgaben vor." xml:space="preserve">
+    <value>لا توجد مصروفات مسجلة لهذا الشهر.</value>
+  </data>
+  <data name="Transaktion erfassen" xml:space="preserve">
+    <value>إضافة معاملة</value>
+  </data>
+  <data name="Verteilung der Ausgaben nach Kategorie" xml:space="preserve">
+    <value>توزيع المصروفات حسب الفئة</value>
+  </data>
+  <data name="Die Ausgaben stehen in der folgenden Tabelle." xml:space="preserve">
+    <value>المصروفات مدرجة في الجدول التالي.</value>
+  </data>
+  <data name="Gesamt" xml:space="preserve">
+    <value>الإجمالي</value>
+  </data>
+  <data name="Kategorie" xml:space="preserve">
+    <value>الفئة</value>
+  </data>
+  <data name="Das Diagramm konnte nicht geladen werden. Die Ausgaben sind weiterhin in der Tabelle verfügbar." xml:space="preserve">
+    <value>تعذر تحميل الرسم البياني. لا تزال المصروفات متاحة في الجدول.</value>
+  </data>
+  <data name="Bitte wähle einen gültigen Monat und ein gültiges Jahr." xml:space="preserve">
+    <value>يرجى اختيار شهر وسنة صالحين.</value>
+  </data>
+  <data name="Anteil" xml:space="preserve">
+    <value>النسبة</value>
+  </data>
+  <data name="Kumulierter Saldo" xml:space="preserve">
+    <value>الرصيد التراكمي</value>
+  </data>
+  <data name="Tagessaldo" xml:space="preserve">
+    <value>الرصيد اليومي</value>
+  </data>
+  <data name="Entwicklung des Monatssaldos" xml:space="preserve">
+    <value>تطور الرصيد الشهري</value>
+  </data>
+  <data name="Dein finanzieller Verlauf" xml:space="preserve">
+    <value>مسارك المالي</value>
+  </data>
+  <data name="Kumulierter Monatssaldo" xml:space="preserve">
+    <value>الرصيد الشهري التراكمي</value>
+  </data>
+  <data name="Noch keine Buchungen" xml:space="preserve">
+    <value>لا توجد معاملات بعد</value>
+  </data>
+  <data name="Dein finanzieller Verlauf erscheint, sobald du Transaktionen erfasst." xml:space="preserve">
+    <value>سيظهر مسارك المالي بمجرد تسجيل المعاملات.</value>
+  </data>
+  <data name="Animation aus" xml:space="preserve">
+    <value>إيقاف الحركة</value>
+  </data>
+  <data name="Interaktiver finanzieller Verlauf" xml:space="preserve">
+    <value>الرسم البياني المالي التفاعلي</value>
+  </data>
+  <data name="Mit den Pfeiltasten kannst du die Tageswerte erkunden. Escape blendet die Auswahl aus." xml:space="preserve">
+    <value>استخدم مفاتيح الأسهم لاستعراض القيم اليومية واضغط Escape لإلغاء التحديد.</value>
+  </data>
+  <data name="Kumulierter Monatssaldo. Tageswerte stehen unter dem Diagramm." xml:space="preserve">
+    <value>الرصيد الشهري التراكمي. القيم اليومية مدرجة أسفل الرسم البياني.</value>
+  </data>
+  <data name="Monatsbeginn" xml:space="preserve">
+    <value>بداية الشهر</value>
+  </data>
+  <data name="Saldo am Endpunkt" xml:space="preserve">
+    <value>الرصيد النهائي</value>
+  </data>
+  <data name="Enthält bereits erfasste Buchungen mit zukünftigen Datumsangaben." xml:space="preserve">
+    <value>يتضمن معاملات مسجلة بتواريخ مستقبلية.</value>
+  </data>
+  <data name="Tageswerte anzeigen" xml:space="preserve">
+    <value>عرض القيم اليومية</value>
+  </data>
+  <data name="Datum" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="Saldo" xml:space="preserve">
+    <value>الرصيد</value>
+  </data>
+  <data name="Transaktion bearbeiten" xml:space="preserve">
+    <value>تعديل المعاملة</value>
+  </data>
+  <data name="Neue Transaktion" xml:space="preserve">
+    <value>معاملة جديدة</value>
+  </data>
+  <data name="Gespeicherte Transaktionen" xml:space="preserve">
+    <value>المعاملات المسجلة</value>
+  </data>
+  <data name="Alle" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Dieser Monat" xml:space="preserve">
+    <value>هذا الشهر</value>
+  </data>
+  <data name="Letzter Monat" xml:space="preserve">
+    <value>الشهر الماضي</value>
+  </data>
+  <data name="Dieses Jahr" xml:space="preserve">
+    <value>هذه السنة</value>
+  </data>
+  <data name="Erfasse oder bearbeite eine Einnahme oder Ausgabe." xml:space="preserve">
+    <value>أضف أو عدّل إيرادًا أو مصروفًا.</value>
+  </data>
+  <data name="Betrag (€)" xml:space="preserve">
+    <value>المبلغ (€)</value>
+  </data>
+  <data name="Bitte auswählen" xml:space="preserve">
+    <value>يرجى الاختيار</value>
+  </data>
+  <data name="Einnahme" xml:space="preserve">
+    <value>إيراد</value>
+  </data>
+  <data name="Ausgabe" xml:space="preserve">
+    <value>مصروف</value>
+  </data>
+  <data name="Beschreibung (optional)" xml:space="preserve">
+    <value>الوصف (اختياري)</value>
+  </data>
+  <data name="Abbrechen" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Verwalte deine Einnahmen und Ausgaben." xml:space="preserve">
+    <value>أدر إيراداتك ومصروفاتك.</value>
+  </data>
+  <data name="Anzahl der Transaktionen:" xml:space="preserve">
+    <value>عدد المعاملات:</value>
+  </data>
+  <data name="Summen der angezeigten Transaktionen" xml:space="preserve">
+    <value>إجماليات المعاملات المعروضة</value>
+  </data>
+  <data name="Alle Buchungen" xml:space="preserve">
+    <value>جميع المعاملات</value>
+  </data>
+  <data name="Gesamter Zeitraum" xml:space="preserve">
+    <value>جميع الفترات</value>
+  </data>
+  <data name="Individuell" xml:space="preserve">
+    <value>مخصص</value>
+  </data>
+  <data name="Transaktionen suchen" xml:space="preserve">
+    <value>البحث عن المعاملات</value>
+  </data>
+  <data name="Transaktionen suchen …" xml:space="preserve">
+    <value>البحث عن المعاملات …</value>
+  </data>
+  <data name="Suchen" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Buchungsart" xml:space="preserve">
+    <value>نوع المعاملة</value>
+  </data>
+  <data name="Zeitraum" xml:space="preserve">
+    <value>الفترة</value>
+  </data>
+  <data name="Individueller Zeitraum" xml:space="preserve">
+    <value>فترة مخصصة</value>
+  </data>
+  <data name="Weitere" xml:space="preserve">
+    <value>المزيد</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>تصفية</value>
+  </data>
+  <data name="Von" xml:space="preserve">
+    <value>من</value>
+  </data>
+  <data name="Bis" xml:space="preserve">
+    <value>إلى</value>
+  </data>
+  <data name="Alle Kategorien" xml:space="preserve">
+    <value>جميع الفئات</value>
+  </data>
+  <data name="Zurücksetzen" xml:space="preserve">
+    <value>إعادة تعيين</value>
+  </data>
+  <data name="Anwenden" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="Aktive Filter:" xml:space="preserve">
+    <value>عوامل التصفية النشطة:</value>
+  </data>
+  <data name="Suchfilter entfernen" xml:space="preserve">
+    <value>إزالة تصفية البحث</value>
+  </data>
+  <data name="Suche:" xml:space="preserve">
+    <value>البحث:</value>
+  </data>
+  <data name="Zeitraum entfernen" xml:space="preserve">
+    <value>إزالة تصفية الفترة</value>
+  </data>
+  <data name="– offen" xml:space="preserve">
+    <value>– دون تاريخ انتهاء</value>
+  </data>
+  <data name="Typfilter entfernen" xml:space="preserve">
+    <value>إزالة تصفية النوع</value>
+  </data>
+  <data name="Kategoriefilter entfernen" xml:space="preserve">
+    <value>إزالة تصفية الفئة</value>
+  </data>
+  <data name="Alle entfernen" xml:space="preserve">
+    <value>إزالة الكل</value>
+  </data>
+  <data name="Keine Transaktionen gefunden" xml:space="preserve">
+    <value>لم يتم العثور على معاملات</value>
+  </data>
+  <data name="Keine passenden Transaktionen gefunden." xml:space="preserve">
+    <value>لا توجد معاملات مطابقة.</value>
+  </data>
+  <data name="Heute" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Gestern" xml:space="preserve">
+    <value>أمس</value>
+  </data>
+  <data name="Beschreibung" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Bearbeiten" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Löschen" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Transaktion wirklich löschen?" xml:space="preserve">
+    <value>هل تريد حذف هذه المعاملة؟</value>
+  </data>
+  <data name="Bitte geben Sie einen gültigen Betrag ein." xml:space="preserve">
+    <value>يرجى إدخال مبلغ صالح.</value>
+  </data>
+  <data name="Bitte wählen Sie ein gültiges Datum." xml:space="preserve">
+    <value>يرجى اختيار تاريخ صالح.</value>
+  </data>
+  <data name="Bitte wählen Sie eine Kategorie." xml:space="preserve">
+    <value>يرجى اختيار فئة.</value>
+  </data>
+  <data name="Bitte wählen Sie ein gültiges Startdatum." xml:space="preserve">
+    <value>يرجى اختيار تاريخ بداية صالح.</value>
+  </data>
+  <data name="Bitte wählen Sie ein gültiges Enddatum." xml:space="preserve">
+    <value>يرجى اختيار تاريخ نهاية صالح.</value>
+  </data>
+  <data name="Struktur für deine Finanzen." xml:space="preserve">
+    <value>نظّم شؤونك المالية.</value>
+  </data>
+  <data name="Neue Kategorie" xml:space="preserve">
+    <value>فئة جديدة</value>
+  </data>
+  <data name="Kategorie bearbeiten" xml:space="preserve">
+    <value>تعديل الفئة</value>
+  </data>
+  <data name="Kategoriename" xml:space="preserve">
+    <value>اسم الفئة</value>
+  </data>
+  <data name="Kategoriename eingeben" xml:space="preserve">
+    <value>أدخل اسم الفئة</value>
+  </data>
+  <data name="Typ" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="Vordefinierte Kategorie" xml:space="preserve">
+    <value>فئة محددة مسبقًا</value>
+  </data>
+  <data name="Vordefiniert" xml:space="preserve">
+    <value>محددة مسبقًا</value>
+  </data>
+  <data name="Eigene Kategorie" xml:space="preserve">
+    <value>فئة مخصصة</value>
+  </data>
+  <data name="Anteil von" xml:space="preserve">
+    <value>نسبة</value>
+  </data>
+  <data name="der Einnahmen" xml:space="preserve">
+    <value>من الإيرادات</value>
+  </data>
+  <data name="der Ausgaben" xml:space="preserve">
+    <value>من المصروفات</value>
+  </data>
+  <data name="Transaktionen ansehen" xml:space="preserve">
+    <value>عرض المعاملات</value>
+  </data>
+  <data name="Kategorie wirklich löschen?" xml:space="preserve">
+    <value>هل تريد حذف هذه الفئة؟</value>
+  </data>
+  <data name="Vordefinierte Kategorien können nicht geändert oder gelöscht werden." xml:space="preserve">
+    <value>لا يمكن تعديل الفئات المحددة مسبقًا أو حذفها.</value>
+  </data>
+  <data name="Vordefinierte Kategorien können nicht geändert werden." xml:space="preserve">
+    <value>لا يمكن تعديل الفئات المحددة مسبقًا.</value>
+  </data>
+  <data name="Bitte geben Sie einen Kategorienamen ein." xml:space="preserve">
+    <value>يرجى إدخال اسم الفئة.</value>
+  </data>
+  <data name="Bitte wählen Sie einen gültigen Kategorietyp." xml:space="preserve">
+    <value>يرجى اختيار نوع فئة صالح.</value>
+  </data>
+  <data name="Bitte wählen Sie einen gültigen Monat und ein gültiges Jahr." xml:space="preserve">
+    <value>يرجى اختيار شهر وسنة صالحين.</value>
+  </data>
+  <data name="Deine Ausgaben. Unter Kontrolle." xml:space="preserve">
+    <value>مصروفاتك تحت السيطرة.</value>
+  </data>
+  <data name="Neues Budget" xml:space="preserve">
+    <value>ميزانية جديدة</value>
+  </data>
+  <data name="Budget bearbeiten" xml:space="preserve">
+    <value>تعديل الميزانية</value>
+  </data>
+  <data name="Budgetbetrag (€)" xml:space="preserve">
+    <value>مبلغ الميزانية (€)</value>
+  </data>
+  <data name="Für diesen Monat wurden noch keine Budgets festgelegt." xml:space="preserve">
+    <value>لم يتم تحديد ميزانيات لهذا الشهر.</value>
+  </data>
+  <data name="Budget erstellen" xml:space="preserve">
+    <value>إنشاء ميزانية</value>
+  </data>
+  <data name="Überschritten" xml:space="preserve">
+    <value>تم التجاوز</value>
+  </data>
+  <data name="Limit erreicht" xml:space="preserve">
+    <value>تم بلوغ الحد</value>
+  </data>
+  <data name="Limit fast erreicht" xml:space="preserve">
+    <value>اقتربت من الحد</value>
+  </data>
+  <data name="Im Budget" xml:space="preserve">
+    <value>ضمن الميزانية</value>
+  </data>
+  <data name="Kategoriebudgets" xml:space="preserve">
+    <value>ميزانيات الفئات</value>
+  </data>
+  <data name="Monatliches Gesamtlimit" xml:space="preserve">
+    <value>الحد الشهري الإجمالي</value>
+  </data>
+  <data name="Kategoriebudget" xml:space="preserve">
+    <value>ميزانية الفئة</value>
+  </data>
+  <data name="Budget wirklich löschen?" xml:space="preserve">
+    <value>هل تريد حذف هذه الميزانية؟</value>
+  </data>
+  <data name="Ausgeschöpft" xml:space="preserve">
+    <value>المستخدم</value>
+  </data>
+  <data name="Von {0} Gesamtbudget" xml:space="preserve">
+    <value>من إجمالي ميزانية قدرها {0}</value>
+  </data>
+  <data name="Bereits ausgegeben" xml:space="preserve">
+    <value>المبلغ المنفق</value>
+  </data>
+  <data name="Budgetlimit" xml:space="preserve">
+    <value>حد الميزانية</value>
+  </data>
+  <data name="Budgetauslastung" xml:space="preserve">
+    <value>نسبة استخدام الميزانية</value>
+  </data>
+  <data name="Prozent" xml:space="preserve">
+    <value>بالمئة</value>
+  </data>
+  <data name="verfügbar" xml:space="preserve">
+    <value>متاح</value>
+  </data>
+  <data name="Gesamtbudgets und Kategoriebudgets werden unabhängig voneinander ausgewertet." xml:space="preserve">
+    <value>يتم تقييم الميزانيات الإجمالية وميزانيات الفئات بشكل مستقل.</value>
+  </data>
+  <data name="Bitte geben Sie einen gültigen Budgetbetrag ein." xml:space="preserve">
+    <value>يرجى إدخال مبلغ ميزانية صالح.</value>
+  </data>
+  <data name="Bitte geben Sie einen gültigen Monat im Format MM.JJJJ ein." xml:space="preserve">
+    <value>يرجى إدخال شهر صالح بصيغة MM.YYYY.</value>
+  </data>
+  <data name="Category.Gehalt" xml:space="preserve">
+    <value>الراتب</value>
+  </data>
+  <data name="Category.Sozialleistungen" xml:space="preserve">
+    <value>المساعدات الاجتماعية</value>
+  </data>
+  <data name="Category.Sonstige Einnahmen" xml:space="preserve">
+    <value>إيرادات أخرى</value>
+  </data>
+  <data name="Category.Wohnen" xml:space="preserve">
+    <value>السكن</value>
+  </data>
+  <data name="Category.Lebensmittel" xml:space="preserve">
+    <value>المواد الغذائية</value>
+  </data>
+  <data name="Category.Mobilität" xml:space="preserve">
+    <value>المواصلات</value>
+  </data>
+  <data name="Category.Gesundheit" xml:space="preserve">
+    <value>الصحة</value>
+  </data>
+  <data name="Category.Freizeit" xml:space="preserve">
+    <value>الترفيه</value>
+  </data>
+  <data name="Category.Sonstige Ausgaben" xml:space="preserve">
+    <value>مصروفات أخرى</value>
+  </data>
+  <data name="Verstehe deine Finanzen. Erkenne Veränderungen." xml:space="preserve">
+    <value>افهم شؤونك المالية وتابع التغيرات.</value>
+  </data>
+  <data name="Gesamtes Jahr" xml:space="preserve">
+    <value>السنة كاملة</value>
+  </data>
+  <data name="Jahresübersicht {0}" xml:space="preserve">
+    <value>النظرة السنوية {0}</value>
+  </data>
+  <data name="Ansicht" xml:space="preserve">
+    <value>طريقة العرض</value>
+  </data>
+  <data name="Tabelle" xml:space="preserve">
+    <value>جدول</value>
+  </data>
+  <data name="Diagramme" xml:space="preserve">
+    <value>الرسوم البيانية</value>
+  </data>
+  <data name="Die Diagramme konnten nicht geladen werden. Bitte verwenden Sie die Tabellenansicht." xml:space="preserve">
+    <value>تعذر تحميل الرسوم البيانية. يرجى استخدام عرض الجدول.</value>
+  </data>
+  <data name="Für die Diagrammansicht muss JavaScript aktiviert sein." xml:space="preserve">
+    <value>يجب تفعيل JavaScript لعرض الرسوم البيانية.</value>
+  </data>
+  <data name="Bewege den Mauszeiger über ein Diagramm oder tippe auf einen Datenpunkt, um weitere Informationen zu erhalten." xml:space="preserve">
+    <value>مرّر المؤشر فوق الرسم البياني أو اضغط على نقطة لعرض المزيد من المعلومات.</value>
+  </data>
+  <data name="Für diesen Zeitraum liegen keine Ausgaben vor." xml:space="preserve">
+    <value>لا توجد مصروفات لهذه الفترة.</value>
+  </data>
+  <data name="Finanzentwicklung" xml:space="preserve">
+    <value>التطور المالي</value>
+  </data>
+  <data name="Einnahmen und Ausgaben im Monatsverlauf." xml:space="preserve">
+    <value>تطور الإيرادات والمصروفات الشهرية.</value>
+  </data>
+  <data name="Vergleich der Einnahmen und Ausgaben" xml:space="preserve">
+    <value>مقارنة الإيرادات والمصروفات</value>
+  </data>
+  <data name="Monatliche Saldoentwicklung" xml:space="preserve">
+    <value>تطور الرصيد الشهري</value>
+  </data>
+  <data name="Differenz zwischen Einnahmen und Ausgaben je Monat." xml:space="preserve">
+    <value>الفرق بين الإيرادات والمصروفات لكل شهر.</value>
+  </data>
+  <data name="Auswertungstabelle" xml:space="preserve">
+    <value>جدول التقارير</value>
+  </data>
+  <data name="Monatliche Entwicklung" xml:space="preserve">
+    <value>التطور الشهري</value>
+  </data>
+  <data name="Keine Buchungsdaten" xml:space="preserve">
+    <value>لا توجد بيانات معاملات</value>
+  </data>
+  <data name="zum Vorjahr" xml:space="preserve">
+    <value>مقارنة بالسنة الماضية</value>
+  </data>
+  <data name="zum Vormonat" xml:space="preserve">
+    <value>مقارنة بالشهر الماضي</value>
+  </data>
+  <data name="gegenüber" xml:space="preserve">
+    <value>مقابل</value>
+  </data>
+  <data name="Keine Vergleichsdaten" xml:space="preserve">
+    <value>لا توجد بيانات للمقارنة</value>
+  </data>
+  <data name="Monatsdurchschnitt" xml:space="preserve">
+    <value>المتوسط الشهري</value>
+  </data>
+  <data name="Vergleichszeitraum:" xml:space="preserve">
+    <value>فترة المقارنة:</value>
+  </data>
+  <data name="Ein Periodenvergleich erfordert Buchungen in beiden Zeiträumen." xml:space="preserve">
+    <value>تتطلب المقارنة وجود معاملات في كلتا الفترتين.</value>
+  </data>
+  <data name="Durchschnitte basieren auf {0} abgeschlossenen Monaten mit Buchungen im dargestellten Verlauf. Monate ohne Buchungen werden als Datenlücken dargestellt." xml:space="preserve">
+    <value>تستند المتوسطات إلى {0} أشهر مكتملة تحتوي على معاملات ضمن الفترة المعروضة. تظهر الأشهر دون معاملات كفجوات في البيانات.</value>
+  </data>
+  <data name="Die Gesamtbeträge enthalten bereits erfasste Buchungen mit einem zukünftigen Datum. Der laufende Periodenvergleich berücksichtigt diese nicht." xml:space="preserve">
+    <value>تشمل الإجماليات المعاملات المسجلة بتواريخ مستقبلية، لكنها مستبعدة من مقارنة الفترة الحالية.</value>
+  </data>
+  <data name="Saldoquote" xml:space="preserve">
+    <value>نسبة الرصيد</value>
+  </data>
+  <data name="Saldo im Verhältnis zu den Einnahmen" xml:space="preserve">
+    <value>الرصيد نسبةً إلى الإيرادات</value>
+  </data>
+  <data name="Monatliche Finanzentwicklung – Detailwerte" xml:space="preserve">
+    <value>التطور المالي الشهري – القيم التفصيلية</value>
+  </data>
+  <data name="Bitte geben Sie ein gültiges Jahr ein." xml:space="preserve">
+    <value>يرجى إدخال سنة صالحة.</value>
+  </data>
+  <data name="Bitte wählen Sie einen gültigen Zeitraum." xml:space="preserve">
+    <value>يرجى اختيار فترة صالحة.</value>
+  </data>
+  <data name="Monatlicher Saldo" xml:space="preserve">
+    <value>الرصيد الشهري</value>
+  </data>
+  <data name="Finanzprognose" xml:space="preserve">
+    <value>التوقعات المالية</value>
+  </data>
+  <data name="Deine finanzielle Zukunft im Blick." xml:space="preserve">
+    <value>تابع مستقبلك المالي.</value>
+  </data>
+  <data name="Prognosezeitraum" xml:space="preserve">
+    <value>فترة التوقعات</value>
+  </data>
+  <data name="Zukünftige finanzielle Entwicklung" xml:space="preserve">
+    <value>التطور المالي المستقبلي</value>
+  </data>
+  <data name="{0} Monate" xml:space="preserve">
+    <value>{0} أشهر</value>
+  </data>
+  <data name="Berechnungsgrundlage" xml:space="preserve">
+    <value>أساس الحساب</value>
+  </data>
+  <data name="Durchschnittliche Einnahmen und Ausgaben der letzten drei abgeschlossenen Kalendermonate." xml:space="preserve">
+    <value>متوسط الإيرادات والمصروفات خلال الأشهر التقويمية الثلاثة المكتملة الأخيرة.</value>
+  </data>
+  <data name="Voraussichtlicher Überschuss" xml:space="preserve">
+    <value>الفائض المتوقع</value>
+  </data>
+  <data name="Voraussichtliches Defizit" xml:space="preserve">
+    <value>العجز المتوقع</value>
+  </data>
+  <data name="Ausgeglichene Prognose" xml:space="preserve">
+    <value>توقعات متوازنة</value>
+  </data>
+  <data name="Prognostizierter Gesamtsaldo" xml:space="preserve">
+    <value>إجمالي الرصيد المتوقع</value>
+  </data>
+  <data name="Prognostizierter kumulierter Saldo" xml:space="preserve">
+    <value>الرصيد التراكمي المتوقع</value>
+  </data>
+  <data name="Prognostizierte Entwicklung" xml:space="preserve">
+    <value>التطور المتوقع</value>
+  </data>
+  <data name="Rechnerische Schätzung. Kein tatsächlicher Kontostand." xml:space="preserve">
+    <value>تقدير حسابي وليس رصيدًا فعليًا للحساب.</value>
+  </data>
+  <data name="Ø Monatliche Einnahmen" xml:space="preserve">
+    <value>متوسط الإيرادات الشهرية</value>
+  </data>
+  <data name="Ø Monatliche Ausgaben" xml:space="preserve">
+    <value>متوسط المصروفات الشهرية</value>
+  </data>
+  <data name="Historischer Durchschnitt" xml:space="preserve">
+    <value>المتوسط التاريخي</value>
+  </data>
+  <data name="Erwarteter monatlicher Saldo" xml:space="preserve">
+    <value>الرصيد الشهري المتوقع</value>
+  </data>
+  <data name="Die Diagramme konnten nicht geladen werden. Die tabellarische Prognose bleibt verfügbar." xml:space="preserve">
+    <value>تعذر تحميل الرسوم البيانية. لا يزال جدول التوقعات متاحًا.</value>
+  </data>
+  <data name="Für die Diagramme muss JavaScript aktiviert sein." xml:space="preserve">
+    <value>يجب تفعيل JavaScript لعرض الرسوم البيانية.</value>
+  </data>
+  <data name="Erwartete Einnahmen und Ausgaben" xml:space="preserve">
+    <value>الإيرادات والمصروفات المتوقعة</value>
+  </data>
+  <data name="Monatliche Schätzwerte auf Grundlage der historischen Durchschnittswerte." xml:space="preserve">
+    <value>تقديرات شهرية تستند إلى المتوسطات التاريخية.</value>
+  </data>
+  <data name="Prognose im Detail" xml:space="preserve">
+    <value>التوقعات بالتفصيل</value>
+  </data>
+  <data name="Hinweise zur Prognose" xml:space="preserve">
+    <value>ملاحظات حول التوقعات</value>
+  </data>
+  <data name="Die Prognose ist eine rechnerische Schätzung auf Basis historischer Durchschnittswerte." xml:space="preserve">
+    <value>التوقعات تقدير حسابي يستند إلى المتوسطات التاريخية.</value>
+  </data>
+  <data name="Der aktuelle Monat wird nicht berücksichtigt. Die Prognose beginnt im nächsten Kalendermonat." xml:space="preserve">
+    <value>لا يتم احتساب الشهر الحالي. تبدأ التوقعات في الشهر التقويمي القادم.</value>
+  </data>
+  <data name="Zukünftige Transaktionen werden nicht in die Berechnung einbezogen." xml:space="preserve">
+    <value>لا يتم تضمين المعاملات المستقبلية في الحساب.</value>
+  </data>
+  <data name="Saisonale Schwankungen und unerwartete finanzielle Veränderungen werden nicht vorhergesagt." xml:space="preserve">
+    <value>لا تشمل التوقعات التقلبات الموسمية والتغيرات المالية غير المتوقعة.</value>
+  </data>
+  <data name="Der kumulierte Prognosesaldo entspricht keinem tatsächlichen Kontostand." xml:space="preserve">
+    <value>الرصيد التراكمي المتوقع لا يمثل رصيدًا فعليًا للحساب.</value>
+  </data>
+  <data name="Durch die Prognose werden keine Transaktionen erstellt oder verändert." xml:space="preserve">
+    <value>لا تؤدي التوقعات إلى إنشاء معاملات أو تعديلها.</value>
+  </data>
+  <data name="Unzureichende Datengrundlage" xml:space="preserve">
+    <value>بيانات غير كافية</value>
+  </data>
+  <data name="Eine Finanzprognose kann derzeit nicht berechnet werden." xml:space="preserve">
+    <value>لا يمكن حساب التوقعات المالية حاليًا.</value>
+  </data>
+  <data name="In jedem der letzten drei abgeschlossenen Kalendermonate muss mindestens eine Transaktion vorhanden sein." xml:space="preserve">
+    <value>يجب تسجيل معاملة واحدة على الأقل في كل شهر من الأشهر التقويمية الثلاثة المكتملة الأخيرة.</value>
+  </data>
+  <data name="Gespeicherte Transaktionen anzeigen" xml:space="preserve">
+    <value>عرض المعاملات المسجلة</value>
+  </data>
+  <data name="Bitte wählen Sie 3, 6 oder 12 Monate." xml:space="preserve">
+    <value>يرجى اختيار 3 أو 6 أو 12 شهرًا.</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>البداية</value>
+  </data>
+  <data name="Prognostizierter Saldo" xml:space="preserve">
+    <value>الرصيد المتوقع</value>
+  </data>
+  <data name="Rechnerischer Ausgangswert: 0 €" xml:space="preserve">
+    <value>القيمة الحسابية الابتدائية: 0 €</value>
+  </data>
+  <data name="Kein tatsächlicher Kontostand" xml:space="preserve">
+    <value>ليس رصيدًا فعليًا للحساب</value>
+  </data>
+  <data name="Erwartete Einnahmen" xml:space="preserve">
+    <value>الإيرادات المتوقعة</value>
+  </data>
+  <data name="Erwartete Ausgaben" xml:space="preserve">
+    <value>المصروفات المتوقعة</value>
+  </data>
+  <data name="Deine Ziele. Deine Zukunft." xml:space="preserve">
+    <value>أهدافك. مستقبلك.</value>
+  </data>
+  <data name="Neues Sparziel erstellen" xml:space="preserve">
+    <value>إنشاء هدف ادخاري جديد</value>
+  </data>
+  <data name="Dein Sparfortschritt" xml:space="preserve">
+    <value>تقدمك في الادخار</value>
+  </data>
+  <data name="Von insgesamt {0}" xml:space="preserve">
+    <value>من إجمالي {0}</value>
+  </data>
+  <data name="Gesamter Sparfortschritt" xml:space="preserve">
+    <value>إجمالي تقدم الادخار</value>
+  </data>
+  <data name="Aktive Sparziele" xml:space="preserve">
+    <value>الأهداف الادخارية النشطة</value>
+  </data>
+  <data name="Erreichte Sparziele" xml:space="preserve">
+    <value>الأهداف الادخارية المحققة</value>
+  </data>
+  <data name="Geplante Sparraten" xml:space="preserve">
+    <value>مساهمات الادخار المخططة</value>
+  </data>
+  <data name="Nur bestätigte Sparbeiträge zählen als Guthaben." xml:space="preserve">
+    <value>تُحتسب مساهمات الادخار المؤكدة فقط ضمن الرصيد.</value>
+  </data>
+  <data name="Monatliches Sparbudget" xml:space="preserve">
+    <value>ميزانية الادخار الشهرية</value>
+  </data>
+  <data name="Nicht berechenbar" xml:space="preserve">
+    <value>غير قابل للحساب</value>
+  </data>
+  <data name="Historisches Sparpotenzial:" xml:space="preserve">
+    <value>إمكانية الادخار وفق البيانات السابقة:</value>
+  </data>
+  <data name="Eine rechnerische Schätzung, kein verfügbares Bankguthaben." xml:space="preserve">
+    <value>تقدير حسابي وليس رصيدًا مصرفيًا متاحًا.</value>
+  </data>
+  <data name="Eigenes monatliches Sparbudget (€)" xml:space="preserve">
+    <value>ميزانية ادخار شهرية مخصصة (€)</value>
+  </data>
+  <data name="Automatisch" xml:space="preserve">
+    <value>تلقائي</value>
+  </data>
+  <data name="Berechnen" xml:space="preserve">
+    <value>احسب</value>
+  </data>
+  <data name="Verplantes Sparbudget" xml:space="preserve">
+    <value>ميزانية الادخار المخصصة</value>
+  </data>
+  <data name="Verplant" xml:space="preserve">
+    <value>المخصص</value>
+  </data>
+  <data name="Finanzierungslücke" xml:space="preserve">
+    <value>فجوة التمويل</value>
+  </data>
+  <data name="Das gewählte Sparbudget liegt über dem historischen Sparpotenzial." xml:space="preserve">
+    <value>تتجاوز ميزانية الادخار المحددة إمكانية الادخار وفق البيانات السابقة.</value>
+  </data>
+  <data name="Die Verteilung erfolgt nach Priorität. Erreichte Ziele geben ihr Sparbudget für weitere Ziele frei. Eigene Sparbudgets dienen der Simulation." xml:space="preserve">
+    <value>يتم توزيع المبالغ حسب الأولوية. تتيح الأهداف المحققة ميزانيتها للأهداف الأخرى. تُستخدم الميزانيات المخصصة للمحاكاة.</value>
+  </data>
+  <data name="Sparziel erstellen" xml:space="preserve">
+    <value>إنشاء هدف ادخاري</value>
+  </data>
+  <data name="Meine Sparziele ({0})" xml:space="preserve">
+    <value>أهدافي الادخارية ({0})</value>
+  </data>
+  <data name="Noch keine Sparziele" xml:space="preserve">
+    <value>لا توجد أهداف ادخارية بعد</value>
+  </data>
+  <data name="Erstelle dein erstes Sparziel und plane deine Zukunft." xml:space="preserve">
+    <value>أنشئ هدفك الادخاري الأول وخطط لمستقبلك.</value>
+  </data>
+  <data name="Priorität {0}" xml:space="preserve">
+    <value>الأولوية {0}</value>
+  </data>
+  <data name="Erreicht" xml:space="preserve">
+    <value>تم تحقيقه</value>
+  </data>
+  <data name="Sparfortschritt" xml:space="preserve">
+    <value>تقدم الادخار</value>
+  </data>
+  <data name="{0} % erreicht" xml:space="preserve">
+    <value>تم تحقيق {0}%</value>
+  </data>
+  <data name="{0} fehlen" xml:space="preserve">
+    <value>المتبقي {0}</value>
+  </data>
+  <data name="Geplante Sparrate" xml:space="preserve">
+    <value>مساهمة الادخار المخططة</value>
+  </data>
+  <data name="Woche" xml:space="preserve">
+    <value>أسبوع</value>
+  </data>
+  <data name="Zuteilung im nächsten Monat" xml:space="preserve">
+    <value>المبلغ المخصص للشهر القادم</value>
+  </data>
+  <data name="Gewünschtes Zieldatum" xml:space="preserve">
+    <value>التاريخ المستهدف</value>
+  </data>
+  <data name="Offen" xml:space="preserve">
+    <value>غير محدد</value>
+  </data>
+  <data name="Ziel erreicht am" xml:space="preserve">
+    <value>تاريخ تحقيق الهدف</value>
+  </data>
+  <data name="Voraussichtliches Ziel" xml:space="preserve">
+    <value>التاريخ المتوقع لتحقيق الهدف</value>
+  </data>
+  <data name="Erforderliche monatliche Sparrate" xml:space="preserve">
+    <value>مساهمة الادخار الشهرية المطلوبة</value>
+  </data>
+  <data name="Ziel fristgerecht erreicht" xml:space="preserve">
+    <value>تم تحقيق الهدف في الموعد المحدد</value>
+  </data>
+  <data name="Ziel nach dem Zieldatum erreicht" xml:space="preserve">
+    <value>تم تحقيق الهدف بعد الموعد المحدد</value>
+  </data>
+  <data name="Ziel voraussichtlich erreichbar" xml:space="preserve">
+    <value>من المتوقع تحقيق الهدف في الموعد المحدد</value>
+  </data>
+  <data name="Zieldatum voraussichtlich nicht erreichbar" xml:space="preserve">
+    <value>من غير المتوقع تحقيق الهدف في الموعد المحدد</value>
+  </data>
+  <data name="+ Sparbeitrag erfassen" xml:space="preserve">
+    <value>+ تسجيل مساهمة ادخارية</value>
+  </data>
+  <data name="Beitrag bestätigen" xml:space="preserve">
+    <value>تأكيد المساهمة</value>
+  </data>
+  <data name="Sparbeiträge ({0})" xml:space="preserve">
+    <value>مساهمات الادخار ({0})</value>
+  </data>
+  <data name="Startguthaben:" xml:space="preserve">
+    <value>الرصيد الابتدائي:</value>
+  </data>
+  <data name="Sparbeitrag wirklich löschen?" xml:space="preserve">
+    <value>هل تريد حذف مساهمة الادخار؟</value>
+  </data>
+  <data name="Beitrag löschen" xml:space="preserve">
+    <value>حذف المساهمة</value>
+  </data>
+  <data name="Noch keine Sparbeiträge." xml:space="preserve">
+    <value>لا توجد مساهمات ادخارية بعد.</value>
+  </data>
+  <data name="Sparziel verwalten" xml:space="preserve">
+    <value>إدارة الهدف الادخاري</value>
+  </data>
+  <data name="Änderungen speichern" xml:space="preserve">
+    <value>حفظ التغييرات</value>
+  </data>
+  <data name="Sparziel und alle zugehörigen Sparbeiträge wirklich löschen?" xml:space="preserve">
+    <value>هل تريد حذف الهدف الادخاري وجميع مساهماته؟</value>
+  </data>
+  <data name="Sparziel löschen" xml:space="preserve">
+    <value>حذف الهدف الادخاري</value>
+  </data>
+  <data name="Hinweise zur Sparplanung" xml:space="preserve">
+    <value>ملاحظات حول التخطيط الادخاري</value>
+  </data>
+  <data name="Sparbeiträge werden nicht als Einnahmen oder Ausgaben verbucht." xml:space="preserve">
+    <value>لا تُسجل مساهمات الادخار كإيرادات أو مصروفات.</value>
+  </data>
+  <data name="Prognosen verändern das tatsächliche Sparguthaben nicht." xml:space="preserve">
+    <value>لا تغير التوقعات رصيد الادخار الفعلي.</value>
+  </data>
+  <data name="Die Berechnung beginnt im nächsten Kalendermonat." xml:space="preserve">
+    <value>يبدأ الحساب في الشهر التقويمي القادم.</value>
+  </data>
+  <data name="Wöchentliche Sparraten werden mit 52 / 12 in Monatswerte umgerechnet und auf volle Cent abgerundet." xml:space="preserve">
+    <value>تُحوّل مساهمات الادخار الأسبوعية إلى مبالغ شهرية باستخدام 52 / 12 وتُقرّب نزولًا إلى أقرب سنت.</value>
+  </data>
+  <data name="Bei gleicher Priorität werden ältere Sparziele zuerst berücksichtigt." xml:space="preserve">
+    <value>عند تساوي الأولويات تُعطى الأسبقية للأهداف الأقدم.</value>
+  </data>
+  <data name="Prognosen erfolgen zum Monatsende und höchstens für 100 Jahre." xml:space="preserve">
+    <value>تُحسب التوقعات في نهاية كل شهر ولمدة أقصاها 100 سنة.</value>
+  </data>
+  <data name="Das eingegebene Sparbudget ist eine Simulation und keine dauerhafte Einstellung." xml:space="preserve">
+    <value>ميزانية الادخار المدخلة مخصصة للمحاكاة وليست إعدادًا دائمًا.</value>
+  </data>
+  <data name="Die Anwendung nimmt keine Banküberweisungen vor." xml:space="preserve">
+    <value>لا ينفذ التطبيق أي تحويلات مصرفية.</value>
+  </data>
+  <data name="Name des Sparziels" xml:space="preserve">
+    <value>اسم الهدف الادخاري</value>
+  </data>
+  <data name="z. B. Urlaub" xml:space="preserve">
+    <value>مثلًا: إجازة</value>
+  </data>
+  <data name="Zielbetrag (€)" xml:space="preserve">
+    <value>المبلغ المستهدف (€)</value>
+  </data>
+  <data name="Startguthaben (€)" xml:space="preserve">
+    <value>الرصيد الابتدائي (€)</value>
+  </data>
+  <data name="Gewünschtes Zieldatum (optional)" xml:space="preserve">
+    <value>التاريخ المستهدف (اختياري)</value>
+  </data>
+  <data name="Geplante Sparrate (€)" xml:space="preserve">
+    <value>مساهمة الادخار المخططة (€)</value>
+  </data>
+  <data name="Sparintervall" xml:space="preserve">
+    <value>دورية الادخار</value>
+  </data>
+  <data name="Monatlich" xml:space="preserve">
+    <value>شهريًا</value>
+  </data>
+  <data name="Wöchentlich" xml:space="preserve">
+    <value>أسبوعيًا</value>
+  </data>
+  <data name="Priorität (1 = höchste)" xml:space="preserve">
+    <value>الأولوية (1 = الأعلى)</value>
+  </data>
+  <data name="Bitte wählen Sie ein gültiges Sparintervall." xml:space="preserve">
+    <value>يرجى اختيار دورية ادخار صالحة.</value>
+  </data>
+  <data name="Bitte wählen Sie eine Priorität zwischen 1 und 999." xml:space="preserve">
+    <value>يرجى اختيار أولوية بين 1 و999.</value>
+  </data>
+  <data name="Bitte geben Sie einen gültigen Betrag mit höchstens zwei Nachkommastellen ein." xml:space="preserve">
+    <value>يرجى إدخال مبلغ صالح بمنزلتين عشريتين كحد أقصى.</value>
+  </data>
+  <data name="Bitte geben Sie ein gültiges Datum ein." xml:space="preserve">
+    <value>يرجى إدخال تاريخ صالح.</value>
+  </data>
+  <data name="Bitte wählen Sie eine Ausgabenkategorie." xml:space="preserve">
+    <value>يرجى اختيار فئة مصروفات.</value>
+  </data>
+  <data name="Für diesen Monat existiert bereits ein solches Budget." xml:space="preserve">
+    <value>توجد بالفعل ميزانية من هذا النوع لهذا الشهر.</value>
+  </data>
+  <data name="Das Budget wurde nicht gefunden." xml:space="preserve">
+    <value>لم يتم العثور على الميزانية.</value>
+  </data>
+  <data name="Diese Kategorie existiert bereits." xml:space="preserve">
+    <value>هذه الفئة موجودة بالفعل.</value>
+  </data>
+  <data name="Die Kategorie wird noch verwendet und kann nicht gelöscht werden." xml:space="preserve">
+    <value>لا تزال هذه الفئة مستخدمة ولا يمكن حذفها.</value>
+  </data>
+  <data name="Die Kategorie wurde nicht gefunden." xml:space="preserve">
+    <value>لم يتم العثور على الفئة.</value>
+  </data>
+  <data name="Der Prognosezeitraum muss 3, 6 oder 12 Monate betragen." xml:space="preserve">
+    <value>يجب أن تكون فترة التوقعات 3 أو 6 أو 12 شهرًا.</value>
+  </data>
+  <data name="Bitte geben Sie einen gültigen positiven Betrag mit höchstens zwei Nachkommastellen ein." xml:space="preserve">
+    <value>يرجى إدخال مبلغ موجب صالح بمنزلتين عشريتين كحد أقصى.</value>
+  </data>
+  <data name="Ungültiger Transaktionstyp." xml:space="preserve">
+    <value>نوع المعاملة غير صالح.</value>
+  </data>
+  <data name="Ungültiger Monat." xml:space="preserve">
+    <value>الشهر غير صالح.</value>
+  </data>
+  <data name="Ungültiges Jahr." xml:space="preserve">
+    <value>السنة غير صالحة.</value>
+  </data>
+  <data name="Ungültiger Zeitraum." xml:space="preserve">
+    <value>الفترة غير صالحة.</value>
+  </data>
+  <data name="Das Sparziel wurde nicht gefunden." xml:space="preserve">
+    <value>لم يتم العثور على الهدف الادخاري.</value>
+  </data>
+  <data name="Bitte geben Sie einen Namen mit maximal 100 Zeichen ein." xml:space="preserve">
+    <value>يرجى إدخال اسم لا يتجاوز 100 حرف.</value>
+  </data>
+  <data name="Das Zieldatum darf nicht vor dem Startdatum liegen." xml:space="preserve">
+    <value>لا يمكن أن يسبق التاريخ المستهدف تاريخ البداية.</value>
+  </data>
+  <data name="Das Beitragsdatum muss zwischen dem Startdatum und heute liegen." xml:space="preserve">
+    <value>يجب أن يكون تاريخ المساهمة بين تاريخ البداية واليوم.</value>
+  </data>
+  <data name="Der Sparbeitrag wurde nicht gefunden." xml:space="preserve">
+    <value>لم يتم العثور على مساهمة الادخار.</value>
+  </data>
+  <data name="Der Transaktionstyp darf nicht geändert werden." xml:space="preserve">
+    <value>لا يمكن تغيير نوع المعاملة.</value>
+  </data>
+  <data name="Das Startdatum darf nicht nach dem Enddatum liegen." xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ البداية بعد تاريخ النهاية.</value>
+  </data>
+  <data name="Bitte wählen Sie eine passende Kategorie." xml:space="preserve">
+    <value>يرجى اختيار فئة مناسبة.</value>
+  </data>
+  <data name="Die Transaktion wurde nicht gefunden." xml:space="preserve">
+    <value>لم يتم العثور على المعاملة.</value>
+  </data>
+  <data name="Budget month must begin on the first day." xml:space="preserve">
+    <value>يجب أن تبدأ الميزانية في اليوم الأول من الشهر.</value>
+  </data>
+  <data name="Budgets require an expense category." xml:space="preserve">
+    <value>تتطلب الميزانيات فئة مصروفات.</value>
+  </data>
+  <data name="Invalid transaction type." xml:space="preserve">
+    <value>نوع المعاملة غير صالح.</value>
+  </data>
+  <data name="Predefined categories cannot be renamed." xml:space="preserve">
+    <value>لا يمكن إعادة تسمية الفئات المحددة مسبقًا.</value>
+  </data>
+  <data name="Amount must be positive." xml:space="preserve">
+    <value>يجب أن يكون المبلغ موجبًا.</value>
+  </data>
+  <data name="Only two decimal places are allowed." xml:space="preserve">
+    <value>يُسمح بمنزلتين عشريتين كحد أقصى.</value>
+  </data>
+  <data name="Amount is too large." xml:space="preserve">
+    <value>المبلغ كبير جدًا.</value>
+  </data>
+  <data name="Savings capacity cannot be negative." xml:space="preserve">
+    <value>لا يمكن أن تكون إمكانية الادخار سالبة.</value>
+  </data>
+  <data name="Savings goal is not completed." xml:space="preserve">
+    <value>لم يتم تحقيق الهدف الادخاري بعد.</value>
+  </data>
+  <data name="Invalid start date." xml:space="preserve">
+    <value>تاريخ البداية غير صالح.</value>
+  </data>
+  <data name="Name is too long." xml:space="preserve">
+    <value>الاسم طويل جدًا.</value>
+  </data>
+  <data name="Initial savings cannot be negative." xml:space="preserve">
+    <value>لا يمكن أن يكون الرصيد الابتدائي سالبًا.</value>
+  </data>
+  <data name="Savings rate cannot be negative." xml:space="preserve">
+    <value>لا يمكن أن تكون مساهمة الادخار سالبة.</value>
+  </data>
+  <data name="Invalid target date." xml:space="preserve">
+    <value>التاريخ المستهدف غير صالح.</value>
+  </data>
+  <data name="Invalid savings frequency." xml:space="preserve">
+    <value>دورية الادخار غير صالحة.</value>
+  </data>
+  <data name="Invalid priority." xml:space="preserve">
+    <value>الأولوية غير صالحة.</value>
+  </data>
+  <data name="Invalid contribution ID." xml:space="preserve">
+    <value>معرّف المساهمة غير صالح.</value>
+  </data>
+  <data name="Contribution not found." xml:space="preserve">
+    <value>لم يتم العثور على مساهمة الادخار.</value>
+  </data>
+  <data name="Invalid contribution date." xml:space="preserve">
+    <value>تاريخ المساهمة غير صالح.</value>
+  </data>
+  <data name="Savings total is too large." xml:space="preserve">
+    <value>إجمالي رصيد الادخار كبير جدًا.</value>
+  </data>
+  <data name="The transaction type cannot be changed." xml:space="preserve">
+    <value>لا يمكن تغيير نوع المعاملة.</value>
+  </data>
+  <data name="Datenschutz" xml:space="preserve">
+    <value>الخصوصية</value>
+  </data>
+  <data name="Hinweise zur Datenverarbeitung" xml:space="preserve">
+    <value>معلومات حول معالجة البيانات</value>
+  </data>
+  <data name="BudgetFlow ist ein studentisches Softwareprojekt zur persönlichen Finanzverwaltung." xml:space="preserve">
+    <value>BudgetFlow هو مشروع برمجي جامعي لإدارة الشؤون المالية الشخصية.</value>
+  </data>
+  <data name="Bitte verwende während der Testphase ausschließlich fiktive Finanzdaten." xml:space="preserve">
+    <value>يرجى استخدام بيانات مالية افتراضية فقط خلال المرحلة التجريبية.</value>
+  </data>
+  <data name="Die vollständigen Datenschutzhinweise werden vor der öffentlichen Bereitstellung ergänzt." xml:space="preserve">
+    <value>سيتم استكمال إشعار الخصوصية قبل الإطلاق العام.</value>
+  </data>
+  <data name="Fehler" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="Bei der Verarbeitung deiner Anfrage ist ein Fehler aufgetreten." xml:space="preserve">
+    <value>حدث خطأ أثناء معالجة طلبك.</value>
+  </data>
+  <data name="Bitte versuche es erneut." xml:space="preserve">
+    <value>يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Anfrage-ID:" xml:space="preserve">
+    <value>معرّف الطلب:</value>
+  </data>
+  <data name="Zur Startseite" xml:space="preserve">
+    <value>العودة إلى الصفحة الرئيسية</value>
+  </data>
+  <data name="Mein Konto" xml:space="preserve">
+    <value>حسابي</value>
+  </data>
+  <data name="Anmeldung erfolgreich" xml:space="preserve">
+    <value>تم تسجيل الدخول بنجاح</value>
+  </data>
+  <data name="Willkommen, {0}!" xml:space="preserve">
+    <value>مرحبًا، {0}!</value>
+  </data>
+  <data name="Dein persönlicher Finanzbereich steht bereit." xml:space="preserve">
+    <value>مساحتك المالية الشخصية جاهزة.</value>
+  </data>
+  <data name="Zum Dashboard" xml:space="preserve">
+    <value>الانتقال إلى لوحة المعلومات</value>
+  </data>
+  <data name="Privacy.Introduction" xml:space="preserve">
+    <value>BudgetFlow مشروع برمجي طلابي لإدارة الشؤون المالية الشخصية.</value>
+  </data>
+  <data name="Privacy.BetaNotice" xml:space="preserve">
+    <value>مسودة قبل الإتاحة الخارجية. اختبار طوعي: استخدم بيانات مالية وهمية فقط ولا تُدخل معلومات شخصية حساسة أو بيانات تخص الآخرين.</value>
+  </data>
+  <data name="Privacy.Online.Title" xml:space="preserve">
+    <value>الاستخدام عبر الإنترنت</value>
+  </data>
+  <data name="Privacy.Online.Body" xml:space="preserve">
+    <value>يُتاح BudgetFlow للاختبار الطوعي بالدعوة فقط ضمن مشروع برمجي طلابي، بهدف تقييم الوظائف وسهولة الاستخدام والأمان. تتطلب الوظائف عبر الإنترنت اسم مستخدم وكلمة مرور ورمز دعوة. لا يمكن إنشاء حساب عبر الإنترنت دون هذه البيانات، بينما لا تتطلب النسخة المحلية حساباً عبر الإنترنت.</value>
+  </data>
+  <data name="Privacy.Account.Title" xml:space="preserve">
+    <value>الحساب والملف الشخصي</value>
+  </data>
+  <data name="Privacy.Account.Body" xml:space="preserve">
+    <value>يُخزَّن اسم المستخدم وتجزئة كلمة المرور ومعرّف الحساب وتاريخ التسجيل (عند تسجيله) والبيانات التقنية المتعلقة بأمان الحساب، بما فيها محاولات تسجيل الدخول الفاشلة ومعلومات قفل الحساب. اسم العرض وصورة الملف الشخصي اختياريان. استخدم اسماً مستعاراً وصورة لا يظهر فيها أشخاص يمكن التعرف عليهم إن رغبت. لا تُخزَّن كلمات المرور كنص صريح.</value>
+  </data>
+  <data name="Privacy.Financial.Title" xml:space="preserve">
+    <value>البيانات المالية</value>
+  </data>
+  <data name="Privacy.Financial.Body" xml:space="preserve">
+    <value>تُعالَج بيانات الدخل والمصروفات والفئات والميزانيات وأهداف الادخار والمساهمات المدخلة لإعداد الملخصات والحسابات والتوقعات. يقتصر شرط استخدام البيانات الوهمية على الاختبار عبر الإنترنت.</value>
+  </data>
+  <data name="Privacy.Technical.Title" xml:space="preserve">
+    <value>البيانات التقنية والسجلات</value>
+  </data>
+  <data name="Privacy.Technical.Body" xml:space="preserve">
+    <value>عند الوصول إلى التطبيق تُعالَج عناوين IP وأوقات الطلبات والعناوين المطلوبة ورموز حالة HTTP، وعند الاقتضاء معلومات المتصفح وعنوان الإحالة، إضافة إلى معلومات الأخطاء والأمان التقنية. تُستخدم عناوين IP، من بين أغراض أخرى، للحد من الطلبات المفرطة. وتساعد السجلات في تشغيل الخدمة وتحليل الأخطاء ومنع إساءة الاستخدام. وقد يُسجَّل معرّف الحساب إذا تعذّر حذف الملفات المرتبطة به.</value>
+  </data>
+  <data name="Privacy.Security.Title" xml:space="preserve">
+    <value>أمان البيانات</value>
+  </data>
+  <data name="Privacy.Security.Body" xml:space="preserve">
+    <value>يستخدم التطبيق عبر الإنترنت اتصال HTTPS وقواعد بيانات مالية منفصلة لكل حساب وضوابط الوصول وتجزئة كلمات المرور وملفات تعريف ارتباط محمية ونسخاً احتياطية مشفرة. كما تُخزَّن مفاتيح حماية ملفات تعريف ارتباط التطبيق بصورة مشفرة. لا تضمن هذه التدابير أماناً مطلقاً؛ ولا توجد طبقة تشفير إضافية على مستوى قواعد بيانات SQLite المستخدمة أثناء التشغيل.</value>
+  </data>
+  <data name="Privacy.Storage.Title" xml:space="preserve">
+    <value>ملفات تعريف الارتباط والتخزين في المتصفح</value>
+  </data>
+  <data name="Privacy.Storage.Body" xml:space="preserve">
+    <value>يستخدم BudgetFlow ملفات تعريف الارتباط لتسجيل الدخول وحماية النماذج ورسائل الحالة المؤقتة واللغة المختارة. تبلغ صلاحية تذكرة المصادقة عبر الإنترنت أربع ساعات، وترتبط حماية النماذج والرسائل المؤقتة بالجلسة أو العملية المعنية. تُحفظ اللغة المختارة لمدة تصل إلى سنة. ويُحفظ اختيار المظهر الفاتح أو الداكن محلياً في المتصفح بالمفتاح budgetflow-theme إلى أن تحذف بيانات الموقع أو يحذفها المتصفح. يخدم التخزين الوظائف المطلوبة صراحةً وفق المادة 25 الفقرة 2 البند 2 من قانون TDDDG الألماني، بقدر ما يكون ضرورياً بصورة صارمة. يمكنك حذف بيانات الموقع من المتصفح، وقد يؤدي ذلك إلى فقدان تسجيل الدخول والتفضيلات. لا يُقصد استخدام التتبع الإعلاني أو التحليلي. عند إخفاء التفاصيل المالية في لوحة المعلومات، يُحفظ هذا التفضيل وحده في تخزين الجلسة لعلامة التبويب هذه (budgetflow-dashboard-private). يقتصر الإخفاء على الشاشة ولا يمنع الوصول إلى البيانات.</value>
+  </data>
+  <data name="Privacy.Deletion.Title" xml:space="preserve">
+    <value>تصدير البيانات وحذف الحساب</value>
+  </data>
+  <data name="Privacy.Deletion.Body" xml:space="preserve">
+    <value>يمكنك من الملف الشخصي تصدير بياناتك المالية بصيغة JSON وحذف حسابك بعد التأكيد بكلمة المرور. يحذف التطبيق الحساب ويحاول حذف قاعدة البيانات الشخصية وملفات السجل المرتبطة بها وصورة الملف الشخصي. إذا تعذّر حذف الملفات، يشير التطبيق إلى ضرورة الحصول على مساعدة إدارية. تواصل مع المشغّل في هذه الحالة. لا تُحذف تلقائياً النسخ المصدّرة إلى جهازك أو النسخ الاحتياطية المحتفظ بها مؤقتاً.</value>
+  </data>
+  <data name="Privacy.Rights.Title" xml:space="preserve">
+    <value>حقوقك المتعلقة بالخصوصية</value>
+  </data>
+  <data name="Privacy.Rights.Body" xml:space="preserve">
+    <value>وفقاً للائحة العامة لحماية البيانات، يحق لك طلب الوصول إلى بياناتك وتصحيحها وحذفها وتقييد معالجتها، ونقلها عند انطباق الشروط. يمكنك الاعتراض على المعالجة المستندة إلى المادة 6 الفقرة 1 الحرف (f) لأسباب تتعلق بوضعك الخاص وفق المادة 21. ويحق لك تقديم شكوى إلى سلطة رقابية لحماية البيانات، ومنها المركز المستقل لحماية البيانات في شليسفيغ هولشتاين (ULD): https://www.datenschutzzentrum.de/. لا يُقصد خلال الاختبار اتخاذ قرارات ذات أثر قانوني أو أثر مماثل كبير بالمعنى الوارد في المادة 22.</value>
+  </data>
+  <data name="Privacy.Controller.Title" xml:space="preserve">
+    <value>المسؤول عن معالجة البيانات</value>
+  </data>
+  <data name="Privacy.Controller.Body" xml:space="preserve">
+    <value>غالب الوهباني (Ghaleb Al-Wahbani)، المسؤول عن مشروع BudgetFlow البرمجي الطلابي. تُقدَّم بيانات التواصل للمشاركين في الاختبار شخصياً قبل التسجيل. آخر تحديث: 13 ديسمبر 2026.</value>
+  </data>
+  <data name="Privacy.Legal.Title" xml:space="preserve">
+    <value>أغراض المعالجة والأسس القانونية</value>
+  </data>
+  <data name="Privacy.Legal.Body" xml:space="preserve">
+    <value>يستند توفير التطبيق وتقييمه وإدارة الحسابات والأمان التقني وتحليل الأخطاء والاستعادة من النسخ الاحتياطية إلى المصلحة المشروعة للمسؤول عن المشروع في تشغيل اختبار طلابي آمن وفعّال، وفق المادة 6 الفقرة 1 الحرف (f) من اللائحة العامة لحماية البيانات (GDPR)، بقدر ما تكون المعالجة ضرورية لهذه الأغراض. وتُقيَّم الأسس القانونية لوظائف الملف الشخصي الاختيارية بشكل منفصل. وتُطبَّق المادة 6 الفقرة 1 الحرف (c) عندما تكون المعالجة ضرورية للوفاء بالالتزامات القانونية المتعلقة بحماية البيانات.</value>
+  </data>
+  <data name="Privacy.Hosting.Title" xml:space="preserve">
+    <value>الاستضافة والجهات المستلمة</value>
+  </data>
+  <data name="Privacy.Hosting.Body" xml:space="preserve">
+    <value>يعمل التطبيق عبر الإنترنت على خادم تابع لشركة Hetzner Online GmbH في نورنبرغ بألمانيا، بموجب اتفاقية لمعالجة البيانات وفق المادة 28 من اللائحة العامة لحماية البيانات. يدير المسؤول عن المشروع التطبيق، ويمكنه الوصول إلى البيانات المخزنة عند الحاجة إلى الدعم التقني. وتُحفظ نسخة احتياطية مشفرة على الحاسوب الخاص بالمسؤول عن المشروع في ألمانيا. ولا يُقصد مشاركة البيانات لأغراض إعلانية.</value>
+  </data>
+  <data name="Privacy.Retention.Title" xml:space="preserve">
+    <value>مدة الاحتفاظ والنسخ الاحتياطية</value>
+  </data>
+  <data name="Privacy.Retention.Body" xml:space="preserve">
+    <value>تُحفظ الحسابات وبيانات الاختبار المرتبطة بها طوال مدة الاختبار أو حتى حذف الحساب قبل ذلك. ضُبط الاحتفاظ بالسجلات الاعتيادية للويب والتطبيق والأمان على نحو سبعة أيام، وقد تختلف مدة الاحتفاظ الفعلية بسبب تدوير السجلات والسجلات الإدارية. قد تتضمن النسخ الاحتياطية المشفرة بيانات حسابات حُذفت سابقاً إلى حين حذف تلك النسخ. يُعتزم حذف بيانات المختبرين، بما فيها النسخ الاحتياطية ذات الصلة، بحلول 31 ديسمبر 2026 ما لم يقتضِ التزام قانوني بالاحتفاظ أو دفاع قانوني ضروري خلاف ذلك. عند الاستعادة يجب مراعاة عمليات الحذف التي حدثت بعد إنشاء النسخة.</value>
+  </data>
+  <data name="Privacy.Contact.Title" xml:space="preserve">
+    <value>التواصل المباشر</value>
+  </data>
+  <data name="Privacy.Contact.Body" xml:space="preserve">
+    <value>إذا كانت لديك أسئلة بشأن الخصوصية أو كنت ترغب في ممارسة حقوقك المتعلقة بحماية البيانات، يمكنك التواصل مباشرة مع المسؤول عن المشروع. وتُقدَّم لك بيانات التواصل شخصياً ضمن الدعوة للمشاركة في الاختبار قبل التسجيل.</value>
+  </data>
+
+  <data name="Privacy.Local.Title" xml:space="preserve">
+    <value>الاستخدام المحلي</value>
+  </data>
+  <data name="Privacy.Local.Body" xml:space="preserve">
+    <value>عند الاستخدام المحلي بالطريقة المخصصة، تحفظ البيانات المالية في قاعدة بيانات SQLite على جهازك دون الحاجة إلى حساب إلكتروني.</value>
+  </data>
+  <data name="Privacy.LocalDeletion.Title" xml:space="preserve">
+    <value>إدارة البيانات المحلية</value>
+  </data>
+  <data name="Privacy.LocalDeletion.Body" xml:space="preserve">
+    <value>تتولى بنفسك إدارة قاعدة البيانات المحلية ونسخها الاحتياطية. أغلق التطبيق قبل نسخ ملفات قاعدة البيانات احتياطيا أو حذفها.</value>
+  </data>
+  <data name="Privacy.BackToLogin" xml:space="preserve">
+    <value>العودة إلى تسجيل الدخول</value>
+  </data>
+  <data name="Help.Title" xml:space="preserve">
+    <value>المساعدة والأسئلة الشائعة</value>
+  </data>
+  <data name="Help.Support" xml:space="preserve">
+    <value>الدعم</value>
+  </data>
+  <data name="Help.Quick" xml:space="preserve">
+    <value>مساعدة سريعة</value>
+  </data>
+  <data name="Help.AllQuestions" xml:space="preserve">
+    <value>عرض جميع الأسئلة</value>
+  </data>
+  <data name="Help.Heading" xml:space="preserve">
+    <value>كيف يمكننا مساعدتك؟</value>
+  </data>
+  <data name="Help.Introduction" xml:space="preserve">
+    <value>اعثر على إجابات للأسئلة الشائعة حول BudgetFlow.</value>
+  </data>
+  <data name="Help.Search" xml:space="preserve">
+    <value>ابحث في الأسئلة...</value>
+  </data>
+  <data name="Help.Empty" xml:space="preserve">
+    <value>لم يتم العثور على أسئلة مطابقة.</value>
+  </data>
+  <data name="Help.Group.GettingStarted" xml:space="preserve">
+    <value>البدء</value>
+  </data>
+  <data name="Help.Group.Accounts" xml:space="preserve">
+    <value>الحساب والأمان</value>
+  </data>
+  <data name="Help.Group.Finance" xml:space="preserve">
+    <value>الإدارة المالية</value>
+  </data>
+  <data name="Help.Group.Personalization" xml:space="preserve">
+    <value>البيانات والتخصيص</value>
+  </data>
+  <data name="Help.About.Q" xml:space="preserve">
+    <value>ما هو BudgetFlow؟</value>
+  </data>
+  <data name="Help.About.A" xml:space="preserve">
+    <value>BudgetFlow تطبيق لإدارة الشؤون المالية الشخصية تم تطويره كمشروع جامعي.</value>
+  </data>
+  <data name="Help.Free.Q" xml:space="preserve">
+    <value>هل BudgetFlow مجاني؟</value>
+  </data>
+  <data name="Help.Free.A" xml:space="preserve">
+    <value>المشاركة في المرحلة التجريبية الحالية مجانية.</value>
+  </data>
+  <data name="Help.Invitation.Q" xml:space="preserve">
+    <value>لماذا أحتاج إلى رمز دعوة؟</value>
+  </data>
+  <data name="Help.Invitation.A" xml:space="preserve">
+    <value>يقتصر التسجيل عبر الإنترنت على المختبرين المدعوين خلال المرحلة التجريبية.</value>
+  </data>
+  <data name="Help.Offline.Q" xml:space="preserve">
+    <value>هل يمكنني استخدام BudgetFlow دون إنترنت؟</value>
+  </data>
+  <data name="Help.Offline.A" xml:space="preserve">
+    <value>نعم. تحفظ النسخة المحلية البيانات المالية على جهازك ولا تتطلب حسابا إلكترونيا.</value>
+  </data>
+  <data name="Help.Password.Q" xml:space="preserve">
+    <value>ماذا يحدث إذا نسيت كلمة المرور؟</value>
+  </data>
+  <data name="Help.Password.A" xml:space="preserve">
+    <value>استعادة كلمة المرور تلقائيا غير متاحة حاليا. احتفظ بكلمة المرور في مكان آمن.</value>
+  </data>
+  <data name="Help.Isolation.Q" xml:space="preserve">
+    <value>هل يستطيع المستخدمون الآخرون رؤية بياناتي المالية؟</value>
+  </data>
+  <data name="Help.Isolation.A" xml:space="preserve">
+    <value>تستخدم الحسابات الإلكترونية قواعد بيانات مالية منفصلة. لا يستطيع المستخدمون العاديون الآخرون الوصول إلى بياناتك عبر حساباتهم.</value>
+  </data>
+  <data name="Help.Profile.Q" xml:space="preserve">
+    <value>هل يمكنني تغيير اسم المستخدم أو كلمة المرور؟</value>
+  </data>
+  <data name="Help.Profile.A" xml:space="preserve">
+    <value>يمكنك تغيير اسم العرض وكلمة المرور من ملفك الشخصي. يبقى اسم المستخدم لتسجيل الدخول دون تغيير.</value>
+  </data>
+  <data name="Help.Delete.Q" xml:space="preserve">
+    <value>هل يمكنني حذف حسابي؟</value>
+  </data>
+  <data name="Help.Delete.A" xml:space="preserve">
+    <value>نعم. يمكن حذف الحساب الإلكتروني من الملف الشخصي بعد تأكيد كلمة المرور. راجع صفحة الخصوصية للمزيد من المعلومات.</value>
+  </data>
+  <data name="Help.Bank.Q" xml:space="preserve">
+    <value>هل يمكنني ربط حسابي البنكي؟</value>
+  </data>
+  <data name="Help.Bank.A" xml:space="preserve">
+    <value>لا. يتم إدخال المعاملات يدويا حاليا.</value>
+  </data>
+  <data name="Help.Categories.Q" xml:space="preserve">
+    <value>هل يمكنني إنشاء فئات خاصة بي؟</value>
+  </data>
+  <data name="Help.Categories.A" xml:space="preserve">
+    <value>نعم. يمكنك إنشاء فئات مخصصة للإيرادات والمصروفات.</value>
+  </data>
+  <data name="Help.Budget.Q" xml:space="preserve">
+    <value>ماذا يحدث إذا تجاوزت الميزانية؟</value>
+  </data>
+  <data name="Help.Budget.A" xml:space="preserve">
+    <value>يعرض BudgetFlow قيمة التجاوز دون منع تسجيل مصروفات إضافية.</value>
+  </data>
+  <data name="Help.Forecast.Q" xml:space="preserve">
+    <value>كيف يتم حساب التوقعات المالية؟</value>
+  </data>
+  <data name="Help.Forecast.A" xml:space="preserve">
+    <value>تستخدم التوقعات البيانات المالية التاريخية للأشهر المكتملة. وهي تقديرات وليست ضمانا للنتائج المستقبلية.</value>
+  </data>
+  <data name="Help.Savings.Q" xml:space="preserve">
+    <value>هل تعتبر مساهمات الادخار مصروفات؟</value>
+  </data>
+  <data name="Help.Savings.A" xml:space="preserve">
+    <value>لا. تسجل مساهمات الادخار بصورة منفصلة ولا تنشئ معاملات مصروفات تلقائيا.</value>
+  </data>
+  <data name="Help.Currency.Q" xml:space="preserve">
+    <value>هل يدعم BudgetFlow عملات أخرى؟</value>
+  </data>
+  <data name="Help.Currency.A" xml:space="preserve">
+    <value>تتم إدارة جميع المبالغ باليورو حاليا.</value>
+  </data>
+  <data name="Help.Export.Q" xml:space="preserve">
+    <value>هل يمكنني تصدير بياناتي المالية؟</value>
+  </data>
+  <data name="Help.Export.A" xml:space="preserve">
+    <value>يمكن لمستخدمي النسخة الإلكترونية تصدير بياناتهم المالية بصيغة JSON من الملف الشخصي.</value>
+  </data>
+  <data name="Help.Language.Q" xml:space="preserve">
+    <value>هل يمكنني تغيير اللغة؟</value>
+  </data>
+  <data name="Help.Language.A" xml:space="preserve">
+    <value>نعم. يدعم BudgetFlow اللغات الألمانية والإنجليزية والعربية.</value>
+  </data>
+  <data name="Help.Theme.Q" xml:space="preserve">
+    <value>هل يمكنني التبديل بين الوضع الفاتح والداكن؟</value>
+  </data>
+  <data name="Help.Theme.A" xml:space="preserve">
+    <value>نعم. يتم حفظ تفضيل المظهر محليا في متصفحك.</value>
+  </data>
+  <data name="Help.Fictional.Q" xml:space="preserve">
+    <value>هل ينبغي إدخال بيانات مالية حقيقية؟</value>
+  </data>
+  <data name="Help.Fictional.A" xml:space="preserve">
+    <value>استخدم بيانات مالية افتراضية فقط خلال المرحلة التجريبية وتجنب إدخال معلومات شخصية حساسة.</value>
+  </data>
+  <data name="Ein Einzelbetrag darf höchstens 1.000.000 Euro betragen." xml:space="preserve">
+    <value>لا يجوز أن يتجاوز المبلغ الفردي 1,000,000 يورو.</value>
+  </data>
+  <data name="Zielabdeckung: {0} von {1}" xml:space="preserve">
+    <value>تغطية الأهداف: {0} من {1}</value>
+  </data>
+  <data name="Über den Sparzielen: {0}" xml:space="preserve">
+    <value>المبلغ الزائد عن أهداف الادخار: {0}</value>
+  </data>
+  <data name="Über dem Sparziel: {0}" xml:space="preserve">
+    <value>المبلغ الزائد عن هدف الادخار: {0}</value>
+  </data>
+  <data name="Geplante Sparrate (inaktiv)" xml:space="preserve">
+    <value>معدل الادخار المخطط (غير نشط)</value>
+  </data>
+  <data name="Das Gesamtbudget übersteigt die erfassten Einnahmen des ausgewählten Monats um {0}." xml:space="preserve">
+    <value>تتجاوز الميزانية الإجمالية الدخل المسجل للشهر المحدد بمقدار {0}.</value>
+  </data>
+  <data name="Die Summe der Kategoriebudgets übersteigt das Gesamtbudget um {0}." xml:space="preserve">
+    <value>يتجاوز مجموع ميزانيات الفئات الميزانية الإجمالية بمقدار {0}.</value>
+  </data>
+  <data name="Dies ist ein Planungshinweis. Budgets bleiben unabhängig von Einnahmen und verfügbarem Bankguthaben." xml:space="preserve">
+    <value>هذا تنبيه للتخطيط. تظل الميزانيات مستقلة عن الدخل والرصيد البنكي المتاح.</value>
+  </data>
+  <data name="Nicht verplantes Sparbudget" xml:space="preserve">
+    <value>ميزانية الادخار غير المخصصة</value>
+  </data>
+  <data name="Sparzuteilungen sind Planwerte. Bestätigte Sparbeiträge verändern den Monatssaldo nicht." xml:space="preserve">
+    <value>مخصصات الادخار مبالغ مخططة. لا تغير مساهمات الادخار المؤكدة الرصيد الشهري.</value>
+  </data>
+  <data name="Das Zieldatum kann mit den aktuellen Daten und dem Prognosezeitraum nicht beurteilt werden. Ein eigenes Sparbudget ermöglicht eine Simulation." xml:space="preserve">
+    <value>لا يمكن تقييم تاريخ الهدف بناءً على البيانات الحالية وأفق التوقع. يمكن إدخال ميزانية ادخار خاصة للمحاكاة.</value>
+  </data>
+  <data name="Der Prognosesaldo berücksichtigt keine Sparzuteilungen." xml:space="preserve">
+    <value>لا يشمل الرصيد المتوقع مخصصات الادخار.</value>
+  </data>
+  <data name="Auth.UsernameRequired" xml:space="preserve">
+    <value>أدخل اسم المستخدم.</value>
+  </data>
+  <data name="Auth.UsernameFormat" xml:space="preserve">
+    <value>استخدم من 3 إلى 30 حرفًا: الحروف اللاتينية A–Z والأرقام والنقاط والشرطة السفلية والواصلة. دون مسافات.</value>
+  </data>
+  <data name="Auth.UsernameUnavailable" xml:space="preserve">
+    <value>لا يمكن استخدام اسم المستخدم هذا. اختر اسمًا آخر.</value>
+  </data>
+  <data name="Auth.PasswordRequired" xml:space="preserve">
+    <value>أدخل كلمة المرور.</value>
+  </data>
+  <data name="Auth.PasswordLength" xml:space="preserve">
+    <value>يجب أن تتكون كلمة المرور من 12 إلى 128 حرفًا.</value>
+  </data>
+  <data name="Auth.PasswordTooLong" xml:space="preserve">
+    <value>يجب ألا تتجاوز كلمة المرور 128 حرفًا.</value>
+  </data>
+  <data name="Auth.PasswordPolicy" xml:space="preserve">
+    <value>يجب أن تستوفي كلمة المرور جميع المتطلبات الموضحة أدناه.</value>
+  </data>
+  <data name="Auth.ConfirmationRequired" xml:space="preserve">
+    <value>أعد إدخال كلمة المرور.</value>
+  </data>
+  <data name="Auth.PasswordMismatch" xml:space="preserve">
+    <value>كلمتا المرور غير متطابقتين.</value>
+  </data>
+  <data name="Auth.PasswordMatch" xml:space="preserve">
+    <value>كلمتا المرور متطابقتان.</value>
+  </data>
+  <data name="Auth.InvitationRequired" xml:space="preserve">
+    <value>أدخل رمز الدعوة.</value>
+  </data>
+  <data name="Auth.InvitationInvalid" xml:space="preserve">
+    <value>رمز الدعوة غير صالح.</value>
+  </data>
+  <data name="Auth.Rules" xml:space="preserve">
+    <value>متطلبات كلمة المرور</value>
+  </data>
+  <data name="Auth.RuleLength" xml:space="preserve">
+    <value>من 12 إلى 128 حرفًا</value>
+  </data>
+  <data name="Auth.RuleUpper" xml:space="preserve">
+    <value>حرف لاتيني كبير واحد على الأقل (A–Z)</value>
+  </data>
+  <data name="Auth.RuleLower" xml:space="preserve">
+    <value>حرف لاتيني صغير واحد على الأقل (a–z)</value>
+  </data>
+  <data name="Auth.RuleDigit" xml:space="preserve">
+    <value>رقم واحد على الأقل (0–9)</value>
+  </data>
+  <data name="Auth.RuleSpecial" xml:space="preserve">
+    <value>رمز خاص واحد على الأقل</value>
+  </data>
+  <data name="Auth.RuleMet" xml:space="preserve">
+    <value>تم الاستيفاء</value>
+  </data>
+  <data name="Auth.RuleNotMet" xml:space="preserve">
+    <value>لم يتم الاستيفاء بعد</value>
+  </data>
+  <data name="Auth.RegistrationSuccess" xml:space="preserve">
+    <value>تم إنشاء حسابك بنجاح. يمكنك الآن تسجيل الدخول.</value>
+  </data>
+  <data name="Auth.SignInToContinue" xml:space="preserve">
+    <value>سجّل الدخول للمتابعة. إذا انتهت جلستك، سجّل الدخول مجددًا.</value>
+  </data>
+  <data name="Dashboard.HideDetails" xml:space="preserve">
+    <value>إخفاء التفاصيل المالية</value>
+  </data>
+  <data name="Dashboard.Recent" xml:space="preserve">
+    <value>آخر المعاملات المضافة</value>
+  </data>
+  <data name="Dashboard.Hidden" xml:space="preserve">
+    <value>التفاصيل المالية مخفية.</value>
+  </data>
+  <data name="Dashboard.Empty" xml:space="preserve">
+    <value>لم تُضف أي معاملات بعد.</value>
+  </data>
+</root>

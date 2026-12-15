@@ -8,6 +8,7 @@ namespace BudgetFlow.Application;
 public interface ITransactionRepository
 {
     Task<Transaction?> GetAsync(int id);
+    Task<IReadOnlyList<Transaction>> ListRecentlyAddedAsync(int count);
     Task<IReadOnlyList<Transaction>> ListAsync(TransactionFilter filter);
     Task AddAsync(Transaction transaction);
     Task UpdateAsync(Transaction transaction);

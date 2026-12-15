@@ -1,0 +1,82 @@
+@page
+@inject IConfiguration Configuration
+
+@{
+    ViewData["Title"] = BFText["Help.Title"].Value;
+
+    var onlineMode = Configuration.GetValue<bool>("BudgetFlow:OnlineMode");
+    var anonymous = onlineMode && User.Identity?.IsAuthenticated != true;
+
+    if (anonymous)
+    {
+        Layout = "/Pages/Account/_AccountLayout.cshtml";
+    }
+
+    var groups = new[] {
+        (Name: "GettingStarted", Questions: new[] {
+            "About", "Free", "Invitation", "Offline"
+        }),
+        (Name: "Accounts", Questions: new[] {
+            "Password", "Isolation", "Profile", "Delete"
+        }),
+        (Name: "Finance", Questions: new[] {
+            "Bank", "Categories", "Budget", "Forecast",
+            "Savings", "Currency"
+        }),
+        (Name: "Personalization", Questions: new[] {
+            "Export", "Language", "Theme", "Fictional"
+        })
+    };
+}
+
+<div class="bf-help-page">
+    <h1>@BFText["Help.Heading"]</h1>
+    <p class="text-muted">@BFText["Help.Introduction"]</p>
+
+    <div class="mb-4" id="bf-help-search-box" hidden>
+        <input type="search"
+               class="form-control"
+               id="bf-help-search"
+               aria-label="@BFText["Help.Search"]"
+               placeholder="@BFText["Help.Search"]" />
+    </div>
+
+    @foreach (var group in groups)
+    {
+        <section class="bf-help-group mb-4">
+            <h2 class="h5 mb-3">
+                @BFText[$"Help.Group.{group.Name}"]
+            </h2>
+
+            @foreach (var question in group.Questions)
+            {
+                <details class="bf-help-item">
+                    <summary>@BFText[$"Help.{question}.Q"]</summary>
+                    <div class="bf-help-answer">
+                        @BFText[$"Help.{question}.A"]
+                    </div>
+                </details>
+            }
+        </section>
+    }
+
+    <p id="bf-help-empty" class="text-muted"
+       role="status" hidden>
+        @BFText["Help.Empty"]
+    </p>
+
+    <a asp-page="/Privacy">@BFText["Datenschutz"]</a>
+
+    @if (anonymous)
+    {
+        <div class="mt-4">
+            <a asp-page="/Account/Login"
+               class="btn btn-outline-secondary">
+                @BFText["Privacy.BackToLogin"]
+            </a>
+        </div>
+    }
+</div>
+
+<script src="~/js/help.js"
+        asp-append-version="true" defer></script>

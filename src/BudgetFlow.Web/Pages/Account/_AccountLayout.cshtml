@@ -1,0 +1,205 @@
+@{
+    var darkModeLabel = BFText["Dunkler Modus"].Value;
+    var uiLanguage = CultureInfo.CurrentUICulture.Name;
+    var isRtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+    var direction = isRtl ? "rtl" : "ltr";
+    var bootstrapCss = isRtl
+        ? "~/lib/bootstrap/dist/css/bootstrap.rtl.min.css"
+        : "~/lib/bootstrap/dist/css/bootstrap.min.css";
+}
+<!DOCTYPE html>
+<html lang="@uiLanguage" dir="@direction" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] – BudgetFlow</title>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    <link rel="stylesheet"
+          href="@Url.Content(bootstrapCss)" />
+
+    <link rel="stylesheet"
+          href="~/css/account.css"
+          asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/help.css"
+          asp-append-version="true" />
+    <!link rel="icon" type="image/x-icon"
+          sizes="16x16 32x32 48x48 64x64"
+          href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180"
+          href="~/apple-touch-icon.png"
+          asp-append-version="true" />
+
+</head>
+<body class="bf-auth-body"
+      data-show="@BFText["Anzeigen"]"
+      data-hide="@BFText["Verbergen"]"
+      data-show-password="@BFText["Passwort anzeigen"]"
+      data-hide-password="@BFText["Passwort verbergen"]">
+    <main class="bf-auth-shell">
+
+        <section class="bf-auth-brand">
+
+            <div class="bf-auth-logo">
+                <img src="~/images/brand/budgetflow-icon.svg"
+                     asp-append-version="true"
+                     alt="" />
+                <span>BudgetFlow</span>
+            </div>
+
+            <div class="bf-auth-story">
+                <div class="bf-auth-eyebrow">
+                    @BFText["DEIN DIGITALES HAUSHALTSBUCH"]
+                </div>
+
+                <h1>@BFText["Deine Finanzen."]<br/>@BFText["Deine Zukunft."]</h1>
+
+                <p>
+                    @BFText["Behalte den Überblick, plane dein Budget und erreiche deine persönlichen Sparziele."]
+                </p>
+            </div>
+
+            <div class="bf-auth-visual" aria-hidden="true">
+                <svg viewBox="0 0 460 210">
+                    <defs>
+                        <linearGradient id="bfAuthArea"
+                                        x1="0" y1="0"
+                                        x2="0" y2="1">
+                            <stop offset="0%"
+                                  stop-color="#6696E8"
+                                  stop-opacity=".45"/>
+                            <stop offset="100%"
+                                  stop-color="#6696E8"
+                                  stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+
+                    <g stroke="#9BC9FA" opacity=".13">
+                        <path d="M0 40 H460"/>
+                        <path d="M0 90 H460"/>
+                        <path d="M0 140 H460"/>
+                        <path d="M0 190 H460"/>
+                    </g>
+
+                    <path class="bf-auth-area"
+                          d="M0 180
+                             C35 180 45 132 78 142
+                             S130 169 170 111
+                             S225 145 269 81
+                             S325 115 365 49
+                             S420 58 448 15
+                             V210 H0 Z"
+                          fill="url(#bfAuthArea)"/>
+
+                    <path class="bf-auth-curve"
+                          pathLength="1"
+                          d="M0 180
+                             C35 180 45 132 78 142
+                             S130 169 170 111
+                             S225 145 269 81
+                             S325 115 365 49
+                             S420 58 448 15"
+                          stroke="#9BC9FA"
+                          stroke-width="3"
+                          stroke-linecap="round"
+                          fill="none"/>
+
+                    <circle cx="448" cy="15" r="13"
+                            fill="#9CE4C6" opacity=".12"/>
+                    <circle cx="448" cy="15" r="5"
+                            fill="#9CE4C6"/>
+                </svg>
+            </div>
+
+            <div class="bf-auth-features">
+                <span>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 19V5 M3 19H21
+                                 M7 14L12 9L16 12L21 5"/>
+                    </svg>
+                    @BFText["Finanzen im Blick"]
+                </span>
+
+                <span>
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="5"/>
+                        <circle cx="12" cy="12" r="1"/>
+                    </svg>
+                    @BFText["Ziele erreichen"]
+                </span>
+
+                <span>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3L20 6V12
+                                 C20 17 12 21 12 21
+                                 S4 17 4 12V6Z"/>
+                        <path d="M8 12L11 15L16 9"/>
+                    </svg>
+                    @BFText["Persönlicher Datenbereich"]
+                </span>
+            </div>
+
+        </section>
+
+        <section class="bf-auth-form-panel">
+
+            <div class="bf-auth-mobile-brand">
+                BudgetFlow
+            </div>
+
+            <div class="bf-auth-language">
+                @await Html.PartialAsync("/Pages/Shared/_LanguageSelector.cshtml")
+                <button type="button"
+                                        class="bf-theme-switch"
+                                        id="bf-theme-toggle"
+                                        role="switch"
+                                        aria-checked="false"
+                                        aria-label="@darkModeLabel">
+
+                                    <svg class="bf-icon" viewBox="0 0 24 24"
+                                         aria-hidden="true">
+                                        <circle cx="12" cy="12" r="4"/>
+                                        <path d="M12 2v2m0 16v2M2 12h2m16 0h2
+                                                 M5 5l1.5 1.5m11 11L19 19
+                                                 M5 19l1.5-1.5m11-11L19 5"/>
+                                    </svg>
+
+                                    <svg class="bf-icon" viewBox="0 0 24 24"
+                                         aria-hidden="true">
+                                        <path d="M20 15.5A9 9 0 0 1 8.5 4
+                                                 A9 9 0 1 0 20 15.5Z"/>
+                                    </svg>
+
+                                </button>
+            </div>
+
+            <div class="bf-auth-form-content">
+                @RenderBody()
+            </div>
+
+            <footer class="bf-auth-footer">
+                © @DateTime.Now.Year BudgetFlow
+                · @BFText["Digitales Haushaltsbuch"]
+                · <a asp-page="/Help"
+                     class="text-reset text-decoration-underline">
+                    @BFText["Help.Title"]
+                </a>
+                · <a asp-page="/Privacy"
+                     class="text-reset text-decoration-underline">
+                    @BFText["Datenschutz"]
+                </a>
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="~/js/account.js"
+            asp-append-version="true"
+            defer></script>
+</body>
+</html>

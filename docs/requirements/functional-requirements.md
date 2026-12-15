@@ -1,5 +1,7 @@
 # Funktionale Anforderungen
 
+> Die REQ- und BR-IDs der akademischen Basis bleiben erhalten. Die nachträglichen Präzisierungen und Erweiterungen sind im [Evolutionsbericht](../evolution/beta-2026-12-15.md) mit eigenen EV-IDs dokumentiert.
+
 ## 1. Ziel und Grundlage
 
 Dieses Dokument beschreibt die funktionalen Anforderungen

@@ -1,0 +1,78 @@
+@{
+    var selectedCulture = CultureInfo.CurrentUICulture.Name;
+
+    var languages = new[]
+    {
+        (Code: "de-DE", Name: "Deutsch"),
+        (Code: "en-GB", Name: "English"),
+        (Code: "ar", Name: "العربية")
+    };
+
+    var selected = languages.FirstOrDefault(
+        language => language.Code == selectedCulture);
+
+    if (selected.Code is null)
+        selected = languages[0];
+
+    var request = ViewContext.HttpContext.Request;
+
+    var returnUrl =
+        $"{request.PathBase}{request.Path}";
+
+    if (!request.Query.ContainsKey("handler"))
+        returnUrl += request.QueryString.ToString();
+}
+
+<details class="bf-language-menu">
+
+    <summary class="bf-language-trigger"
+             aria-label="@BFText["Sprache auswählen"]"
+             title="@selected.Name">
+
+        @await Html.PartialAsync(
+            "/Pages/Shared/_LanguageFlag.cshtml",
+            selected.Code)
+
+        <svg class="bf-language-chevron"
+             viewBox="0 0 24 24"
+             aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+        </svg>
+    </summary>
+
+    <form method="post"
+          action="@Url.Content("~/language")"
+          class="bf-language-dropdown">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden"
+               name="returnUrl"
+               value="@returnUrl" />
+
+        @foreach (var language in languages)
+        {
+            <button type="submit"
+                    name="culture"
+                    value="@language.Code"
+                    class="bf-language-option @(language.Code == selected.Code ? "active" : "")"
+                    lang="@language.Code">
+
+                @await Html.PartialAsync(
+                    "/Pages/Shared/_LanguageFlag.cshtml",
+                    language.Code)
+
+                <span>@language.Name</span>
+
+                @if (language.Code == selected.Code)
+                {
+                    <svg class="bf-language-check"
+                         viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"/>
+                    </svg>
+                }
+            </button>
+        }
+    </form>
+</details>

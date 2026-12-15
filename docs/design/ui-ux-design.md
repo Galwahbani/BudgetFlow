@@ -1,5 +1,7 @@
 # UI/UX-Entwurf und visuelle Identität
 
+> Dieses Dokument beschreibt die ursprüngliche akademische Basis bzw. den damaligen Entwurfsstand. Ergänzungen und die Abgrenzung des optionalen Online-Betabetriebs siehe [Evolutionsbericht (15.12.2026)](../evolution/beta-2026-12-15.md). Historische Anforderungen und Nachweise bleiben erhalten.
+
 ## 1. Zielsetzung
 
 Die Benutzeroberfläche von BudgetFlow wurde im Rahmen
@@ -347,3 +349,7 @@ Weitere Nachweise:
 
 Die abschließende Prüfung der Qualitätsanforderungen
 und die externe Beta-Testphase stehen noch aus.
+
+## Ergänzung V8: Registrierung und Anmeldung
+
+Im optionalen Online-Modus werden Serverfehler am jeweiligen Feld angezeigt und über `aria-describedby`, `aria-invalid` und `aria-live` zugeordnet. Fehler werden farblich und textlich gekennzeichnet. JavaScript fokussiert die erste fehlerhafte Eingabe und scrollt sie in den sichtbaren Bereich; Passwortregeln und Bestätigung werden laufend geprüft. Der Benutzername bleibt bei Fehlern erhalten; Passwörter und Einladungscode werden nach Serverablehnung nicht erneut ausgegeben. Die Anmeldemaske hält Fehler bei falschen Zugangsdaten absichtlich generisch. Die Benutzeroberfläche ist DE/EN/AR lokalisiert. Nachweis und Grenzen: [EV-09 / V8](../evolution/beta-2026-12-15.md#7-nachtrag-v8--authentifizierungsvalidierung).

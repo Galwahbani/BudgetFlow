@@ -11,6 +11,7 @@ public class TransactionService(
 {
     public async Task<TransactionDto> CreateAsync(TransactionInput input)
     {
+        Money.ValidateEntryAmount(input.Amount);
         var amount = InputValidation.ToCents(input.Amount);
         InputValidation.ValidateDate(input.Date);
 
@@ -27,6 +28,7 @@ public class TransactionService(
     public async Task UpdateAsync(int id, TransactionInput input)
     {
         var transaction = await FindAsync(id);
+        Money.ValidateEntryAmount(input.Amount);
         var amount = InputValidation.ToCents(input.Amount);
 
         InputValidation.ValidateDate(input.Date);
@@ -54,6 +56,12 @@ public class TransactionService(
         var transaction = await transactions.GetAsync(id);
 
         return transaction is null ? null : ToDto(transaction);
+    }
+
+    public async Task<IReadOnlyList<TransactionDto>> GetRecentForDashboardAsync()
+    {
+        var items = await transactions.ListRecentlyAddedAsync(3);
+        return items.Select(ToDto).ToList();
     }
 
     public async Task<IReadOnlyList<TransactionDto>> ListAsync(

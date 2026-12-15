@@ -1,0 +1,19 @@
+@model string[]
+
+<details class="bf-quick-help mt-4">
+    <summary>@BFText["Help.Quick"]</summary>
+
+    <div class="pt-3 small">
+        @foreach (var question in Model)
+        {
+            <p class="fw-semibold mb-1">
+                @BFText[$"Help.{question}.Q"]
+            </p>
+            <p class="text-muted">
+                @BFText[$"Help.{question}.A"]
+            </p>
+        }
+
+        <a asp-page="/Help">@BFText["Help.AllQuestions"]</a>
+    </div>
+</details>

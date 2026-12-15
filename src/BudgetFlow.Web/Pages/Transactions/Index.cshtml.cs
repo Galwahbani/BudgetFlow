@@ -9,8 +9,10 @@ public class IndexModel(
     TransactionService transactionService,
     CategoryService categoryService) : PageModel
 {
-    private static readonly CultureInfo GermanCulture =
-        CultureInfo.GetCultureInfo("de-DE");
+    private string T(string key) =>
+        HttpContext.RequestServices.GetRequiredService<
+            Microsoft.Extensions.Localization.IStringLocalizer<
+                BudgetFlow.Web.SharedResource>>()[key].Value;
 
     [BindProperty]
     public int? TransactionId { get; set; }
@@ -39,6 +41,9 @@ public class IndexModel(
     [BindProperty(SupportsGet = true)]
     public int? FilterCategoryId { get; set; }
 
+    [BindProperty(SupportsGet = true)]
+    public string? FilterSearch { get; set; }
+
     public IReadOnlyList<CategoryDto> Categories { get; private set; }
         = Array.Empty<CategoryDto>();
 
@@ -63,7 +68,7 @@ public class IndexModel(
             TransactionId = transaction.Id;
 
             AmountText = transaction.Amount.ToString(
-                "0.00", GermanCulture);
+                "0.00", BudgetFlow.Web.MoneyDisplay.Culture);
 
             DateText = transaction.Date.ToString(
                 "yyyy-MM-dd", CultureInfo.InvariantCulture);
@@ -79,23 +84,19 @@ public class IndexModel(
     {
         await LoadAsync();
 
-        if (!decimal.TryParse(
-                AmountText?.Trim(),
-                NumberStyles.AllowDecimalPoint |
-                NumberStyles.AllowLeadingSign,
-                GermanCulture,
-                out var amount))
+        if (!BudgetFlow.Domain.MoneyInput.TryParse(
+                AmountText, false, out var amount))
         {
             ModelState.AddModelError(
                 nameof(AmountText),
-                "Bitte geben Sie einen gültigen Betrag ein.");
+                T("Bitte geben Sie einen gültigen Betrag ein."));
         }
 
         if (!TryParseDate(DateText, out var date))
         {
             ModelState.AddModelError(
                 nameof(DateText),
-                "Bitte wählen Sie ein gültiges Datum.");
+                T("Bitte wählen Sie ein gültiges Datum."));
         }
 
         var category = Categories.FirstOrDefault(
@@ -105,7 +106,7 @@ public class IndexModel(
         {
             ModelState.AddModelError(
                 nameof(CategoryId),
-                "Bitte wählen Sie eine Kategorie.");
+                T("Bitte wählen Sie eine Kategorie."));
         }
 
         if (!ModelState.IsValid || category is null)
@@ -135,7 +136,7 @@ public class IndexModel(
         catch (Exception ex) when (
             ex is ArgumentException or InvalidOperationException)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, T(ex.Message));
 
             return Page();
         }
@@ -151,7 +152,7 @@ public class IndexModel(
         }
         catch (InvalidOperationException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, T(ex.Message));
 
             await LoadAsync();
 
@@ -195,7 +196,7 @@ public class IndexModel(
                 {
                     ModelState.AddModelError(
                         nameof(FilterFrom),
-                        "Bitte wählen Sie ein gültiges Startdatum.");
+                        T("Bitte wählen Sie ein gültiges Startdatum."));
                 }
             }
 
@@ -215,7 +216,7 @@ public class IndexModel(
                 {
                     ModelState.AddModelError(
                         nameof(FilterTo),
-                        "Bitte wählen Sie ein gültiges Enddatum.");
+                        T("Bitte wählen Sie ein gültiges Enddatum."));
                 }
             }
 
@@ -234,10 +235,44 @@ public class IndexModel(
                 : new TransactionQuery();
 
             Transactions = await transactionService.ListAsync(query);
+
+            if (applyFilters)
+            {
+                FilterSearch = FilterSearch?.Trim();
+
+                if (!string.IsNullOrWhiteSpace(FilterSearch))
+                {
+                    var search = FilterSearch;
+
+                    var text = HttpContext.RequestServices
+                        .GetRequiredService<
+                            Microsoft.Extensions.Localization.IStringLocalizer<
+                                BudgetFlow.Web.SharedResource>>();
+
+                    var matchingCategoryIds = Categories
+                        .Where(c => CategoryLabels.Display(text, c)
+                            .Contains(search, StringComparison.OrdinalIgnoreCase))
+                        .Select(c => c.Id)
+                        .ToHashSet();
+
+
+                    Transactions = Transactions
+                                                .Where(t =>
+                            matchingCategoryIds.Contains(t.CategoryId)
+                            || t.CategoryName.Contains(
+                                search,
+                                StringComparison.OrdinalIgnoreCase)
+                            || (t.Description?.Contains(
+                                search,
+                                StringComparison.OrdinalIgnoreCase)
+                                ?? false))
+                        .ToArray();
+                }
+            }
         }
         catch (ArgumentException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, T(ex.Message));
         }
     }
 }

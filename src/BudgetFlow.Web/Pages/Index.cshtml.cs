@@ -3,11 +3,25 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BudgetFlow.Web.Pages;
 
-public class IndexModel(OverviewService overviewService) : PageModel
+public class IndexModel(
+    OverviewService overviewService,
+    TransactionService transactionService,
+    BudgetService budgetService) : PageModel
 {
     public DateOnly Month { get; private set; }
 
+    public IReadOnlyList<TransactionDto> RecentTransactions
+        { get; private set; } = Array.Empty<TransactionDto>();
+
+    public IReadOnlyList<BudgetStatusDto> Budgets
+        { get; private set; } = Array.Empty<BudgetStatusDto>();
+
+
     public OverviewDto Overview { get; private set; } = null!;
+
+    public DashboardOverviewDto Dashboard
+        { get; private set; } = null!;
+
 
     public async Task OnGetAsync(int? month, int? year)
     {
@@ -32,10 +46,20 @@ public class IndexModel(OverviewService overviewService) : PageModel
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "Bitte wähle einen gültigen Monat und ein gültiges Jahr.");
+                    HttpContext.RequestServices.GetRequiredService<
+                        Microsoft.Extensions.Localization.IStringLocalizer<
+                            BudgetFlow.Web.SharedResource>>()
+                        ["Bitte wähle einen gültigen Monat und ein gültiges Jahr."].Value);
             }
         }
 
-        Overview = await overviewService.GetMonthlyAsync(Month);
+        Dashboard = await overviewService
+            .GetMonthlyDashboardAsync(
+                Month, DateOnly.FromDateTime(today));
+
+        Overview = Dashboard.Overview;
+
+        Budgets = await budgetService.GetStatusAsync(Month);
+        RecentTransactions = await transactionService.GetRecentForDashboardAsync();
     }
 }

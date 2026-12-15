@@ -2,9 +2,14 @@
 @model BudgetFlow.Web.Pages.Transactions.IndexModel
 @using System.Globalization
 @using System.Linq
+@using BudgetFlow.Web.Design
 
 @{
-    var culture = CultureInfo.GetCultureInfo("de-DE");
+    var culture = BudgetFlow.Web.MoneyDisplay.Culture;
+    var monthCulture = CultureInfo.GetCultureInfo(
+        CultureInfo.CurrentUICulture.Name == "ar"
+            ? "ar-YE"
+            : CultureInfo.CurrentUICulture.Name);
 
     var showForm = Model.TransactionId.HasValue
         || Model.Request.Query["mode"] == "new";
@@ -17,9 +22,9 @@
 
     ViewData["Title"] = showForm
         ? (Model.TransactionId.HasValue
-            ? "Transaktion bearbeiten"
-            : "Neue Transaktion")
-        : "Gespeicherte Transaktionen";
+            ? BFText["Transaktion bearbeiten"].Value
+            : BFText["Neue Transaktion"].Value)
+        : BFText["Gespeicherte Transaktionen"].Value;
 
     var today = DateOnly.FromDateTime(DateTime.Today);
     var monthStart = new DateOnly(today.Year, today.Month, 1);
@@ -35,7 +40,7 @@
             CultureInfo.InvariantCulture,
             DateTimeStyles.None,
             out var date)
-            ? date.ToString("dd.MM.yyyy", culture)
+            ? date.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture)
             : value ?? "";
 
     var presets = new (string Label, string? From, string? To)[]
@@ -65,7 +70,8 @@
     var activeFilterCount =
         (hasDateFilter ? 1 : 0)
         + (hasTypeFilter ? 1 : 0)
-        + (hasCategoryFilter ? 1 : 0);
+        + (hasCategoryFilter ? 1 : 0)
+        + (!string.IsNullOrWhiteSpace(Model.FilterSearch) ? 1 : 0);
 
     var selectedCategory = Model.Categories.FirstOrDefault(
         c => c.Id == Model.FilterCategoryId);
@@ -77,9 +83,7 @@
 
         <h1>@ViewData["Title"]</h1>
 
-        <p class="text-muted mb-0">
-            Erfasse oder bearbeite eine Einnahme oder Ausgabe.
-        </p>
+        <p class="text-muted mb-0">@BFText["Erfasse oder bearbeite eine Einnahme oder Ausgabe."]</p>
 
     </div>
 
@@ -103,23 +107,19 @@
 
                     <div class="col-md-6">
 
-                        <label asp-for="AmountText" class="form-label">
-                            Betrag (€)
-                        </label>
+                        <label asp-for="AmountText" class="form-label">@BFText["Betrag (€)"]</label>
 
                         <input asp-for="AmountText"
                                class="form-control"
                                inputmode="decimal"
-                               placeholder="0,00"
+                               placeholder="@(0m.ToString("F2", culture))"
                                required/>
 
                     </div>
 
                     <div class="col-md-6">
 
-                        <label asp-for="DateText" class="form-label">
-                            Datum
-                        </label>
+                        <label asp-for="DateText" class="form-label">@BFText["Datum"]</label>
 
                         <input asp-for="DateText"
                                type="text" data-bf-date=""
@@ -130,23 +130,21 @@
 
                     <div class="col-12">
 
-                        <label asp-for="CategoryId" class="form-label">
-                            Kategorie
-                        </label>
+                        <label asp-for="CategoryId" class="form-label">@BFText["Kategorie"]</label>
 
                         <select asp-for="CategoryId"
                                 class="form-select" required>
 
-                            <option value="">Bitte auswählen</option>
+                            <option value="">@BFText["Bitte auswählen"]</option>
 
                             @foreach (var category in Model.Categories)
                             {
                                 var type = category.Type == 0
-                                    ? "Einnahme"
-                                    : "Ausgabe";
+                                    ? BFText["Einnahme"].Value
+                                    : BFText["Ausgabe"].Value;
 
                                 <option value="@category.Id">
-                                    @category.Name (@type)
+                                    @CategoryLabels.Display(BFText, category) (@type)
                                 </option>
                             }
 
@@ -156,9 +154,7 @@
 
                     <div class="col-12">
 
-                        <label asp-for="Description" class="form-label">
-                            Beschreibung (optional)
-                        </label>
+                        <label asp-for="Description" class="form-label">@BFText["Beschreibung (optional)"]</label>
 
                         <input asp-for="Description"
                                class="form-control"/>
@@ -168,9 +164,7 @@
                     <div class="col-12 bf-form-actions">
 
                         <a asp-page="/Transactions/Index"
-                           class="btn btn-outline-secondary">
-                            Abbrechen
-                        </a>
+                           class="btn btn-outline-secondary">@BFText["Abbrechen"]</a>
 
                         <button type="submit"
                                 class="btn btn-primary">
@@ -178,11 +172,7 @@
                             <svg class="bf-icon" viewBox="0 0 24 24"
                                  aria-hidden="true">
                                 <path d="M5 12l4 4L19 6"/>
-                            </svg>
-
-                            Speichern
-
-                        </button>
+                            </svg>@BFText["Speichern"]</button>
 
                     </div>
 
@@ -197,27 +187,25 @@ else
 {
     <div class="mb-4">
 
-        <h1 class="mb-2">Gespeicherte Transaktionen</h1>
+        <h1 class="mb-2">@BFText["Gespeicherte Transaktionen"]</h1>
 
-        <p class="text-muted mb-0">
-            Verwalte deine Einnahmen und Ausgaben.
-        </p>
+        <p class="text-muted mb-0">@BFText["Verwalte deine Einnahmen und Ausgaben."]</p>
 
     </div>
 
-    <section class="card bf-tx-card">
+    <section class="card bf-tx-card bf-evo-transactions">
 
         <div class="bf-tx-toolbar">
 
             <div class="bf-tx-heading">
 
                 <div>
-                    <h2 class="h5 mb-1">Transaktionen</h2>
+
 
                     @if (!filterInvalid)
                     {
                         <span class="bf-list-count">
-                            Anzahl der Transaktionen:
+                            @BFText["Anzahl der Transaktionen:"]
                             @Model.Transactions.Count
                         </span>
                     }
@@ -226,8 +214,8 @@ else
                 <a asp-page="/Transactions/Index"
                    asp-route-mode="new"
                    class="btn bf-quick-add"
-                   aria-label="Neue Transaktion"
-                   data-tooltip="Neue Transaktion">
+                   aria-label="@BFText["Neue Transaktion"]"
+                   data-tooltip="@BFText["Neue Transaktion"]">
 
                     <svg class="bf-icon"
                          viewBox="0 0 24 24"
@@ -239,61 +227,265 @@ else
 
             </div>
 
-            <div class="bf-tx-controls">
+            @if (!filterInvalid)
+            {
+                var incomeTotal = Model.Transactions
+                    .Where(t => t.Type == 0)
+                    .Sum(t => t.Amount);
 
-                <nav class="bf-period-group"
-                     aria-label="Zeitraum">
+                var expenseTotal = Model.Transactions
+                    .Where(t => t.Type == 1)
+                    .Sum(t => t.Amount);
 
-                    @foreach (var preset in presets)
-                    {
-                        var active =
-                            (Model.FilterFrom ?? "") == (preset.From ?? "")
-                            && (Model.FilterTo ?? "") == (preset.To ?? "");
+                var netTotal = incomeTotal - expenseTotal;
 
-                        <a asp-page="/Transactions/Index"
-                           asp-route-FilterFrom="@preset.From"
-                           asp-route-FilterTo="@preset.To"
-                           asp-route-FilterType="@Model.FilterType"
-                           asp-route-FilterCategoryId="@Model.FilterCategoryId"
-                           class="bf-period @(active ? "is-active" : "")"
-                           aria-current="@(active ? "true" : null)">
-                            @preset.Label
-                        </a>
-                    }
+                <div class="bf-evo-tx-summary">
 
-                </nav>
+                    <div class="bf-evo-tx-summary-card">
+                        <span class="bf-evo-tx-summary-label">
+                            <svg class="bf-icon text-success"
+                                 viewBox="0 0 24 24"
+                                 aria-hidden="true">
+                                <path d="M18 6L6 18M6 8v10h10"/>
+                            </svg>@BFText["Einnahmen"]</span>
+                        <strong class="text-success">
+                            @incomeTotal.ToString("C", culture)
+                        </strong>
+                    </div>
 
-                <button type="button"
-                        class="btn bf-filter-toggle"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#transactionFilters"
-                        aria-expanded="@(filterOpen ? "true" : "false")"
-                        aria-controls="transactionFilters">
+                    <div class="bf-evo-tx-summary-card">
+                        <span class="bf-evo-tx-summary-label">
+                            <svg class="bf-icon text-danger"
+                                 viewBox="0 0 24 24"
+                                 aria-hidden="true">
+                                <path d="M6 18L18 6M8 6h10v10"/>
+                            </svg>@BFText["Ausgaben"]</span>
+                        <strong class="text-danger">
+                            @expenseTotal.ToString("C", culture)
+                        </strong>
+                    </div>
 
-                    <svg class="bf-icon" viewBox="0 0 24 24"
+                    <div class="bf-evo-tx-summary-card">
+                        <span class="bf-evo-tx-summary-label">@BFText["Saldo"]</span>
+                        <strong class="@(netTotal > 0
+                            ? "text-success"
+                            : netTotal < 0
+                                ? "text-danger"
+                                : "text-body")">
+                            @netTotal.ToString("C", culture)
+                        </strong>
+                    </div>
+
+                </div>
+
+                <p class="bf-evo-tx-scope">@BFText["Summen der angezeigten Transaktionen"]</p>
+            }
+
+            @{
+                var typeLabel = Model.FilterType switch
+                {
+                    0 => "Einnahmen",
+                    1 => "Ausgaben",
+                    _ => "Alle Buchungen"
+                };
+
+                var activePreset = presets.FirstOrDefault(p =>
+                    (Model.FilterFrom ?? "") == (p.From ?? "")
+                    && (Model.FilterTo ?? "") == (p.To ?? ""));
+
+                var periodLabel = activePreset.Label switch
+                {
+                    "Alle" => "Gesamter Zeitraum",
+                    null => "Individuell",
+                    _ => activePreset.Label
+                };
+            }
+
+            <div class="bf-evo-filter-toolbar">
+
+                <form method="get"
+                      asp-page="/Transactions/Index"
+                      class="bf-evo-search">
+
+                    <input type="hidden"
+                           name="FilterFrom"
+                           value="@Model.FilterFrom"/>
+
+                    <input type="hidden"
+                           name="FilterTo"
+                           value="@Model.FilterTo"/>
+
+                    <input type="hidden"
+                           name="FilterType"
+                           value="@Model.FilterType"/>
+
+                    <input type="hidden"
+                           name="FilterCategoryId"
+                           value="@Model.FilterCategoryId"/>
+
+                    <svg class="bf-icon bf-evo-search-icon"
+                         viewBox="0 0 24 24"
                          aria-hidden="true">
-
-                        <path d="M4 6h16M4 12h16M4 18h16"/>
-                        <path d="M8 3v6M16 9v6M10 15v6"
-                              stroke-width="3"/>
-
+                        <circle cx="10" cy="10" r="6"/>
+                        <path d="M14.5 14.5L21 21"/>
                     </svg>
 
-                    Filter
+                    <label for="bf-tx-search"
+                           class="visually-hidden">@BFText["Transaktionen suchen"]</label>
 
-                    @if (activeFilterCount > 0)
-                    {
-                        <span class="bf-filter-count">
-                            @activeFilterCount
-                        </span>
-                    }
+                    <input id="bf-tx-search"
+                           name="FilterSearch"
+                           type="search"
+                           value="@Model.FilterSearch"
+                           placeholder="@BFText["Transaktionen suchen …"]"
+                           autocomplete="off"/>
 
-                    <svg class="bf-icon bf-filter-chevron"
-                         viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M6 9l6 6 6-6"/>
-                    </svg>
+                    <button type="submit"
+                            class="btn bf-evo-search-submit"
+                            aria-label="@BFText["Suchen"]">@BFText["Suchen"]</button>
 
-                </button>
+                </form>
+
+                <div class="bf-evo-filter-field">
+
+                    <span class="bf-evo-filter-label">@BFText["Buchungsart"]</span>
+
+                    <div class="dropdown">
+
+                        <button type="button"
+                                class="btn bf-evo-filter-select dropdown-toggle"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                aria-label="@BFText["Buchungsart"]: @BFText[typeLabel]">
+
+                            @BFText[typeLabel]
+
+                        </button>
+
+                        <ul class="dropdown-menu bf-evo-filter-menu">
+
+                            @foreach (var type in new
+                                (string Label, int? Value)[]
+                                {
+                                    ("Alle Buchungen", null),
+                                    ("Einnahmen", 0),
+                                    ("Ausgaben", 1)
+                                })
+                            {
+                                var active =
+                                    Model.FilterType == type.Value;
+
+                                <li>
+                                    <a asp-page="/Transactions/Index"
+                                       asp-route-FilterFrom="@Model.FilterFrom"
+                                       asp-route-FilterTo="@Model.FilterTo"
+                                       asp-route-FilterCategoryId="@Model.FilterCategoryId"
+                                       asp-route-FilterType="@type.Value"
+                                       asp-route-FilterSearch="@Model.FilterSearch"
+                                       class="dropdown-item @(active ? "active" : "")"
+                                       aria-current="@(active ? "true" : null)">
+                                        @BFText[type.Label]
+                                    </a>
+                                </li>
+                            }
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="bf-evo-filter-field">
+
+                    <span class="bf-evo-filter-label">@BFText["Zeitraum"]</span>
+
+                    <div class="dropdown">
+
+                        <button type="button"
+                                class="btn bf-evo-filter-select dropdown-toggle"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                aria-label="@BFText["Zeitraum"]: @BFText[periodLabel]">
+
+                            @BFText[periodLabel]
+
+                        </button>
+
+                        <ul class="dropdown-menu bf-evo-filter-menu">
+
+                            @foreach (var preset in presets)
+                            {
+                                var active =
+                                    (Model.FilterFrom ?? "") == (preset.From ?? "")
+                                    && (Model.FilterTo ?? "") == (preset.To ?? "");
+
+                                <li>
+                                    <a asp-page="/Transactions/Index"
+                                       asp-route-FilterFrom="@preset.From"
+                                       asp-route-FilterTo="@preset.To"
+                                       asp-route-FilterType="@Model.FilterType"
+                                       asp-route-FilterCategoryId="@Model.FilterCategoryId"
+                                       asp-route-FilterSearch="@Model.FilterSearch"
+                                       class="dropdown-item @(active ? "active" : "")"
+                                       aria-current="@(active ? "true" : null)">
+
+                                        @BFText[preset.Label == "Alle"
+                                            ? "Gesamter Zeitraum"
+                                            : preset.Label]
+
+                                    </a>
+                                </li>
+                            }
+
+                            <li>
+                                <hr class="dropdown-divider"/>
+                            </li>
+
+                            <li>
+                                <button type="button"
+                                        class="dropdown-item"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#transactionFilters"
+                                        aria-controls="transactionFilters">@BFText["Individueller Zeitraum"]</button>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="bf-evo-filter-field bf-evo-filter-advanced">
+
+                    <span class="bf-evo-filter-label">@BFText["Weitere"]</span>
+
+                    <button type="button"
+                            class="btn bf-evo-filter-button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#transactionFilters"
+                            aria-expanded="@(filterOpen ? "true" : "false")"
+                            aria-controls="transactionFilters">
+
+                        <svg class="bf-icon"
+                             viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                            <path d="M8 3v6M16 9v6M10 15v6"
+                                  stroke-width="3"/>
+
+                        </svg>
+
+                        @BFText["Filter"]
+
+                        @if (hasCategoryFilter)
+                        {
+                            <span class="bf-evo-filter-indicator"></span>
+                        }
+
+                    </button>
+
+                </div>
 
             </div>
 
@@ -314,10 +506,10 @@ else
 
                         <div class="row g-3">
 
-                            <div class="col-sm-6 col-xl-3">
+                            <div class="col-sm-6 col-xl-4">
 
                                 <label asp-for="FilterFrom"
-                                       class="form-label">Von</label>
+                                       class="form-label">@BFText["Von"]</label>
 
                                 <input asp-for="FilterFrom"
                                        type="text" data-bf-date=""
@@ -325,10 +517,10 @@ else
 
                             </div>
 
-                            <div class="col-sm-6 col-xl-3">
+                            <div class="col-sm-6 col-xl-4">
 
                                 <label asp-for="FilterTo"
-                                       class="form-label">Bis</label>
+                                       class="form-label">@BFText["Bis"]</label>
 
                                 <input asp-for="FilterTo"
                                        type="text" data-bf-date=""
@@ -336,36 +528,23 @@ else
 
                             </div>
 
-                            <div class="col-sm-6 col-xl-3">
+                            <input type="hidden" asp-for="FilterType"/>
+    <input type="hidden" asp-for="FilterSearch"/>
 
-                                <label asp-for="FilterType"
-                                       class="form-label">Typ</label>
-
-                                <select asp-for="FilterType"
-                                        class="form-select">
-
-                                    <option value="">Alle Typen</option>
-                                    <option value="0">Einnahmen</option>
-                                    <option value="1">Ausgaben</option>
-
-                                </select>
-
-                            </div>
-
-                            <div class="col-sm-6 col-xl-3">
+                            <div class="col-sm-6 col-xl-4">
 
                                 <label asp-for="FilterCategoryId"
-                                       class="form-label">Kategorie</label>
+                                       class="form-label">@BFText["Kategorie"]</label>
 
                                 <select asp-for="FilterCategoryId"
                                         class="form-select">
 
-                                    <option value="">Alle Kategorien</option>
+                                    <option value="">@BFText["Alle Kategorien"]</option>
 
                                     @foreach (var category in Model.Categories)
                                     {
                                         <option value="@category.Id">
-                                            @category.Name
+                                            @CategoryLabels.Display(BFText, category)
                                         </option>
                                     }
 
@@ -376,14 +555,10 @@ else
                             <div class="col-12 bf-form-actions">
 
                                 <a asp-page="/Transactions/Index"
-                                   class="btn btn-outline-secondary">
-                                    Zurücksetzen
-                                </a>
+                                   class="btn btn-outline-secondary">@BFText["Zurücksetzen"]</a>
 
                                 <button type="submit"
-                                        class="btn btn-primary">
-                                    Anwenden
-                                </button>
+                                        class="btn btn-primary">@BFText["Anwenden"]</button>
 
                             </div>
 
@@ -399,18 +574,36 @@ else
             {
                 <div class="bf-active-filters">
 
-                    <span class="bf-list-count">Aktive Filter:</span>
+                    <span class="bf-list-count">@BFText["Aktive Filter:"]</span>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.FilterSearch))
+                    {
+                        <a asp-page="/Transactions/Index"
+                           asp-route-FilterFrom="@Model.FilterFrom"
+                           asp-route-FilterTo="@Model.FilterTo"
+                           asp-route-FilterType="@Model.FilterType"
+                           asp-route-FilterCategoryId="@Model.FilterCategoryId"
+                           class="bf-filter-chip"
+                           title="@BFText["Suchfilter entfernen"]">
+
+                            @BFText["Suche:"] @Model.FilterSearch
+                            <span aria-hidden="true">×</span>
+                            <span class="visually-hidden">@BFText["Suchfilter entfernen"]</span>
+
+                        </a>
+                    }
 
                     @if (hasDateFilter)
                     {
                         <a asp-page="/Transactions/Index"
                            asp-route-FilterType="@Model.FilterType"
                            asp-route-FilterCategoryId="@Model.FilterCategoryId"
+                           asp-route-FilterSearch="@Model.FilterSearch"
                            class="bf-filter-chip"
-                           title="Zeitraum entfernen">
+                           title="@BFText["Zeitraum entfernen"]">
 
                             @(Model.FilterFrom is null
-                                ? "Bis"
+                                ? BFText["Bis"].Value
                                 : DateLabel(Model.FilterFrom))
 
                             @if (Model.FilterTo is not null)
@@ -422,11 +615,11 @@ else
                             }
                             else
                             {
-                                <span>– offen</span>
+                                <span>@BFText["– offen"]</span>
                             }
 
                             <span aria-hidden="true">×</span>
-                            <span class="visually-hidden">Zeitraum entfernen</span>
+                            <span class="visually-hidden">@BFText["Zeitraum entfernen"]</span>
 
                         </a>
                     }
@@ -437,12 +630,13 @@ else
                            asp-route-FilterFrom="@Model.FilterFrom"
                            asp-route-FilterTo="@Model.FilterTo"
                            asp-route-FilterCategoryId="@Model.FilterCategoryId"
+                           asp-route-FilterSearch="@Model.FilterSearch"
                            class="bf-filter-chip"
-                           title="Typfilter entfernen">
+                           title="@BFText["Typfilter entfernen"]">
 
-                            @(Model.FilterType == 0 ? "Einnahmen" : "Ausgaben")
+                            @BFText[Model.FilterType == 0 ? "Einnahmen" : "Ausgaben"]
                             <span aria-hidden="true">×</span>
-                            <span class="visually-hidden">Typfilter entfernen</span>
+                            <span class="visually-hidden">@BFText["Typfilter entfernen"]</span>
 
                         </a>
                     }
@@ -453,20 +647,19 @@ else
                            asp-route-FilterFrom="@Model.FilterFrom"
                            asp-route-FilterTo="@Model.FilterTo"
                            asp-route-FilterType="@Model.FilterType"
+                           asp-route-FilterSearch="@Model.FilterSearch"
                            class="bf-filter-chip"
-                           title="Kategoriefilter entfernen">
+                           title="@BFText["Kategoriefilter entfernen"]">
 
-                            @(selectedCategory?.Name ?? "Kategorie")
+                            @(selectedCategory is null ? BFText["Kategorie"].Value : CategoryLabels.Display(BFText, selectedCategory))
                             <span aria-hidden="true">×</span>
-                            <span class="visually-hidden">Kategoriefilter entfernen</span>
+                            <span class="visually-hidden">@BFText["Kategoriefilter entfernen"]</span>
 
                         </a>
                     }
 
                     <a asp-page="/Transactions/Index"
-                       class="bf-reset-filters">
-                        Alle entfernen
-                    </a>
+                       class="bf-reset-filters">@BFText["Alle entfernen"]</a>
 
                 </div>
             }
@@ -489,172 +682,185 @@ else
 
                     </div>
 
-                    <h3 class="h5">Keine Transaktionen gefunden</h3>
+                    <h3 class="h5">@BFText["Keine Transaktionen gefunden"]</h3>
 
-                    <p class="text-muted mb-0">
-                        Keine passenden Transaktionen gefunden.
-                    </p>
+                    <p class="text-muted mb-0">@BFText["Keine passenden Transaktionen gefunden."]</p>
 
                 </div>
             }
             else
             {
-                <div class="table-responsive"
-                     tabindex="0"
-                     role="region"
-                     aria-label="Gespeicherte Transaktionen">
 
-                    <table class="table bf-transaction-table align-middle mb-0">
+                <div class="bf-evo-tx-timeline">
 
-                        <thead>
-                            <tr>
-                                <th scope="col">Datum</th>
-                                <th scope="col">Typ</th>
-                                <th scope="col">Kategorie</th>
-                                <th scope="col">Beschreibung</th>
-                                <th scope="col" class="text-end">Betrag</th>
-                                <th scope="col" class="text-end">Aktionen</th>
-                            </tr>
-                        </thead>
+                    @foreach (var group in Model.Transactions
+                        .GroupBy(t => t.Date)
+                        .OrderByDescending(g => g.Key))
+                    {
+                        var dayBalance = group.Sum(t =>
+                            t.Type == 0 ? t.Amount : -t.Amount);
 
-                        <tbody>
+                        var dayLabel = group.Key == today
+                            ? BFText["Heute"].Value + " · "
+                            : group.Key == today.AddDays(-1)
+                                ? BFText["Gestern"].Value + " · "
+                                : "";
 
-                            @foreach (var item in Model.Transactions
-                                .OrderByDescending(t => t.Date))
-                            {
-                                var income = item.Type == 0;
+                        <section class="bf-evo-tx-day">
 
-                                var color = income
+                            <header class="bf-evo-tx-day-heading">
+
+                                <h3>
+                                    @dayLabel@group.Key.ToString(
+                                        "dd. MMMM yyyy", monthCulture)
+                                </h3>
+
+                                <span class="@(dayBalance > 0
                                     ? "text-success"
-                                    : "text-danger";
+                                    : dayBalance < 0
+                                        ? "text-danger"
+                                        : "text-body-secondary")">
 
-                                var sign = income ? "+" : "-";
+                                    @(dayBalance > 0 ? "+" : "")
+                                    @dayBalance.ToString("C", culture)
 
-                                var categoryIcon = item.CategoryName switch
+                                </span>
+
+                            </header>
+
+                            <div class="bf-evo-tx-day-card">
+
+                                @foreach (var item in group
+                                    .OrderByDescending(t => t.Id))
                                 {
-                                    "Gehalt" =>
-                                        "M3 7h18v13H3z M8 7V4h8v3 M3 12h18",
-                                    "Sozialleistungen" =>
-                                        "M12 20S3 14 3 8a5 5 0 0 1 9-2 5 5 0 0 1 9 2c0 6-9 12-9 12Z",
-                                    "Wohnen" =>
-                                        "M3 10l9-7 9 7 M5 9v12h14V9 M10 21v-7h4v7",
-                                    "Lebensmittel" =>
-                                        "M3 3h2l3 13h11l3-10H6 M9 21h.01 M18 21h.01",
-                                    "Mobilität" =>
-                                        "M5 10l2-6h10l2 6 M3 10h18v8H3z M6 18v3 M18 18v3 M6 14h2 M16 14h2",
-                                    "Gesundheit" =>
-                                        "M9 3h6v6h6v6h-6v6H9v-6H3V9h6z",
-                                    "Freizeit" =>
-                                        "M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z",
-                                    _ =>
-                                        "M3 4h9l9 9-8 8-10-10z M7 8h.01"
-                                };
+                                    var income = item.Type == 0;
 
-                                <tr>
+                                    var visual =
+                                        CategoryVisuals.TransactionVisual(
+                                            item.CategoryName,
+                                            item.Description);
 
-                                    <td class="text-nowrap">
-                                        @item.Date.ToString("dd.MM.yyyy", culture)
-                                    </td>
+                                    var iconPath = visual?.Icon
+                                        ?? CategoryVisuals.DefaultCategoryIcon;
 
-                                    <td>
+                                    var description =
+                                        string.IsNullOrWhiteSpace(
+                                            item.Description)
+                                            ? CategoryLabels.ForId(BFText, Model.Categories, item.CategoryId, item.CategoryName)
+                                            : item.Description;
 
-                                        <span class="bf-type-pill @(income ? "bf-type-income" : "bf-type-expense")">
+                                    <details class="bf-evo-tx-item">
 
-                                            <svg class="bf-icon"
-                                                 viewBox="0 0 24 24"
-                                                 aria-hidden="true">
+                                        <summary class="bf-evo-tx-row">
 
-                                                @if (income)
-                                                {
-                                                    <path d="M18 6L6 18M6 8v10h10"/>
-                                                }
-                                                else
-                                                {
-                                                    <path d="M6 18L18 6M8 6h10v10"/>
-                                                }
-
-                                            </svg>
-
-                                            @(income ? "Einnahme" : "Ausgabe")
-
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-
-                                        <div class="bf-table-category">
-
-                                            <span class="bf-category-icon">
+                                            <span class="bf-evo-tx-icon"
+                                                  style="@CategoryVisuals.VisualStyle(visual)">
 
                                                 <svg class="bf-icon"
                                                      viewBox="0 0 24 24"
                                                      aria-hidden="true">
-                                                    <path d="@categoryIcon"/>
+                                                    <path d="@iconPath"/>
                                                 </svg>
 
                                             </span>
 
-                                            <span>@item.CategoryName</span>
+                                            <span class="bf-evo-tx-information">
+
+                                                <strong>
+                                                    @description
+                                                </strong>
+
+                                                <small>
+                                                    @CategoryLabels.ForId(BFText, Model.Categories, item.CategoryId, item.CategoryName)
+                                                </small>
+
+                                            </span>
+
+                                            <strong class="bf-evo-tx-amount @(income ? "text-success" : "text-danger")">
+
+                                                @((income ? "+" : "−")
+                                                    + item.Amount.ToString(
+                                                        "C", culture))
+
+                                            </strong>
+
+                                            <svg class="bf-icon bf-evo-tx-chevron"
+                                                 viewBox="0 0 24 24"
+                                                 aria-hidden="true">
+                                                <path d="M6 9l6 6 6-6"/>
+                                            </svg>
+
+                                        </summary>
+
+                                        <div class="bf-evo-tx-details">
+
+                                            <dl>
+
+                                                <dt>@BFText["Datum"]</dt>
+                                                <dd>
+                                                    @item.Date.ToString(
+                                                        "dd.MM.yyyy", CultureInfo.InvariantCulture)
+                                                </dd>
+
+                                                <dt>@BFText["Buchungsart"]</dt>
+                                                <dd>
+                                                    @(income
+                                                        ? BFText["Einnahme"].Value
+                                                        : BFText["Ausgabe"].Value)
+                                                </dd>
+
+                                                <dt>@BFText["Kategorie"]</dt>
+                                                <dd>@CategoryLabels.ForId(BFText, Model.Categories, item.CategoryId, item.CategoryName)</dd>
+
+                                                <dt>@BFText["Beschreibung"]</dt>
+                                                <dd>
+                                                    @(item.Description
+                                                        ?? "—")
+                                                </dd>
+
+                                            </dl>
+
+                                            <div class="bf-evo-tx-actions">
+
+                                                <a asp-page="/Transactions/Index"
+                                                   asp-route-editId="@item.Id"
+                                                   class="btn btn-outline-primary">
+
+                                                    <svg class="bf-icon"
+                                                         viewBox="0 0 24 24"
+                                                         aria-hidden="true">
+                                                        <path d="M13 6l5 5 M4 20l5-1 12-12-5-5L4 14z"/>
+                                                    </svg>@BFText["Bearbeiten"]</a>
+
+                                                <form method="post"
+                                                      asp-page="/Transactions/Index"
+                                                      asp-page-handler="Delete"
+                                                      asp-route-id="@item.Id"
+                                                      data-confirm="@BFText["Transaktion wirklich löschen?"]"
+                                                       onsubmit="return confirm(this.dataset.confirm);">
+
+                                                    <button type="submit"
+                                                            class="btn btn-outline-danger">
+
+                                                        <svg class="bf-icon"
+                                                             viewBox="0 0 24 24"
+                                                             aria-hidden="true">
+                                                            <path d="M3 6h18M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7M14 10v7"/>
+                                                        </svg>@BFText["Löschen"]</button>
+
+                                                </form>
+
+                                            </div>
 
                                         </div>
 
-                                    </td>
+                                    </details>
+                                }
 
-                                    <td class="bf-transaction-description">
-                                        @item.Description
-                                    </td>
+                            </div>
 
-                                    <td class="text-end text-nowrap bf-table-amount @color">
-                                        @(sign + item.Amount.ToString("C", culture))
-                                    </td>
-
-                                    <td class="text-end text-nowrap">
-
-                                        <a asp-page="/Transactions/Index"
-                                           asp-route-editId="@item.Id"
-                                           class="btn bf-icon-action bf-action-edit"
-                                           title="Bearbeiten"
-                                           aria-label="Bearbeiten">
-
-                                            <svg class="bf-icon"
-                                                 viewBox="0 0 24 24"
-                                                 aria-hidden="true">
-                                                <path d="M13 6l5 5 M4 20l5-1 12-12-5-5L4 14z"/>
-                                            </svg>
-
-                                        </a>
-
-                                        <form method="post"
-                                              asp-page="/Transactions/Index"
-                                              asp-page-handler="Delete"
-                                              asp-route-id="@item.Id"
-                                              class="d-inline"
-                                              onsubmit="return confirm('Transaktion wirklich löschen?');">
-
-                                            <button type="submit"
-                                                    class="btn bf-icon-action bf-action-delete"
-                                                    title="Löschen"
-                                                    aria-label="Löschen">
-
-                                                <svg class="bf-icon"
-                                                     viewBox="0 0 24 24"
-                                                     aria-hidden="true">
-                                                    <path d="M3 6h18M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7M14 10v7"/>
-                                                </svg>
-
-                                            </button>
-
-                                        </form>
-
-                                    </td>
-
-                                </tr>
-                            }
-
-                        </tbody>
-
-                    </table>
+                        </section>
+                    }
 
                 </div>
             }
@@ -666,5 +872,7 @@ else
 
 @section Scripts {
     <script src="~/js/date-picker.js"
+            asp-append-version="true"></script>
+    <script src="~/js/transactions.js"
             asp-append-version="true"></script>
 }

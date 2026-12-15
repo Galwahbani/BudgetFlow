@@ -7,6 +7,11 @@ namespace BudgetFlow.Web.Pages.Reports;
 public class IndexModel(
     OverviewService overviewService) : PageModel
 {
+    private string T(string key) =>
+        HttpContext.RequestServices.GetRequiredService<
+            Microsoft.Extensions.Localization.IStringLocalizer<
+                BudgetFlow.Web.SharedResource>>()[key].Value;
+
     [BindProperty(SupportsGet = true)]
     public int Year { get; set; } = DateTime.Today.Year;
 
@@ -18,6 +23,8 @@ public class IndexModel(
 
     public OverviewDto? Overview { get; private set; }
 
+    public ReportAnalyticsDto? Analytics { get; private set; }
+
     public async Task OnGetAsync()
     {
         if (ViewMode is not ("table" or "charts"))
@@ -27,14 +34,14 @@ public class IndexModel(
         {
             ModelState.AddModelError(
                 nameof(Year),
-                "Bitte geben Sie ein gültiges Jahr ein.");
+                T("Bitte geben Sie ein gültiges Jahr ein."));
         }
 
         if (Month is < 0 or > 12)
         {
             ModelState.AddModelError(
                 nameof(Month),
-                "Bitte wählen Sie einen gültigen Zeitraum.");
+                T("Bitte wählen Sie einen gültigen Zeitraum."));
         }
 
         if (!ModelState.IsValid)
@@ -42,22 +49,15 @@ public class IndexModel(
 
         try
         {
-            if (Month == 0)
-            {
-                Overview = await overviewService
-                    .GetYearlyAsync(Year);
-            }
-            else
-            {
-                Overview = await overviewService
-                    .GetMonthlyAsync(
-                        new DateOnly(Year, Month, 1));
-            }
+            Analytics = await overviewService.GetReportAnalyticsAsync(
+                Year, Month, DateOnly.FromDateTime(DateTime.Today));
+
+            Overview = Analytics.Overview;
         }
         catch (ArgumentException ex)
         {
             ModelState.AddModelError(
-                string.Empty, ex.Message);
+                string.Empty, T(ex.Message));
         }
     }
 }

@@ -19,6 +19,8 @@ public class CategoryService(ICategoryRepository categories)
             throw new InvalidOperationException(
                 "Diese Kategorie existiert bereits.");
 
+        await EnsureNoTranslatedConflictAsync(category);
+
         await categories.AddAsync(category);
     }
 
@@ -35,6 +37,8 @@ public class CategoryService(ICategoryRepository categories)
             candidate.NameKey, category.Type, id))
             throw new InvalidOperationException(
                 "Diese Kategorie existiert bereits.");
+
+        await EnsureNoTranslatedConflictAsync(candidate);
 
         category.Rename(candidate.Name);
 
@@ -61,6 +65,13 @@ public class CategoryService(ICategoryRepository categories)
 
         return items.Select(c => new CategoryDto(
             c.Id, c.Name, (int)c.Type, c.IsPredefined)).ToList();
+    }
+
+    private async Task EnsureNoTranslatedConflictAsync(Category candidate)
+    {
+        var existing = await categories.ListAsync();
+        if (existing.Any(category => PredefinedCategoryAliases.Conflicts(candidate, category)))
+            throw new InvalidOperationException("Diese Kategorie existiert bereits.");
     }
 
     private async Task<Category> FindAsync(int id)

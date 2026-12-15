@@ -5,6 +5,57 @@ des Softwareprojekts BudgetFlow.
 
 ## [Unreleased]
 
+### Übersicht (V9)
+
+- Die drei zuletzt erfassten Transaktionen erscheinen unabhängig von der
+  Monatsauswahl. Die Karte öffnet die Liste, die Plus-Schaltfläche das Formular.
+- Der interaktive Saldoverlauf folgt direkt unter der Karte. Budgets und
+  Ausgabendiagramm behalten ihren Monatsbezug.
+- Das Augensymbol blendet Finanzdetails auf der Übersicht aus. Nur die
+  Einstellung wird für den Tab gespeichert. Keine Datenbankmigration.
+- [Änderungsumfang und Prüfung](docs/evolution/dashboard-v9.md)
+
+### Authentifizierungs-UX (V8, 15.12.2026)
+
+- Feldbezogene serverseitige Fehlermeldungen, Eingabemarkierung, Fokus und
+  Scrollen zur ersten fehlerhaften Eingabe; mehrere unabhängige Fehler gemeinsam.
+- Benutzernamen bei Fehlern im Formular erhalten; Passwort, Bestätigung und
+  Einladungscode nach Serverablehnung nicht erneut ausgeben oder speichern.
+- Live-Prüfung der fünf Passwortregeln, Passwortbestätigung, zugängliche
+  Fehlerzuordnung und Übersetzungen in DE/EN/AR.
+- Registrierungserfolg als Hinweis; generische Anmeldefehler bleiben erhalten.
+- Einladungsprüfung vor Kontooperationen, Identity und Kontosperren unverändert;
+  keine neue Datenbankmigration.
+- V8 lokal: 109 Unit-Tests, 79 Integrationstests, 23 Online-Szenarien bestanden
+  (211/211; keine fehlgeschlagenen oder nicht ausgeführten Prüfungen).
+  Nachtrag: [CI für `48d29a0`](https://github.com/Galwahbani/BudgetFlow/actions/runs/49636702646)
+  erfolgreich, Bereitstellung laut Übergabe am 15.12.2026.
+
+### Beta-Korrekturen und Regression (15.12.2026)
+
+- Gemeinsamer Parser `MoneyInput` für Dezimalkomma, Dezimalpunkt und
+  arabische/persische Ziffern; keine Tausendertrennzeichen in Eingaben.
+- Sprachabhängige EUR- und Prozentdarstellung über `MoneyDisplay` und
+  entsprechende JavaScript-Formatierung.
+- Prüfung übersetzter Namen vordefinierter Kategorien beim Anlegen und
+  Umbenennen; getrennt nach Einnahmen und Ausgaben.
+- Obergrenze von 1.000.000 EUR pro neu erfasstem bzw. bearbeitetem
+  Einzelbetrag; keine automatische Änderung bestehender Daten.
+- Getrennte Darstellung tatsächlicher Sparbeträge, Zielabdeckung und
+  Überschuss; inaktive Sparraten abgeschlossener Ziele gekennzeichnet.
+- Nicht blockierende Hinweise zu Gesamtbudget, erfassten Einnahmen und
+  Summe der Kategoriegrenzen; bestehende Budgetstatuslogik bleibt erhalten.
+- Erläuterung unklarer Zieldaten und Abgrenzung des Prognosesaldos von
+  Sparzuteilungen; Prognosealgorithmus unverändert.
+- Lokale Regression: 109 Unit- und 79 Integrationstests, 140
+  Standalone-Browserprüfungen (davon 84 Layoutprüfungen) sowie 17
+  Online-Akzeptanzszenarien bestanden. Keine fehlgeschlagenen oder
+  übersprungenen .NET-Tests, keine fehlgeschlagenen Browserprüfungen.
+- Keine neue Datenbankmigration durch diese Korrekturen.
+- [Evolutions- und Prüfbericht](docs/evolution/beta-2026-12-15.md).
+  `020cf00`: CI erfolgreich (Run 49620683251); produktiv bereitgestellt
+  am 15.12.2026, 20:17 MEZ; Basisprüfungen erfolgreich.
+
 ### Benutzeroberfläche und Design (#45)
 
 - Einführung der visuellen Identität Ocean Blue

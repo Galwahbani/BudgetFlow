@@ -5,6 +5,14 @@ namespace BudgetFlow.Domain;
 /// </summary>
 public static class Money
 {
+    public const decimal MaximumEntryAmount = 1_000_000m;
+
+    public static void ValidateEntryAmount(decimal amount)
+    {
+        if (amount > MaximumEntryAmount)
+            throw new ArgumentException("Ein Einzelbetrag darf höchstens 1.000.000 Euro betragen.");
+    }
+
     public static long ToCents(decimal amount)
     {
         if (amount <= 0)

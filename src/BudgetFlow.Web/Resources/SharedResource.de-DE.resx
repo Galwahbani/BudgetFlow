@@ -1,0 +1,436 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Budget month must begin on the first day." xml:space="preserve">
+    <value>Der Budgetmonat muss am ersten Tag beginnen.</value>
+  </data>
+  <data name="Budgets require an expense category." xml:space="preserve">
+    <value>Budgets benötigen eine Ausgabenkategorie.</value>
+  </data>
+  <data name="Invalid transaction type." xml:space="preserve">
+    <value>Ungültiger Transaktionstyp.</value>
+  </data>
+  <data name="Predefined categories cannot be renamed." xml:space="preserve">
+    <value>Vordefinierte Kategorien können nicht umbenannt werden.</value>
+  </data>
+  <data name="Amount must be positive." xml:space="preserve">
+    <value>Der Betrag muss positiv sein.</value>
+  </data>
+  <data name="Only two decimal places are allowed." xml:space="preserve">
+    <value>Es sind höchstens zwei Nachkommastellen erlaubt.</value>
+  </data>
+  <data name="Amount is too large." xml:space="preserve">
+    <value>Der Betrag ist zu groß.</value>
+  </data>
+  <data name="Savings capacity cannot be negative." xml:space="preserve">
+    <value>Das Sparpotenzial darf nicht negativ sein.</value>
+  </data>
+  <data name="Savings goal is not completed." xml:space="preserve">
+    <value>Das Sparziel wurde noch nicht erreicht.</value>
+  </data>
+  <data name="Invalid start date." xml:space="preserve">
+    <value>Ungültiges Startdatum.</value>
+  </data>
+  <data name="Name is too long." xml:space="preserve">
+    <value>Der Name ist zu lang.</value>
+  </data>
+  <data name="Initial savings cannot be negative." xml:space="preserve">
+    <value>Das Startguthaben darf nicht negativ sein.</value>
+  </data>
+  <data name="Savings rate cannot be negative." xml:space="preserve">
+    <value>Die Sparrate darf nicht negativ sein.</value>
+  </data>
+  <data name="Invalid target date." xml:space="preserve">
+    <value>Ungültiges Zieldatum.</value>
+  </data>
+  <data name="Invalid savings frequency." xml:space="preserve">
+    <value>Ungültiges Sparintervall.</value>
+  </data>
+  <data name="Invalid priority." xml:space="preserve">
+    <value>Ungültige Priorität.</value>
+  </data>
+  <data name="Invalid contribution ID." xml:space="preserve">
+    <value>Ungültige Beitrags-ID.</value>
+  </data>
+  <data name="Contribution not found." xml:space="preserve">
+    <value>Der Sparbeitrag wurde nicht gefunden.</value>
+  </data>
+  <data name="Invalid contribution date." xml:space="preserve">
+    <value>Ungültiges Beitragsdatum.</value>
+  </data>
+  <data name="Savings total is too large." xml:space="preserve">
+    <value>Das gesamte Sparguthaben ist zu groß.</value>
+  </data>
+  <data name="The transaction type cannot be changed." xml:space="preserve">
+    <value>Der Transaktionstyp darf nicht geändert werden.</value>
+  </data>
+  <data name="Privacy.Introduction" xml:space="preserve">
+    <value>BudgetFlow ist ein studentisches Softwareprojekt zur persönlichen Finanzverwaltung.</value>
+  </data>
+  <data name="Privacy.BetaNotice" xml:space="preserve">
+    <value>Entwurf vor externer Freigabe. Freiwilliger Testbetrieb: Verwende ausschließlich fiktive Finanzdaten und keine sensiblen personenbezogenen Angaben oder Daten Dritter.</value>
+  </data>
+  <data name="Privacy.Online.Title" xml:space="preserve">
+    <value>Online-Nutzung</value>
+  </data>
+  <data name="Privacy.Online.Body" xml:space="preserve">
+    <value>BudgetFlow wird als freiwilliger, einladungsgeschützter Test im Rahmen eines studentischen Softwareprojekts bereitgestellt. Ziel ist die Erprobung der Funktionen, Benutzerfreundlichkeit und Sicherheit. Für die Nutzung der Online-Funktionen sind ein Benutzername, ein Passwort und der Einladungscode erforderlich. Ohne diese Angaben ist kein Online-Konto möglich; die lokale Version benötigt kein Online-Konto.</value>
+  </data>
+  <data name="Privacy.Account.Title" xml:space="preserve">
+    <value>Benutzerkonto und Profil</value>
+  </data>
+  <data name="Privacy.Account.Body" xml:space="preserve">
+    <value>Gespeichert werden Benutzername, Passwort-Hash, Konto-ID, Registrierungsdatum (soweit erfasst) und technische Sicherheitsdaten des Kontos, einschließlich fehlgeschlagener Anmeldeversuche und Sperrinformationen. Anzeigename und Profilbild sind freiwillig. Nutze einen fiktiven Namen und gegebenenfalls ein Bild ohne erkennbare Personen. Passwörter werden nicht im Klartext gespeichert.</value>
+  </data>
+  <data name="Privacy.Financial.Title" xml:space="preserve">
+    <value>Finanzdaten</value>
+  </data>
+  <data name="Privacy.Financial.Body" xml:space="preserve">
+    <value>Eingegebene Einnahmen, Ausgaben, Kategorien, Budgets, Sparziele und Sparbeiträge werden für Übersichten, Berechnungen und Prognosen verarbeitet. Für den Online-Testbetrieb gelten die Hinweise zu fiktiven Testdaten.</value>
+  </data>
+  <data name="Privacy.Technical.Title" xml:space="preserve">
+    <value>Technische Daten und Protokolle</value>
+  </data>
+  <data name="Privacy.Technical.Body" xml:space="preserve">
+    <value>Bei Zugriffen werden IP-Adresse, Zeitpunkt, angeforderte Adresse, HTTP-Status und gegebenenfalls Browserkennung und Referrer sowie technische Fehler- und Sicherheitsinformationen verarbeitet. IP-Adressen dienen unter anderem der Begrenzung übermäßiger Anfragen. Protokolle unterstützen die Fehleranalyse, den Betrieb und die Missbrauchsabwehr. Bei fehlgeschlagener Dateibereinigung kann die Konto-ID protokolliert werden.</value>
+  </data>
+  <data name="Privacy.Security.Title" xml:space="preserve">
+    <value>Datensicherheit</value>
+  </data>
+  <data name="Privacy.Security.Body" xml:space="preserve">
+    <value>Die Online-Anwendung nutzt HTTPS, getrennte Finanzdatenbanken je Konto, Zugriffskontrollen, Passwort-Hashing, geschützte Sitzungscookies und verschlüsselte Sicherungsarchive. Die Schlüssel zum Schutz der Anwendungscookies werden verschlüsselt gespeichert. Diese Maßnahmen bieten keine vollständige Sicherheitsgarantie; die laufenden SQLite-Datenbanken sind nicht zusätzlich auf Datenbankebene verschlüsselt.</value>
+  </data>
+  <data name="Privacy.Storage.Title" xml:space="preserve">
+    <value>Cookies und Browserspeicher</value>
+  </data>
+  <data name="Privacy.Storage.Body" xml:space="preserve">
+    <value>BudgetFlow nutzt Cookies für Anmeldung, Formularschutz, vorübergehende Statusmeldungen und die gewählte Sprache. Das Online-Anmeldeticket ist vier Stunden gültig; Formularschutz und vorübergehende Meldungen sind an die Sitzung beziehungsweise den jeweiligen Vorgang gebunden. Die gewählte Sprache wird bis zu einem Jahr gespeichert. Die bewusst gewählte helle oder dunkle Darstellung wird unter budgetflow-theme lokal im Browser gespeichert, bis du die Website-Daten entfernst oder der Browser sie löscht. Die Speicherung dient den ausdrücklich gewünschten Funktionen (§ 25 Abs. 2 Nr. 2 TDDDG, soweit unbedingt erforderlich). Du kannst Website-Daten über den Browser löschen; dabei können Anmeldung und Einstellungen verloren gehen. Werbe- und Analyse-Tracking ist nicht vorgesehen. Die Übersicht speichert auf Wunsch nur den Sichtschutz für diesen Tab im Sitzungsspeicher (budgetflow-dashboard-private). Er blendet Finanzdaten auf dem Bildschirm aus und bietet keinen Zugriffsschutz.</value>
+  </data>
+  <data name="Privacy.Deletion.Title" xml:space="preserve">
+    <value>Datenexport und Kontolöschung</value>
+  </data>
+  <data name="Privacy.Deletion.Body" xml:space="preserve">
+    <value>Im Profil kannst du deine Finanzdaten als JSON-Datei exportieren und nach Bestätigung mit deinem Passwort das Konto löschen. Die Anwendung entfernt das Konto und versucht, die persönliche Datenbank einschließlich zugehöriger Journaldateien und das Profilbild zu löschen. Scheitert die Dateibereinigung, weist die Anwendung auf erforderliche administrative Unterstützung hin. Kontaktiere in diesem Fall den Betreiber. Bereits exportierte Kopien auf deinem Gerät und zeitweise aufbewahrte Sicherungen werden nicht automatisch gelöscht.</value>
+  </data>
+  <data name="Privacy.Rights.Title" xml:space="preserve">
+    <value>Deine Datenschutzrechte</value>
+  </data>
+  <data name="Privacy.Rights.Body" xml:space="preserve">
+    <value>Nach Maßgabe der DSGVO hast du insbesondere Rechte auf Auskunft, Berichtigung, Löschung und Einschränkung sowie, soweit anwendbar, Datenübertragbarkeit. Gegen eine Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO kannst du aus Gründen deiner besonderen Situation Widerspruch einlegen (Art. 21 DSGVO). Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere beim Unabhängigen Landeszentrum für Datenschutz Schleswig-Holstein (ULD): https://www.datenschutzzentrum.de/. Entscheidungen mit rechtlicher oder vergleichbar erheblicher Wirkung im Sinne von Art. 22 DSGVO sind im Testbetrieb nicht vorgesehen.</value>
+  </data>
+  <data name="Privacy.Controller.Title" xml:space="preserve">
+    <value>Verantwortlicher</value>
+  </data>
+  <data name="Privacy.Controller.Body" xml:space="preserve">
+    <value>Ghaleb Al-Wahbani, Betreiber des studentischen Softwareprojekts BudgetFlow. Die Kontaktdaten werden den Testpersonen vor der Registrierung persönlich mitgeteilt. Stand: 13.12.2026.</value>
+  </data>
+  <data name="Privacy.Legal.Title" xml:space="preserve">
+    <value>Zwecke und Rechtsgrundlagen</value>
+  </data>
+  <data name="Privacy.Legal.Body" xml:space="preserve">
+    <value>Die Bereitstellung und Erprobung der Anwendung, Kontoverwaltung, technische Sicherheit, Fehleranalyse und Wiederherstellung durch Sicherungen dienen dem berechtigten Interesse des Betreibers an einem funktionsfähigen und sicheren studentischen Testbetrieb (Art. 6 Abs. 1 lit. f DSGVO), soweit die Verarbeitung hierfür erforderlich ist. Die Rechtsgrundlagen optionaler Profilfunktionen werden gesondert geprüft. Soweit gesetzliche Datenschutzpflichten erfüllt werden müssen, gilt Art. 6 Abs. 1 lit. c DSGVO.</value>
+  </data>
+  <data name="Privacy.Hosting.Title" xml:space="preserve">
+    <value>Hosting und Empfänger</value>
+  </data>
+  <data name="Privacy.Hosting.Body" xml:space="preserve">
+    <value>Die Online-Anwendung wird auf einem Server der Hetzner Online GmbH in Nürnberg (Deutschland) betrieben. Für das Hosting besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO. Der Betreiber verwaltet die Anwendung und kann bei erforderlicher technischer Unterstützung auf gespeicherte Daten zugreifen. Eine verschlüsselte Sicherung wird auf dem privaten Rechner des Betreibers in Deutschland aufbewahrt. Eine Weitergabe zu Werbezwecken ist nicht vorgesehen.</value>
+  </data>
+  <data name="Privacy.Retention.Title" xml:space="preserve">
+    <value>Speicherdauer und Sicherungen</value>
+  </data>
+  <data name="Privacy.Retention.Body" xml:space="preserve">
+    <value>Konten und zugehörige Testdaten werden für die Dauer des Testbetriebs oder bis zur vorherigen Kontolöschung gespeichert. Routinemäßige Web-, Anwendungs- und Sicherheitsprotokolle sind auf ungefähr sieben Tage Aufbewahrung konfiguriert; technische Rotation und administrative Protokolle können abweichen. Verschlüsselte Sicherungen können bis zu ihrer Löschung noch bereits gelöschte Kontodaten enthalten. Testerdaten einschließlich entsprechender Sicherungskopien sollen spätestens am 31.12.2026 gelöscht werden, sofern keine gesetzliche Aufbewahrungspflicht oder erforderliche Rechtsverteidigung entgegensteht. Bei Wiederherstellung müssen zwischenzeitliche Löschungen berücksichtigt werden.</value>
+  </data>
+  <data name="Privacy.Contact.Title" xml:space="preserve">
+    <value>Persönlicher Kontakt</value>
+  </data>
+  <data name="Privacy.Contact.Body" xml:space="preserve">
+    <value>Bei Fragen zum Datenschutz oder zur Ausübung deiner Betroffenenrechte kannst du dich direkt an den Projektverantwortlichen wenden. Die Kontaktdaten werden dir im Rahmen der persönlichen Einladung vor der Registrierung mitgeteilt.</value>
+  </data>
+
+  <data name="Privacy.Local.Title" xml:space="preserve">
+    <value>Lokale Nutzung</value>
+  </data>
+  <data name="Privacy.Local.Body" xml:space="preserve">
+    <value>Bei bestimmungsgemäßer lokaler Nutzung werden Finanzdaten in einer SQLite-Datenbank auf deinem Gerät gespeichert. Ein Online-Benutzerkonto ist dafür nicht erforderlich.</value>
+  </data>
+  <data name="Privacy.LocalDeletion.Title" xml:space="preserve">
+    <value>Lokale Datenverwaltung</value>
+  </data>
+  <data name="Privacy.LocalDeletion.Body" xml:space="preserve">
+    <value>Du verwaltest deine lokale Datenbank und deren Sicherungskopien selbst. Beende die Anwendung, bevor du Datenbankdateien sicherst oder entfernst.</value>
+  </data>
+  <data name="Privacy.BackToLogin" xml:space="preserve">
+    <value>Zur Anmeldung</value>
+  </data>
+  <data name="Help.Title" xml:space="preserve">
+    <value>Hilfe &amp; FAQ</value>
+  </data>
+  <data name="Help.Support" xml:space="preserve">
+    <value>Support</value>
+  </data>
+  <data name="Help.Quick" xml:space="preserve">
+    <value>Schnelle Hilfe</value>
+  </data>
+  <data name="Help.AllQuestions" xml:space="preserve">
+    <value>Alle Fragen ansehen</value>
+  </data>
+  <data name="Help.Heading" xml:space="preserve">
+    <value>Wie können wir dir helfen?</value>
+  </data>
+  <data name="Help.Introduction" xml:space="preserve">
+    <value>Antworten auf häufig gestellte Fragen zu BudgetFlow.</value>
+  </data>
+  <data name="Help.Search" xml:space="preserve">
+    <value>Fragen durchsuchen...</value>
+  </data>
+  <data name="Help.Empty" xml:space="preserve">
+    <value>Keine passenden Fragen gefunden.</value>
+  </data>
+  <data name="Help.Group.GettingStarted" xml:space="preserve">
+    <value>Erste Schritte</value>
+  </data>
+  <data name="Help.Group.Accounts" xml:space="preserve">
+    <value>Konto und Sicherheit</value>
+  </data>
+  <data name="Help.Group.Finance" xml:space="preserve">
+    <value>Finanzverwaltung</value>
+  </data>
+  <data name="Help.Group.Personalization" xml:space="preserve">
+    <value>Daten und Personalisierung</value>
+  </data>
+  <data name="Help.About.Q" xml:space="preserve">
+    <value>Was ist BudgetFlow?</value>
+  </data>
+  <data name="Help.About.A" xml:space="preserve">
+    <value>BudgetFlow ist ein studentisches Softwareprojekt zur persönlichen Finanzverwaltung.</value>
+  </data>
+  <data name="Help.Free.Q" xml:space="preserve">
+    <value>Ist BudgetFlow kostenlos?</value>
+  </data>
+  <data name="Help.Free.A" xml:space="preserve">
+    <value>Die Teilnahme an der aktuellen Beta ist kostenlos.</value>
+  </data>
+  <data name="Help.Invitation.Q" xml:space="preserve">
+    <value>Warum benötige ich einen Einladungscode?</value>
+  </data>
+  <data name="Help.Invitation.A" xml:space="preserve">
+    <value>Die Online-Registrierung ist während der Beta auf eingeladene Testpersonen beschränkt.</value>
+  </data>
+  <data name="Help.Offline.Q" xml:space="preserve">
+    <value>Kann ich BudgetFlow offline nutzen?</value>
+  </data>
+  <data name="Help.Offline.A" xml:space="preserve">
+    <value>Ja. Die lokale Version speichert Finanzdaten auf deinem Gerät und benötigt kein Online-Konto.</value>
+  </data>
+  <data name="Help.Password.Q" xml:space="preserve">
+    <value>Was passiert, wenn ich mein Passwort vergesse?</value>
+  </data>
+  <data name="Help.Password.A" xml:space="preserve">
+    <value>Eine automatische Passwort-Wiederherstellung steht derzeit nicht zur Verfügung. Bewahre dein Passwort sicher auf.</value>
+  </data>
+  <data name="Help.Isolation.Q" xml:space="preserve">
+    <value>Können andere Benutzer meine Finanzdaten sehen?</value>
+  </data>
+  <data name="Help.Isolation.A" xml:space="preserve">
+    <value>Online-Konten verwenden getrennte Finanzdatenbanken. Andere reguläre Benutzer haben über ihre Konten keinen Zugriff auf deine Daten.</value>
+  </data>
+  <data name="Help.Profile.Q" xml:space="preserve">
+    <value>Kann ich meinen Benutzernamen oder mein Passwort ändern?</value>
+  </data>
+  <data name="Help.Profile.A" xml:space="preserve">
+    <value>Im Profil kannst du deinen Anzeigenamen und dein Passwort ändern. Dein Benutzername für die Anmeldung bleibt unverändert.</value>
+  </data>
+  <data name="Help.Delete.Q" xml:space="preserve">
+    <value>Kann ich mein Konto löschen?</value>
+  </data>
+  <data name="Help.Delete.A" xml:space="preserve">
+    <value>Ja. Online-Konten können im Profil nach Passwortbestätigung gelöscht werden. Weitere Informationen findest du unter Datenschutz.</value>
+  </data>
+  <data name="Help.Bank.Q" xml:space="preserve">
+    <value>Kann ich mein Bankkonto verbinden?</value>
+  </data>
+  <data name="Help.Bank.A" xml:space="preserve">
+    <value>Nein. Transaktionen werden derzeit manuell erfasst.</value>
+  </data>
+  <data name="Help.Categories.Q" xml:space="preserve">
+    <value>Kann ich eigene Kategorien erstellen?</value>
+  </data>
+  <data name="Help.Categories.A" xml:space="preserve">
+    <value>Ja. Du kannst eigene Einnahmen- und Ausgabenkategorien erstellen.</value>
+  </data>
+  <data name="Help.Budget.Q" xml:space="preserve">
+    <value>Was passiert, wenn ich ein Budget überschreite?</value>
+  </data>
+  <data name="Help.Budget.A" xml:space="preserve">
+    <value>BudgetFlow zeigt die Überschreitung an. Weitere Ausgaben können weiterhin erfasst werden.</value>
+  </data>
+  <data name="Help.Forecast.Q" xml:space="preserve">
+    <value>Wie wird meine Finanzprognose berechnet?</value>
+  </data>
+  <data name="Help.Forecast.A" xml:space="preserve">
+    <value>Die Prognose verwendet historische Finanzdaten abgeschlossener Monate. Sie ist eine Schätzung, keine Garantie für zukünftige Ergebnisse.</value>
+  </data>
+  <data name="Help.Savings.Q" xml:space="preserve">
+    <value>Zählen Sparbeiträge als Ausgaben?</value>
+  </data>
+  <data name="Help.Savings.A" xml:space="preserve">
+    <value>Nein. Sparbeiträge werden separat erfasst und erzeugen keine automatischen Ausgabentransaktionen.</value>
+  </data>
+  <data name="Help.Currency.Q" xml:space="preserve">
+    <value>Unterstützt BudgetFlow andere Währungen?</value>
+  </data>
+  <data name="Help.Currency.A" xml:space="preserve">
+    <value>Derzeit werden alle Beträge in Euro verwaltet.</value>
+  </data>
+  <data name="Help.Export.Q" xml:space="preserve">
+    <value>Kann ich meine Finanzdaten exportieren?</value>
+  </data>
+  <data name="Help.Export.A" xml:space="preserve">
+    <value>Online-Benutzer können ihre Finanzdaten im Profil als JSON-Datei exportieren.</value>
+  </data>
+  <data name="Help.Language.Q" xml:space="preserve">
+    <value>Kann ich die Sprache ändern?</value>
+  </data>
+  <data name="Help.Language.A" xml:space="preserve">
+    <value>Ja. BudgetFlow unterstützt Deutsch, Englisch und Arabisch.</value>
+  </data>
+  <data name="Help.Theme.Q" xml:space="preserve">
+    <value>Kann ich zwischen hellem und dunklem Modus wechseln?</value>
+  </data>
+  <data name="Help.Theme.A" xml:space="preserve">
+    <value>Ja. Deine Darstellungseinstellung wird lokal im Browser gespeichert.</value>
+  </data>
+  <data name="Help.Fictional.Q" xml:space="preserve">
+    <value>Soll ich echte Finanzdaten eingeben?</value>
+  </data>
+  <data name="Help.Fictional.A" xml:space="preserve">
+    <value>Verwende während der Beta ausschließlich fiktive Finanzdaten und keine sensiblen personenbezogenen Angaben.</value>
+  </data>
+  <data name="Ein Einzelbetrag darf höchstens 1.000.000 Euro betragen." xml:space="preserve">
+    <value>Ein Einzelbetrag darf höchstens 1.000.000 Euro betragen.</value>
+  </data>
+  <data name="Zielabdeckung: {0} von {1}" xml:space="preserve">
+    <value>Zielabdeckung: {0} von {1}</value>
+  </data>
+  <data name="Über den Sparzielen: {0}" xml:space="preserve">
+    <value>Über den Sparzielen: {0}</value>
+  </data>
+  <data name="Über dem Sparziel: {0}" xml:space="preserve">
+    <value>Über dem Sparziel: {0}</value>
+  </data>
+  <data name="Geplante Sparrate (inaktiv)" xml:space="preserve">
+    <value>Geplante Sparrate (inaktiv)</value>
+  </data>
+  <data name="Das Gesamtbudget übersteigt die erfassten Einnahmen des ausgewählten Monats um {0}." xml:space="preserve">
+    <value>Das Gesamtbudget übersteigt die erfassten Einnahmen des ausgewählten Monats um {0}.</value>
+  </data>
+  <data name="Die Summe der Kategoriebudgets übersteigt das Gesamtbudget um {0}." xml:space="preserve">
+    <value>Die Summe der Kategoriebudgets übersteigt das Gesamtbudget um {0}.</value>
+  </data>
+  <data name="Dies ist ein Planungshinweis. Budgets bleiben unabhängig von Einnahmen und verfügbarem Bankguthaben." xml:space="preserve">
+    <value>Dies ist ein Planungshinweis. Budgets bleiben unabhängig von Einnahmen und verfügbarem Bankguthaben.</value>
+  </data>
+  <data name="Nicht verplantes Sparbudget" xml:space="preserve">
+    <value>Nicht verplantes Sparbudget</value>
+  </data>
+  <data name="Sparzuteilungen sind Planwerte. Bestätigte Sparbeiträge verändern den Monatssaldo nicht." xml:space="preserve">
+    <value>Sparzuteilungen sind Planwerte. Bestätigte Sparbeiträge verändern den Monatssaldo nicht.</value>
+  </data>
+  <data name="Das Zieldatum kann mit den aktuellen Daten und dem Prognosezeitraum nicht beurteilt werden. Ein eigenes Sparbudget ermöglicht eine Simulation." xml:space="preserve">
+    <value>Das Zieldatum kann mit den aktuellen Daten und dem Prognosezeitraum nicht beurteilt werden. Ein eigenes Sparbudget ermöglicht eine Simulation.</value>
+  </data>
+  <data name="Der Prognosesaldo berücksichtigt keine Sparzuteilungen." xml:space="preserve">
+    <value>Der Prognosesaldo berücksichtigt keine Sparzuteilungen.</value>
+  </data>
+  <data name="Auth.UsernameRequired" xml:space="preserve">
+    <value>Bitte gib deinen Benutzernamen ein.</value>
+  </data>
+  <data name="Auth.UsernameFormat" xml:space="preserve">
+    <value>3–30 Zeichen: Buchstaben A–Z, Zahlen, Punkte, Unterstriche oder Bindestriche. Keine Leerzeichen.</value>
+  </data>
+  <data name="Auth.UsernameUnavailable" xml:space="preserve">
+    <value>Dieser Benutzername kann nicht verwendet werden. Bitte wähle einen anderen.</value>
+  </data>
+  <data name="Auth.PasswordRequired" xml:space="preserve">
+    <value>Bitte gib dein Passwort ein.</value>
+  </data>
+  <data name="Auth.PasswordLength" xml:space="preserve">
+    <value>Das Passwort muss 12–128 Zeichen enthalten.</value>
+  </data>
+  <data name="Auth.PasswordTooLong" xml:space="preserve">
+    <value>Das Passwort darf höchstens 128 Zeichen enthalten.</value>
+  </data>
+  <data name="Auth.PasswordPolicy" xml:space="preserve">
+    <value>Das Passwort muss alle unten aufgeführten Anforderungen erfüllen.</value>
+  </data>
+  <data name="Auth.ConfirmationRequired" xml:space="preserve">
+    <value>Bitte wiederhole dein Passwort.</value>
+  </data>
+  <data name="Auth.PasswordMismatch" xml:space="preserve">
+    <value>Die Passwörter stimmen nicht überein.</value>
+  </data>
+  <data name="Auth.PasswordMatch" xml:space="preserve">
+    <value>Die Passwörter stimmen überein.</value>
+  </data>
+  <data name="Auth.InvitationRequired" xml:space="preserve">
+    <value>Bitte gib deinen Einladungscode ein.</value>
+  </data>
+  <data name="Auth.InvitationInvalid" xml:space="preserve">
+    <value>Der Einladungscode ist ungültig.</value>
+  </data>
+  <data name="Auth.Rules" xml:space="preserve">
+    <value>Passwortanforderungen</value>
+  </data>
+  <data name="Auth.RuleLength" xml:space="preserve">
+    <value>12–128 Zeichen</value>
+  </data>
+  <data name="Auth.RuleUpper" xml:space="preserve">
+    <value>Mindestens ein Großbuchstabe (A–Z)</value>
+  </data>
+  <data name="Auth.RuleLower" xml:space="preserve">
+    <value>Mindestens ein Kleinbuchstabe (a–z)</value>
+  </data>
+  <data name="Auth.RuleDigit" xml:space="preserve">
+    <value>Mindestens eine Zahl (0–9)</value>
+  </data>
+  <data name="Auth.RuleSpecial" xml:space="preserve">
+    <value>Mindestens ein Sonderzeichen</value>
+  </data>
+  <data name="Auth.RuleMet" xml:space="preserve">
+    <value>Erfüllt</value>
+  </data>
+  <data name="Auth.RuleNotMet" xml:space="preserve">
+    <value>Noch nicht erfüllt</value>
+  </data>
+  <data name="Auth.RegistrationSuccess" xml:space="preserve">
+    <value>Dein Konto wurde erfolgreich erstellt. Du kannst dich jetzt anmelden.</value>
+  </data>
+  <data name="Auth.SignInToContinue" xml:space="preserve">
+    <value>Bitte melde dich an, um fortzufahren. Falls deine Sitzung abgelaufen ist, melde dich erneut an.</value>
+  </data>
+  <data name="Dashboard.HideDetails" xml:space="preserve">
+    <value>Finanzdaten ausblenden</value>
+  </data>
+  <data name="Dashboard.Recent" xml:space="preserve">
+    <value>Zuletzt erfasste Transaktionen</value>
+  </data>
+  <data name="Dashboard.Hidden" xml:space="preserve">
+    <value>Finanzdaten sind ausgeblendet.</value>
+  </data>
+  <data name="Dashboard.Empty" xml:space="preserve">
+    <value>Noch keine Transaktionen erfasst.</value>
+  </data>
+</root>

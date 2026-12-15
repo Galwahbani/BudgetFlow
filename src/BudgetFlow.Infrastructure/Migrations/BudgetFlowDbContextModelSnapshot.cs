@@ -159,6 +159,85 @@ namespace BudgetFlow.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("BudgetFlow.Domain.SavingsContribution", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("AmountCents")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("SavingsGoalId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SavingsGoalId", "Date");
+
+                    b.ToTable("SavingsContributions", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_SavingsContributions_Amount", "AmountCents > 0");
+                        });
+                });
+
+            modelBuilder.Entity("BudgetFlow.Domain.SavingsGoal", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Frequency")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("InitialCents")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("RateCents")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("TargetCents")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly?>("TargetDate")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Priority");
+
+                    b.ToTable("SavingsGoals", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_SavingsGoals_Frequency", "Frequency IN (0, 1)");
+
+                            t.HasCheckConstraint("CK_SavingsGoals_Initial", "InitialCents >= 0");
+
+                            t.HasCheckConstraint("CK_SavingsGoals_Name", "length(trim(Name)) BETWEEN 1 AND 100");
+
+                            t.HasCheckConstraint("CK_SavingsGoals_Priority", "Priority BETWEEN 1 AND 999");
+
+                            t.HasCheckConstraint("CK_SavingsGoals_Rate", "RateCents >= 0");
+
+                            t.HasCheckConstraint("CK_SavingsGoals_Target", "TargetCents > 0");
+
+                            t.HasCheckConstraint("CK_SavingsGoals_TargetDate", "TargetDate IS NULL OR TargetDate >= StartDate");
+                        });
+                });
+
             modelBuilder.Entity("BudgetFlow.Domain.Transaction", b =>
                 {
                     b.Property<int>("Id")
@@ -199,6 +278,15 @@ namespace BudgetFlow.Infrastructure.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("BudgetFlow.Domain.SavingsContribution", b =>
+                {
+                    b.HasOne("BudgetFlow.Domain.SavingsGoal", null)
+                        .WithMany("Contributions")
+                        .HasForeignKey("SavingsGoalId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("BudgetFlow.Domain.Transaction", b =>
                 {
                     b.HasOne("BudgetFlow.Domain.Category", "Category")
@@ -208,6 +296,11 @@ namespace BudgetFlow.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("BudgetFlow.Domain.SavingsGoal", b =>
+                {
+                    b.Navigation("Contributions");
                 });
 #pragma warning restore 612, 618
         }

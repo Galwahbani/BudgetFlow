@@ -1,5 +1,7 @@
 # Prüfung der Qualitätsanforderungen – BudgetFlow
 
+> Historischer Prüfbericht zum jeweils angegebenen Stand. Aktuelle lokale Regression vom 15.12.2026: [Evolutions- und Prüfbericht](../evolution/beta-2026-12-15.md). Die damaligen Messreihen werden nicht als neu ausgeführt dargestellt.
+
 ## 1. Ziel
 
 Systematische Überprüfung der acht definierten

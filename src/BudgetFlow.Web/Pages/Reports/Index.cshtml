@@ -1,21 +1,25 @@
 @page
+@inject BudgetFlow.Application.CategoryService CategoryService
 @model BudgetFlow.Web.Pages.Reports.IndexModel
 @using System.Globalization
 @using System.Text.Json
+@using BudgetFlow.Web.Design
 
 @{
-    ViewData["Title"] = "Auswertungen";
-    var culture = CultureInfo.GetCultureInfo("de-DE");
+    var categoryList = await CategoryService.ListAsync();
+    ViewData["Title"] = BFText["Auswertungen"].Value;
+    var culture = BudgetFlow.Web.MoneyDisplay.Culture;
+    var monthCulture = CultureInfo.GetCultureInfo(
+        CultureInfo.CurrentUICulture.Name == "ar"
+            ? "ar-YE"
+            : CultureInfo.CurrentUICulture.Name);
 }
 
 <div class="mb-4">
 
-    <h1 class="mb-2">Auswertungen</h1>
+    <h1 class="mb-2">@BFText["Auswertungen"]</h1>
 
-    <p class="text-muted mb-0">
-        Analysiere deine Einnahmen und Ausgaben
-        für einen Monat oder ein gesamtes Jahr.
-    </p>
+    <p class="text-muted mb-0">@BFText["Verstehe deine Finanzen. Erkenne Veränderungen."]</p>
 
 </div>
 
@@ -40,18 +44,16 @@
 
             <div class="bf-report-period-month">
 
-                <label asp-for="Month" class="form-label">
-                    Zeitraum
-                </label>
+                <label asp-for="Month" class="form-label">@BFText["Zeitraum"]</label>
 
                 <select asp-for="Month" class="form-select">
 
-                    <option value="0">Gesamtes Jahr</option>
+                    <option value="0">@BFText["Gesamtes Jahr"]</option>
 
                     @for (var month = 1; month <= 12; month++)
                     {
                         <option value="@month">
-                            @culture.DateTimeFormat.GetMonthName(month)
+                            @monthCulture.DateTimeFormat.GetMonthName(month)
                         </option>
                     }
 
@@ -61,9 +63,7 @@
 
             <div class="bf-report-period-year">
 
-                <label asp-for="Year" class="form-label">
-                    Jahr
-                </label>
+                <label asp-for="Year" class="form-label">@BFText["Jahr"]</label>
 
                 <input asp-for="Year"
                        type="number"
@@ -75,9 +75,7 @@
             </div>
 
             <button type="submit"
-                    class="btn btn-primary">
-                Anzeigen
-            </button>
+                    class="btn btn-primary">@BFText["Anzeigen"]</button>
 
         </form>
 
@@ -88,13 +86,13 @@
                 <h2 class="h5 mb-0">
 
                     @(Model.Month == 0
-                        ? $"Jahresübersicht {Model.Year}"
-                        : $"{culture.DateTimeFormat.GetMonthName(Model.Month)} {Model.Year}")
+                        ? BFText["Jahresübersicht {0}", Model.Year].Value
+                        : $"{monthCulture.DateTimeFormat.GetMonthName(Model.Month)} {Model.Year}")
 
                 </h2>
 
                 <nav class="bf-period-group"
-                     aria-label="Ansicht">
+                     aria-label="@BFText["Ansicht"]">
 
                     <a asp-page="/Reports/Index"
                        asp-route-Year="@Model.Year"
@@ -111,11 +109,7 @@
 
                             <path d="M3 9h18M3 14h18M10 9v11"/>
 
-                        </svg>
-
-                        Tabelle
-
-                    </a>
+                        </svg>@BFText["Tabelle"]</a>
 
                     <a asp-page="/Reports/Index"
                        asp-route-Year="@Model.Year"
@@ -132,11 +126,7 @@
                                      M13 16V6
                                      M18 16V9"/>
 
-                        </svg>
-
-                        Diagramme
-
-                    </a>
+                        </svg>@BFText["Diagramme"]</a>
 
                 </nav>
 
@@ -149,73 +139,7 @@
 
 @if (Model.Overview is { } overview)
 {
-    var metrics = new[]
-    {
-        (
-            Label: "Einnahmen",
-            Amount: overview.Income,
-            Color: "text-success",
-            IconClass: "bf-stat-income",
-            Path: "M18 6L6 18M6 8v10h10"
-        ),
-        (
-            Label: "Ausgaben",
-            Amount: overview.Expenses,
-            Color: "text-danger",
-            IconClass: "bf-stat-expense",
-            Path: "M6 18L18 6M8 6h10v10"
-        ),
-        (
-            Label: "Saldo",
-            Amount: overview.Balance,
-            Color: overview.Balance < 0
-                ? "text-danger"
-                : "bf-report-balance",
-            IconClass: "bf-stat-balance",
-            Path: "M3 5h18v14H3z M21 10h-6v4h6"
-        )
-    };
-
-    <div class="row g-3 mb-4">
-
-        @foreach (var metric in metrics)
-        {
-            <div class="col-md-4">
-
-                <div class="card bf-stat-card h-100">
-
-                    <div class="card-body bf-stat-body bf-report-stat">
-
-                        <div class="bf-stat-icon @metric.IconClass">
-
-                            <svg class="bf-icon"
-                                 viewBox="0 0 24 24"
-                                 aria-hidden="true">
-                                <path d="@metric.Path"/>
-                            </svg>
-
-                        </div>
-
-                        <div class="bf-stat-details">
-
-                            <div class="bf-stat-label">
-                                @metric.Label
-                            </div>
-
-                            <div class="bf-stat-amount @metric.Color">
-                                @metric.Amount.ToString("C", culture)
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-        }
-
-    </div>
+    <partial name="_ReportMetrics" model="Model"/>
 
     @if (Model.ViewMode == "charts")
     {
@@ -228,46 +152,41 @@
 
             categories = overview.CategoryExpenses.Select(c => new
             {
-                name = c.CategoryName,
-                amount = c.Expenses
+                name = CategoryLabels.ForExpense(BFText, categoryList, c.CategoryName),
+                amount = c.Expenses,
+                light = CategoryVisuals.CategoryVisual(c.CategoryName)?.Light,
+                dark = CategoryVisuals.CategoryVisual(c.CategoryName)?.Dark
             }),
 
-            months = overview.MonthlyTotals
-                .OrderBy(m => m.Month)
-                .Select(m => new
-                {
-                    name = culture.DateTimeFormat
-                        .GetAbbreviatedMonthName(m.Month),
-
-                    income = m.Income,
-                    expenses = m.Expenses,
-                    balance = m.Income - m.Expenses
-                })
+            months = Model.Analytics!.Months.Select(m => new
+            {
+                name = m.Month.ToString(
+                    Model.Month == 0 ? "MMM" : "MMM yyyy", monthCulture),
+                income = m.Totals?.Income,
+                expenses = m.Totals?.Expenses,
+                balance = m.Totals?.Balance
+            })
         };
 
-        <script type="application/json" id="reportData">
+        <script type="application/json" id="reportData"
+                data-total="@BFText["Gesamt"]"
+                data-income="@BFText["Einnahmen"]"
+                data-expenses="@BFText["Ausgaben"]"
+                data-share="@BFText["Anteil"]"
+                data-balance="@BFText["Saldo"]"
+                data-monthly-balance="@BFText["Monatlicher Saldo"]">
             @Html.Raw(JsonSerializer.Serialize(chartData))
         </script>
 
         <div id="chartError"
              class="alert alert-warning d-none"
-             role="alert">
-            Die Diagramme konnten nicht geladen werden.
-            Bitte verwenden Sie die Tabellenansicht.
-        </div>
+             role="alert">@BFText["Die Diagramme konnten nicht geladen werden. Bitte verwenden Sie die Tabellenansicht."]</div>
 
         <noscript>
-            <div class="alert alert-warning">
-                Für die Diagrammansicht muss JavaScript
-                aktiviert sein.
-            </div>
+            <div class="alert alert-warning">@BFText["Für die Diagrammansicht muss JavaScript aktiviert sein."]</div>
         </noscript>
 
-        <p class="text-muted small">
-            Bewege den Mauszeiger über ein Diagramm
-            oder tippe auf einen Datenpunkt,
-            um weitere Informationen zu erhalten.
-        </p>
+        <p class="text-muted small">@BFText["Bewege den Mauszeiger über ein Diagramm oder tippe auf einen Datenpunkt, um weitere Informationen zu erhalten."]</p>
 
         <div class="bf-report-chart-grid @(Model.Month == 0
             ? "bf-report-yearly"
@@ -276,13 +195,11 @@
         <div class="card bf-report-chart-card">
             <div class="card-body">
 
-                <h2 class="bf-section-title">Ausgaben nach Kategorie</h2>
+                <h2 class="bf-section-title">@BFText["Ausgaben nach Kategorie"]</h2>
 
                 @if (overview.CategoryExpenses.Count == 0)
                 {
-                    <p class="text-muted">
-                        Für diesen Zeitraum liegen keine Ausgaben vor.
-                    </p>
+                    <p class="text-muted">@BFText["Für diesen Zeitraum liegen keine Ausgaben vor."]</p>
                 }
                 else
                 {
@@ -290,7 +207,7 @@
 
                         <canvas id="expenseChart"
                                 role="img"
-                                aria-label="Ausgaben nach Kategorie">
+                                aria-label="@BFText["Ausgaben nach Kategorie"]">
                         </canvas>
 
                     </div>
@@ -302,13 +219,15 @@
         <div class="card bf-report-chart-card">
             <div class="card-body">
 
-                <h2 class="bf-section-title">Einnahmen und Ausgaben</h2>
+                <h2 class="bf-section-title">@BFText["Finanzentwicklung"]</h2>
+
+                <p class="text-muted small">@BFText["Einnahmen und Ausgaben im Monatsverlauf."]</p>
 
                 <div class="bf-report-chart-canvas">
 
                     <canvas id="comparisonChart"
                             role="img"
-                            aria-label="Vergleich der Einnahmen und Ausgaben">
+                            aria-label="@BFText["Vergleich der Einnahmen und Ausgaben"]">
                     </canvas>
 
                 </div>
@@ -316,59 +235,50 @@
             </div>
         </div>
 
-        @if (Model.Month == 0)
-        {
-            <div class="card bf-report-chart-card">
+        <div class="card bf-report-chart-card bf-report-balance-chart">
                 <div class="card-body">
 
-                    <h2 class="bf-section-title">Monatliche Saldoentwicklung</h2>
+                    <h2 class="bf-section-title">@BFText["Monatliche Saldoentwicklung"]</h2>
 
-                    <p class="text-muted">
-                        Differenz zwischen Einnahmen und Ausgaben
-                        je Monat.
-                    </p>
+                    <p class="text-muted">@BFText["Differenz zwischen Einnahmen und Ausgaben je Monat."]</p>
 
                     <div class="bf-report-chart-canvas">
 
                         <canvas id="balanceChart"
                                 role="img"
-                                aria-label="Monatliche Saldoentwicklung">
+                                aria-label="@BFText["Monatliche Saldoentwicklung"]">
                         </canvas>
 
                     </div>
 
                 </div>
             </div>
-        }
 
         </div>
-
 
     }
     else
     {
-        <h2 class="h5 mb-3">Ausgaben nach Kategorie</h2>
+        <h2 class="h5 mb-3">@BFText["Ausgaben nach Kategorie"]</h2>
 
         @if (overview.CategoryExpenses.Count == 0)
         {
-            <p class="text-muted">
-                Für diesen Zeitraum liegen keine Ausgaben vor.
-            </p>
+            <p class="text-muted">@BFText["Für diesen Zeitraum liegen keine Ausgaben vor."]</p>
         }
         else
         {
             <div class="card table-responsive bf-report-table-card"
                  tabindex="0"
                  role="region"
-                 aria-label="Auswertungstabelle">
+                 aria-label="@BFText["Auswertungstabelle"]">
 
                 <table class="table bf-report-table align-middle mb-0">
 
                     <thead>
                         <tr>
-                            <th scope="col">Kategorie</th>
-                            <th scope="col" class="text-end">Ausgaben</th>
-                            <th scope="col" class="text-end">Anteil</th>
+                            <th scope="col">@BFText["Kategorie"]</th>
+                            <th scope="col" class="text-end">@BFText["Ausgaben"]</th>
+                            <th scope="col" class="text-end">@BFText["Anteil"]</th>
                         </tr>
                     </thead>
 
@@ -381,7 +291,36 @@
                                 : 0m;
 
                             <tr>
-                                <td>@category.CategoryName</td>
+                                <td>
+
+                                    @{
+                                        var visual = CategoryVisuals.CategoryVisual(
+                                            category.CategoryName);
+
+                                        var iconPath = visual?.Icon
+                                            ?? CategoryVisuals.DefaultCategoryIcon;
+                                    }
+
+                                    <span class="bf-report-category-name"
+                                          style="@CategoryVisuals.VisualStyle(visual)">
+
+                                        <span class="bf-report-category-icon">
+
+                                            <svg class="bf-icon"
+                                                 viewBox="0 0 24 24"
+                                                 aria-hidden="true">
+
+                                                <path d="@iconPath"/>
+
+                                            </svg>
+
+                                        </span>
+
+                                        @CategoryLabels.ForExpense(BFText, categoryList, category.CategoryName)
+
+                                    </span>
+
+                                </td>
 
                                 <td class="text-end text-nowrap">
                                     @category.Expenses.ToString("C", culture)
@@ -402,21 +341,21 @@
 
         @if (Model.Month == 0)
         {
-            <h2 class="h5 mt-4 mb-3">Monatliche Entwicklung</h2>
+            <h2 class="h5 mt-4 mb-3">@BFText["Monatliche Entwicklung"]</h2>
 
             <div class="card table-responsive bf-report-table-card"
                  tabindex="0"
                  role="region"
-                 aria-label="Auswertungstabelle">
+                 aria-label="@BFText["Auswertungstabelle"]">
 
                 <table class="table bf-report-table align-middle mb-0">
 
                     <thead>
                         <tr>
-                            <th scope="col">Monat</th>
-                            <th scope="col" class="text-end">Einnahmen</th>
-                            <th scope="col" class="text-end">Ausgaben</th>
-                            <th scope="col" class="text-end">Saldo</th>
+                            <th scope="col">@BFText["Monat"]</th>
+                            <th scope="col" class="text-end">@BFText["Einnahmen"]</th>
+                            <th scope="col" class="text-end">@BFText["Ausgaben"]</th>
+                            <th scope="col" class="text-end">@BFText["Saldo"]</th>
                         </tr>
                     </thead>
 
@@ -434,7 +373,7 @@
                             <tr>
 
                                 <td>
-                                    @culture.DateTimeFormat.GetMonthName(month.Month)
+                                    @monthCulture.DateTimeFormat.GetMonthName(month.Month)
                                 </td>
 
                                 <td class="text-end text-success text-nowrap">
@@ -456,7 +395,7 @@
 
                     <tfoot>
                         <tr class="fw-bold">
-                            <td>Gesamt</td>
+                            <td>@BFText["Gesamt"]</td>
 
                             <td class="text-end text-nowrap">
                                 @overview.Income.ToString("C", culture)

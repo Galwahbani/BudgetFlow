@@ -500,3 +500,6 @@ appsettings.Local.json
 # Test results
 TestResults/
 coverage/
+
+# Private application data
+/src/BudgetFlow.Web/App_Data/

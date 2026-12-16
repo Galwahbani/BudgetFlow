@@ -1,4 +1,5 @@
 @page
+@using BudgetFlow.Application
 @model BudgetFlow.Web.Pages.Budgets.IndexModel
 @using System.Globalization
 @using System.Linq
@@ -19,7 +20,7 @@
         "dd.MM.yyyy",
         invariant,
         DateTimeStyles.None,
-        out var month) && month != default;
+        out var month);
 
     var today = DateTime.Today;
 
@@ -81,7 +82,7 @@
 
         <div class="bf-budget-month-toolbar">
 
-            @if (viewMonth > new DateOnly(1, 2, 1))
+            @if (viewMonth > ReportingPeriod.FirstMonth)
             {
                 <a asp-page="/Budgets/Index"
                    asp-route-MonthText="@viewMonth.AddMonths(-1).ToString("MM.yyyy", invariant)"
@@ -118,8 +119,8 @@
                        name="selectedYear"
                        class="form-control bf-budget-year"
                        aria-label="@BFText["Jahr"]"
-                       min="1"
-                       max="9999"
+                       min="@ReportingPeriod.FirstYear"
+                       max="@ReportingPeriod.LastYear"
                        value="@viewMonth.Year"
                        required/>
 
@@ -128,7 +129,7 @@
 
             </form>
 
-            @if (viewMonth < new DateOnly(9999, 12, 1))
+            @if (viewMonth < ReportingPeriod.LastMonth)
             {
                 <a asp-page="/Budgets/Index"
                    asp-route-MonthText="@viewMonth.AddMonths(1).ToString("MM.yyyy", invariant)"
@@ -299,42 +300,32 @@
                     .OrderBy(b => b.CategoryId.HasValue)
                     .ThenBy(b => b.CategoryName))
                 {
-                    var limit = Convert.ToDecimal(budget.Limit);
-                    var spent = Convert.ToDecimal(budget.ActualExpenses);
-
-                    var utilization = limit > 0
-                        ? spent / limit * 100m
-                        : 0m;
-
-                    var width = Math.Clamp(utilization, 0m, 100m)
-                        .ToString("0.####", invariant);
+                    var limit = budget.Limit;
+                    var spent = budget.ActualExpenses;
+                    var utilization = MoneyDisplay.BudgetUtilization(budget);
+                    var width = budget.ProgressPercent.ToString("0.############################", invariant);
 
                     var statusClass = budget.IsExceeded
                         ? "bf-budget-exceeded"
-                        : utilization >= 80m
+                        : budget.IsNearLimit || budget.IsAtLimit
                             ? "bf-budget-warning"
                             : "bf-budget-safe";
 
                     var status = budget.IsExceeded
                         ? BFText["Überschritten"].Value
-                        : spent == limit
+                        : budget.IsAtLimit
                             ? BFText["Limit erreicht"].Value
-                            : utilization >= 80m
+                            : budget.IsNearLimit
                                 ? BFText["Limit fast erreicht"].Value
                                 : BFText["Im Budget"].Value;
 
                     var statusIcon = budget.IsExceeded
                         ? "M9 9l6 6M15 9l-6 6"
-                        : spent == limit
+                        : budget.IsAtLimit
                             ? "M12 7v6M12 17h.01"
-                            : utilization >= 80m
+                            : budget.IsNearLimit
                                 ? "M12 9v4M12 17h.01"
                                 : "M8 12l3 3 5-6";
-
-                    var triangularStatus =
-                        !budget.IsExceeded
-                        && spent != limit
-                        && utilization >= 80m;
 
                     var overall = !budget.CategoryId.HasValue;
 
@@ -464,8 +455,8 @@
 
                                     <div class="bf-premium-gauge-center">
 
-                                        <strong>
-                                            @(BudgetFlow.Web.MoneyDisplay.PercentPoints(System.Convert.ToDecimal(utilization)))
+                                        <strong dir="ltr" class="@(utilization.Length > 6 ? "bf-gauge-precise" : null)">
+                                            @(utilization + MoneyDisplay.PercentSuffix)
                                         </strong>
 
                                         <span>@BFText["Ausgeschöpft"]</span>
@@ -496,7 +487,7 @@
                                              viewBox="0 0 24 24"
                                              aria-hidden="true">
 
-                                            @if (triangularStatus)
+                                            @if (budget.IsNearLimit)
                                             {
                                                 <path d="M10.3 3.9a2 2 0 0 1 3.4 0l8 14.1a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3Z"/>
                                             }
@@ -555,7 +546,7 @@
                                  aria-valuemin="0"
                                  aria-valuemax="100"
                                  aria-valuenow="@width"
-                                 aria-valuetext="@utilization.ToString("0.0", culture) @BFText["Prozent"]">
+                                 aria-valuetext="@utilization @BFText["Prozent"]">
 
                                 <div class="bf-budget-progress-bar bf-premium-budget-progress"
                                      style="width: @(width)%;"></div>
@@ -578,8 +569,8 @@
 
                                 </div>
 
-                                <strong class="bf-premium-utilization">
-                                    @(BudgetFlow.Web.MoneyDisplay.PercentPoints(System.Convert.ToDecimal(utilization)))
+                                <strong class="bf-premium-utilization" dir="ltr">
+                                    @(utilization + MoneyDisplay.PercentSuffix)
                                 </strong>
 
                             </div>
@@ -590,7 +581,7 @@
                                      viewBox="0 0 24 24"
                                      aria-hidden="true">
 
-                                    @if (triangularStatus)
+                                    @if (budget.IsNearLimit)
                                     {
                                         <path d="M10.3 3.9a2 2 0 0 1 3.4 0l8 14.1a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3Z"/>
                                     }

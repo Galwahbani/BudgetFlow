@@ -33,14 +33,9 @@ public class IndexModel(
             || Request.Query.ContainsKey("year"))
         {
             if (ModelState.IsValid
-                && month is >= 1 and <= 12
-                && year is >= 1 and <= 9999
-                && !(year == 9999 && month == 12))
+                && ReportingPeriod.TryGetMonth(year, month, out var selected))
             {
-                Month = new DateOnly(
-                    year.Value,
-                    month.Value,
-                    1);
+                Month = selected;
             }
             else
             {

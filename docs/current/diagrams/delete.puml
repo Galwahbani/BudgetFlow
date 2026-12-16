@@ -1,0 +1,51 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #182844
+skinparam ArrowColor #3769C6
+skinparam BorderColor #3769C6
+skinparam BackgroundColor white
+skinparam ClassBackgroundColor #F1F5FB
+skinparam ParticipantBackgroundColor #F1F5FB
+skinparam ComponentBackgroundColor #F1F5FB
+skinparam NoteBackgroundColor #EFF6FF
+skinparam NoteBorderColor #6696E8
+skinparam roundcorner 8
+title Konto löschen · Transaktion und Wiederholung
+actor Person as P
+participant "ProfileModel" as M
+participant "AccountDeletionService" as S
+database "accounts.db" as A
+participant "AccountCleanup" as C
+participant "Hintergrunddienst" as H
+P -> M : Passwort und Bestätigungswort
+M -> M : Identität, Wort, Sperre und Passwort prüfen
+alt Prüfung fehlgeschlagen
+  M --> P : Fehlermeldung
+else Prüfung erfolgreich
+  M -> S : DeleteAsync(Konto-ID)
+  S -> S : Dateizuordnung prüfen und Verbindung schließen
+  S -> A : Konto entfernen und Auftrag eintragen
+  alt Fehler in der Transaktion
+    A --> S : Rollback
+    S --> M : Fehlgeschlagen
+    M --> P : Fehlermeldung
+  else Commit
+    A --> S : Auftrag gespeichert
+    S -> C : Sofortige Bereinigung versuchen
+    C -> A : Auftrag und fehlende Identität prüfen
+    C -> C : Datenbank, Begleitdateien und Bilder entfernen
+    alt Alle Dateien entfernt
+      C -> A : Auftrag entfernen
+    else Restdateien
+      C -> C : Auftrag beibehalten
+    end
+    C --> S : Bereinigungsstatus
+    S --> M : Abgeschlossen oder Bereinigung ausstehend
+    M --> P : Abmelden und Status anzeigen
+  end
+end
+loop Beim Start und alle fünf Minuten im Online-Modus
+  H -> C : Offene Aufträge erneut prüfen und bearbeiten
+end
+@enduml

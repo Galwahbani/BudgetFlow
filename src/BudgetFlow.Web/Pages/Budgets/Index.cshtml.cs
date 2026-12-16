@@ -43,8 +43,7 @@ public class IndexModel(
         if (Request.Query.ContainsKey("selectedMonth")
             || Request.Query.ContainsKey("selectedYear"))
         {
-            if (selectedMonth is not (>= 1 and <= 12)
-                || selectedYear is not (>= 1 and <= 9999))
+            if (!ReportingPeriod.TryGetMonth(selectedYear, selectedMonth, out var selected))
             {
                 MonthText = null;
 
@@ -55,12 +54,7 @@ public class IndexModel(
                 return Page();
             }
 
-            MonthText = new DateOnly(
-                selectedYear.Value,
-                selectedMonth.Value,
-                1).ToString(
-                    "MM.yyyy",
-                    CultureInfo.InvariantCulture);
+            MonthText = selected.ToString("MM.yyyy", CultureInfo.InvariantCulture);
 
             ModelState.Remove(nameof(MonthText));
         }
@@ -163,7 +157,7 @@ public class IndexModel(
             "dd.MM.yyyy",
             CultureInfo.InvariantCulture,
             DateTimeStyles.None,
-            out month) && month != default;
+            out month);
     }
 
     private async Task<bool> LoadAsync()

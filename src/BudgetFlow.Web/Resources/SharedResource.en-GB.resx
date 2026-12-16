@@ -228,8 +228,8 @@
   <data name="Dein Konto und die zugehörigen Daten wurden gelöscht." xml:space="preserve">
     <value>Your account and associated data have been deleted.</value>
   </data>
-  <data name="Dein Konto wurde gelöscht. Die vollständige Entfernung der gespeicherten Daten erfordert administrative Unterstützung." xml:space="preserve">
-    <value>Your account has been deleted. Completely removing the stored data requires administrative assistance.</value>
+  <data name="Account.CleanupPending" xml:space="preserve">
+    <value>Your account has been deleted. File cleanup is pending and will retry automatically. Please contact the operator to check that it finishes.</value>
   </data>
   <data name="Bitte gib einen gültigen Anzeigenamen ein (maximal 50 Zeichen)." xml:space="preserve">
     <value>Enter a valid display name (maximum 50 characters).</value>
@@ -1056,8 +1056,8 @@
   <data name="Geplante Sparraten" xml:space="preserve">
     <value>Planned savings contributions</value>
   </data>
-  <data name="Nur bestätigte Sparbeiträge zählen als Guthaben." xml:space="preserve">
-    <value>Only confirmed contributions count towards savings.</value>
+  <data name="Das Sparguthaben umfasst Startguthaben und bestätigte Sparbeiträge." xml:space="preserve">
+    <value>Savings include opening balances and confirmed contributions.</value>
   </data>
   <data name="Monatliches Sparbudget" xml:space="preserve">
     <value>Monthly savings budget</value>
@@ -1435,7 +1435,7 @@
     <value>BudgetFlow is a student software project for personal financial management.</value>
   </data>
   <data name="Privacy.BetaNotice" xml:space="preserve">
-    <value>Draft before external release. Voluntary beta: use fictional financial data only and do not enter sensitive personal information or other people’s data.</value>
+    <value>Invitation-only beta · Draft privacy notice. Use fictional financial data only. Do not enter sensitive personal information or other people’s data.</value>
   </data>
   <data name="Privacy.Online.Title" xml:space="preserve">
     <value>Online use</value>
@@ -1459,7 +1459,7 @@
     <value>Technical data and logs</value>
   </data>
   <data name="Privacy.Technical.Body" xml:space="preserve">
-    <value>Access involves processing IP addresses, timestamps, requested addresses, HTTP status codes and, where applicable, browser identifiers and referrers, as well as technical error and security information. IP addresses are used, among other things, to limit excessive requests. Logs support troubleshooting, operation and abuse prevention. An account ID may be logged if file cleanup fails.</value>
+    <value>Access involves processing IP addresses, timestamps, requested addresses, HTTP status codes and, where applicable, browser identifiers and referrers, as well as technical error and security information. IP addresses are used, among other things, to limit excessive requests. Logs support troubleshooting, operation and abuse prevention.</value>
   </data>
   <data name="Privacy.Security.Title" xml:space="preserve">
     <value>Data security</value>
@@ -1471,13 +1471,13 @@
     <value>Cookies and browser storage</value>
   </data>
   <data name="Privacy.Storage.Body" xml:space="preserve">
-    <value>BudgetFlow uses cookies for sign-in, form protection, temporary status messages and the selected language. The online authentication ticket is valid for four hours; form protection and temporary messages are tied to the session or relevant operation. The selected language is stored for up to one year. A deliberately selected light or dark theme is stored locally in the browser under budgetflow-theme until you or the browser clear site data. Storage supports explicitly requested features (section 25(2)(2) TDDDG, insofar as strictly necessary). You can clear site data in your browser, which may remove your sign-in and preferences. Advertising and analytics tracking are not intended. If you hide financial details on the dashboard, only that preference is saved in this tab’s session storage (budgetflow-dashboard-private). This masks the screen and does not restrict access to the data.</value>
+    <value>BudgetFlow uses cookies for sign-in, form protection, temporary status messages and the selected language. The online authentication ticket is valid for four hours; form protection and temporary messages are tied to the session or relevant operation. The selected language is stored for up to one year. A deliberately selected light or dark theme is stored locally in the browser under budgetflow-theme until you or the browser clear site data. Storage supports explicitly requested features (section 25(2)(2) TDDDG, insofar as strictly necessary). You can clear site data in your browser, which may remove your sign-in and preferences. Advertising and analytics tracking are not intended. If you hide financial details on the dashboard, only that preference is saved in this tab’s session storage (budgetflow-dashboard-private). This masks the screen and does not restrict access to the data. A protected session cookie can hold your last search for the filtered view and your simulated savings amount for the next redirect. Remove the search filter or reopen the transaction list to clear the stored term.</value>
   </data>
   <data name="Privacy.Deletion.Title" xml:space="preserve">
     <value>Data export and account deletion</value>
   </data>
   <data name="Privacy.Deletion.Body" xml:space="preserve">
-    <value>In your profile, you can export financial data as a JSON file and delete your account after confirming with your password. The application removes the account and attempts to remove the personal database, its associated journal files and the profile picture. If file cleanup fails, the application indicates that administrative assistance is required. Contact the operator in that case. Exported copies on your device and temporarily retained backups are not automatically deleted.</value>
+    <value>In your profile, you can export financial data as a JSON file and delete your account after confirming with your password. The application removes your personal database, its associated files and your profile picture. It keeps your account ID in a queue until cleanup is complete. Pending deletions are retried at startup and every five minutes. Contact the operator if you see a pending cleanup notice. Copies on your device and temporary backups require separate deletion.</value>
   </data>
   <data name="Privacy.Rights.Title" xml:space="preserve">
     <value>Your privacy rights</value>
@@ -1489,7 +1489,7 @@
     <value>Controller</value>
   </data>
   <data name="Privacy.Controller.Body" xml:space="preserve">
-    <value>Ghaleb Al-Wahbani, operator of the BudgetFlow student software project. Contact details are provided directly to testers before registration. Last updated: 13 December 2026.</value>
+    <value>Ghaleb Al-Wahbani, operator of the BudgetFlow student software project. Contact details are provided directly to testers before registration. Last updated: 16 December 2026.</value>
   </data>
   <data name="Privacy.Legal.Title" xml:space="preserve">
     <value>Purposes and legal bases</value>
@@ -1613,7 +1613,7 @@
     <value>Can I delete my account?</value>
   </data>
   <data name="Help.Delete.A" xml:space="preserve">
-    <value>Yes. Online accounts can be deleted from the profile after password confirmation. See Privacy for more information.</value>
+    <value>Export your financial data first if you need a copy. In your profile, enter your current password and the word LÖSCHEN. Deletion is irreversible. See Privacy for information about backups and files that might remain.</value>
   </data>
   <data name="Help.Bank.Q" xml:space="preserve">
     <value>Can I connect my bank account?</value>
@@ -1788,5 +1788,26 @@
   </data>
   <data name="Dashboard.Empty" xml:space="preserve">
     <value>No transactions yet.</value>
+  </data>
+  <data name="Help.Group.Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Help.Recent.Q" xml:space="preserve">
+    <value>Why do I see transactions from other months?</value>
+  </data>
+  <data name="Help.Recent.A" xml:space="preserve">
+    <value>The card shows the three most recently added transactions across all months. A November expense entered in December can appear first. Editing an entry keeps its position. The balance, budgets and interactive chart directly below the card follow the selected month.</value>
+  </data>
+  <data name="Help.QuickEntry.Q" xml:space="preserve">
+    <value>How do I open the list or add a transaction?</value>
+  </data>
+  <data name="Help.QuickEntry.A" xml:space="preserve">
+    <value>Select the card to open the list sorted by transaction date. Select the plus on the card to open the entry form directly. Check the transaction date before saving.</value>
+  </data>
+  <data name="Help.Mask.Q" xml:space="preserve">
+    <value>What does the eye next to the balance hide?</value>
+  </data>
+  <data name="Help.Mask.A" xml:space="preserve">
+    <value>Select the eye to hide financial details on the dashboard. Select it again to reveal them. Only your preference is saved for this tab. If storage is blocked, it applies only to the current page. Data remains accessible in the page source and on other pages. Sign out on shared devices.</value>
   </data>
 </root>

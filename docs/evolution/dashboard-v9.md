@@ -67,3 +67,7 @@ Lokales Ergebnis unter Debian 13 mit SDK 10.0.405 und Chromium 156:
 
 Der Browserlauf ist von der .NET-CI getrennt. Er wiederholt weder die
 vollständigen früheren Browserläufe noch die historischen Qualitätsmessungen.
+
+## Freigabe
+
+Die Änderung `a858982` wurde über [PR 53](https://github.com/Galwahbani/BudgetFlow/pull/53) in `main` integriert. Der [Produktionsnachweis für `bba0227`](production-v9.md) dokumentiert die Bereitstellung am 15.12.2026. Das [Bedienbeispiel](../current/user-guide.md) zeigt den Monatswechsel mit einer nachgetragenen Ausgabe.

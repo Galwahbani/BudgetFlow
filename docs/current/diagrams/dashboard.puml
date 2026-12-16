@@ -1,0 +1,39 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #182844
+skinparam ArrowColor #3769C6
+skinparam BorderColor #3769C6
+skinparam BackgroundColor white
+skinparam ClassBackgroundColor #F1F5FB
+skinparam ParticipantBackgroundColor #F1F5FB
+skinparam ComponentBackgroundColor #F1F5FB
+skinparam NoteBackgroundColor #EFF6FF
+skinparam NoteBorderColor #6696E8
+skinparam roundcorner 8
+title Übersicht · Zwei zeitliche Bezüge
+actor Person as P
+participant "Razor Pages" as M
+participant "OverviewService" as O
+participant "BudgetService" as B
+participant "TransactionService" as T
+participant "TransactionRepository" as R
+database SQLite as DB
+P -> M : Monat auswählen
+M -> O : GetMonthlyDashboardAsync
+O --> M : Monatswerte und Verlauf
+M -> B : GetStatusAsync
+B --> M : Budgetstatus
+M -> T : GetRecentForDashboardAsync
+T -> R : ListRecentlyAddedAsync(3)
+R -> DB : Nach ID absteigend, höchstens drei
+DB --> R : Buchungen mit Kategorien
+R --> T : Fachobjekte
+T --> M : Einträge für die Karte
+M --> P : Karte und interaktiver Saldoverlauf
+alt Karte ausgewählt
+  P -> M : Navigation zur Transaktionsliste
+else Plus ausgewählt
+  P -> M : Navigation zum Formular mit mode=new
+end
+@enduml

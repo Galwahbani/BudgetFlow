@@ -1,0 +1,38 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #182844
+skinparam ArrowColor #3769C6
+skinparam BorderColor #3769C6
+skinparam BackgroundColor white
+skinparam ClassBackgroundColor #F1F5FB
+skinparam ParticipantBackgroundColor #F1F5FB
+skinparam ComponentBackgroundColor #F1F5FB
+skinparam NoteBackgroundColor #EFF6FF
+skinparam NoteBorderColor #6696E8
+skinparam roundcorner 8
+title Registrierung und Anmeldung · Online-Modus
+actor Testperson as P
+participant "Razor Pages" as Web
+participant "ASP.NET Core Identity" as I
+database "Kontodatenbank" as A
+P -> Web : Registrierung absenden
+Web -> Web : Felder und Einladung prüfen
+alt Fehler
+  Web --> P : Feldhinweise, sensible Felder leer
+else gültige Eingabe
+  Web -> I : CreateAsync
+  I -> A : Konto prüfen und anlegen
+  I --> Web : Ergebnis
+  Web --> P : Hinweis oder Weiterleitung zur Anmeldung
+end
+P -> Web : Benutzername und Passwort
+Web -> I : PasswordSignInAsync mit Sperrlogik
+I -> A : Kontoprüfung
+alt erfolgreich
+  I --> Web : Anmeldung und geschütztes Cookie
+  Web --> P : Weiterleitung zur Übersicht
+else abgewiesen
+  Web --> P : allgemeiner Anmeldefehler
+end
+@enduml

@@ -1,11 +1,10 @@
 @page
 @model BudgetFlow.Web.Pages.Account.ProfileModel
 @using BudgetFlow.Web.Services
-@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment PhotoEnvironment
+@inject ProfilePhotoStore Photos
 @{
     ViewData["Title"] = BFText["Mein Profil"].Value;
-    var hasPhoto = ProfilePhotoStore.HasPhoto(
-        User, PhotoEnvironment);
+    var hasPhoto = Photos.HasPhoto(User);
     var username = User.Identity?.Name ?? "User";
 
     var displayName = User.FindFirst(

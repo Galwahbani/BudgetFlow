@@ -10,6 +10,39 @@ public class BudgetServiceTests
         new(2026, 12, 1);
 
     [Fact]
+    public async Task SavedLimitsAndBookings_ProduceIndependentBalanceAndPlanningWarnings()
+    {
+        using var database = new TestDatabase();
+        using (var context = database.CreateContext())
+        {
+            var bookings = new TransactionRepository(context);
+            var categories = new CategoryRepository(context);
+            var transactions = new TransactionService(bookings, categories);
+            var budgets = new BudgetService(new BudgetRepository(context), bookings, categories);
+
+            await budgets.CreateAsync(new BudgetInput(Month, 3500m));
+            await budgets.CreateAsync(new BudgetInput(Month, 5000m, 4));
+            await transactions.CreateAsync(new TransactionInput(250m, Month, 1, 0));
+            await transactions.CreateAsync(new TransactionInput(3000m, Month, 4, 1));
+        }
+
+        using var verification = database.CreateContext();
+        var repository = new TransactionRepository(verification);
+        var overview = await new OverviewService(repository).GetMonthlyAsync(Month);
+        var service = new BudgetService(new BudgetRepository(verification), repository,
+            new CategoryRepository(verification));
+        var statuses = await service.GetStatusAsync(Month);
+        var warnings = BudgetPlanningWarnings.Calculate(overview.Income, statuses);
+        var overall = statuses.Single(b => b.CategoryId == null);
+
+        Assert.Equal(-2750m, overview.Balance);
+        Assert.Equal(500m, overall.Remaining);
+        Assert.False(overall.IsExceeded);
+        Assert.Equal(3250m, warnings.IncomeGap);
+        Assert.Equal(1500m, warnings.CategoryGap);
+    }
+
+    [Fact]
     public async Task BudgetLifecycle_AndStatusCalculations_Work()
     {
         using var database = new TestDatabase();

@@ -1,0 +1,42 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #182844
+skinparam ArrowColor #3769C6
+skinparam BorderColor #3769C6
+skinparam BackgroundColor white
+skinparam ClassBackgroundColor #F1F5FB
+skinparam ParticipantBackgroundColor #F1F5FB
+skinparam ComponentBackgroundColor #F1F5FB
+skinparam NoteBackgroundColor #EFF6FF
+skinparam NoteBorderColor #6696E8
+skinparam roundcorner 8
+title Sparplanung · Gespeicherte und berechnete Werte
+hide circle
+hide empty methods
+class SavingsGoals {
+  Id : int
+  Name : string
+  TargetCents : long
+  InitialCents : long
+  StartDate : DateOnly
+  TargetDate : DateOnly?
+  RateCents : long
+  Frequency : SavingsFrequency
+  Priority : int
+  --
+  /SavedCents : long
+  /RemainingCents : long
+  /IsCompleted : bool
+}
+class SavingsContributions {
+  Id : int
+  SavingsGoalId : int
+  Date : DateOnly
+  AmountCents : long
+}
+SavingsGoals "1" *-right- "0..*" SavingsContributions : enthält
+note bottom of SavingsGoals
+Mit / markierte Werte werden berechnet.
+end note
+@enduml

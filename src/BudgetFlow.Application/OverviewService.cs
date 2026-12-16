@@ -94,7 +94,7 @@ public class OverviewService(ITransactionRepository transactions)
 
     public async Task<OverviewDto> GetYearlyAsync(int year)
     {
-        if (year is < 1 or > 9999)
+        if (!ReportingPeriod.IsYear(year))
             throw new ArgumentException("Ungültiges Jahr.");
 
         var items = await transactions.ListAsync(
@@ -108,7 +108,7 @@ public class OverviewService(ITransactionRepository transactions)
     public async Task<ReportAnalyticsDto> GetReportAnalyticsAsync(
         int year, int month, DateOnly today)
     {
-        if (year is < 1 or > 9999 || month is < 0 or > 12)
+        if (!ReportingPeriod.IsYear(year) || month is < 0 or > 12)
             throw new ArgumentException("Ungültiger Zeitraum.");
 
         var yearly = month == 0;

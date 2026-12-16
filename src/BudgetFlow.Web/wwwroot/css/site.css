@@ -4727,6 +4727,7 @@ html[dir="rtl"] .bf-recent-header .stretched-link svg {
 
 .bf-premium-budget-gauge {
     position: relative;
+    container-type: inline-size;
     width: 100%;
     max-width: 240px;
     aspect-ratio: 1;
@@ -4787,10 +4788,15 @@ html[dir="rtl"] .bf-recent-header .stretched-link svg {
 }
 
 .bf-premium-gauge-center strong {
-    font-size: clamp(1.1rem, 3vw, 2rem);
+    font-size: min(clamp(1.1rem, 3vw, 2rem), 12cqi);
+    white-space: nowrap;
     font-weight: 720;
     letter-spacing: -.05em;
     font-variant-numeric: tabular-nums;
+}
+
+.bf-premium-gauge-center strong.bf-gauge-precise {
+    font-size: min(1.55rem, 9.5cqi);
 }
 
 .bf-premium-gauge-center span {

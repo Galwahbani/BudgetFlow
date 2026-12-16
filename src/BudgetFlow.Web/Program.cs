@@ -13,10 +13,15 @@ using Microsoft.AspNetCore.DataProtection;
 using System.Threading.RateLimiting;
 using BudgetFlow.Application;
 using BudgetFlow.Infrastructure;
+using BudgetFlow.Web.Services;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Request start/finish and model-binding diagnostics can include query or form values.
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
+builder.Logging.AddFilter("Microsoft.AspNetCore.Mvc.ModelBinding", LogLevel.Warning);
 
 // Localization infrastructure.
 var formattingCulture = CultureInfo.CurrentCulture;
@@ -74,9 +79,19 @@ if (behindLocalProxy)
 
 var privateData = Path.Combine(
     builder.Environment.ContentRootPath, "App_Data");
+var accountFiles = new AccountFiles(builder.Environment.ContentRootPath);
+builder.Services.AddSingleton(new ProfilePhotoStore(accountFiles.PhotoPath));
 
 if (onlineMode)
 {
+    builder.Services.AddSingleton(accountFiles);
+    builder.Services.AddScoped<IFinancialExport, FinancialExport>();
+    builder.Services.AddScoped<IAccountDeletionService, AccountDeletionService>();
+    builder.Services.AddScoped<AccountCleanup>();
+    builder.Services.AddScoped<IAccountCleanup>(services =>
+        services.GetRequiredService<AccountCleanup>());
+    builder.Services.AddHostedService<AccountCleanupWorker>();
+
     Directory.CreateDirectory(privateData);
     Directory.CreateDirectory(Path.Combine(privateData, "users"));
 
@@ -211,8 +226,7 @@ builder.Services.AddDbContext<BudgetFlowDbContext>((services, options) =>
 
     var personalConnection = new SqliteConnectionStringBuilder
     {
-        DataSource = Path.Combine(
-            privateData, "users", userId.ToString("N") + ".db"),
+        DataSource = accountFiles.DatabasePath(userId),
         ForeignKeys = true,
         Pooling = false
     }.ToString();

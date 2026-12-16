@@ -1,5 +1,5 @@
 @using BudgetFlow.Web.Services
-@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment PhotoEnvironment
+@inject ProfilePhotoStore Photos
 @{
     var uiLanguage = CultureInfo.CurrentUICulture.Name;
     var isRtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
@@ -8,8 +8,7 @@
     var bootstrapCss = isRtl
         ? "~/lib/bootstrap/dist/css/bootstrap.rtl.min.css"
         : "~/lib/bootstrap/dist/css/bootstrap.min.css";
-    var hasPhoto = ProfilePhotoStore.HasPhoto(
-        User, PhotoEnvironment);
+    var hasPhoto = Photos.HasPhoto(User);
 
     var darkModeLabel = BFText["Dunkler Modus"].Value;
 

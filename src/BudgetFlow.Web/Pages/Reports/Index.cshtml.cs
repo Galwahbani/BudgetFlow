@@ -30,7 +30,7 @@ public class IndexModel(
         if (ViewMode is not ("table" or "charts"))
             ViewMode = "table";
 
-        if (Year is < 1 or > 9999)
+        if (!ReportingPeriod.IsYear(Year))
         {
             ModelState.AddModelError(
                 nameof(Year),

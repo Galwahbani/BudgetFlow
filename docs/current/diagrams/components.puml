@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #182844
+skinparam ArrowColor #3769C6
+skinparam BorderColor #3769C6
+skinparam BackgroundColor white
+skinparam ClassBackgroundColor #F1F5FB
+skinparam ParticipantBackgroundColor #F1F5FB
+skinparam ComponentBackgroundColor #F1F5FB
+skinparam NoteBackgroundColor #EFF6FF
+skinparam NoteBorderColor #6696E8
+skinparam roundcorner 8
+title BudgetFlow · Projektabhängigkeiten
+component "Web\nRazor Pages, Anmeldung, Konfiguration" as Web
+component "Application\nDienste, DTOs und Schnittstellen" as App
+component "Domain\nFachobjekte und Berechnungen" as Domain
+component "Infrastructure\nRepositories, EF Core, Export und Bereinigung" as Infra
+Web --> App : ruft Dienste auf\ninkl. Export und Löschung
+Web --> Infra : registriert Dienste und wählt Datenbank
+Infra --> App : implementiert Schnittstellen
+Infra --> Domain : bildet Fachobjekte ab
+App --> Domain : verwendet
+@enduml

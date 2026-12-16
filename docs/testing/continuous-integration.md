@@ -1,6 +1,6 @@
 # Continuous Integration – BudgetFlow
 
-> Historischer Prüfbericht zum jeweils angegebenen Stand. Aktuelle lokale Regression vom 15.12.2026: [Evolutions- und Prüfbericht](../evolution/beta-2026-12-15.md). Die damaligen Messreihen werden nicht als neu ausgeführt dargestellt.
+> Historischer Prüfbericht zum jeweils angegebenen Stand. Die [Evolutionsübersicht](../evolution/evolution-overview.md) ordnet die Prüfungen bis V9 zu. Die damaligen Messreihen werden nicht als neu ausgeführt dargestellt.
 
 ## 1. Ziel
 
@@ -69,4 +69,13 @@ Zugehöriges GitHub Issue: #43.
 
 ## 7. Beta-Korrekturen am 15.12.2026
 
-Commit `020cf00`, manuell ausgelöster [Workflow 49620683251](https://github.com/Galwahbani/BudgetFlow/actions/runs/49620683251): erfolgreich. Der lokale V8-Prüflauf umfasst 188 .NET-Tests und 23 Online-Szenarien; die CI für V8 steht noch aus. Die lokalen Playwright-Prüfungen sind nicht als Teil dieses CI-Laufs ausgewiesen.
+Commit `020cf00`, manuell ausgelöster [Workflow 49620683251](https://github.com/Galwahbani/BudgetFlow/actions/runs/49620683251): erfolgreich. Der lokale V8-Prüflauf umfasst 188 .NET-Tests und 23 Online-Szenarien; zum Zeitpunkt des lokalen Laufs stand die CI für V8 noch aus. Die lokalen Playwright-Prüfungen sind nicht als Teil dieses CI-Laufs ausgewiesen.
+
+## 8. Bestätigte Nachträge V8 und V9
+
+| Commit | GitHub Actions | Ergebnis |
+|---|---|---|
+| V8 · `48d29a0` | [49636702646](https://github.com/Galwahbani/BudgetFlow/actions/runs/49636702646) | erfolgreich |
+| V9 · `bba0227` | [49655041004](https://github.com/Galwahbani/BudgetFlow/actions/runs/49655041004) | erfolgreich |
+
+Der [Workflow](../../.github/workflows/ci.yml) führt Build und .NET-Tests aus. Der [Browserlauf](../evolution/dashboard-v9.md) und der [manuelle Produktionswechsel](../evolution/production-v9.md) sind getrennte Nachweise.

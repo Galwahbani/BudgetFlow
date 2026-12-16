@@ -1,0 +1,36 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #182844
+skinparam ArrowColor #3769C6
+skinparam BorderColor #3769C6
+skinparam BackgroundColor white
+skinparam ClassBackgroundColor #F1F5FB
+skinparam ParticipantBackgroundColor #F1F5FB
+skinparam ComponentBackgroundColor #F1F5FB
+skinparam NoteBackgroundColor #EFF6FF
+skinparam NoteBorderColor #6696E8
+skinparam roundcorner 8
+title Online-Beta · Bereitstellung V9
+actor "Eingeladene Person" as person
+node "Endgerät" {
+  [Browser] as client
+}
+node "Hetzner · Linux x64" {
+  [nginx] as proxy
+  [Kestrel · ASP.NET Core 10\nbudgetflow.service] as web
+  folder "Persistenter Speicher" as data {
+    database "accounts.db" as accounts
+    database "Finanzdatei je Konto" as db
+    artifact "Profilbilder und\ngeschützte Schlüssel" as keys
+  }
+  artifact "Externe Konfiguration" as config
+  proxy --> web : lokale Weiterleitung
+  web --> accounts
+  web --> db
+  web --> keys
+  web --> config : liest
+}
+person --> client
+client --> proxy : HTTPS
+@enduml

@@ -19,6 +19,21 @@ public static class SavingsCalculator
     // Projections are limited to 100 years.
     public const int MaximumProjectionMonths = 1200;
 
+    // Keep the last tenth of a percent for the exact completion threshold.
+    public static decimal ProgressPercent(decimal amount, decimal target)
+    {
+        if (target <= 0m || amount <= 0m)
+            return 0m;
+
+        if (amount >= target)
+            return 100m;
+
+        var rounded = decimal.Round(
+            amount / target * 100m, 1, MidpointRounding.AwayFromZero);
+
+        return Math.Min(99.9m, rounded);
+    }
+
     public static decimal MonthlyRate(SavingsGoal goal)
     {
         return goal.Frequency == SavingsFrequency.Weekly

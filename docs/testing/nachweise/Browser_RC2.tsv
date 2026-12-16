@@ -1,0 +1,28 @@
+Browser	Version	Anwendungsfall	Ergebnis	Prüfpunkt
+chrome	158.0.8127.109	UC-01	Bestanden	Einnahme und Ausgabe gespeichert
+chrome	158.0.8127.109	UC-02	Bestanden	Ausgabe auf 30,50 EUR geändert
+chrome	158.0.8127.109	UC-03	Bestanden	Löschung bestätigt, beide anderen Buchungen erhalten
+chrome	158.0.8127.109	UC-04	Bestanden	Suche liefert nur die gesuchte Fahrt
+chrome	158.0.8127.109	UC-05	Bestanden	Neue Ausgabenkategorie bei der Erfassung auswählbar
+chrome	158.0.8127.109	UC-06	Bestanden	Monatsausgaben 30,50 EUR, Saldo 219,50 EUR
+chrome	158.0.8127.109	UC-07	Bestanden	Gesamtbudget 25 EUR nach erneutem Laden vorhanden
+chrome	158.0.8127.109	UC-08	Bestanden	Überschreitung um 5,50 EUR sichtbar
+chrome	158.0.8127.109	UC-09	Bestanden	Zunächst Datenlücke, dann Prognose für drei Monate 300 EUR
+firefox	162.0	UC-01	Bestanden	Einnahme und Ausgabe gespeichert
+firefox	162.0	UC-02	Bestanden	Ausgabe auf 30,50 EUR geändert
+firefox	162.0	UC-03	Bestanden	Löschung bestätigt, beide anderen Buchungen erhalten
+firefox	162.0	UC-04	Bestanden	Suche liefert nur die gesuchte Fahrt
+firefox	162.0	UC-05	Bestanden	Neue Ausgabenkategorie bei der Erfassung auswählbar
+firefox	162.0	UC-06	Bestanden	Monatsausgaben 30,50 EUR, Saldo 219,50 EUR
+firefox	162.0	UC-07	Bestanden	Gesamtbudget 25 EUR nach erneutem Laden vorhanden
+firefox	162.0	UC-08	Bestanden	Überschreitung um 5,50 EUR sichtbar
+firefox	162.0	UC-09	Bestanden	Zunächst Datenlücke, dann Prognose für drei Monate 300 EUR
+webkit	27.2	UC-01	Bestanden	Einnahme und Ausgabe gespeichert
+webkit	27.2	UC-02	Bestanden	Ausgabe auf 30,50 EUR geändert
+webkit	27.2	UC-03	Bestanden	Löschung bestätigt, beide anderen Buchungen erhalten
+webkit	27.2	UC-04	Bestanden	Suche liefert nur die gesuchte Fahrt
+webkit	27.2	UC-05	Bestanden	Neue Ausgabenkategorie bei der Erfassung auswählbar
+webkit	27.2	UC-06	Bestanden	Monatsausgaben 30,50 EUR, Saldo 219,50 EUR
+webkit	27.2	UC-07	Bestanden	Gesamtbudget 25 EUR nach erneutem Laden vorhanden
+webkit	27.2	UC-08	Bestanden	Überschreitung um 5,50 EUR sichtbar
+webkit	27.2	UC-09	Bestanden	Zunächst Datenlücke, dann Prognose für drei Monate 300 EUR

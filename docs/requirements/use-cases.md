@@ -43,9 +43,10 @@ Kursbuchs, insbesondere an Abbildung 2.8 und Tabelle 2.2.
 
 1. Der Nutzer wählt die Funktion zur Transaktionserfassung.
 2. Das System stellt die Eingabemöglichkeiten bereit.
-3. Der Nutzer wählt den Transaktionstyp.
-4. Der Nutzer gibt Betrag und Datum ein, wählt eine
-   passende Kategorie und ergänzt optional eine Beschreibung.
+3. Der Nutzer wählt eine Kategorie. Ihr Typ legt fest,
+   ob die Buchung eine Einnahme oder eine Ausgabe ist.
+4. Der Nutzer gibt Betrag und Datum ein und ergänzt
+   optional eine Beschreibung.
 5. Der Nutzer bestätigt die Eingaben.
 6. Das System prüft die Eingaben.
 7. Das System speichert die Transaktion.
@@ -61,7 +62,7 @@ Kursbuchs, insbesondere an Abbildung 2.8 und Tabelle 2.2.
   Fortsetzung bei Schritt 4.
 - 6b: Eine Pflichtangabe fehlt oder die Kategorie
   ist ungültig. Das System zeigt eine Fehlermeldung.
-  Fortsetzung bei Schritt 4.
+  Fortsetzung bei Schritt 3.
 
 ### UC-02 – Transaktion bearbeiten
 
@@ -82,8 +83,9 @@ Kursbuchs, insbesondere an Abbildung 2.8 und Tabelle 2.2.
 
 1. Der Nutzer wählt eine vorhandene Transaktion aus.
 2. Das System zeigt die gespeicherten Daten an.
-3. Der Nutzer ändert Betrag, Datum, Kategorie
-   oder Beschreibung.
+3. Der Nutzer ändert Betrag, Datum oder Beschreibung.
+   Für einen Kategoriewechsel wählt er eine andere
+   Kategorie desselben Typs.
 4. Der Nutzer bestätigt die Änderungen.
 5. Das System prüft die geänderten Daten.
 6. Das System speichert die Änderungen.
@@ -97,7 +99,10 @@ Kursbuchs, insbesondere an Abbildung 2.8 und Tabelle 2.2.
   Das System zeigt eine Fehlermeldung.
   Fortsetzung bei Schritt 3.
 
-Der ursprüngliche Transaktionstyp bleibt unverändert.
+Der [TransactionService](../../src/BudgetFlow.Application/TransactionService.cs)
+prüft auch bei direkter Übermittlung, ob der Kategorietyp
+zur ursprünglichen Buchung passt. Bei einem Typwechsel
+lehnt er die Änderung ab.
 
 ### UC-03 – Transaktion löschen
 
@@ -256,6 +261,13 @@ Nutzung gemäß REQ-05 bereitgestellt.
 - 7b (Should): Bei einer Jahresübersicht stellt
   das System die monatlichen Einnahmen und Ausgaben
   vergleichend dar.
+
+**Präzisierung für v1.0-rc1.** Schritt 3a betrifft die Summen
+des ausgewählten Zeitraums. Im Monatsvergleich innerhalb eines
+Jahres kennzeichnet die Tabelle Monate ohne Buchungen mit
+„Keine Buchungsdaten“. Das Diagramm lässt dort eine Lücke.
+Bei gleich hohen Einnahmen und Ausgaben ist der Saldo
+des erfassten Monats 0,00 EUR. [Prüffälle](../traceability.md)
 
 ### UC-07 – Budgets verwalten
 

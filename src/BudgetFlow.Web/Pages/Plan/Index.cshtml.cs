@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Security.Claims;
 using BudgetFlow.Application;
 using BudgetFlow.Domain;
 using Microsoft.AspNetCore.Mvc;
@@ -6,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BudgetFlow.Web.Pages.Plan;
 
-public sealed record GoalFields(SavingsGoalDto? Goal);
+public sealed record GoalFields(SavingsGoalDto? Goal, bool Submitted);
 
 public class IndexModel(SavingsGoalService service) : PageModel
 {
@@ -15,58 +16,73 @@ public class IndexModel(SavingsGoalService service) : PageModel
             Microsoft.Extensions.Localization.IStringLocalizer<
                 BudgetFlow.Web.SharedResource>>()[key].Value;
 
-    [BindProperty(SupportsGet = true)]
+    [BindProperty, FromForm]
     public string? Capacity { get; set; }
+    private decimal? simulation;
+    public string? AppliedCapacity => simulation?.ToString("0.##", MoneyDisplay.Culture);
+
+    private string CapacityKey =>
+        $"Plan.Capacity.{User.FindFirstValue(ClaimTypes.NameIdentifier)}";
+
+    public bool CreatingGoal { get; private set; }
+    public int? EditingGoalId { get; private set; }
+    public int? ContributingToGoalId { get; private set; }
+    public int? EditingContributionId { get; private set; }
 
     public SavingsPlanDto Plan { get; private set; } = null!;
 
     public DateOnly Today => DateOnly.FromDateTime(DateTime.Today);
 
-    public async Task OnGetAsync()
+    public Task OnGetAsync()
     {
-        decimal? capacity = null;
-
-        try
-        {
-            capacity = ReadCapacity();
-        }
-        catch (ArgumentException ex)
-        {
-            ModelState.AddModelError(string.Empty, T(ex.Message));
-        }
-
-        Plan = await service.GetPlanAsync(Today, capacity);
+        Capacity = TempData[CapacityKey] as string;
+        return LoadPlanAsync();
     }
+
+    public Task OnPostSimulateAsync() => LoadPlanAsync(showErrors: true);
 
     public Task<IActionResult> OnPostCreateAsync(
         string? name, string? target, string? initial,
         string? deadline, string? rate, string? frequency,
         string? priority)
-        => ChangeAsync(() => service.CreateAsync(
+    {
+        CreatingGoal = true;
+        return ChangeAsync(() => service.CreateAsync(
             ReadGoal(name, target, initial, deadline,
                 rate, frequency, priority), Today));
+    }
 
     public Task<IActionResult> OnPostEditAsync(
         int goalId, string? name, string? target, string? initial,
         string? deadline, string? rate, string? frequency,
         string? priority)
-        => ChangeAsync(() => service.UpdateAsync(
+    {
+        EditingGoalId = goalId;
+        return ChangeAsync(() => service.UpdateAsync(
             goalId, ReadGoal(name, target, initial, deadline,
                 rate, frequency, priority)));
+    }
 
     public Task<IActionResult> OnPostDeleteAsync(int goalId)
         => ChangeAsync(() => service.DeleteAsync(goalId));
 
     public Task<IActionResult> OnPostAddContributionAsync(
         int goalId, string? amount, string? date)
-        => ChangeAsync(() => service.AddContributionAsync(
+    {
+        ContributingToGoalId = goalId;
+        return ChangeAsync(() => service.AddContributionAsync(
             goalId, ReadMoney(amount, false), ReadDate(date), Today));
+    }
 
     public Task<IActionResult> OnPostEditContributionAsync(
         int goalId, int contributionId, string? amount, string? date)
-        => ChangeAsync(() => service.UpdateContributionAsync(
+    {
+        ContributingToGoalId = goalId;
+        EditingContributionId = contributionId;
+        return ChangeAsync(() => service.UpdateContributionAsync(
             goalId, contributionId,
             ReadMoney(amount, false), ReadDate(date), Today));
+    }
 
     public Task<IActionResult> OnPostDeleteContributionAsync(
         int goalId, int contributionId)
@@ -75,18 +91,10 @@ public class IndexModel(SavingsGoalService service) : PageModel
 
     private async Task<IActionResult> ChangeAsync(Func<Task> action)
     {
-        decimal? capacity = null;
-
         try
         {
-            capacity = ReadCapacity();
-
             if (ModelState.IsValid)
-            {
                 await action();
-
-                return RedirectToPage(new { Capacity });
-            }
         }
         catch (ArgumentException ex)
         {
@@ -97,15 +105,42 @@ public class IndexModel(SavingsGoalService service) : PageModel
             ModelState.AddModelError(string.Empty, T(ex.Message));
         }
 
-        Plan = await service.GetPlanAsync(Today, capacity);
+        if (!ModelState.IsValid)
+        {
+            await LoadPlanAsync();
+            return Page();
+        }
 
-        return Page();
+        // Carry only a valid simulation through the redirect, never in the URL.
+        if (ReadCapacity() is decimal capacity)
+            TempData[CapacityKey] = capacity.ToString("0.##", MoneyDisplay.Culture);
+
+        return RedirectToPage();
     }
 
-    private decimal? ReadCapacity()
-        => string.IsNullOrWhiteSpace(Capacity)
-            ? null
-            : ReadMoney(Capacity, true);
+    private async Task LoadPlanAsync(bool showErrors = false)
+    {
+        simulation = ReadCapacity(showErrors);
+        Plan = await service.GetPlanAsync(Today, simulation);
+    }
+
+    private decimal? ReadCapacity(bool showErrors = false)
+    {
+        if (string.IsNullOrWhiteSpace(Capacity))
+            return null;
+
+        try
+        {
+            return ReadMoney(Capacity, true);
+        }
+        catch (ArgumentException ex)
+        {
+            if (showErrors)
+                ModelState.AddModelError(nameof(Capacity), T(ex.Message));
+
+            return null;
+        }
+    }
 
     private static SavingsGoalInput ReadGoal(
         string? name, string? target, string? initial,

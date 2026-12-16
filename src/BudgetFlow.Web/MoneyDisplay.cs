@@ -1,4 +1,5 @@
 using System.Globalization;
+using BudgetFlow.Application;
 
 namespace BudgetFlow.Web;
 
@@ -36,6 +37,10 @@ public static class MoneyDisplay
 
         return CultureInfo.ReadOnly(culture);
     }
+
+    // The accessible description and the visual label use the same localized number.
+    public static string BudgetUtilization(BudgetStatusDto budget) =>
+        budget.UtilizationPercent.ToString($"N{budget.UtilizationDecimals}", Culture);
 
     public static string PercentPoints(decimal value) =>
         (value / 100m).ToString("P1", Culture);

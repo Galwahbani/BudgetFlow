@@ -27,6 +27,13 @@ package "Kontodatenbank" {
     ClaimValue
   }
   U "1" -- "0..*" C
+  class "PendingAccountCleanups" as Q {
+    AccountId : Guid <<PK>>
+  }
+  note bottom of Q
+    Neuer Auftrag bei Kontolöschung.
+    Ohne Fremdschlüssel auf AspNetUsers.
+  end note
 }
 class "Geprüfte Konto-ID" as Id
 U ..> Id : nach Anmeldung

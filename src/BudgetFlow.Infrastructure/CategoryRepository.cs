@@ -1,5 +1,6 @@
 using BudgetFlow.Application;
 using BudgetFlow.Domain;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 namespace BudgetFlow.Infrastructure;
@@ -42,18 +43,33 @@ public class CategoryRepository(BudgetFlowDbContext db)
     public async Task AddAsync(Category category)
     {
         db.Categories.Add(category);
-        await db.SaveChangesAsync();
+        await SaveUniqueAsync(category);
     }
 
     public async Task UpdateAsync(Category category)
     {
         db.Categories.Update(category);
-        await db.SaveChangesAsync();
+        await SaveUniqueAsync(category);
     }
 
     public async Task DeleteAsync(Category category)
     {
         db.Categories.Remove(category);
         await db.SaveChangesAsync();
+    }
+
+    private async Task SaveUniqueAsync(Category category)
+    {
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (
+            ex.InnerException is SqliteException { SqliteExtendedErrorCode: 2067 })
+        {
+            // A second request may have committed between the pre-check and this write.
+            db.Entry(category).State = EntityState.Detached;
+            throw new InvalidOperationException("Diese Kategorie existiert bereits.", ex);
+        }
     }
 }

@@ -8,16 +8,9 @@
     ViewData["Title"] = BFText["Plan"].Value;
     var culture = BudgetFlow.Web.MoneyDisplay.Culture;
     var plan = Model.Plan;
-    var saved = plan.Goals.Sum(g => g.Saved);
-    var target = plan.Goals.Sum(g => g.Target);
-    var fulfilled = plan.Goals.Sum(g => Math.Min(g.Saved, g.Target));
-    var surplus = plan.Goals.Sum(g => Math.Max(0m, g.Saved - g.Target));
-    var active = plan.Goals.Count(g => !g.IsCompleted);
-    var completed = plan.Goals.Count(g => g.IsCompleted);
-    var progress = target > 0
-        ? Math.Min(100m,
-            plan.Goals.Sum(g => Math.Min(g.Saved, g.Target)) / target * 100)
-        : 0m;
+    var progress = plan.ProgressPercent;
+    var attemptedAmount = ViewData.ModelState["amount"]?.AttemptedValue;
+    var attemptedDate = ViewData.ModelState["date"]?.AttemptedValue;
 
     string Eur(decimal value) => value.ToString("C", culture);
     string Percent(decimal value)
@@ -54,11 +47,11 @@
 
     <section class="bf-plan-hero mb-4">
         <div class="bf-plan-eyebrow">@BFText["Dein Sparfortschritt"]</div>
-        <strong class="bf-plan-hero-amount">@Eur(saved)</strong>
-        <p>@BFText["Zielabdeckung: {0} von {1}", Eur(fulfilled), Eur(target)]</p>
-        @if (surplus > 0)
+        <strong class="bf-plan-hero-amount">@Eur(plan.Saved)</strong>
+        <p>@BFText["Zielabdeckung: {0} von {1}", Eur(plan.Covered), Eur(plan.Target)]</p>
+        @if (plan.Surplus > 0)
         {
-            <p class="bf-plan-total-surplus" data-testid="total-savings-surplus">@BFText["Über den Sparzielen: {0}", Eur(surplus)]</p>
+            <p class="bf-plan-total-surplus" data-testid="total-savings-surplus">@BFText["Über den Sparzielen: {0}", Eur(plan.Surplus)]</p>
         }
 
         <div class="bf-plan-track"
@@ -72,11 +65,11 @@
         <div class="bf-plan-hero-grid">
             <div>
                 <span>@BFText["Aktive Sparziele"]</span>
-                <strong>@active</strong>
+                <strong>@plan.ActiveCount</strong>
             </div>
             <div>
                 <span>@BFText["Erreichte Sparziele"]</span>
-                <strong>@completed</strong>
+                <strong>@plan.CompletedCount</strong>
             </div>
             <div>
                 <span>@BFText["Geplante Sparraten"]</span>
@@ -84,7 +77,7 @@
             </div>
         </div>
 
-        <small>@BFText["Nur bestätigte Sparbeiträge zählen als Guthaben."]</small>
+        <small>@BFText["Das Sparguthaben umfasst Startguthaben und bestätigte Sparbeiträge."]</small>
     </section>
 
     <section class="bf-plan-panel mb-4">
@@ -103,7 +96,7 @@
                 : BFText["Unzureichende Datengrundlage"].Value)
             <br />@BFText["Eine rechnerische Schätzung, kein verfügbares Bankguthaben."]</p>
 
-        <form method="get" class="bf-plan-capacity-form">
+        <form method="post" asp-page-handler="Simulate" class="bf-plan-capacity-form">
             <label class="bf-plan-field">
                 <span>@BFText["Eigenes monatliches Sparbudget (€)"]</span>
                 <input name="Capacity" class="form-control"
@@ -117,16 +110,14 @@
         @if (plan.MonthlyCapacity.HasValue)
         {
             var allocated = plan.Allocated ?? 0;
-            var ratio = plan.MonthlyCapacity.Value > 0
-                ? allocated / plan.MonthlyCapacity.Value * 100
-                : 0;
+            var ratio = plan.AllocatedPercent;
 
             <div class="bf-plan-track bf-plan-track-light mt-3"
                  role="progressbar"
                  aria-label="@BFText["Verplantes Sparbudget"]"
                  aria-valuemin="0" aria-valuemax="100"
-                 aria-valuenow="@Percent(Math.Min(100, ratio))">
-                <span style="width:@Percent(Math.Min(100, ratio))%"></span>
+                 aria-valuenow="@Percent(ratio)">
+                <span style="width:@Percent(ratio)%"></span>
             </div>
 
             <div class="bf-plan-capacity-summary mt-3">
@@ -158,13 +149,13 @@
     </section>
 
     <details class="bf-plan-panel bf-plan-create mb-4" id="newGoal"
-             open="@(plan.Goals.Count == 0 || !ViewData.ModelState.IsValid)">
+             open="@(plan.Goals.Count == 0 || Model.CreatingGoal)">
         <summary>@BFText["Neues Sparziel erstellen"]</summary>
 
         <form method="post" asp-page-handler="Create" class="mt-3">
-            <input type="hidden" name="Capacity" value="@Model.Capacity" />
+            <input type="hidden" name="Capacity" value="@Model.AppliedCapacity" />
 
-            @await Html.PartialAsync("_GoalFields", new GoalFields(null))
+            @await Html.PartialAsync("_GoalFields", new GoalFields(null, Model.CreatingGoal))
 
             <button type="submit" class="btn btn-primary mt-3">@BFText["Sparziel erstellen"]</button>
         </form>
@@ -185,7 +176,10 @@
         @foreach (var g in plan.Goals.OrderBy(g => g.IsCompleted)
             .ThenBy(g => g.Priority).ThenBy(g => g.Id))
         {
-            var percentage = Math.Min(100m, g.Saved / g.Target * 100);
+            var percentage = g.ProgressPercent;
+            var editingGoal = Model.EditingGoalId == g.Id;
+            var contributing = Model.ContributingToGoalId == g.Id;
+            var adding = contributing && Model.EditingContributionId is null;
 
             <article class="bf-plan-panel bf-plan-goal @(g.IsCompleted ? "completed" : "")">
 
@@ -227,9 +221,9 @@
                     <span>@(g.IsCompleted ? BFText["Erreicht"].Value : BFText["{0} fehlen", Eur(g.Remaining)].Value)</span>
                 </div>
 
-                @if (g.Saved > g.Target)
+                @if (g.Surplus > 0)
                 {
-                    <p class="small mb-2" data-testid="goal-savings-surplus">@BFText["Über dem Sparziel: {0}", Eur(g.Saved - g.Target)]</p>
+                    <p class="small mb-2" data-testid="goal-savings-surplus">@BFText["Über dem Sparziel: {0}", Eur(g.Surplus)]</p>
                 }
 
                 <div class="bf-plan-goal-facts">
@@ -289,18 +283,19 @@
                     <p class="small text-muted" data-testid="deadline-unassessed">@BFText["Das Zieldatum kann mit den aktuellen Daten und dem Prognosezeitraum nicht beurteilt werden. Ein eigenes Sparbudget ermöglicht eine Simulation."]</p>
                 }
 
-                <details class="bf-plan-details">
+                <details class="bf-plan-details" open="@adding">
                     <summary>@BFText["+ Sparbeitrag erfassen"]</summary>
 
                     <form method="post"
                           asp-page-handler="AddContribution" class="mt-3">
                         <input type="hidden" name="goalId" value="@g.Id" />
-                        <input type="hidden" name="Capacity" value="@Model.Capacity" />
+                        <input type="hidden" name="Capacity" value="@Model.AppliedCapacity" />
 
                         <div class="bf-plan-form-grid">
                             <label class="bf-plan-field">
                                 <span>@BFText["Betrag (€)"]</span>
                                 <input name="amount" class="form-control"
+                                       value="@(adding ? attemptedAmount : null)"
                                        inputmode="decimal" required />
                             </label>
                             <label class="bf-plan-field">
@@ -309,7 +304,7 @@
                                        type="date" required
                                        min="@g.StartDate.ToString("yyyy-MM-dd")"
                                        max="@Model.Today.ToString("yyyy-MM-dd")"
-                                       value="@Model.Today.ToString("yyyy-MM-dd")" />
+                                       value="@(adding ? attemptedDate : Model.Today.ToString("yyyy-MM-dd"))" />
                             </label>
                         </div>
 
@@ -317,7 +312,7 @@
                     </form>
                 </details>
 
-                <details class="bf-plan-details">
+                <details class="bf-plan-details" open="@(contributing && !adding)">
                     <summary>@BFText["Sparbeiträge ({0})", g.Contributions.Count]</summary>
 
                     <p class="small text-muted mt-3">
@@ -326,7 +321,8 @@
 
                     @foreach (var contribution in g.Contributions)
                     {
-                        <details class="bf-plan-contribution">
+                        var editing = contributing && Model.EditingContributionId == contribution.Id;
+                        <details class="bf-plan-contribution" open="@editing">
                             <summary>
                                 <span>@contribution.Date.ToString("dd.MM.yyyy")</span>
                                 <strong>@Eur(contribution.Amount)</strong>
@@ -337,20 +333,20 @@
                                   class="mt-2">
                                 <input type="hidden" name="goalId" value="@g.Id" />
                                 <input type="hidden" name="contributionId" value="@contribution.Id" />
-                                <input type="hidden" name="Capacity" value="@Model.Capacity" />
+                                <input type="hidden" name="Capacity" value="@Model.AppliedCapacity" />
 
                                 <div class="bf-plan-form-grid">
                                     <label class="bf-plan-field">
                                         <span>@BFText["Betrag (€)"]</span>
                                         <input name="amount" class="form-control"
                                                inputmode="decimal" required
-                                               value="@contribution.Amount.ToString("F2", culture)" />
+                                               value="@(editing ? attemptedAmount : contribution.Amount.ToString("F2", culture))" />
                                     </label>
                                     <label class="bf-plan-field">
                                         <span>@BFText["Datum"]</span>
                                         <input name="date" class="form-control"
                                                type="date" required
-                                               value="@contribution.Date.ToString("yyyy-MM-dd")"
+                                               value="@(editing ? attemptedDate : contribution.Date.ToString("yyyy-MM-dd"))"
                                                min="@g.StartDate.ToString("yyyy-MM-dd")"
                                                max="@Model.Today.ToString("yyyy-MM-dd")" />
                                     </label>
@@ -365,7 +361,7 @@
                                   data-confirm="@BFText["Sparbeitrag wirklich löschen?"]" onsubmit="return confirm(this.dataset.confirm);">
                                 <input type="hidden" name="goalId" value="@g.Id" />
                                 <input type="hidden" name="contributionId" value="@contribution.Id" />
-                                <input type="hidden" name="Capacity" value="@Model.Capacity" />
+                                <input type="hidden" name="Capacity" value="@Model.AppliedCapacity" />
 
                                 <button type="submit" class="btn btn-outline-danger btn-sm">@BFText["Beitrag löschen"]</button>
                             </form>
@@ -378,14 +374,14 @@
                     }
                 </details>
 
-                <details class="bf-plan-details">
+                <details class="bf-plan-details" open="@editingGoal">
                     <summary>@BFText["Sparziel verwalten"]</summary>
 
                     <form method="post" asp-page-handler="Edit" class="mt-3">
                         <input type="hidden" name="goalId" value="@g.Id" />
-                        <input type="hidden" name="Capacity" value="@Model.Capacity" />
+                        <input type="hidden" name="Capacity" value="@Model.AppliedCapacity" />
 
-                        @await Html.PartialAsync("_GoalFields", new GoalFields(g))
+                        @await Html.PartialAsync("_GoalFields", new GoalFields(g, editingGoal))
 
                         <button type="submit" class="btn btn-primary mt-3">@BFText["Änderungen speichern"]</button>
                     </form>
@@ -393,7 +389,7 @@
                     <form method="post" asp-page-handler="Delete" class="mt-3"
                           data-confirm="@BFText["Sparziel und alle zugehörigen Sparbeiträge wirklich löschen?"]" onsubmit="return confirm(this.dataset.confirm);">
                         <input type="hidden" name="goalId" value="@g.Id" />
-                        <input type="hidden" name="Capacity" value="@Model.Capacity" />
+                        <input type="hidden" name="Capacity" value="@Model.AppliedCapacity" />
 
                         <button type="submit" class="btn btn-outline-danger btn-sm">@BFText["Sparziel löschen"]</button>
                     </form>

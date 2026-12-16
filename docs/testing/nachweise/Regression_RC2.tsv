@@ -1,0 +1,37 @@
+﻿Browser	Version	Prüfbereich	Ergebnis
+chromium	160.0.8195.19	Calendar and transactions standalone without JS	Bestanden
+chromium	160.0.8195.19	Savings and reports standalone	Bestanden
+chromium	160.0.8195.19	Dashboard checks (standalone)	Bestanden
+chromium	160.0.8195.19	18 layout checks (standalone)	Bestanden
+chromium	160.0.8195.19	Calendar and transactions online	Bestanden
+chromium	160.0.8195.19	Savings and reports online	Bestanden
+chromium	160.0.8195.19	Dashboard checks (online)	Bestanden
+chromium	160.0.8195.19	18 layout checks (online)	Bestanden
+chromium	160.0.8195.19	Account isolation, export, photo and deletion checks (online)	Bestanden
+chrome	158.0.8127.109	Calendar and transactions standalone without JS	Bestanden
+chrome	158.0.8127.109	Savings and reports standalone	Bestanden
+chrome	158.0.8127.109	Dashboard checks (standalone)	Bestanden
+chrome	158.0.8127.109	18 layout checks (standalone)	Bestanden
+chrome	158.0.8127.109	Calendar and transactions online	Bestanden
+chrome	158.0.8127.109	Savings and reports online	Bestanden
+chrome	158.0.8127.109	Dashboard checks (online)	Bestanden
+chrome	158.0.8127.109	18 layout checks (online)	Bestanden
+chrome	158.0.8127.109	Account isolation, export, photo and deletion checks (online)	Bestanden
+firefox	162.0	Calendar and transactions standalone without JS	Bestanden
+firefox	162.0	Savings and reports standalone	Bestanden
+firefox	162.0	Dashboard checks (standalone)	Bestanden
+firefox	162.0	18 layout checks (standalone)	Bestanden
+firefox	162.0	Calendar and transactions online	Bestanden
+firefox	162.0	Savings and reports online	Bestanden
+firefox	162.0	Dashboard checks (online)	Bestanden
+firefox	162.0	18 layout checks (online)	Bestanden
+firefox	162.0	Account isolation, export, photo and deletion checks (online)	Bestanden
+webkit	27.2	Calendar and transactions standalone without JS	Bestanden
+webkit	27.2	Savings and reports standalone	Bestanden
+webkit	27.2	Dashboard checks (standalone)	Bestanden
+webkit	27.2	18 layout checks (standalone)	Bestanden
+webkit	27.2	Calendar and transactions online	Bestanden
+webkit	27.2	Savings and reports online	Bestanden
+webkit	27.2	Dashboard checks (online)	Bestanden
+webkit	27.2	18 layout checks (online)	Bestanden
+webkit	27.2	Account isolation, export, photo and deletion checks (online)	Bestanden

@@ -23,7 +23,9 @@ Die dritte Zahl lässt sich bereits vor dem ersten Einkauf berechnen. Deshalb wa
 
 Bei einem Gesamtlimit von 3.500 € und Kategoriegrenzen von zusammen 5.000 € erscheint ein weiterer Hinweis über **1.500 €**. Auch zwei einzelne Grenzen von je 2.000 € überschreiten zusammen das Gesamtbudget um 500 €. Die Anwendung prüft daher die Summe. Beide Warnungen setzen ein Gesamtbudget voraus.
 
-**Nachweis** · [BudgetPlanningWarnings](../../src/BudgetFlow.Application/BudgetPlanningWarnings.cs) berechnet die Hinweise. [BudgetPlanningWarningTests](../../tests/BudgetFlow.IntegrationTests/BudgetPlanningWarningTests.cs) prüft im Fall `BudgetExceedsIncomeAndCategoryTotalExceedsOverall` beide Lücken, das Restbudget und den unveränderten Budgetstatus. Der negative Monatssaldo oben ist die ergänzende Handrechnung.
+Der Unit-Test `BudgetExceedsIncomeAndCategoryTotalExceedsOverall` übergibt vorbereitete Budgetwerte an die Berechnung der Hinweise. Er prüft die beiden Warnbeträge von 3.250 € und 1.500 €. Das Restbudget von 500 € steht bereits in den Testdaten. [Berechnung der Hinweise](../../src/BudgetFlow.Application/BudgetPlanningWarnings.cs) · [Unit-Tests](../../tests/BudgetFlow.UnitTests/BudgetPlanningWarningTests.cs)
+
+Der Integrationstest `SavedLimitsAndBookings_ProduceIndependentBalanceAndPlanningWarnings` speichert die Buchungen und Budgets in SQLite. Er lädt die Daten in einem neuen Datenbankkontext und prüft beide Warnungen, das Restbudget von 500 €, den Budgetstatus und den Saldo von −2.750 €. [Integrationstest](../../tests/BudgetFlow.IntegrationTests/BudgetServiceTests.cs)
 
 ---
 
@@ -42,8 +44,10 @@ Die [Änderungsanalyse](../change-request.md) ordnet die fachlichen Anpassungen 
 | **Prognose** · S. 8–10 | **Modell beibehalten · EV-06.** Die [Berechnung](../../src/BudgetFlow.Domain/ForecastCalculator.cs) verwendet drei abgeschlossene Monate. Bei 300 €, 450 € und 600 € würde ein Mittelwert allein den Anstieg verdecken. Trend, laufender Monat und Abzug geplanter Sparraten bleiben offen. |
 | **Registrierung** · S. 2–3 | **Teilweise umgesetzt · EV-09.** V8 ergänzt Feldhinweise, Liveprüfung und den Erhalt des Benutzernamens. Passwörter und Einladungscode werden bei serverseitiger Ablehnung geleert. Der Vorschlag, den Code im Formular zu behalten, wurde aus Schutzgründen nicht übernommen. |
 
-## Was noch zu prüfen ist
+## Ergänzungen im Abgabekandidaten v1.0-rc1
 
-Der Bericht regt außerdem einen gemeinsamen Planungspuffer, Hinweise auf ähnliche Buchungen, eine verständlichere arabische Diagrammachse und besser beschriftete Schaltflächen an (S. 4 und 12–13). Diese Vorschläge benötigen eigene Abnahmekriterien. Bei der Prognose bleibt zu entscheiden, ob über die Monate erst am Ende gerundet werden soll. Sechsmal 783,33 € ergeben 4.699,98 € und damit zwei Cent weniger als die Rechnung mit dem ungerundeten Mittelwert.
+Für die arabische Diagrammachse aus dem Bericht (S. 4 und 12–13) gilt jetzt ein konkretes Kriterium. Der Monatsbeginn liegt links, das Enddatum rechts. Damit folgt die Beschriftung der zeitlichen Reihenfolge der Datenpunkte. Auch die Sparanzeige hat einen zusätzlichen Grenzfall. Bei 999,99 € für ein Ziel von 1.000 € muss der fehlende Cent sowohl am Restbetrag als auch an der Deckung unter 100 % erkennbar sein. [Abnahmeszenarien EV-05 und EV-07](../current/requirements.md)
 
-**Prüfstand** · Die Zuordnung beruht auf dem [dokumentierten Prüflauf](documentation-v9.md), der [Nachweismatrix](../traceability.md) und dem Quellcode. Die früheren lokalen Tests und die externe Beobachtung sind getrennte Nachweise. Eine erneute Abnahme durch die Testperson ist nicht belegt.
+Der Bericht regt außerdem einen gemeinsamen Planungspuffer, Hinweise auf ähnliche Buchungen und besser beschriftete Schaltflächen an. Diese Vorschläge sind offen. Die Prognose rundet die durchschnittlichen Einnahmen und Ausgaben jeweils auf Cent und schreibt den daraus berechneten Monatssaldo fort. Bei 2.350 € Einnahmen in drei Monaten ohne Ausgaben beträgt der gerundete Monatswert 783,33 €. Sechsmal 783,33 € ergeben 4.699,98 € und damit zwei Cent weniger als die Rechnung mit dem ungerundeten Mittelwert. [Tests zur Rundungsregel](../../tests/BudgetFlow.UnitTests/ForecastCalculatorTests.cs)
+
+Die Einordnung bis V9 beruht auf dem [damaligen Prüflauf](documentation-v9.md) und der externen Beobachtung. Die [Nachweismatrix](../traceability.md) ordnet die zusätzlichen Prüffälle dem Abgabekandidaten zu. Eine erneute Abnahme durch die Testperson ist nicht belegt.

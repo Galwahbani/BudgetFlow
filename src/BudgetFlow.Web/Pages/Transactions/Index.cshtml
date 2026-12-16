@@ -15,7 +15,6 @@
         || Model.Request.Query["mode"] == "new";
 
     var filterInvalid = !showForm
-        && Model.Request.Method == "GET"
         && !ViewData.ModelState.IsValid;
 
     var filterOpen = !ViewData.ModelState.IsValid;
@@ -77,7 +76,29 @@
         c => c.Id == Model.FilterCategoryId);
 }
 
-@if (showForm)
+<form method="post" id="list-actions" asp-page="/Transactions/Index" asp-page-handler="Filter">
+    <partial name="_FilterValues" model="Model" />
+</form>
+
+@if (Model.PendingDelete is { } itemToDelete)
+{
+    <section class="card card-body">
+        <h1>@BFText["Transaktion wirklich löschen?"]</h1>
+        <p>
+            @itemToDelete.Date.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture)
+            · @CategoryLabels.ForId(BFText, Model.Categories, itemToDelete.CategoryId, itemToDelete.CategoryName)
+            · @itemToDelete.Amount.ToString("C", culture)
+            @itemToDelete.Description
+        </p>
+        <div class="bf-form-actions">
+            <button type="submit" form="list-actions" class="btn btn-outline-secondary">@BFText["Abbrechen"]</button>
+            <button type="submit" form="list-actions" name="confirmed" value="true"
+                    asp-page="/Transactions/Index" asp-page-handler="Delete" asp-route-id="@itemToDelete.Id"
+                    class="btn btn-danger">@BFText["Löschen"]</button>
+        </div>
+    </section>
+}
+else if (showForm)
 {
     <div class="mb-4">
 
@@ -101,6 +122,7 @@
                   asp-page="/Transactions/Index"
                   asp-route-mode="new">
 
+                <partial name="_FilterValues" model="Model" />
                 <input type="hidden" asp-for="TransactionId"/>
 
                 <div class="row g-3">
@@ -163,8 +185,8 @@
 
                     <div class="col-12 bf-form-actions">
 
-                        <a asp-page="/Transactions/Index"
-                           class="btn btn-outline-secondary">@BFText["Abbrechen"]</a>
+                        <button form="list-actions"
+                                class="btn btn-outline-secondary">@BFText["Abbrechen"]</button>
 
                         <button type="submit"
                                 class="btn btn-primary">
@@ -211,7 +233,7 @@ else
                     }
                 </div>
 
-                <a asp-page="/Transactions/Index"
+                <button type="submit" form="list-actions" asp-page-handler="Filter" asp-page="/Transactions/Index"
                    asp-route-mode="new"
                    class="btn bf-quick-add"
                    aria-label="@BFText["Neue Transaktion"]"
@@ -223,7 +245,7 @@ else
                         <path d="M12 5v14M5 12h14"/>
                     </svg>
 
-                </a>
+                </button>
 
             </div>
 
@@ -301,9 +323,13 @@ else
                 };
             }
 
+            <form method="post" id="filter-actions" asp-page="/Transactions/Index" asp-page-handler="Filter">
+                <input type="hidden" name="FilterSearch" value="@Model.FilterSearch"/>
+            </form>
+
             <div class="bf-evo-filter-toolbar">
 
-                <form method="get"
+                <form method="post" asp-page-handler="Filter"
                       asp-page="/Transactions/Index"
                       class="bf-evo-search">
 
@@ -376,16 +402,15 @@ else
                                     Model.FilterType == type.Value;
 
                                 <li>
-                                    <a asp-page="/Transactions/Index"
+                                    <button type="submit" form="filter-actions" asp-page-handler="Filter" asp-page="/Transactions/Index"
                                        asp-route-FilterFrom="@Model.FilterFrom"
                                        asp-route-FilterTo="@Model.FilterTo"
                                        asp-route-FilterCategoryId="@Model.FilterCategoryId"
                                        asp-route-FilterType="@type.Value"
-                                       asp-route-FilterSearch="@Model.FilterSearch"
                                        class="dropdown-item @(active ? "active" : "")"
                                        aria-current="@(active ? "true" : null)">
                                         @BFText[type.Label]
-                                    </a>
+                                    </button>
                                 </li>
                             }
 
@@ -420,12 +445,11 @@ else
                                     && (Model.FilterTo ?? "") == (preset.To ?? "");
 
                                 <li>
-                                    <a asp-page="/Transactions/Index"
+                                    <button type="submit" form="filter-actions" asp-page-handler="Filter" asp-page="/Transactions/Index"
                                        asp-route-FilterFrom="@preset.From"
                                        asp-route-FilterTo="@preset.To"
                                        asp-route-FilterType="@Model.FilterType"
                                        asp-route-FilterCategoryId="@Model.FilterCategoryId"
-                                       asp-route-FilterSearch="@Model.FilterSearch"
                                        class="dropdown-item @(active ? "active" : "")"
                                        aria-current="@(active ? "true" : null)">
 
@@ -433,7 +457,7 @@ else
                                             ? "Gesamter Zeitraum"
                                             : preset.Label]
 
-                                    </a>
+                                    </button>
                                 </li>
                             }
 
@@ -501,7 +525,7 @@ else
                              role="alert"></div>
                     }
 
-                    <form method="get"
+                    <form method="post" asp-page-handler="Filter"
                           asp-page="/Transactions/Index">
 
                         <div class="row g-3">
@@ -529,7 +553,7 @@ else
                             </div>
 
                             <input type="hidden" asp-for="FilterType"/>
-    <input type="hidden" asp-for="FilterSearch"/>
+                            <input type="hidden" asp-for="FilterSearch"/>
 
                             <div class="col-sm-6 col-xl-4">
 
@@ -595,10 +619,9 @@ else
 
                     @if (hasDateFilter)
                     {
-                        <a asp-page="/Transactions/Index"
+                        <button type="submit" form="filter-actions" asp-page-handler="Filter" asp-page="/Transactions/Index"
                            asp-route-FilterType="@Model.FilterType"
                            asp-route-FilterCategoryId="@Model.FilterCategoryId"
-                           asp-route-FilterSearch="@Model.FilterSearch"
                            class="bf-filter-chip"
                            title="@BFText["Zeitraum entfernen"]">
 
@@ -621,16 +644,15 @@ else
                             <span aria-hidden="true">×</span>
                             <span class="visually-hidden">@BFText["Zeitraum entfernen"]</span>
 
-                        </a>
+                        </button>
                     }
 
                     @if (hasTypeFilter)
                     {
-                        <a asp-page="/Transactions/Index"
+                        <button type="submit" form="filter-actions" asp-page-handler="Filter" asp-page="/Transactions/Index"
                            asp-route-FilterFrom="@Model.FilterFrom"
                            asp-route-FilterTo="@Model.FilterTo"
                            asp-route-FilterCategoryId="@Model.FilterCategoryId"
-                           asp-route-FilterSearch="@Model.FilterSearch"
                            class="bf-filter-chip"
                            title="@BFText["Typfilter entfernen"]">
 
@@ -638,16 +660,15 @@ else
                             <span aria-hidden="true">×</span>
                             <span class="visually-hidden">@BFText["Typfilter entfernen"]</span>
 
-                        </a>
+                        </button>
                     }
 
                     @if (hasCategoryFilter)
                     {
-                        <a asp-page="/Transactions/Index"
+                        <button type="submit" form="filter-actions" asp-page-handler="Filter" asp-page="/Transactions/Index"
                            asp-route-FilterFrom="@Model.FilterFrom"
                            asp-route-FilterTo="@Model.FilterTo"
                            asp-route-FilterType="@Model.FilterType"
-                           asp-route-FilterSearch="@Model.FilterSearch"
                            class="bf-filter-chip"
                            title="@BFText["Kategoriefilter entfernen"]">
 
@@ -655,7 +676,7 @@ else
                             <span aria-hidden="true">×</span>
                             <span class="visually-hidden">@BFText["Kategoriefilter entfernen"]</span>
 
-                        </a>
+                        </button>
                     }
 
                     <a asp-page="/Transactions/Index"
@@ -822,7 +843,7 @@ else
 
                                             <div class="bf-evo-tx-actions">
 
-                                                <a asp-page="/Transactions/Index"
+                                                <button type="submit" form="list-actions" asp-page-handler="Filter" asp-page="/Transactions/Index"
                                                    asp-route-editId="@item.Id"
                                                    class="btn btn-outline-primary">
 
@@ -830,25 +851,14 @@ else
                                                          viewBox="0 0 24 24"
                                                          aria-hidden="true">
                                                         <path d="M13 6l5 5 M4 20l5-1 12-12-5-5L4 14z"/>
-                                                    </svg>@BFText["Bearbeiten"]</a>
+                                                    </svg>@BFText["Bearbeiten"]</button>
 
-                                                <form method="post"
-                                                      asp-page="/Transactions/Index"
-                                                      asp-page-handler="Delete"
-                                                      asp-route-id="@item.Id"
-                                                      data-confirm="@BFText["Transaktion wirklich löschen?"]"
-                                                       onsubmit="return confirm(this.dataset.confirm);">
-
-                                                    <button type="submit"
-                                                            class="btn btn-outline-danger">
-
-                                                        <svg class="bf-icon"
-                                                             viewBox="0 0 24 24"
-                                                             aria-hidden="true">
-                                                            <path d="M3 6h18M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7M14 10v7"/>
-                                                        </svg>@BFText["Löschen"]</button>
-
-                                                </form>
+                                                <button type="submit" form="list-actions"
+                                                        asp-page="/Transactions/Index" asp-page-handler="Delete"
+                                                        asp-route-id="@item.Id" class="btn btn-outline-danger">
+                                                    <svg class="bf-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                                        <path d="M3 6h18M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7M14 10v7"/>
+                                                    </svg>@BFText["Löschen"]</button>
 
                                             </div>
 

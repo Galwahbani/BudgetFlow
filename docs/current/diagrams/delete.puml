@@ -11,26 +11,41 @@ skinparam ComponentBackgroundColor #F1F5FB
 skinparam NoteBackgroundColor #EFF6FF
 skinparam NoteBorderColor #6696E8
 skinparam roundcorner 8
-title Konto löschen · Abbruch und Restdateien
+title Konto löschen · Transaktion und Wiederholung
 actor Person as P
 participant "ProfileModel" as M
-participant "Identity" as I
-database "Dateisystem" as D
+participant "AccountDeletionService" as S
+database "accounts.db" as A
+participant "AccountCleanup" as C
+participant "Hintergrunddienst" as H
 P -> M : Passwort und Bestätigungswort
-M -> M : Bestätigungswort prüfen\nbei Fehler abbrechen
-M -> I : Sperre und Passwort prüfen
-alt Konto gesperrt oder Passwort falsch
-  M --> P : Abbruch ohne Löschung
-else erfolgreich geprüft
-  M -> M : Pfad prüfen und Verbindung schließen
-  M -> I : DeleteAsync
-  alt Konto konnte nicht gelöscht werden
+M -> M : Identität, Wort, Sperre und Passwort prüfen
+alt Prüfung fehlgeschlagen
+  M --> P : Fehlermeldung
+else Prüfung erfolgreich
+  M -> S : DeleteAsync(Konto-ID)
+  S -> S : Dateizuordnung prüfen und Verbindung schließen
+  S -> A : Konto entfernen und Auftrag eintragen
+  alt Fehler in der Transaktion
+    A --> S : Rollback
+    S --> M : Fehlgeschlagen
     M --> P : Fehlermeldung
-  else Konto gelöscht
-    M -> D : Datenbank, Begleitdateien und Profilbild entfernen
-    D --> M : Ergebnis der Dateibereinigung
-    M -> I : Abmelden
-    M --> P : Erfolg oder Hinweis auf administrative Hilfe
+  else Commit
+    A --> S : Auftrag gespeichert
+    S -> C : Sofortige Bereinigung versuchen
+    C -> A : Auftrag und fehlende Identität prüfen
+    C -> C : Datenbank, Begleitdateien und Bilder entfernen
+    alt Alle Dateien entfernt
+      C -> A : Auftrag entfernen
+    else Restdateien
+      C -> C : Auftrag beibehalten
+    end
+    C --> S : Bereinigungsstatus
+    S --> M : Abgeschlossen oder Bereinigung ausstehend
+    M --> P : Abmelden und Status anzeigen
   end
+end
+loop Beim Start und alle fünf Minuten im Online-Modus
+  H -> C : Offene Aufträge erneut prüfen und bearbeiten
 end
 @enduml

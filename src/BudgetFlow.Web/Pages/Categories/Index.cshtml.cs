@@ -165,18 +165,16 @@ public class IndexModel(
         var month = Month ?? today.Month;
         var year = Year ?? today.Year;
 
-        if (month is < 1 or > 12 ||
-            year is < 1 or > 9999)
+        if (!ReportingPeriod.TryGetMonth(year, month, out var selected))
         {
             ModelState.AddModelError(
                 string.Empty,
                 T("Bitte wählen Sie einen gültigen Monat und ein gültiges Jahr."));
 
-            month = today.Month;
-            year = today.Year;
+            selected = new DateOnly(today.Year, today.Month, 1);
         }
 
-        SelectedMonth = new DateOnly(year, month, 1);
+        SelectedMonth = selected;
 
         var transactions = await transactionService.ListAsync(
             new TransactionQuery(

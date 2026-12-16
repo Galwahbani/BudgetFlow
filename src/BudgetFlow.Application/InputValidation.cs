@@ -38,8 +38,7 @@ internal static class InputValidation
 
     public static void ValidateMonth(DateOnly month)
     {
-        ValidateDate(month);
-
+        // January 0001 is a valid month even though its first day equals default(DateOnly).
         if (month.Day != 1)
             throw new ArgumentException("Ungültiger Monat.");
     }

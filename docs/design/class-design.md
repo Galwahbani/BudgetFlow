@@ -12,6 +12,13 @@ Das Klassendiagramm zeigt die zentralen Fachklassen,
 Anwendungsservices und Repository-Schnittstellen.
 Frameworkklassen und DTOs werden nicht vollständig dargestellt.
 
+Der historische Entwurf zeigt für `ForecastCalculator.Calculate`
+den Erfolgsfall mit `ForecastResult`. Die Implementierung gibt
+`ForecastResult?` zurück. Fehlt in einem der drei abgeschlossenen
+Vormonate jede Buchung, liefert die Methode `null`. Ein Monat
+mit gleich hohen Einnahmen und Ausgaben zählt dagegen als erfasst.
+[Berechnung](../../src/BudgetFlow.Domain/ForecastCalculator.cs) · [Grenzfälle](../../tests/BudgetFlow.UnitTests/ForecastCalculatorTests.cs)
+
 ## 2. Verantwortlichkeiten
 
 | Klasse | Verantwortung | Anforderungen |

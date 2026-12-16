@@ -7,6 +7,9 @@ Anwendungsfälle und zeigen das Zusammenspiel
 der Präsentationsschicht, Anwendungslogik,
 Fachlogik und Persistenz.
 
+Die Abbildungen zeigen den Entwurf von v0.2. Die Beschriftungen
+der Rückpfeile beschreiben die fachlichen Ergebnisse.
+
 ## UC-01 – Transaktion erfassen
 
 ![Sequenzdiagramm UC-01](sequence-uc01.svg)
@@ -21,6 +24,12 @@ Der TransactionService prüft die Eingaben und
 die gewählte Kategorie. Bei gültigen Eingaben
 wird die Transaktion gespeichert. Bei ungültigen
 Eingaben erfolgt keine Speicherung.
+
+„Gespeicherte Transaktion“ bezeichnet im Diagramm den Abschluss
+des Schreibvorgangs. Die Methode `AddAsync` gibt einen `Task` zurück.
+Nach dem Speichern wandelt der Dienst das übergebene Objekt mit der
+vergebenen ID in ein `TransactionDto` um.
+[TransactionRepository](../../src/BudgetFlow.Infrastructure/TransactionRepository.cs) · [TransactionService](../../src/BudgetFlow.Application/TransactionService.cs)
 
 ## UC-08 – Budgetstatus anzeigen
 

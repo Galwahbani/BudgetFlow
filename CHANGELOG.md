@@ -3,7 +3,89 @@
 Dieses Dokument enthält die wesentlichen Änderungen
 des Softwareprojekts BudgetFlow.
 
-## [Unreleased]
+## 1.0 · Prüfstand RC3 vom 17.12.2026
+
+### Korrektur der Budgetauslastung
+
+Die Prozentanzeige in RC2 konnte bei einem Limit von 1.000 € sowohl einen Cent vor als auch einen Cent nach Erreichen des Limits 100,0 % anzeigen. Der Geldbetrag und die Berechnung des Restbudgets waren korrekt.
+
+- **Berechnung.** [BudgetStatusDto](src/BudgetFlow.Application/Models.cs) liefert die ungerundete Auslastung, die Warnstufe, die notwendige Anzahl von Nachkommastellen und einen auf 100 % begrenzten Balkenwert. Die Genauigkeit erhöht sich nur dann, wenn die übliche Rundung fälschlich genau 0, 80 oder 100 % anzeigen würde.
+- **Darstellung.** [Startseite](src/BudgetFlow.Web/Pages/Index.cshtml) und [Budgetübersicht](src/BudgetFlow.Web/Pages/Budgets/Index.cshtml) verwenden dieselbe Logik und [sprachabhängige Formatierung](src/BudgetFlow.Web/MoneyDisplay.cs). Der Kreis passt die Schrift an. Beschriftung und zugänglicher Text melden auch Überschreitungen. Die Speicherung und der Betrag in Cent bleiben unverändert.
+- **Regression.** Die [zwölf neuen Unit-Fälle](tests/BudgetFlow.UnitTests/BudgetUtilizationTests.cs) prüfen auch das Höchstlimit. Der [Browserfall](tests/browser/budget_boundary.py) reproduziert den alten Fehler und prüft Gesamt- und Kategorienbudgets in drei Sprachen. Bei 1.000 € Limit ergeben 999,99 €, 1.000 € und 1.000,01 € jetzt 99,999 %, 100,0 % und 100,001 %.
+
+### Prüfung und Bereitstellung
+
+- **[Lokaler Lauf](docs/testing/rc3.md).** 132 Unit- und 96 Integrationstestfälle bestanden. Vier Browserläufe mit je 36 Layoutkombinationen, 27 zusätzliche automatisierte Anwendungsfälle und alle 40 Zeitmessungen verliefen erfolgreich. Die manuelle Abnahme nach NFR-07 steht für RC3 aus.
+- **[Migrationsprobe](tests/browser/rehearse_upgrade.py).** Zwei fiktive V9-Konten mit getrennten Finanzdaten durchliefen den Wechsel, einen Neustart und eine Rückkehr zu einer separaten V9-Testkopie. RC3 selbst fügt gegenüber RC2 keine Migration hinzu. Beim Wechsel von V9 werden die beiden in RC1 eingeführten Migrationen wirksam.
+- **Unterlagen.** Die Anforderungen, Architektur, Anleitung, Nachweismatrix, Testdaten und KI-Dokumentation beschreiben den aktuellen Stand. Die früheren Messungen bleiben versionsbezogen erhalten. [Freigabeverfahren](docs/planning/release-plan.md)
+
+## v1.0-rc2 · Lokale Prüffassung vom 16.12.2026
+
+**Ausgangspunkt** ist das unveränderte Archiv v1.0-rc1. Die Dateien unter `src`, die Datenbankmigrationen, die .NET-Testprojekte und der GitHub-Workflow blieben unverändert. Neu sind prüfbare Beispiele zum eigenen Beitrag, ergänzende Browser- und Laufzeittests sowie Ergebnisse für den aktuellen Stand. [Prüfprotokoll](docs/testing/rc2.md) · [Freigabeplan](docs/planning/release-plan.md)
+
+### Bewertung anhand des GitHub-Projekts
+
+| Änderung | Grund und Ergebnis |
+|---|---|
+| [README](README.md) und [Kursbezug](docs/planning/kursbezug.md) | Die Bewertung erfolgt laut Verfasser über GitHub ohne mündliche Prüfung. Die zentralen Nachweise und die zugehörigen Tabellen sind im Projektordner erreichbar. Die ZIP-Datei ist eine zusätzliche lokale Kopie. |
+| [Eigenleistung](docs/eigenleistung.md) | Die frühe Eingrenzung des Projekts und sechs Entscheidungen verbinden Anforderung, Alternative, Begründung und überprüfbare Folge. Die Darstellung trennt die persönliche Rückschau von den tatsächlichen Code- und Testbefunden. |
+| [Reflexion](docs/reflexion.md) und [KI-Nachweis](docs/ki-nutzung.md) | Der deutsche Text greift die Korrektur des Dashboard-Vorschlags, die Abnahme, die Bewertung des Betaberichts und den Einsatz von KI auf. Die Dokumentation benennt die redaktionelle und technische Unterstützung. |
+| [Nachverfolgung](docs/traceability.md) und [Übergabe](BUDGETFLOW_HANDOVER.md) | Anforderung, Implementierung, Prüfverfahren und Aussagegrenzen sind verknüpft. V8, V9, archiviertes Ausgangsprojekt, RC1 und RC2 bleiben getrennt. |
+
+### Technische Prüfung
+
+- **Release-Build und .NET.** Erneuter Aufbau aus lokal verfügbaren Paketen. 120 Unit- und 96 Integrationstestfälle bestanden ohne Auslassungen. Die [Ergebnistabelle](docs/testing/nachweise/Testergebnisse_RC2.tsv) und die Abdeckung wurden neu ermittelt. Die Zeilenabdeckung der Integration wird zusätzlich ohne Migrationsdateien ausgewiesen.
+- **Wirksamkeit der Tests.** In einer separaten Kopie erhielt die Karte die Sortierung der Transaktionsliste. Die Budgetberechnung verglich nur die höchste Kategoriegrenze mit dem Gesamtlimit. Die [beiden Gegenproben](docs/testing/gegenproben.md) lösten die erwarteten Fehler aus. Die geänderten Varianten gehören nicht zur Anwendung.
+- **NFR-01.** Das neue [Messskript](tests/performance/nfr01.py) erzeugt 1.000 Buchungen und fünf Budgets. Jede der vier Ansichten erhielt eine Aufwärmanfrage und zehn Messungen. Alle [40 Antworten](docs/testing/nachweise/Performance_RC2.tsv) erfüllten die Grenze von zwei Sekunden. Der höchste Wert lag bei 69,354 ms.
+- **NFR-07.** Der neue [Vergleich](tests/browser/compatibility.py) prüft je einen Ablauf für UC-01 bis UC-09. Alle [27 automatisierten Abläufe](docs/testing/nachweise/Browser_RC2.tsv) in Chrome, Playwright Firefox und Playwright WebKit bestanden. Die manuelle Wiederholung im installierten Safari, Chrome und Firefox bleibt offen.
+- **Regression.** Die Browserwahl in [run_all.py](tests/browser/run_all.py) und [dashboard.py](tests/browser/dashboard.py) ermöglicht denselben Testlauf mit vier Browserzielen. Chromium bleibt voreingestellt. Transaktionen, Sparplanung, Auswertungen, Übersicht und Konten bestanden in allen Läufen. Das [Protokoll](docs/testing/nachweise/Regression_RC2.tsv) umfasst je 36 Layoutkombinationen.
+
+### Übergabe und Abgrenzung
+
+Die Offline-Lesefassung wurde aus den aktualisierten Quellen erzeugt. Die lokalen Paketunterlagen enthalten die früheren Prüfergebnisse, die neuen Messungen, getrennte Dateivergleiche und Prüfsummen. Der Projektpatch bezieht sich auf den archivierten Projektordner von `50e9ed6` und schließt RC1 ein. Der Paketpatch setzt am entpackten RC1-Hauptordner an.
+
+Für RC2 wurde kein Commit auf GitHub angelegt, kein Workflow ausgelöst, kein Tag gesetzt und keine Bereitstellung vorgenommen. V9 ist der letzte dokumentierte Produktionsstand. Die finale Bezeichnung v1.0 bleibt reserviert.
+
+## v1.0-rc1 · Abgabekandidat vom 16.12.2026
+
+Ausgangspunkt ist die archivierte Projektfassung `50e9ed6`. Die Änderungen betreffen die lokale Kopie. Die dokumentierte Online-Beta V9 läuft auf dem Stand `bba0227`. Die Kennzeichnung v1.0 ist für den abgeschlossenen Release reserviert. [Freigabeplan](docs/planning/release-plan.md)
+
+### Fachlogik und Oberfläche
+
+| Bereich | Bisheriges Verhalten | Änderung und Prüfung |
+|---|---|---|
+| Sparfortschritt · EV-05 | Bei 999,99 EUR von 1.000 EUR konnte die gerundete Anzeige 100 % erreichen. | [SavingsCalculator](src/BudgetFlow.Domain/SavingsCalculator.cs) begrenzt unvollständige Ziele auf 99,9 %. Anzeige, Balken und `aria-valuenow` verwenden denselben Wert. [Unit-Tests](tests/BudgetFlow.UnitTests/SavingsCalculatorTests.cs) |
+| Zielabdeckung · NFR-06 | Die Razor-Seite summierte und verglich selbst. Der Text ließ das Startguthaben unerwähnt. | [Sparmodelle](src/BudgetFlow.Application/SavingsModels.cs) berechnen Deckung, Überschuss und Summen je Ziel und Plan. Die Hinweise in Deutsch, Englisch und Arabisch nennen Anfangsbestand und Beiträge. [Servicetest](tests/BudgetFlow.IntegrationTests/SavingsGoalServiceTests.cs) |
+| Simulation · EV-05 | Ein ungültiger Simulationswert konnte eine andere Aktion verhindern. Nach einem Fehler fehlten die Eingaben. | Ein eigener [POST-Handler](src/BudgetFlow.Web/Pages/Plan/Index.cshtml.cs) prüft die Simulation. Das betreffende Formular bleibt nach einem Eingabefehler mit seinen Werten geöffnet. [Browserfall](tests/browser/savings_reports.py) |
+| Jahresbericht · REQ-10/13 | Fehlende Monate erschienen als Nullen in der Tabelle und als Lücken im Diagramm. | Die [Jahrestabelle](src/BudgetFlow.Web/Pages/Reports/Index.cshtml) verwendet dieselben Monatsdaten wie das Diagramm. Ausgleichende Buchungen ergeben weiterhin 0,00 EUR. |
+| Monatsgrenzen · REQ-06 | Der Januar 0001 kollidierte mit der Prüfung auf den Standardwert. Der Dezember 9999 war in der Übersicht gesperrt. | [ReportingPeriod](src/BudgetFlow.Application/ReportingPeriod.cs) vereinheitlicht die Grenzen einschließlich beider Randmonate. [SQLite-Prüfung](tests/BudgetFlow.IntegrationTests/DashboardServiceTests.cs) und [Browserfall](tests/browser/transactions.py) |
+| Arabische Ansicht · EV-07 | Beschriftung und Datenpunkte hatten unterschiedliche Zeitrichtungen. | Die [Zeitachse](src/BudgetFlow.Web/Pages/Shared/_FlowChart.cshtml) beginnt in jeder Sprache links. Der umgebende arabische Text folgt der Leserichtung von rechts nach links. [Layoutprüfung](tests/browser/dashboard.py) |
+
+### Transaktionen und Daten in der Navigation
+
+- **REQ-03.** Beim Bearbeiten ermittelt das [Seitenmodell](src/BudgetFlow.Web/Pages/Transactions/Index.cshtml.cs) die Buchungsart aus der gespeicherten Transaktion. Es bietet passende Kategorien auch nach einem Eingabefehler an. Der Anwendungsdienst kontrolliert die Zuordnung weiterhin.
+- **REQ-04.** Die erste Löschaktion zeigt Datum, Kategorie, Betrag und Beschreibung. Erst die bestätigte POST-Anfrage entfernt die Buchung. Die [Browserprüfung](tests/browser/transactions.py) deckt Abbruch und Bestätigung auch ohne JavaScript ab.
+- **REQ-09.** Die Suche und die Sparsimulation übertragen Eingaben im Formularinhalt. Das geschützte Sitzungscookie hält für die Transaktionsliste höchstens eine Suche bis 256 Zeichen. Eine zufällige Referenz ermöglicht Neuladen und Sprachwechsel. Die Konto-ID ist Teil des Vergleichs. Der Test kombiniert Suche, Typ, Zeitraum und Kategorie und entfernt die Filter anschließend einzeln.
+- **Protokollierung.** Die Anwendung begrenzt die Diagnoseausgabe für HTTP-Anfragen und Modellbindung. Die [Speicherhinweise](docs/datenschutz-interessenabwaegung.md) erläutern die Lebensdauer der Werte und die getrennte Behandlung vorgelagerter Server.
+
+### Kontodienste und Datenbankmigrationen
+
+| Baustein | Änderung | Nachweis |
+|---|---|---|
+| JSON-Export | [FinancialExport](src/BudgetFlow.Infrastructure/FinancialExport.cs) prüft den Dateipfad und liest die fünf Finanztabellen in einer Transaktion. Der Profilhandler verwendet die Schnittstelle aus Application. | [Export, Beträge und Kontentrennung](tests/browser/account.py) |
+| Kontolöschung | Die Identität und ein Auftrag in `PendingAccountCleanups` werden in derselben Transaktion geändert. Ein Fehler beim Speichern des Auftrags bewirkt ein Rollback. Die [Kontomigration](src/BudgetFlow.Infrastructure/Migrations/Accounts/20261216215000_AddPendingAccountCleanups.cs) speichert nur die ID. | [Fehlerfälle und Wiederholung](tests/BudgetFlow.IntegrationTests/AccountDataTests.cs) |
+| Restdateien | Nach dem Commit entfernt der Dienst Datenbank, SQLite-Begleitdateien, Profilbild und temporäres Bild. Bei Dateifehlern versucht der [Hintergrunddienst](src/BudgetFlow.Web/Services/AccountCleanupWorker.cs) die Bereinigung beim Start und alle fünf Minuten. Aktive Konten sind von der Bereinigung ausgeschlossen. | [Sequenzdiagramm](docs/current/diagrams/delete.svg) · [Grenzen bei Altdaten](docs/current/data-model.md) |
+| Finanzdaten | Die [Finanzmigration](src/BudgetFlow.Infrastructure/Migrations/20261216214900_ValidateFinancialWrites.cs) ergänzt SQLite-Trigger für ganze Cent, Monatsanfang und Ausgabenkategorien. Die Repositories übersetzen konkurrierende Duplikate in verständliche Fehlermeldungen. | [Schreibgrenzen, Aktualisierung einer bestehenden Datenbank und konkurrierende Zugriffe](tests/BudgetFlow.IntegrationTests/DatabaseConstraintTests.cs) |
+
+### Prüfungen und Abgabeunterlagen
+
+- **Testzuordnung.** Fünf Fälle aus `BudgetPlanningWarningTests` wechselten in das Unit-Projekt. Der neue [Integrationstest](tests/BudgetFlow.IntegrationTests/BudgetServiceTests.cs) prüft nach erneutem Laden der Daten 500 EUR Restbudget, −2.750 EUR Saldo sowie Planungslücken von 3.250 und 1.500 EUR.
+- **Ausführung.** 120 Unit- und 96 Integrationstestfälle bestanden. Das Prüfprotokoll im RC1-Paket dokumentiert die getrennten Coverlet-Messungen und die [Chromium-Prüfungen](tests/browser/run_all.py). Die 36 Layoutkombinationen gehören zur Dashboard-Prüfung.
+- **Anforderungen und Entwurf.** [EV-01 bis EV-11](docs/current/requirements.md) erhielten konkrete Abnahmeszenarien. Die [Matrix](docs/traceability.md) verbindet sie mit den Tests. Drei aktuelle PlantUML- und SVG-Paare wurden überarbeitet. Hinweise im historischen Entwurf erklären die Abweichungen beim Speichern und bei fehlenden Prognosedaten.
+- **Erfahrungen und Hilfsmittel.** Die [Reflexion](docs/reflexion.md) beruht auf einer persönlichen englischen Schilderung. Der [KI-Nachweis](docs/ki-nutzung.md) erläutert Übersetzung, Bearbeitung und technische Unterstützung. Die Datenschutzdokumentation unterscheidet Einladungen über Apps Script, Konten, Befragung und Auswertung.
+- **Paket.** Die Lesefassung wurde aus den aktuellen Quellen erzeugt. Das Paket enthält die frühere Prüfung als historischen Nachweis, aktuelle Einzelergebnisse, Dateivergleich und Prüfsummen. Der separate Git-Patch bezieht sich auf den entpackten Hauptordner des Ausgangspakets.
+
+## Archivierter Ausgangsstand · `50e9ed6`
 
 - [Beta-Befragung](docs/testing/beta-befragung.md) und [technischen Einzelbericht](docs/testing/praxistest.md) getrennt ausgewertet. Das [Budgetbeispiel](docs/testing/feedback-aenderungen.md) verbindet Empfehlungen, Entscheidungen und Tests.
 - [Kursbezug](docs/planning/kursbezug.md) mit der vollständigen Buchausgabe abgeglichen und den Stand der Projektmeilensteine aktualisiert.

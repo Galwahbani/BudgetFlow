@@ -1,4 +1,5 @@
 @page
+@using BudgetFlow.Application
 @inject BudgetFlow.Application.CategoryService CategoryService
 @model BudgetFlow.Web.Pages.Reports.IndexModel
 @using System.Globalization
@@ -67,8 +68,8 @@
 
                 <input asp-for="Year"
                        type="number"
-                       min="1"
-                       max="9999"
+                       min="@ReportingPeriod.FirstYear"
+                       max="@ReportingPeriod.LastYear"
                        class="form-control"
                        required/>
 
@@ -361,33 +362,27 @@
 
                     <tbody>
 
-                        @foreach (var month in overview.MonthlyTotals
-                            .OrderBy(m => m.Month))
+                        @foreach (var month in Model.Analytics!.Months)
                         {
-                            var balance = month.Income - month.Expenses;
-
-                            var color = balance < 0
-                                ? "text-danger"
-                                : "text-success";
-
                             <tr>
-
-                                <td>
-                                    @monthCulture.DateTimeFormat.GetMonthName(month.Month)
-                                </td>
-
-                                <td class="text-end text-success text-nowrap">
-                                    @month.Income.ToString("C", culture)
-                                </td>
-
-                                <td class="text-end text-danger text-nowrap">
-                                    @month.Expenses.ToString("C", culture)
-                                </td>
-
-                                <td class="text-end text-nowrap @color">
-                                    @balance.ToString("C", culture)
-                                </td>
-
+                                <th scope="row">@month.Month.ToString("MMMM", monthCulture)</th>
+                                @if (month.Totals is { } totals)
+                                {
+                                    var color = totals.Balance < 0 ? "text-danger" : "text-success";
+                                    <td class="text-end text-success text-nowrap">
+                                        @totals.Income.ToString("C", culture)
+                                    </td>
+                                    <td class="text-end text-danger text-nowrap">
+                                        @totals.Expenses.ToString("C", culture)
+                                    </td>
+                                    <td class="text-end text-nowrap @color">
+                                        @totals.Balance.ToString("C", culture)
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td colspan="3" class="text-end text-muted">@BFText["Keine Buchungsdaten"]</td>
+                                }
                             </tr>
                         }
 

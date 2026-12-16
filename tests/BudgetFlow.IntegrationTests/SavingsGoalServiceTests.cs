@@ -26,6 +26,40 @@ public class SavingsGoalServiceTests
             rate, SavingsFrequency.Monthly, priority);
 
     [Fact]
+    public async Task ExtraSavingsDoNotHideOneCentMissingFromAnotherGoal()
+    {
+        using var database = new TestDatabase();
+        using var context = database.CreateContext();
+        var service = CreateService(context);
+
+        await service.CreateAsync(Input("First", 1, 100m, 130m), Today);
+        await service.CreateAsync(Input("Second", 2, 1000m, 999m), Today);
+        var plan = await service.GetPlanAsync(Today);
+        int goalId = plan.Goals[1].Id;
+        await service.AddContributionAsync(goalId, 0.99m, Today, Today);
+        context.ChangeTracker.Clear();
+
+        plan = await service.GetPlanAsync(Today);
+        Assert.Equal(1129.99m, plan.Saved);
+        Assert.Equal(1100m, plan.Target);
+        Assert.Equal(1099.99m, plan.Covered);
+        Assert.Equal(30m, plan.Surplus);
+        Assert.Equal(1, plan.CompletedCount);
+        Assert.Equal(1, plan.ActiveCount);
+        Assert.Equal(100m, plan.Goals[0].ProgressPercent);
+        Assert.Equal(0.01m, plan.Goals[1].Remaining);
+        Assert.Equal(99.9m, plan.Goals[1].ProgressPercent);
+        Assert.Equal(99.9m, plan.ProgressPercent);
+
+        await service.AddContributionAsync(goalId, 0.01m, Today, Today);
+        context.ChangeTracker.Clear();
+        plan = await service.GetPlanAsync(Today);
+        Assert.Equal(2, plan.CompletedCount);
+        Assert.Equal(100m, plan.ProgressPercent);
+        Assert.Equal(30m, plan.Surplus);
+    }
+
+    [Fact]
     public async Task MissingHistoryDoesNotInventCapacity()
     {
         using var database = new TestDatabase();

@@ -1,5 +1,6 @@
 using BudgetFlow.Application;
 using BudgetFlow.Domain;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 namespace BudgetFlow.Infrastructure;
@@ -36,7 +37,7 @@ public class BudgetRepository(BudgetFlowDbContext db)
     public async Task AddAsync(Budget budget)
     {
         db.Budgets.Add(budget);
-        await db.SaveChangesAsync();
+        await SaveUniqueAsync(budget);
     }
 
     public async Task UpdateAsync(Budget budget)
@@ -49,5 +50,20 @@ public class BudgetRepository(BudgetFlowDbContext db)
     {
         db.Budgets.Remove(budget);
         await db.SaveChangesAsync();
+    }
+
+    private async Task SaveUniqueAsync(Budget budget)
+    {
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (
+            ex.InnerException is SqliteException { SqliteExtendedErrorCode: 2067 })
+        {
+            // A second request may have committed between the pre-check and this write.
+            db.Entry(budget).State = EntityState.Detached;
+            throw new InvalidOperationException("Für diesen Monat existiert bereits ein solches Budget.", ex);
+        }
     }
 }

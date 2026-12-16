@@ -35,7 +35,7 @@ des Kursbuchs.
 
 ## 4. Organisatorische Randbedingungen
 
-Die Tabelle dokumentiert den historischen Planungsstand. Termin und Meilensteine sind aus den damaligen Unterlagen übernommen. Zum aktuellen Stand und zur offenen Bestätigung des Abgabewegs siehe [Abgabeplan](../planning/release-plan.md).
+Die Tabelle dokumentiert den historischen Planungsstand. Termin und Meilensteine sind aus den damaligen Unterlagen übernommen. Der [Abgabeplan](../planning/release-plan.md) ordnet den Prüfkandidaten v1.0-rc3, die bestätigten Tags bis v0.9 und die noch zu prüfenden Kursvorgaben ein. Für den Meilenstein v1.0 ist der in Git überprüfbare Zielcommit maßgeblich.
 
 | ID | Randbedingung | Quelle | Priorität | Begründung |
 |---|---|---|---|---|

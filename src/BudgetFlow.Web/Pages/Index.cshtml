@@ -1,4 +1,5 @@
 @page
+@using BudgetFlow.Application
 @inject BudgetFlow.Application.CategoryService CategoryService
 @model IndexModel
 @using System.Globalization
@@ -24,12 +25,12 @@
     var isCurrentMonth = selectedMonth == currentMonth;
 
     DateOnly? previousMonth =
-        selectedMonth > new DateOnly(1, 1, 1)
+        selectedMonth > ReportingPeriod.FirstMonth
             ? selectedMonth.AddMonths(-1)
             : null;
 
     DateOnly? nextMonth =
-        selectedMonth < new DateOnly(9999, 11, 1)
+        selectedMonth < ReportingPeriod.LastMonth
             ? selectedMonth.AddMonths(1)
             : null;
 
@@ -143,8 +144,8 @@
                            name="year"
                            class="form-control"
                            aria-label="@BFText["Jahr"]"
-                           min="1"
-                           max="9999"
+                           min="@ReportingPeriod.FirstYear"
+                           max="@ReportingPeriod.LastYear"
                            value="@selectedMonth.Year"
                            required/>
 
@@ -399,20 +400,13 @@
                     .OrderBy(b => b.CategoryId.HasValue)
                     .ThenBy(b => b.CategoryName))
                 {
-                    var utilization =
-                        budget.ActualExpenses / budget.Limit;
-
-                    var width = Math.Clamp(
-                        utilization * 100m, 0m, 100m)
-                        .ToString(
-                            "0.####",
-                            CultureInfo.InvariantCulture);
-
+                    var width = budget.ProgressPercent.ToString(
+                        "0.############################", CultureInfo.InvariantCulture);
                     var state = budget.IsExceeded
                         ? "exceeded"
-                        : utilization >= 1m
+                        : budget.IsAtLimit
                             ? "exhausted"
-                            : utilization >= .8m
+                            : budget.IsNearLimit
                                 ? "warning"
                                 : "normal";
 
@@ -441,8 +435,8 @@
         : BFText["Gesamtbudget"].Value)
                             </strong>
 
-                            <span class="bf-evo-budget-percent">
-                                @utilization.ToString("P1", culture)
+                            <span class="bf-evo-budget-percent" dir="ltr">
+                                @(MoneyDisplay.BudgetUtilization(budget) + MoneyDisplay.PercentSuffix)
                             </span>
 
                         </div>
@@ -455,7 +449,7 @@
 
                             @(budget.IsExceeded
                                 ? BFText["Budget überschritten"].Value
-                                : budget.Remaining == 0
+                                : budget.IsAtLimit
                                     ? BFText["Budget ausgeschöpft"].Value
                                     : BFText["Noch verfügbar"].Value)
 

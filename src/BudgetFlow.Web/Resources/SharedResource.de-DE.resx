@@ -103,7 +103,7 @@
     <value>Technische Daten und Protokolle</value>
   </data>
   <data name="Privacy.Technical.Body" xml:space="preserve">
-    <value>Bei Zugriffen werden IP-Adresse, Zeitpunkt, angeforderte Adresse, HTTP-Status und gegebenenfalls Browserkennung und Referrer sowie technische Fehler- und Sicherheitsinformationen verarbeitet. IP-Adressen dienen unter anderem der Begrenzung übermäßiger Anfragen. Protokolle unterstützen die Fehleranalyse, den Betrieb und die Missbrauchsabwehr. Bei fehlgeschlagener Dateibereinigung kann die Konto-ID protokolliert werden.</value>
+    <value>Bei Zugriffen werden IP-Adresse, Zeitpunkt, angeforderte Adresse, HTTP-Status und gegebenenfalls Browserkennung und Referrer sowie technische Fehler- und Sicherheitsinformationen verarbeitet. IP-Adressen dienen unter anderem der Begrenzung übermäßiger Anfragen. Protokolle unterstützen die Fehleranalyse, den Betrieb und die Missbrauchsabwehr.</value>
   </data>
   <data name="Privacy.Security.Title" xml:space="preserve">
     <value>Datensicherheit</value>
@@ -115,13 +115,16 @@
     <value>Cookies und Browserspeicher</value>
   </data>
   <data name="Privacy.Storage.Body" xml:space="preserve">
-    <value>BudgetFlow nutzt Cookies für Anmeldung, Formularschutz, vorübergehende Statusmeldungen und die gewählte Sprache. Das Online-Anmeldeticket ist vier Stunden gültig; Formularschutz und vorübergehende Meldungen sind an die Sitzung beziehungsweise den jeweiligen Vorgang gebunden. Die gewählte Sprache wird bis zu einem Jahr gespeichert. Die bewusst gewählte helle oder dunkle Darstellung wird unter budgetflow-theme lokal im Browser gespeichert, bis du die Website-Daten entfernst oder der Browser sie löscht. Die Speicherung dient den ausdrücklich gewünschten Funktionen (§ 25 Abs. 2 Nr. 2 TDDDG, soweit unbedingt erforderlich). Du kannst Website-Daten über den Browser löschen; dabei können Anmeldung und Einstellungen verloren gehen. Werbe- und Analyse-Tracking ist nicht vorgesehen. Die Übersicht speichert auf Wunsch nur den Sichtschutz für diesen Tab im Sitzungsspeicher (budgetflow-dashboard-private). Er blendet Finanzdaten auf dem Bildschirm aus und bietet keinen Zugriffsschutz.</value>
+    <value>BudgetFlow nutzt Cookies für Anmeldung, Formularschutz, vorübergehende Statusmeldungen und die gewählte Sprache. Das Online-Anmeldeticket ist vier Stunden gültig; Formularschutz und vorübergehende Meldungen sind an die Sitzung beziehungsweise den jeweiligen Vorgang gebunden. Die gewählte Sprache wird bis zu einem Jahr gespeichert. Die bewusst gewählte helle oder dunkle Darstellung wird unter budgetflow-theme lokal im Browser gespeichert, bis du die Website-Daten entfernst oder der Browser sie löscht. Die Speicherung dient den ausdrücklich gewünschten Funktionen (§ 25 Abs. 2 Nr. 2 TDDDG, soweit unbedingt erforderlich). Du kannst Website-Daten über den Browser löschen; dabei können Anmeldung und Einstellungen verloren gehen. Werbe- und Analyse-Tracking ist nicht vorgesehen. Die Übersicht speichert auf Wunsch nur den Sichtschutz für diesen Tab im Sitzungsspeicher (budgetflow-dashboard-private). Er blendet Finanzdaten auf dem Bildschirm aus und bietet keinen Zugriffsschutz. Ein geschütztes Sitzungscookie kann die letzte Suche für die gefilterte Ansicht und den simulierten Sparbetrag für die nächste Weiterleitung enthalten. Entferne den Suchfilter oder öffne die Transaktionsliste neu, um den gespeicherten Suchbegriff zu löschen.</value>
   </data>
   <data name="Privacy.Deletion.Title" xml:space="preserve">
     <value>Datenexport und Kontolöschung</value>
   </data>
+  <data name="Account.CleanupPending" xml:space="preserve">
+    <value>Dein Konto wurde gelöscht. Die Dateibereinigung ist noch offen und wird automatisch wiederholt. Bitte wende dich zur Kontrolle an den Betreiber.</value>
+  </data>
   <data name="Privacy.Deletion.Body" xml:space="preserve">
-    <value>Im Profil kannst du deine Finanzdaten als JSON-Datei exportieren und nach Bestätigung mit deinem Passwort das Konto löschen. Die Anwendung entfernt das Konto und versucht, die persönliche Datenbank einschließlich zugehöriger Journaldateien und das Profilbild zu löschen. Scheitert die Dateibereinigung, weist die Anwendung auf erforderliche administrative Unterstützung hin. Kontaktiere in diesem Fall den Betreiber. Bereits exportierte Kopien auf deinem Gerät und zeitweise aufbewahrte Sicherungen werden nicht automatisch gelöscht.</value>
+    <value>Im Profil kannst du deine Finanzdaten als JSON-Datei exportieren und nach Bestätigung mit deinem Passwort das Konto löschen. Die Anwendung entfernt die persönliche Datenbank mit ihren Begleitdateien und das Profilbild. Bis die Bereinigung abgeschlossen ist, speichert sie die Konto-ID in einer Warteschlange. Offene Löschungen werden beim Start und alle fünf Minuten erneut versucht. Wende dich bei einem entsprechenden Hinweis an den Betreiber. Kopien auf deinem Gerät und befristet gespeicherte Sicherungen müssen separat gelöscht werden.</value>
   </data>
   <data name="Privacy.Rights.Title" xml:space="preserve">
     <value>Deine Datenschutzrechte</value>

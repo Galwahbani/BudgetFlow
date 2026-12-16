@@ -7,6 +7,20 @@ public class SavingsCalculatorTests
 {
     private static readonly DateOnly Today = new(2026, 12, 10);
 
+    [Theory]
+    [InlineData(0, 0, 0)]
+    [InlineData(12_346, 100_000, 123)]
+    [InlineData(12_350, 100_000, 124)]
+    [InlineData(99_999, 100_000, 999)]
+    [InlineData(100_000, 100_000, 1000)]
+    [InlineData(130_000, 100_000, 1000)]
+    public void ProgressIsCompleteOnlyWhenTargetIsReached(
+        int savedCents, int targetCents, int expectedTenths)
+    {
+        Assert.Equal(expectedTenths / 10m,
+            SavingsCalculator.ProgressPercent(savedCents, targetCents));
+    }
+
     private static SavingsGoal Goal(
         string name,
         long target,

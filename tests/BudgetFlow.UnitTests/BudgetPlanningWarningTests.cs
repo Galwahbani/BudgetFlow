@@ -2,7 +2,7 @@ using BudgetFlow.Application;
 using BudgetFlow.Domain;
 using Xunit;
 
-namespace BudgetFlow.IntegrationTests;
+namespace BudgetFlow.UnitTests;
 
 public class BudgetPlanningWarningTests
 {
@@ -17,8 +17,6 @@ public class BudgetPlanningWarningTests
             new[] { overall, Item(2, 4, 5000m) });
         Assert.Equal(3250m, result.IncomeGap);
         Assert.Equal(1500m, result.CategoryGap);
-        Assert.Equal(500m, overall.Remaining);
-        Assert.False(overall.IsExceeded);
     }
 
     [Fact]

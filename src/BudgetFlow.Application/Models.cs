@@ -48,7 +48,32 @@ public sealed record BudgetStatusDto(
     decimal Limit,
     decimal ActualExpenses,
     decimal Remaining,
-    bool IsExceeded);
+    bool IsExceeded)
+{
+    public bool IsAtLimit => ActualExpenses == Limit;
+    public bool IsNearLimit => ActualExpenses < Limit && ActualExpenses >= 0.8m * Limit;
+
+    // Keep the unrounded percentage for both views. Only the progress bar is capped.
+    public decimal UtilizationPercent => Limit > 0m ? ActualExpenses * 100m / Limit : 0m;
+    public decimal ProgressPercent => Math.Clamp(UtilizationPercent, 0m, 100m);
+
+    // Increase precision only if rounding would falsely indicate a threshold.
+    public int UtilizationDecimals
+    {
+        get
+        {
+            var value = UtilizationPercent;
+            for (var digits = 1; digits < 28; digits++)
+            {
+                var rounded = decimal.Round(value, digits, MidpointRounding.ToEven);
+                if (rounded == value || rounded is not (0m or 80m or 100m))
+                    return digits;
+            }
+
+            return 28;
+        }
+    }
+}
 
 public sealed record CategoryExpenseDto(
     string CategoryName,

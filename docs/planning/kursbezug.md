@@ -34,16 +34,16 @@ Kapitel 5.1 bis 5.4 behandeln objektorientierte Umsetzung, Kommentare, Konventio
 
 Kapitel 6.1 und 6.4 unterscheiden Verifikation und Validierung sowie statische und dynamische Verfahren. Kapitel 7 (ab S. 245) behandelt statische Prüfungen. Kapitel 8 (ab S. 278) erklärt dynamische Tests und Abschnitt 8.4 (S. 305) die Teststufen. Ein Vergleich der Anforderungs- und Testkennungen prüft die Unterlagen. Ein Integrationstest prüft die Reihenfolge mit SQLite. Erst die Bedienprobe zeigt, ob die zwei Zeitbezüge auf der Oberfläche verständlich sind. Ein grüner Testlauf allein beantwortet diese letzte Frage nicht.
 
-[Akzeptanzkriterien](../requirements/user-stories.md) · [Abnahme](../testing/acceptance-tests.md) · [Qualitätstests](../testing/quality-tests.md) · [Integrationstest](../../tests/BudgetFlow.IntegrationTests/TransactionServiceTests.cs) · [Prüflauf](../testing/documentation-v9.md) · [Externe Rückmeldungen](../testing/beta-befragung.md)
+[Akzeptanzkriterien](../requirements/user-stories.md) · [Abnahme](../testing/acceptance-tests.md) · [Qualitätstests](../testing/quality-tests.md) · [Integrationstest](../../tests/BudgetFlow.IntegrationTests/TransactionServiceTests.cs) · [Prüflauf V9](../testing/documentation-v9.md) · [Prüflauf RC2](../testing/rc2.md) · [Prüflauf RC3](../testing/rc3.md) · [Gegenproben](../testing/gegenproben.md) · [Externe Rückmeldungen](../testing/beta-befragung.md)
 
 ## LZ6 · Evolution und Konfigurationsmanagement
 
 Die Abschnitte 2.9.1 (S. 77) und 2.9.2 (S. 80) beschreiben Nachverfolgbarkeit und Versionierung. *Processes* ordnet Entwicklungsschritte in den Lebenszyklus ein. Kapitel 9 über Scrum (S. 327) und Kapitel 10 über Extreme Programming (S. 346) bieten Vergleichspunkte für Backlog, kurze Rückmeldeschleifen, automatisierte Tests und kontinuierliche Integration. Die vorhandenen Belege dokumentieren ein Einzelprojekt. Aus einem Backlog allein lassen sich weder Scrum-Rollen noch Sprint-Ereignisse oder Paarprogrammierung ableiten.
 
-[Änderungsanalyse](../change-request.md) · [Matrix](../traceability.md) · [Backlog](../planning/backlog.md) · [CI](../testing/continuous-integration.md) · [Versionen](../../CHANGELOG.md) · [Reflexion](../reflexion.md)
+[Änderungsanalyse](../change-request.md) · [Matrix](../traceability.md) · [Backlog](../planning/backlog.md) · [CI](../testing/continuous-integration.md) · [Versionen](../../CHANGELOG.md) · [Eigenleistung](../eigenleistung.md) · [Reflexion](../reflexion.md)
 
 ## Quelle und Abgrenzung
 
 Petersen, Kai (2026). *Software Engineering: An Introduction to Key Activities, Processes, and Tools*. Fassung vom 9. März 2026, 369 Seiten. Die Seitenangaben folgen der gedruckten Nummerierung der vollständigen PDF-Ausgabe. In den einzeln bereitgestellten Auszügen tragen die dynamische Qualitätssicherung, Scrum und Extreme Programming jeweils eine um eins niedrigere Kapitelnummer.
 
-Das Buch dient als methodische Grundlage. Die Gewichtung der Lernziele, der Abgabeweg und die Prüfungsform gehen daraus nicht hervor.
+Das Buch dient als methodische Grundlage. Die Gewichtung der Lernziele geht daraus nicht hervor. Die Angaben zur Beurteilung über GitHub stammen vom Verfasser. [Stand der Abgabe](release-plan.md)

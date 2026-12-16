@@ -3,42 +3,27 @@ using SkiaSharp;
 
 namespace BudgetFlow.Web.Services;
 
-public static class ProfilePhotoStore
+public sealed class ProfilePhotoStore(Func<Guid, string> photoPath)
 {
     public const int MaxBytes = 2 * 1024 * 1024;
 
     private static readonly SemaphoreSlim ProcessingGate = new(2, 2);
 
-    private static string PhotoPath(
-        IWebHostEnvironment environment, Guid userId)
-    {
-        if (userId == Guid.Empty)
-            throw new ArgumentException("Invalid account ID.");
-
-        return Path.Combine(
-            environment.ContentRootPath,
-            "App_Data", "avatars",
-            userId.ToString("N") + ".jpg");
-    }
-
-    public static bool HasPhoto(
-        ClaimsPrincipal principal,
-        IWebHostEnvironment environment)
+    public bool HasPhoto(ClaimsPrincipal principal)
     {
         return principal.Identity?.IsAuthenticated == true
             && Guid.TryParse(
                 principal.FindFirstValue(ClaimTypes.NameIdentifier),
                 out var id)
             && id != Guid.Empty
-            && File.Exists(PhotoPath(environment, id));
+            && File.Exists(photoPath(id));
     }
 
-    public static async Task<byte[]?> ReadAsync(
-        IWebHostEnvironment environment,
+    public async Task<byte[]?> ReadAsync(
         Guid userId,
         CancellationToken cancellationToken)
     {
-        var path = PhotoPath(environment, userId);
+        var path = photoPath(userId);
 
         if (!File.Exists(path))
             return null;
@@ -47,10 +32,9 @@ public static class ProfilePhotoStore
             path, cancellationToken);
     }
 
-    public static void Remove(
-        IWebHostEnvironment environment, Guid userId)
+    public void Remove(Guid userId)
     {
-        var path = PhotoPath(environment, userId);
+        var path = photoPath(userId);
 
         try
         {
@@ -64,8 +48,7 @@ public static class ProfilePhotoStore
         }
     }
 
-    public static async Task SaveAsync(
-        IWebHostEnvironment environment,
+    public async Task SaveAsync(
         Guid userId,
         IFormFile photo,
         CancellationToken cancellationToken)
@@ -180,7 +163,7 @@ public static class ProfilePhotoStore
                 throw new InvalidDataException(
                     "Das Profilbild konnte nicht verarbeitet werden.");
 
-            var path = PhotoPath(environment, userId);
+            var path = photoPath(userId);
             var temporary = path + ".tmp";
 
             Directory.CreateDirectory(

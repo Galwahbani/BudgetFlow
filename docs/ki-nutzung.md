@@ -1,10 +1,10 @@
 # Einsatz generativer KI
 
-**Dokumentationsstand 16.12.2026 · Softwarestand V9, `bba0227`**
+**Dokumentationsstand 17.12.2026 · Prüfstand v1.0-rc3 · Ausgangsversion V9, `bba0227`**
 
 ## 1. Ziel und Rahmenbedingungen
 
-BudgetFlow ist ein individuelles Softwareprojekt. Die Unterstützung umfasste auch ausführbaren Quellcode, Tests und Entwürfe der Dokumentation. Dieser Überblick ordnet die Beiträge den Arbeitsschritten zu. Der chronologische Nachweis ab Abschnitt 9 hält fest, was zum jeweiligen Zeitpunkt geprüft war. Die endgültige Auswahl der Abgabeversion und der Abgleich mit den Vorgaben der Lehrveranstaltung stehen aus.
+BudgetFlow ist ein individuelles Softwareprojekt. Die Unterstützung umfasste auch ausführbaren Quellcode, Tests und Entwürfe der Dokumentation. Dieser Überblick ordnet die Beiträge den Arbeitsschritten zu. Der chronologische Nachweis ab Abschnitt 9 hält fest, was zum jeweiligen Zeitpunkt geprüft war. Die ausgewählte Paketfassung und die noch zu prüfenden Kursvorgaben sind im [Abgabeplan](planning/release-plan.md) aufgeführt.
 
 ## 2. Verwendete Werkzeuge
 
@@ -22,6 +22,8 @@ Für die im bisherigen Verlauf beschriebenen Dialoge und Änderungsskripte wurde
 
 ## 4. Eigenständige Entscheidungen und Eigenleistung
 
+Der [Entscheidungsbericht](eigenleistung.md) ordnet sechs vom Entwickler beschriebene Eingriffe den Anforderungen, Änderungen und Tests zu. Die Beispiele stammen aus seiner nachgereichten Darstellung. Die Dateien belegen jeweils das dokumentierte Verhalten und den Prüfweg. Sie enthalten keine vollständigen Gesprächsprotokolle.
+
 Der bisherige Nachweis nennt die Wahl des Themas und von C#, die Begrenzung des Entwurfs und den Vorschlag zur Finanzprognose als Entscheidungen des Entwicklers. Für V9 sind insbesondere folgende Vorgaben und Tätigkeiten nachvollziehbar.
 
 - **Bedienung.** Der Entwickler legte fest, dass drei zuletzt erfasste Buchungen, ein direkter Zugang zum Formular und ein Augensymbol ergänzt werden. Der ursprüngliche interaktive Saldoverlauf sollte direkt unter der Karte erhalten bleiben.
@@ -34,7 +36,7 @@ Die Wahl der Abfrage nach absteigender ID und die technische Umsetzung der Tab-S
 
 Ein konkreter Prüffall für die V9-Vorgabe ist eine nachträglich erfasste Ausgabe für den Vormonat. Sie soll oben auf der Karte erscheinen, ohne die Summe des aktuellen Monats zu verändern. Die Tests trennen deshalb Erfassungsreihenfolge, Buchungsdatum und Monatsauswahl. Der Browserlauf prüft außerdem, ob der Saldoverlauf unmittelbar auf die Karte folgt und nach dem Aufheben des Sichtschutzes bedienbar bleibt.
 
-Für die fachliche Prüfung lässt sich dieser Fall unabhängig mit zwei fiktiven Monaten im [Bedienleitfaden](current/user-guide.md) nachvollziehen. Die persönliche Bewertung der Lösung bleibt Bestandteil der Abgabeprüfung.
+Für die fachliche Prüfung lässt sich dieser Fall unabhängig mit zwei fiktiven Monaten im [Bedienleitfaden](current/user-guide.md) nachvollziehen. Die [Reflexion](reflexion.md) erläutert, wie sich dieser Fehlerfall bei der Bedienung prüfen lässt.
 
 ## 6. Fehler und Grenzen der Unterstützung
 
@@ -46,9 +48,13 @@ Bei V9 ließ sich die erste vorgeschlagene Dateiübertragung am Mac wegen eines 
 
 Für V9 liegen 109 bestandene Unit- und 81 bestandene Integrationstests vor. Der separate Browserlauf prüfte unter anderem 36 Layoutkombinationen. [CI-Lauf 49655041004](https://github.com/Galwahbani/BudgetFlow/actions/runs/49655041004) gehört zum zusammengeführten Stand. Die Zahlen beziehen sich auf verschiedene Prüfarten. Sie belegen weder individuelle Urheberschaft noch vollständige Sicherheit. Ein angemeldeter Produktionsdurchlauf und eine vollständige Rücksicherung sind nicht nachgewiesen.
 
-## 8. Reflexion und persönliche Lernerfahrungen
+## 8. Persönliche Reflexion und sprachliche Bearbeitung
 
-Für die [persönliche Reflexion](reflexion.md) wurde ein zusammenhängender Text in der Ich-Form generiert. Die erste Fassung konzentrierte sich auf V9. Auf Wunsch des Entwicklers wurde die Reflexion auf den gesamten Projektverlauf erweitert. Als Grundlage dienten die ursprünglichen Anforderungen, Architekturentscheidungen, die Versionsgeschichte, Abnahme- und Betaberichte sowie die Vorgaben und Rückmeldungen des Entwicklers zur Übersicht und zur Bereitstellung am Mac. Die Formulierung der Lernerfahrungen und der geplanten Verbesserungen ist ein Vorschlag. Die persönliche Prüfung und Bestätigung dieser Aussagen durch den Entwickler steht noch aus.
+Für eine frühere Fassung erzeugte die KI zunächst einen Ich-Text zu V9 und erweiterte ihn später auf die gesamte Entwicklung. Die damaligen Formulierungen zu persönlichen Lernerfahrungen waren unbestätigt. Für die [aktuelle Reflexion](reflexion.md) beschrieb der Entwickler seine eigenen Erfahrungen auf Englisch. Dazu gehören die Arbeit von der ersten Idee bis zur Umsetzung, der Einsatz generativer KI, die Fehlersuche und Tests am Mac, der Serverbetrieb, die Vorbereitung der Einladungen und die Videoaufnahme. Der Entwickler bewertete auch, welche Bedeutung der Umgang mit KI für ihn als Teil der Projektarbeit hat.
+
+Codex übertrug diese Angaben ins Deutsche, gliederte und redigierte den Text. Die konkreten Beispiele zur Startseite und zum nachgetragenen Kinobesuch stammen aus den früher dokumentierten Vorgaben und dem Bedienleitfaden. Die Endfassung wurde mit KI-Unterstützung formuliert. Die Verantwortung für die Abgabefassung liegt beim Verfasser.
+
+Die Hochschule verweist für bewertete Leistungen auf die Regeln des jeweiligen Kurses und der Aufgabe. Die Abgabe KI-generierter Inhalte als eigenständige Leistung setzt eine ausdrückliche Erlaubnis voraus. Der konkrete Umfang zulässiger Hilfsmittel für dieses Projekt ist anhand der Originalaufgabe zu klären. [Hochschule Flensburg, Leitfaden zur KI-Nutzung, Version 1.0 vom 14.10.2026, Abschnitt 8](https://hs-flensburg.de/satzung/a/Leitfaden_KI-Nutzung_GER_v261014_FINAL.pdf#page=14)
 
 ## 9. Chronologischer Nutzungsnachweis
 
@@ -323,8 +329,34 @@ CI und produktive Basisprüfung für `020cf00` sind erfolgreich abgeschlossen.
 
 ### 16.12.2026 · Dokumentationsabgleich
 
-Auf Wunsch des Entwicklers wurden frühere Angaben mit dem Quellcode, der Versionsgeschichte und den gemeldeten Ergebnissen abgeglichen. Der Auftrag umfasste auch die Überarbeitung dieser Offenlegung. Anschließend wurde auf Wunsch des Entwicklers die Reflexion in der Ich-Form ausgearbeitet. Die persönliche Durchsicht und der Abgleich mit der Originalaufgabe bleiben offen.
+Auf Wunsch des Entwicklers wurden frühere Angaben mit dem Quellcode, der Versionsgeschichte und den gemeldeten Ergebnissen abgeglichen. Der Auftrag umfasste auch die Überarbeitung dieser Offenlegung. Anschließend wurde auf Wunsch des Entwicklers die Reflexion in der Ich-Form ausgearbeitet. Zu diesem Zeitpunkt waren die persönliche Durchsicht und der Abgleich mit der Originalaufgabe offen. Den späteren Umgang mit diesem Entwurf beschreibt Abschnitt 8.
 
 ### 16.12.2026 · Auswertung der externen Tests
 
 Die Unterstützung umfasste die Zuordnung der englischen und arabischen Antworten über die Fragenummern, die Berechnung der Häufigkeiten und Mittelwerte sowie die deutschsprachigen Zusammenfassungen und Diagramme. Der technische Einzelbericht wurde separat ausgewertet und mit Quellcode und Prüfergebnissen verglichen. Auch die Zuordnung zum Kursbuch, der Abgleich der Querverweise und die Erstellung der ZIP-Fassung erfolgten mit Unterstützung. Die Berichte enthalten zusammengefasste Ergebnisse. Rohdaten und Kontokennungen sind nicht Teil des Projekts.
+
+### 16.12.2026 · Korrekturen und Paketprüfung für v1.0-rc1
+
+Der Entwickler stellte eine simulierte Bewertung mit Korrekturvorschlägen bereit und beauftragte die Umsetzung in einer separaten Kopie einschließlich Tests und ZIP-Erstellung. OpenAI Codex bearbeitete mit mehreren Agenten Quellcode, Migrationen, Übersetzungen, Testfälle, PlantUML und Dokumentation. Dazu gehörten die Spar- und Berichtsdarstellung, Transaktionsfilter und Löschbestätigung, Eingabegrenzen, Kontodatenexport, Dateibereinigung und Datenbankregeln. Die Zuordnung der Beiträge stützt sich auf die dokumentierten Vorgaben und die persönlichen Angaben des Entwicklers.
+
+Codex führte die lokalen .NET- und Browserprüfungen mit fiktiven Daten aus, wertete die Ergebnisse und die Testabdeckung aus und erstellte Lesefassung, Änderungsverzeichnis, Prüfsummen und Archiv. Die Übersetzung der Prüfergebnisse in den damaligen Prüfbericht zu RC1 erfolgte ebenfalls automatisiert. Die Korrekturen betreffen ausschließlich die lokale Paketfassung.
+
+### 16.12.2026 · Ergänzungen des Entwicklers
+
+Der Entwickler beschrieb die Aufnahme eines Anwendungsvideos mit Python und Playwright sowie die Beschäftigung mit weiteren KI-Werkzeugen für den gesprochenen Kommentar. Die genaue Produktbezeichnung und der Anteil einer erzeugten Tonspur sind in den Projektunterlagen nicht ausgewiesen. Für die Formulare und die automatische Einladung nach Unterzeichnung einer Vertraulichkeitsvereinbarung beschrieb er den Einsatz von Google Apps Script. Diese organisatorischen Schritte lagen außerhalb des .NET-Projekts. Der [Datenschutznachtrag](datenschutz-interessenabwaegung.md) ordnet die unterschiedlichen Verarbeitungsschritte ein.
+
+Bei der Vorbereitung von RC1 ging der Entwickler zunächst von einer möglichen ZIP-Abgabe aus und erklärte, dass diese Annahme unbestätigt ist und v1.0 dem abgeschlossenen Release vorbehalten bleibt. Er beauftragte außerdem ein ausführliches Änderungsprotokoll, aktuelle Prüfnachweise und eine lokal anwendbare Git-Patchdatei. Die persönliche Ausgangsschilderung und die sprachliche Bearbeitung der Reflexion sind in Abschnitt 8 beschrieben.
+
+### 16.12.2026 · Eigenleistung und Prüffassung v1.0-rc2
+
+Der Entwickler ergänzte seine englische Schilderung um datierte Beispiele aus dem Projektverlauf. Er beschrieb unter anderem die Eingrenzung des Projekts, die Priorität der Abnahme, die Prüfung der Betarückmeldungen vor ihrer Umsetzung und seine Korrektur des ersten Dashboard-Vorschlags. Er präzisierte den Abgabeweg. Die Beurteilung erfolgt durch Zugriff auf GitHub ohne mündliche Prüfung. Die frühere Annahme zur ZIP-Abgabe ist damit überholt.
+
+Codex formulierte die [sechs Entscheidungen](eigenleistung.md) und überarbeitete die [deutsche Reflexion](reflexion.md). Die Vorschläge für ein nächstes Projekt sind eine redaktionelle Ableitung aus den Beispielen. Das gilt auch für die technische Einordnung der Alternativen. Sie dokumentiert keine eigenhändige Entwicklung der Algorithmen durch den Verfasser.
+
+Codex ergänzte die Python-Prüfungen für verschiedene Browser und Antwortzeiten, startete die lokalen Testläufe, wertete die Ergebnisse aus und führte in einer getrennten Kopie [zwei Gegenproben](testing/gegenproben.md) durch. Der [Laufbericht](testing/rc2.md) nennt Methoden und Grenzen. Auch Lesefassung, Änderungsverzeichnis, Prüfsummen, lokale Patches und Archiv wurden mit Codex erstellt. Der Quellcode der Anwendung blieb gegenüber RC1 unverändert. Für RC2 wurden weder eine Bereitstellung noch Änderungen auf GitHub vorgenommen.
+
+### 16.–17.12.2026 · Budgetanzeige, Prüfung und Freigabevorbereitung
+
+Der Entwickler ließ die Prozentanzeige bei einem Cent unter und über dem Budget prüfen und beauftragte die Korrektur. Codex reproduzierte das Problem, implementierte die gemeinsame Berechnung und Formatierung und ergänzte Unit- und Browserprüfungen. Auch die lokale Probe für den Wechsel von V9 mit fiktiven Konten, die Auswertung, die deutschen Ergänzungen und die Erstellung der Paketunterlagen erfolgten mit Codex.
+
+Der Entwickler legte fest, dass vor der Bereitstellung der Zielcommit, der CI-Lauf und die Betriebsbedingungen zu prüfen sind. Den Git-Tag v1.0 gab er für den bestätigten Stand nach erfolgreicher Bereitstellung frei. Die [Prüfungen](testing/rc3.md) unterscheiden lokale Versuche und die Freigabe des tatsächlichen Git-Stands.

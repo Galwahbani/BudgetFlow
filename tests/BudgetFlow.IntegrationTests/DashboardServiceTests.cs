@@ -119,6 +119,26 @@ public class DashboardServiceTests
         Assert.False(result.IncludesFutureDates);
     }
 
+    [Theory]
+    [InlineData(1, 1)]
+    [InlineData(9999, 12)]
+    public async Task CalendarBoundaries_IncludeLastDayOfMonth(int year, int month)
+    {
+        Assert.True(ReportingPeriod.TryGetMonth(year, month, out var start));
+        var lastDay = new DateOnly(year, month, DateTime.DaysInMonth(year, month));
+        using var database = new TestDatabase();
+        await SeedAsync(database, (lastDay, 123, true));
+        using var context = database.CreateContext();
+        var service = new OverviewService(new TransactionRepository(context));
+
+        var dashboard = await service.GetMonthlyDashboardAsync(start, DateOnly.MaxValue);
+        var report = await service.GetReportAnalyticsAsync(year, month, DateOnly.MaxValue);
+
+        Assert.Equal(lastDay, dashboard.DailyBalances.Last().Date);
+        Assert.Equal(1.23m, dashboard.Overview.Balance);
+        Assert.Equal(1.23m, report.Overview.Balance);
+    }
+
     [Fact]
     public async Task CurrentMonth_WithFutureEntries_DisablesPulse()
     {

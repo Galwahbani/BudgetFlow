@@ -1,24 +1,24 @@
+using BudgetFlow.Application;
 using BudgetFlow.Web.Services;
-using System.Text.Json;
-using BudgetFlow.Infrastructure;
-using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace BudgetFlow.Web.Pages.Account;
 
 [RequestSizeLimit(3 * 1024 * 1024)]
 public class ProfileModel(
     UserManager<IdentityUser<Guid>> users,
-    SignInManager<IdentityUser<Guid>> signIn) : PageModel
+    SignInManager<IdentityUser<Guid>> signIn,
+    IAccountDeletionService accountDeletion,
+    IFinancialExport financialExport,
+    ProfilePhotoStore photos,
+    IStringLocalizer<SharedResource> text,
+    ILogger<ProfileModel> logger) : PageModel
 {
-    private string T(string key) =>
-        HttpContext.RequestServices
-            .GetRequiredService<
-                Microsoft.Extensions.Localization.IStringLocalizer<
-                    BudgetFlow.Web.SharedResource>>()[key].Value;
+    private string T(string key) => text[key].Value;
 
     [TempData]
     public string? SuccessMessage { get; set; }
@@ -41,11 +41,7 @@ public class ProfileModel(
         if (user is null)
             return Unauthorized();
 
-        var environment = HttpContext.RequestServices
-            .GetRequiredService<IWebHostEnvironment>();
-
-        var content = await ProfilePhotoStore.ReadAsync(
-            environment, user.Id, HttpContext.RequestAborted);
+        var content = await photos.ReadAsync(user.Id, HttpContext.RequestAborted);
 
         if (content is null)
             return NotFound();
@@ -75,14 +71,9 @@ public class ProfileModel(
             return Page();
         }
 
-        var environment = HttpContext.RequestServices
-            .GetRequiredService<IWebHostEnvironment>();
-
         try
         {
-            await ProfilePhotoStore.SaveAsync(
-                environment, user.Id, photo,
-                HttpContext.RequestAborted);
+            await photos.SaveAsync(user.Id, photo, HttpContext.RequestAborted);
         }
         catch (InvalidDataException ex)
         {
@@ -93,9 +84,7 @@ public class ProfileModel(
             ex is IOException or UnauthorizedAccessException
                 or ArgumentException)
         {
-            HttpContext.RequestServices
-                .GetRequiredService<ILogger<ProfileModel>>()
-                .LogWarning(ex, "Profile photo upload failed.");
+            logger.LogWarning("Profile photo upload failed.");
 
             ModelState.AddModelError("",
                 T("Das Profilbild konnte nicht gespeichert werden."));
@@ -118,12 +107,9 @@ public class ProfileModel(
             return RedirectToPage("/Account/Login");
         }
 
-        var environment = HttpContext.RequestServices
-            .GetRequiredService<IWebHostEnvironment>();
-
         try
         {
-            ProfilePhotoStore.Remove(environment, user.Id);
+            photos.Remove(user.Id);
         }
         catch (Exception ex) when (
             ex is IOException or UnauthorizedAccessException)
@@ -180,32 +166,8 @@ public class ProfileModel(
             return Page();
         }
 
-        var environment = HttpContext.RequestServices
-            .GetRequiredService<IWebHostEnvironment>();
-
-        var database = HttpContext.RequestServices
-            .GetRequiredService<BudgetFlowDbContext>();
-
-        var path = Path.GetFullPath(Path.Combine(
-            environment.ContentRootPath,
-            "App_Data", "users",
-            user.Id.ToString("N") + ".db"));
-
-        var actualPath = Path.GetFullPath(
-            database.Database.GetDbConnection().DataSource);
-
-        if (!string.Equals(path, actualPath,
-            StringComparison.Ordinal))
-        {
-            throw new InvalidOperationException(
-                "Unexpected personal database path.");
-        }
-
-        await database.Database.CloseConnectionAsync();
-
-        var result = await users.DeleteAsync(user);
-
-        if (!result.Succeeded)
+        var result = await accountDeletion.DeleteAsync(user.Id);
+        if (result == AccountDeletionResult.Failed)
         {
             ModelState.AddModelError("",
                 T("Das Konto konnte nicht gelöscht werden."));
@@ -213,143 +175,26 @@ public class ProfileModel(
             return Page();
         }
 
-        bool filesRemoved = true;
-
-        foreach (var suffix in new[] {
-            "", "-wal", "-shm", "-journal"
-        })
-        {
-            try
-            {
-                System.IO.File.Delete(path + suffix);
-            }
-            catch (Exception ex) when (
-                ex is IOException or UnauthorizedAccessException)
-            {
-                filesRemoved = false;
-
-                HttpContext.RequestServices
-                    .GetRequiredService<ILogger<ProfileModel>>()
-                    .LogError(ex,
-                        "Account {AccountId}: database cleanup failed.",
-                        user.Id);
-            }
-        }
-
-        try
-        {
-            ProfilePhotoStore.Remove(environment, user.Id);
-        }
-        catch (Exception ex) when (
-            ex is IOException or UnauthorizedAccessException)
-        {
-            filesRemoved = false;
-
-            HttpContext.RequestServices
-                .GetRequiredService<ILogger<ProfileModel>>()
-                .LogError(ex,
-                    "Account {AccountId}: photo cleanup failed.",
-                    user.Id);
-        }
-
         await signIn.SignOutAsync();
 
-        TempData["AccountDeletionNotice"] = filesRemoved
+        TempData["AccountDeletionNotice"] = result == AccountDeletionResult.Completed
             ? T("Dein Konto und die zugehörigen Daten wurden gelöscht.")
-            : T("Dein Konto wurde gelöscht. Die vollständige Entfernung "
-              + "der gespeicherten Daten erfordert administrative Unterstützung.");
+            : T("Account.CleanupPending");
 
         return RedirectToPage("/Account/Login");
     }
 
     public async Task<IActionResult> OnPostExportAsync()
     {
-        if (await users.GetUserAsync(User) is null)
+        var user = await users.GetUserAsync(User);
+        if (user is null)
         {
             await signIn.SignOutAsync();
             return RedirectToPage("/Account/Login");
         }
 
-        var database = HttpContext.RequestServices
-            .GetRequiredService<BudgetFlowDbContext>();
-
-        var tables = new[]
-        {
-            "Categories",
-            "Transactions",
-            "Budgets",
-            "SavingsGoals",
-            "SavingsContributions"
-        };
-
-        var records = new Dictionary<string, object>();
-
-        await database.Database.OpenConnectionAsync();
-
-        try
-        {
-            var connection = database.Database.GetDbConnection();
-
-            await using var transaction =
-                await connection.BeginTransactionAsync();
-
-            foreach (var table in tables)
-            {
-                var rows =
-                    new List<Dictionary<string, object?>>();
-
-                await using var command =
-                    connection.CreateCommand();
-
-                command.Transaction = transaction;
-                command.CommandText =
-                    $"SELECT * FROM {table} ORDER BY Id";
-
-                await using var reader =
-                    await command.ExecuteReaderAsync();
-
-                while (await reader.ReadAsync())
-                {
-                    var row =
-                        new Dictionary<string, object?>();
-
-                    for (int i = 0; i < reader.FieldCount; i++)
-                    {
-                        row[reader.GetName(i)] =
-                            reader.IsDBNull(i)
-                                ? null
-                                : reader.GetValue(i);
-                    }
-
-                    rows.Add(row);
-                }
-
-                records[table] = rows;
-            }
-
-            await transaction.CommitAsync();
-        }
-        finally
-        {
-            await database.Database.CloseConnectionAsync();
-        }
-
-        var export = new
-        {
-            application = "BudgetFlow",
-            formatVersion = 1,
-            exportedAt = DateTimeOffset.UtcNow,
-            currency = "EUR",
-            moneyUnit = "cent",
-            data = records
-        };
-
-        var content = JsonSerializer.SerializeToUtf8Bytes(
-            export,
-            new JsonSerializerOptions
-            {
-                WriteIndented = true
-            });
+        var content = await financialExport.ExportAsync(
+            user.Id, HttpContext.RequestAborted);
 
         Response.Headers.CacheControl = "no-store";
 

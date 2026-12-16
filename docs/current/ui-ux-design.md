@@ -1,4 +1,4 @@
-# Interaktion und Darstellung · V9
+# Interaktion und Darstellung · v1.0-rc3
 
 Der [ursprüngliche UI-Entwurf](../design/ui-ux-design.md) dokumentiert den damaligen Stand. Die heutige Navigation führt zu Übersicht, Transaktionen, Kategorien, Budgets, Auswertungen, Prognose und Plan. Die gemeinsame [Razor-Vorlage](../../src/BudgetFlow.Web/Pages/Shared/_Layout.cshtml) definiert die Reihenfolge. Hilfe und Datenschutz sind im Online-Modus auch vor der Anmeldung erreichbar.
 
@@ -16,8 +16,10 @@ Die [Desktopansicht mit Beispiel](user-guide.md) zeigt oben die Kennzahlen des g
 
 ## Sprache, Kontrast und schmale Bildschirme
 
-Deutsch, Englisch und Arabisch stehen über die Sprachauswahl zur Verfügung. Arabisch nutzt Rechts-nach-links-Layout und eine RTL-Stilvorlage. Die Betragsdarstellung hängt von der Sprache ab. Die manuelle Datumseingabe folgt in allen drei Sprachen dem Format Tag.Monat.Jahr. Die Themenwahl wird lokal im Browser gespeichert, der Sichtschutz nur im Tab.
+Deutsch, Englisch und Arabisch stehen über die Sprachauswahl zur Verfügung. Die arabische Oberfläche liest sich von rechts nach links. Die Zeitachse des Saldoverlaufs verläuft in allen drei Sprachen vom Monatsbeginn links bis zum letzten angezeigten Tag rechts. Beträge erscheinen in allen Sprachen in EUR. Die Themenwahl wird lokal im Browser gespeichert, der Sichtschutz nur im Tab.
+
+Bei aktivem JavaScript zeigt das Textfeld für das Buchungsdatum `TT.MM.JJJJ` an. Der Server akzeptiert auch `JJJJ-MM-TT`. Für Zieltermine und Sparbeiträge verwendet die Sparplanung native Datumsfelder. Browser und Geräteeinstellungen bestimmen deren Anzeige. Der Browser übermittelt das Datum als `JJJJ-MM-TT`. [Datumsformatierung](../../src/BudgetFlow.Web/wwwroot/js/date-picker.js) · [Buchungsdatum](../../src/BudgetFlow.Web/Pages/Transactions/Index.cshtml.cs) · [Zieltermin](../../src/BudgetFlow.Web/Pages/Plan/_GoalFields.cshtml) · [Sparbeiträge](../../src/BudgetFlow.Web/Pages/Plan/Index.cshtml)
 
 <p align="center"><img src="images/dashboard-ar.png" width="325" alt="Arabische Mobilansicht im dunklen Modus mit nachträglich erfasster Novemberbuchung und Dezemberverlauf"></p>
 
-Beide Abbildungen stammen aus einer isolierten lokalen V9-Instanz mit denselben drei fiktiven Buchungen. Die [Browserprüfung](../../tests/browser/dashboard.py) prüft 320, 390 und 1440 Pixel in beiden Betriebsarten und Farbschemata. Die Layoutprüfung deckt keine vollständige Barrierefreiheitsprüfung ab.
+Die Abbildung und die Desktopansicht im Bedienleitfaden zeigen die historische V9 mit denselben drei fiktiven Buchungen. Die Korrektur der arabischen Zeitachse in v1.0-rc1 ist in [EV-07](requirements.md) beschrieben. Die [Browserprüfung](../../tests/browser/dashboard.py) prüft 320, 390 und 1440 Pixel in beiden Betriebsarten und Farbschemata. Die Layoutprüfung deckt keine vollständige Barrierefreiheitsprüfung ab.

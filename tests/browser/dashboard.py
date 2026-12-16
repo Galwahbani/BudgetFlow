@@ -63,6 +63,7 @@ def register(page, username, invitation):
     page.fill("#password", password)
     page.click(".bf-auth-form button[type=submit]")
     page.wait_for_url("**/")
+    return password
 
 
 def check(browser, build, online):
@@ -188,6 +189,13 @@ def check(browser, build, online):
             page.locator(f'button[name=culture][value="{lang}"]:visible').first.click()
             expect(page.locator("html")).to_have_attribute("lang", lang)
             expect(page.locator("html")).to_have_attribute("dir", "rtl" if lang == "ar" else "ltr")
+            # The SVG advances to the right in every locale. Match both axis endpoints.
+            axis = page.locator(".bf-flow-axis span")
+            expect(axis.last).to_have_text(today.strftime("%d.%m.%Y"))
+            assert axis.first.bounding_box()["x"] < axis.last.bounding_box()["x"], lang
+            points = flow.locator(".bf-flow-point")
+            expect(points.last).to_have_attribute("data-date", axis.last.inner_text())
+            assert float(points.last.get_attribute("cx")) == 320, lang
             assert "Dashboard." not in recent.inner_text()
             assert "Dashboard." not in eye.get_attribute("aria-label")
             for theme in ["light", "dark"]:
@@ -208,13 +216,27 @@ def check(browser, build, online):
         page.context.close()
 
 
-if __name__ == "__main__":
+@contextmanager
+def published_browser(name="chromium"):
+    """Publish once and start a browser for isolated test instances."""
     with tempfile.TemporaryDirectory() as output, sync_playwright() as playwright:
         project = Path(__file__).resolve().parents[2] / "src" / "BudgetFlow.Web"
-        subprocess.run(["dotnet", "publish", str(project), "-c", "Release",
+        subprocess.run(["dotnet", "publish", str(project), "-c", "Release", "-m:1",
                         "--no-build", "--self-contained", "false", "-o", output],
                        check=True)
-        browser = playwright.chromium.launch(executable_path=shutil.which("chromium"))
-        for online in [False, True]:
+        if name == "chromium":
+            browser = playwright.chromium.launch(executable_path=shutil.which("chromium"))
+        elif name == "chrome":
+            browser = playwright.chromium.launch(channel="chrome")
+        else:
+            browser = getattr(playwright, name).launch()
+        try:
+            yield browser, output
+        finally:
+            browser.close()
+
+
+if __name__ == "__main__":
+    with published_browser() as (browser, output):
+        for online in (False, True):
             check(browser, output, online)
-        browser.close()

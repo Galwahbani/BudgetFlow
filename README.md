@@ -1,6 +1,20 @@
 # BudgetFlow
 
-> Persönliche Finanzen einfach und übersichtlich verwalten.
+**BudgetFlow 1.0 · Prüfstand RC3 · 17.12.2026** · [Umfang und Versionsnachweis](docs/planning/release-plan.md) · [Prüfprotokoll](docs/testing/rc3.md) · [KI-Nutzung](docs/ki-nutzung.md)
+
+Diese Fassung baut auf dem archivierten Stand `50e9ed6` auf. Sie enthält Korrekturen und neue Tests nach der Online-Beta V9 (`bba0227`). Der lokale Betrieb ist der Einstieg für die Bewertung. Die mitgelieferten Online-Funktionen lassen sich mit fiktiven Konten isoliert prüfen. RC3 bezeichnet den lokal getesteten Stand. Die Freigabe als v1.0 ist am Git-Tag und am erfolgreichen CI-Lauf für dessen Zielcommit erkennbar.
+
+## Einstieg für die Bewertung
+
+Die Beurteilung erfolgt nach Angaben des Verfassers anhand des GitHub-Projekts. Alle folgenden Nachweise sind innerhalb des Projektordners lesbar.
+
+| Frage | Einstieg | Vertiefung |
+|---|---|---|
+| Welche Entscheidungen habe ich selbst getroffen? | [Sechs Entscheidungen mit Belegen](docs/eigenleistung.md) | [Persönliche Reflexion](docs/reflexion.md) · [KI-Einsatz und Arbeitsteilung](docs/ki-nutzung.md) |
+| Warum steht ein Einkauf aus dem November oben auf der Dezemberseite? | [Bedienbeispiel mit Saldo](docs/current/user-guide.md) | [Datenabfrage und gezielte Gegenproben](docs/testing/gegenproben.md) |
+| Warum sind 999,99 € von 1.000 € noch keine 100 %? | [Beispiel zur Anzeige](docs/current/user-guide.md) | [Berechnung](src/BudgetFlow.Application/Models.cs) · [Grenzwerttest](tests/browser/budget_boundary.py) |
+| Wie wird aus einer Rückmeldung eine überprüfbare Änderung? | [Änderungsanalyse](docs/change-request.md) | [Anforderungen und Prüfungen](docs/traceability.md) · [Auswertung der Beta](docs/testing/feedback-aenderungen.md) |
+| Welcher Stand wurde wie geprüft? | [Lokale Ergebnisse und Wiederholung](docs/testing/rc3.md) | [Abgrenzung zu CI und Betrieb](docs/planning/release-plan.md) · [Änderungsprotokoll](CHANGELOG.md) |
 
 ## Projektbeschreibung
 
@@ -56,7 +70,7 @@ bis zur Implementierung, Qualitätssicherung und Evolution.
 - Responsive Benutzeroberfläche mit einheitlichem Design
 - Heller und dunkler Darstellungsmodus
 - Visuelle Budgetüberwachung mit Fortschrittsanzeigen
-- Gemeinsame Tooltips und Datumseingabe im Format TT.MM.JJJJ
+- Gemeinsame Tooltips und Buchungsdatum im Format TT.MM.JJJJ
 - Monatsauswahl auf der Startseite
 - Drei zuletzt erfasste Transaktionen über alle Monate, Direkteinstieg
   ins Erfassungsformular und optionaler Sichtschutz auf der Übersicht (V9)
@@ -109,19 +123,21 @@ Voraussetzung ist das .NET-10-SDK.
 Die Anwendung kann wie folgt erstellt werden:
 
 ```bash
-dotnet restore
-dotnet tool restore
-dotnet build BudgetFlow.slnx
+dotnet restore BudgetFlow.slnx
+dotnet build BudgetFlow.slnx -c Release --no-restore
+dotnet test BudgetFlow.slnx -c Release --no-build
 ```
+
+Für die erste Wiederherstellung ist eine NuGet-Paketquelle erforderlich. Das lokale Werkzeug `dotnet-ef` wird nur zur Arbeit an Migrationen benötigt und lässt sich dafür mit `dotnet tool restore` installieren.
 
 ### Anwendung starten
 
 ```bash
-BudgetFlow__OnlineMode=false dotnet run --project src/BudgetFlow.Web --launch-profile https
+BudgetFlow__OnlineMode=false dotnet run --project src/BudgetFlow.Web -c Release --no-build --launch-profile https
 ```
 
 Anschließend kann BudgetFlow im Browser unter
-https://localhost:7103 geöffnet werden.
+https://localhost:7103 geöffnet werden. Das HTTPS-Profil setzt ein lokales ASP.NET-Core-Entwicklungszertifikat voraus.
 
 Beim ersten Start wird die lokale SQLite-Datenbank
 automatisch angelegt und initialisiert.
@@ -179,7 +195,7 @@ Die [Datenschutzprüfung](docs/datenschutz-interessenabwaegung.md) enthält offe
 
 Am 16.12.2026 wurden Dokumentation, Hilfe und Datenschutzhinweise überarbeitet.
 Der [Test dieser Änderungen](docs/testing/documentation-v9.md) bezieht sich auf die Arbeitskopie.
-Die akademische Abgabeversion ist separat auszuwählen.
+Der [Abgabekandidat v1.0-rc3](docs/planning/release-plan.md) führt diesen Stand mit den Korrekturen im [Änderungsprotokoll](CHANGELOG.md) fort.
 
 ### Frühere Prüfstände
 
@@ -223,14 +239,17 @@ Processes, and Tools*, Hochschule Flensburg, WS 2026/2027.
 
 ## Automatisierte Tests
 
-Die aktuelle automatisierte Testsuite umfasst 109 Unit-Tests und
-81 Integrationstests. Alle 190 Testfälle bestanden für V9
-in Release-Konfiguration. Die ursprünglichen Testberichte mit 53/25
-Tests bleiben als historische Meilensteinnachweise erhalten.
+Im Stand v1.0-rc3 bestanden 132 Unit- und 96 Integrationstestfälle. Seit RC1 zählen fünf zuvor dem Integrationsprojekt zugeordnete Fälle zur Budgetplanung und zu Summen zum Unit-Projekt. Die Integrationstests prüfen unter anderem Datenbankgrenzen, die Löschwarteschlange und die Budgetrechnung nach erneutem Laden. Das [Prüfprotokoll](docs/testing/rc3.md) enthält Einzelergebnisse, Abdeckung und Browserbefunde.
+
+Die früheren Berichte mit 53/25 Fällen und der Lauf mit 109/81 Fällen für V9 beziehen sich auf die damaligen Projektstände.
 
 Ausführung:
 
-    dotnet test BudgetFlow.slnx
+    dotnet test BudgetFlow.slnx -c Release
+
+Für die Browserprüfungen werden zusätzlich Python mit Playwright, Chromium und OpenSSL benötigt. Nach dem Release-Build startet der folgende Befehl für jeden Durchlauf eine temporäre HTTPS-Instanz auf der Loopback-Adresse und erzeugt bei Bedarf einen Einladungscode für die Testkonten.
+
+    python3 -B tests/browser/run_all.py
 
 Die Integrationstests verwenden isolierte temporäre
 SQLite-Datenbanken.
@@ -254,6 +273,10 @@ Die manuellen Prüfungen erfolgten in einer isolierten
 Testumgebung mit ausschließlich fiktiven Finanzdaten.
 
 [Dokumentation der Akzeptanztests](docs/testing/acceptance-tests.md)
+
+## Qualitätsprüfung für v1.0-rc3
+
+Bei 1.000 Buchungen blieben alle 40 gemessenen Antworten unter zwei Sekunden. Für UC-01 bis UC-09 liegen automatisierte Abläufe in Chrome, Playwright Firefox und Playwright WebKit vor. Die manuelle Wiederholung in den drei installierten Browsern bleibt offen. [Messwerte und Grenzen](docs/testing/rc3.md) · [Gegenproben zur Wirksamkeit der Tests](docs/testing/gegenproben.md)
 
 ## Historische Prüfung der Qualitätsanforderungen
 
@@ -294,6 +317,8 @@ vollständig ausgeführt. Die [Evolutionsübersicht](docs/evolution/evolution-ov
 [Dokumentation der Qualitätsprüfungen](docs/testing/quality-tests.md)
 
 ## Continuous Integration
+
+Die [lokalen RC3-Nachweise](docs/testing/rc3.md) sind getrennt von den [GitHub-Actions-Läufen für main](https://github.com/Galwahbani/BudgetFlow/actions/workflows/ci.yml?query=branch%3Amain) dokumentiert. Zum Prüfen eines Releases ist der Lauf für den exakten Zielcommit maßgeblich. Die folgenden Verweise gehören zu älteren Commits.
 
 GitHub Actions überprüft Änderungen automatisch
 bei Pushes auf main und bei Pull Requests.

@@ -12,7 +12,9 @@ für die Anwendung BudgetFlow.
 - camelCase für lokale Variablen und Parameter.
 - Präfix I für Schnittstellen.
 - Suffix Async für asynchrone Methoden.
-- Deutsche Benutzeroberfläche und Projektdokumentation.
+- Deutsche Projektdokumentation und deutsche Standardoberfläche.
+- Neue Bedienhinweise in der Evolution über die gemeinsamen Ressourcen
+  für Deutsch, Englisch und Arabisch pflegen. RTL und beide Farbschemata prüfen.
 
 ## Formatierung
 

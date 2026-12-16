@@ -1,6 +1,8 @@
 # Komponenten und Verteilung – BudgetFlow
 
-> Dieses Dokument beschreibt die ursprüngliche akademische Basis bzw. den damaligen Entwurfsstand. Ergänzungen und die Abgrenzung des optionalen Online-Betabetriebs siehe [Evolutionsbericht (15.12.2026)](../evolution/beta-2026-12-15.md). Historische Anforderungen und Nachweise bleiben erhalten.
+> [Ergänzung für V9](../current/architecture.md) · [Entwicklung und Prüfungen](../evolution/evolution-overview.md)
+>
+> Dieses Dokument beschreibt die ursprüngliche akademische Basis bzw. den damaligen Entwurfsstand. Die ursprünglichen Anforderungen und Prüfnachweise bleiben erhalten.
 
 ## 1. Ziel
 

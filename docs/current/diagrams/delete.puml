@@ -1,0 +1,36 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #182844
+skinparam ArrowColor #3769C6
+skinparam BorderColor #3769C6
+skinparam BackgroundColor white
+skinparam ClassBackgroundColor #F1F5FB
+skinparam ParticipantBackgroundColor #F1F5FB
+skinparam ComponentBackgroundColor #F1F5FB
+skinparam NoteBackgroundColor #EFF6FF
+skinparam NoteBorderColor #6696E8
+skinparam roundcorner 8
+title Konto löschen · Abbruch und Restdateien
+actor Person as P
+participant "ProfileModel" as M
+participant "Identity" as I
+database "Dateisystem" as D
+P -> M : Passwort und Bestätigungswort
+M -> M : Bestätigungswort prüfen\nbei Fehler abbrechen
+M -> I : Sperre und Passwort prüfen
+alt Konto gesperrt oder Passwort falsch
+  M --> P : Abbruch ohne Löschung
+else erfolgreich geprüft
+  M -> M : Pfad prüfen und Verbindung schließen
+  M -> I : DeleteAsync
+  alt Konto konnte nicht gelöscht werden
+    M --> P : Fehlermeldung
+  else Konto gelöscht
+    M -> D : Datenbank, Begleitdateien und Profilbild entfernen
+    D --> M : Ergebnis der Dateibereinigung
+    M -> I : Abmelden
+    M --> P : Erfolg oder Hinweis auf administrative Hilfe
+  end
+end
+@enduml

@@ -1,6 +1,6 @@
 # Traceability-Matrix – BudgetFlow
 
-Stand 15.12.2026. Die ursprünglichen IDs und Testnachweise bleiben erhalten. Die Matrix verknüpft die akademische Basis mit den nachträglichen EV-Erweiterungen; historische Prüfungen sind nicht als neu ausgeführte Einzeltests zu verstehen.
+Stand 16.12.2026. Die ursprünglichen IDs und Testnachweise bleiben erhalten. Die Matrix verknüpft die akademische Basis mit den nachträglichen EV-Erweiterungen; historische Prüfungen sind nicht als neu ausgeführte Einzeltests zu verstehen.
 
 ## 1. Akademische Basis
 
@@ -21,11 +21,11 @@ Stand 15.12.2026. Die ursprünglichen IDs und Testnachweise bleiben erhalten. Di
 | REQ-15 | UC-04 / US-13 | Transactions, TransactionRepository | AC-13, TransactionServiceTests, DatabaseTests |
 | REQ-16 | UC-09 / US-14 | ForecastService, ForecastCalculator | AC-14, ForecastCalculatorTests, ReportingServiceTests |
 
-Die vollständigen 67 ursprünglichen Kriterien mit Ist-Ergebnissen stehen in [acceptance-tests.md](testing/acceptance-tests.md). NFR-01 bis NFR-08 sind in [quality-tests.md](testing/quality-tests.md) mit den damaligen Prüfbedingungen nachverfolgbar. CON-01 bis CON-15 sind in [constraints.md](requirements/constraints.md) beschrieben; insbesondere die lokalen Betriebsbedingungen und die noch offenen Tags sind nicht durch Online-Tests bzw. Testquoten ersetzt.
+Die vollständigen 67 ursprünglichen Kriterien mit Ist-Ergebnissen stehen in [acceptance-tests.md](testing/acceptance-tests.md). NFR-01 bis NFR-08 sind in [quality-tests.md](testing/quality-tests.md) mit den damaligen Prüfbedingungen nachverfolgbar. CON-01 bis CON-15 sind in [constraints.md](requirements/constraints.md) beschrieben; insbesondere die lokalen Betriebsbedingungen und der noch offene Tag `v1.0` sind nicht durch Online-Tests bzw. Testquoten ersetzt.
 
-## 2. Ergänzungen und aktuelle Regression
+## 2. Ergänzungen und Regression bis V8
 
-| ID | Implementierung | Aktueller Nachweis (15.12.2026) |
+| ID | Implementierung | Historischer Nachweis (15.12.2026) |
 |---|---|---|
 | EV-01 | MoneyInput; Transaction-/Budget-/Plan-PageModels | MoneyInputTests (32), V5 Dezimal-/Ablehnungs-/Summenprüfungen |
 | EV-02 | Money.ValidateEntryAmount; TransactionService, BudgetService, SavingsGoalService | BetaAdjustmentTests: EntryLimitAppliesToTransactionsAndBudgetsOnCreateAndUpdate, SavingsLimitAndOverfundingPreserveActualAmounts; V5 Grenzwerte; V6 Szenario 16 |
@@ -47,3 +47,23 @@ Alle genannten aktuellen Prüfungen bestanden im jeweiligen lokalen Lauf. Detail
 | EV-11 – Sichtschutz | NFR-02/04, Übersicht, dashboard-privacy.js, site.css, drei Sprachressourcen | Browserprüfung von Maskierung, Tabwechsel, Neuladen und Diagrammbedienung |
 
 [Anforderungen, Entwurf und Testbedingungen](evolution/dashboard-v9.md)
+
+## 4. Abgleich V9 und Übergabe
+
+| Fall | Umsetzung | Nachweis |
+|---|---|---|
+| EV-10 · Nachtrag für einen Vormonat | `ListRecentlyAddedAsync` sortiert nach ID. Die reguläre Liste behält die Sortierung nach Buchungsdatum gemäß REQ-15. | [TransactionServiceTests](../tests/BudgetFlow.IntegrationTests/TransactionServiceTests.cs) · `RecentForDashboard_ReturnsLastThreeInsertionsAcrossMonths` und `RecentForDashboard_HandlesEmptyAndPartialListsAfterDeletion` |
+| EV-10 · Karte, Plus und direkt folgender Saldoverlauf | [Übersicht](../src/BudgetFlow.Web/Pages/Index.cshtml) und [Seitenmodell](../src/BudgetFlow.Web/Pages/Index.cshtml.cs) | [Dashboard-Prüfung](../tests/browser/dashboard.py) in beiden Betriebsarten |
+| EV-11 · Darstellung und Tab-Speicher | [Sichtschutz](../src/BudgetFlow.Web/wwwroot/js/dashboard-privacy.js) | [Browserbefund](evolution/dashboard-v9.md) und [offene Datenschutzprüfung](datenschutz-interessenabwaegung.md) |
+| Hilfetexte zu EV-08/10/11 | [FAQ](../src/BudgetFlow.Web/Pages/Help.cshtml) und Sprachressourcen | [Lokale Prüfung nach V9](testing/documentation-v9.md) |
+
+Der [Produktionsnachweis](evolution/production-v9.md) ordnet CI und manuelle Prüfungen dem bereitgestellten Commit zu. Der akademische Abgabeumfang bleibt im [Freigabeplan](planning/release-plan.md) offen.
+
+## 5. Externe Nachweise
+
+| Beobachtung | Zuordnung | Prüfgrenze |
+|---|---|---|
+| [Budget und Saldo](testing/feedback-aenderungen.md) | EV-04, REQ-08, BudgetPlanningWarningTests | Historische Beobachtung und späterer automatisierter Test. Eine erneute externe Abnahme ist nicht belegt. |
+| [Eingabe und Sparplanung](testing/praxistest.md) | EV-01 bis EV-07, MoneyInputTests, BetaAdjustmentTests | Die Zielabdeckung ist begrenzt. Ein tatsächlicher Überschuss bleibt sichtbar. |
+| [Befragung Q04 bis Q12](testing/beta-befragung.md) | Bedienung, Übersichtlichkeit, wahrgenommene Geschwindigkeit | Sieben Einsendungen mit unterschiedlichen Testumfängen. Keine Messung der Laufzeit oder Zuordnung zu einem einzelnen Commit. |
+| [Währungswahl Q14](planning/backlog.md) | CON-08, Erweiterungsvorschlag | Die geltende Währung bleibt EUR. |

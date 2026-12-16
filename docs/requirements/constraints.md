@@ -35,6 +35,8 @@ des Kursbuchs.
 
 ## 4. Organisatorische Randbedingungen
 
+Die Tabelle dokumentiert den historischen Planungsstand. Termin und Meilensteine sind aus den damaligen Unterlagen übernommen. Zum aktuellen Stand und zur offenen Bestätigung des Abgabewegs siehe [Abgabeplan](../planning/release-plan.md).
+
 | ID | Randbedingung | Quelle | Priorität | Begründung |
 |---|---|---|---|---|
 | CON-12 | Individuelles Softwareprojekt | QS-02 | Must | Vorgabe der Lehrveranstaltung |

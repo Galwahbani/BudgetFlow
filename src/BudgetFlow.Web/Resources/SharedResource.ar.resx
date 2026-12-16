@@ -1435,7 +1435,7 @@
     <value>BudgetFlow مشروع برمجي طلابي لإدارة الشؤون المالية الشخصية.</value>
   </data>
   <data name="Privacy.BetaNotice" xml:space="preserve">
-    <value>مسودة قبل الإتاحة الخارجية. اختبار طوعي: استخدم بيانات مالية وهمية فقط ولا تُدخل معلومات شخصية حساسة أو بيانات تخص الآخرين.</value>
+    <value>اختبار تجريبي بدعوة فقط · إشعار الخصوصية مسودة. استخدم بيانات مالية وهمية فقط ولا تُدخل معلومات شخصية حساسة أو بيانات تخص الآخرين.</value>
   </data>
   <data name="Privacy.Online.Title" xml:space="preserve">
     <value>الاستخدام عبر الإنترنت</value>
@@ -1489,7 +1489,7 @@
     <value>المسؤول عن معالجة البيانات</value>
   </data>
   <data name="Privacy.Controller.Body" xml:space="preserve">
-    <value>غالب الوهباني (Ghaleb Al-Wahbani)، المسؤول عن مشروع BudgetFlow البرمجي الطلابي. تُقدَّم بيانات التواصل للمشاركين في الاختبار شخصياً قبل التسجيل. آخر تحديث: 13 ديسمبر 2026.</value>
+    <value>غالب الوهباني (Ghaleb Al-Wahbani)، المسؤول عن مشروع BudgetFlow البرمجي الطلابي. تُقدَّم بيانات التواصل للمشاركين في الاختبار شخصياً قبل التسجيل. آخر تحديث: 16 ديسمبر 2026.</value>
   </data>
   <data name="Privacy.Legal.Title" xml:space="preserve">
     <value>أغراض المعالجة والأسس القانونية</value>
@@ -1613,7 +1613,7 @@
     <value>هل يمكنني حذف حسابي؟</value>
   </data>
   <data name="Help.Delete.A" xml:space="preserve">
-    <value>نعم. يمكن حذف الحساب الإلكتروني من الملف الشخصي بعد تأكيد كلمة المرور. راجع صفحة الخصوصية للمزيد من المعلومات.</value>
+    <value>صدّر بياناتك المالية أولاً إذا كنت تحتاج إلى نسخة. أدخل كلمة المرور الحالية وكلمة LÖSCHEN في ملفك الشخصي. لا يمكن التراجع عن الحذف. راجع سياسة الخصوصية لمعرفة المزيد عن النسخ الاحتياطية والملفات التي قد تبقى.</value>
   </data>
   <data name="Help.Bank.Q" xml:space="preserve">
     <value>هل يمكنني ربط حسابي البنكي؟</value>
@@ -1788,5 +1788,26 @@
   </data>
   <data name="Dashboard.Empty" xml:space="preserve">
     <value>لم تُضف أي معاملات بعد.</value>
+  </data>
+  <data name="Help.Group.Dashboard" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="Help.Recent.Q" xml:space="preserve">
+    <value>لماذا أرى معاملات من أشهر أخرى؟</value>
+  </data>
+  <data name="Help.Recent.A" xml:space="preserve">
+    <value>تعرض البطاقة آخر ثلاث معاملات أُضيفت من جميع الأشهر. لذلك قد يظهر مصروف لشهر نوفمبر أولاً إذا أضفته في ديسمبر. لا يغيّر تعديل المعاملة ترتيبها. يخصّ الرصيد والميزانيات والرسم التفاعلي أسفل البطاقة مباشرة الشهر المحدد.</value>
+  </data>
+  <data name="Help.QuickEntry.Q" xml:space="preserve">
+    <value>كيف أفتح القائمة أو أضيف معاملة؟</value>
+  </data>
+  <data name="Help.QuickEntry.A" xml:space="preserve">
+    <value>اضغط على البطاقة لفتح القائمة المرتبة حسب تاريخ المعاملة. اضغط على علامة الجمع في البطاقة لفتح نموذج الإضافة مباشرة. تحقّق من تاريخ المعاملة قبل الحفظ.</value>
+  </data>
+  <data name="Help.Mask.Q" xml:space="preserve">
+    <value>ما الذي تخفيه أيقونة العين بجانب الرصيد؟</value>
+  </data>
+  <data name="Help.Mask.A" xml:space="preserve">
+    <value>اضغط على العين لإخفاء التفاصيل المالية في صفحة النظرة العامة واضغط عليها مجدداً لإظهارها. يُحفظ اختيارك فقط في علامة التبويب هذه. إذا حُظر التخزين، يسري الاختيار على الصفحة الحالية فقط. تبقى البيانات متاحة في مصدر الصفحة وفي الصفحات الأخرى. سجّل خروجك عند استخدام جهاز مشترك.</value>
   </data>
 </root>

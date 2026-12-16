@@ -79,7 +79,7 @@
     <value>BudgetFlow ist ein studentisches Softwareprojekt zur persönlichen Finanzverwaltung.</value>
   </data>
   <data name="Privacy.BetaNotice" xml:space="preserve">
-    <value>Entwurf vor externer Freigabe. Freiwilliger Testbetrieb: Verwende ausschließlich fiktive Finanzdaten und keine sensiblen personenbezogenen Angaben oder Daten Dritter.</value>
+    <value>Einladungsgeschützter Betatest · Datenschutzhinweise im Entwurf. Verwende ausschließlich fiktive Finanzdaten und keine sensiblen personenbezogenen Angaben oder Daten Dritter.</value>
   </data>
   <data name="Privacy.Online.Title" xml:space="preserve">
     <value>Online-Nutzung</value>
@@ -133,7 +133,7 @@
     <value>Verantwortlicher</value>
   </data>
   <data name="Privacy.Controller.Body" xml:space="preserve">
-    <value>Ghaleb Al-Wahbani, Betreiber des studentischen Softwareprojekts BudgetFlow. Die Kontaktdaten werden den Testpersonen vor der Registrierung persönlich mitgeteilt. Stand: 13.12.2026.</value>
+    <value>Ghaleb Al-Wahbani, Betreiber des studentischen Softwareprojekts BudgetFlow. Die Kontaktdaten werden den Testpersonen vor der Registrierung persönlich mitgeteilt. Stand: 16.12.2026.</value>
   </data>
   <data name="Privacy.Legal.Title" xml:space="preserve">
     <value>Zwecke und Rechtsgrundlagen</value>
@@ -257,7 +257,7 @@
     <value>Kann ich mein Konto löschen?</value>
   </data>
   <data name="Help.Delete.A" xml:space="preserve">
-    <value>Ja. Online-Konten können im Profil nach Passwortbestätigung gelöscht werden. Weitere Informationen findest du unter Datenschutz.</value>
+    <value>Exportiere bei Bedarf zuerst deine Finanzdaten. Gib im Profil dein aktuelles Passwort und das Wort LÖSCHEN ein. Die Löschung kann nicht rückgängig gemacht werden. Hinweise zu Sicherungskopien und möglichen Restdateien findest du unter Datenschutz.</value>
   </data>
   <data name="Help.Bank.Q" xml:space="preserve">
     <value>Kann ich mein Bankkonto verbinden?</value>
@@ -432,5 +432,26 @@
   </data>
   <data name="Dashboard.Empty" xml:space="preserve">
     <value>Noch keine Transaktionen erfasst.</value>
+  </data>
+  <data name="Help.Group.Dashboard" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Help.Recent.Q" xml:space="preserve">
+    <value>Warum sehe ich Buchungen aus anderen Monaten?</value>
+  </data>
+  <data name="Help.Recent.A" xml:space="preserve">
+    <value>Die Karte zeigt die drei zuletzt erfassten Buchungen aus allen Monaten. Ein Nachtrag für November kann deshalb im Dezember ganz oben stehen. Bearbeiten ändert die Reihenfolge nicht. Saldo, Budgets und der interaktive Verlauf direkt unter der Karte beziehen sich auf den gewählten Monat.</value>
+  </data>
+  <data name="Help.QuickEntry.Q" xml:space="preserve">
+    <value>Wie öffne ich die Liste oder erfasse eine Buchung?</value>
+  </data>
+  <data name="Help.QuickEntry.A" xml:space="preserve">
+    <value>Tippe auf die Karte, um die nach Buchungsdatum sortierte Liste zu öffnen. Mit dem Plus auf der Karte öffnest du direkt das Formular. Prüfe vor dem Speichern das Buchungsdatum.</value>
+  </data>
+  <data name="Help.Mask.Q" xml:space="preserve">
+    <value>Was verbirgt das Auge neben dem Saldo?</value>
+  </data>
+  <data name="Help.Mask.A" xml:space="preserve">
+    <value>Das Auge blendet Finanzdetails auf der Übersicht aus. Tippe erneut darauf, um sie anzuzeigen. Nur die Einstellung wird für diesen Tab gespeichert. Bei blockiertem Speicher gilt sie nur auf der aktuellen Seite. Die Daten bleiben im Quelltext und auf anderen Seiten verfügbar. Melde dich auf gemeinsam genutzten Geräten ab.</value>
   </data>
 </root>

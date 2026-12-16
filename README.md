@@ -23,7 +23,11 @@ erhalten möchten.
 | Modul | Software Engineering |
 | Dozent | Prof. Kai Petersen |
 | Semester | WS 2026/2027 |
-| Abgabetermin | 18.12.2026 |
+| Geplanter Abgabetermin | 18.12.2026 laut Projektplanung |
+
+## Einstieg in die Projektunterlagen
+
+Der [Kursbezug](docs/planning/kursbezug.md) führt von der Anforderung über Entwurf und Code bis zum Test. Die [Anleitung](docs/current/user-guide.md) enthält ein lokales Beispiel mit fiktiven Daten. Die [Beta-Befragung](docs/testing/beta-befragung.md) und der [technische Praxistest](docs/testing/praxistest.md) beantworten unterschiedliche Fragen. Die [Änderungsanalyse](docs/testing/feedback-aenderungen.md) erklärt am Beispiel eines Monatsbudgets die daraus abgeleiteten Entscheidungen.
 
 ## Projektziel
 
@@ -52,7 +56,7 @@ bis zur Implementierung, Qualitätssicherung und Evolution.
 - Responsive Benutzeroberfläche mit einheitlichem Design
 - Heller und dunkler Darstellungsmodus
 - Visuelle Budgetüberwachung mit Fortschrittsanzeigen
-- Gemeinsame Tooltips und deutsche Kalenderauswahl
+- Gemeinsame Tooltips und Datumseingabe im Format TT.MM.JJJJ
 - Monatsauswahl auf der Startseite
 - Drei zuletzt erfasste Transaktionen über alle Monate, Direkteinstieg
   ins Erfassungsformular und optionaler Sichtschutz auf der Übersicht (V9)
@@ -65,10 +69,9 @@ bis zur Implementierung, Qualitätssicherung und Evolution.
 - Feldbezogene, mehrsprachige Validierung und Rückmeldungen bei Registrierung
   und Anmeldung (V8); bestehendes Einladungs- und Anmeldeverfahren bleibt erhalten
 
-Die [Anforderungsdokumentation](docs/requirements/) beschreibt die
-ursprüngliche lokale akademische Basis. Der zusätzliche Funktionsumfang
-und der aktuelle Prüfstand des Entwicklungszweigs werden im
-[Evolutionsbericht vom 15.12.2026](docs/evolution/beta-2026-12-15.md) abgegrenzt.
+Die [Anforderungsdokumentation](docs/requirements/) beschreibt die lokale akademische Basis.
+[Entwicklung bis V9](docs/evolution/evolution-overview.md) und
+[heutige Anforderungen](docs/current/requirements.md) ergänzen diese Grundlage.
 
 ## Technologien
 
@@ -91,6 +94,10 @@ und der aktuelle Prüfstand des Entwicklungszweigs werden im
 - `docs/architecture/` - Softwarearchitektur
 - `docs/design/` - Detailentwurf
 - `docs/testing/` - Testdokumentation
+- [Aktuelle Betriebsarten, Architektur und Datenmodell](docs/current/architecture.md)
+- [Bedienung mit Beispielbuchungen](docs/current/user-guide.md)
+- [Planung und Abgabe](docs/planning/roadmap.md)
+- [Übergabe für die Weiterentwicklung](BUDGETFLOW_HANDOVER.md)
 - `src/` - Quellcode
 - `tests/` - Automatisierte Tests
 - `.github/workflows/` - CI-Konfiguration
@@ -126,20 +133,21 @@ ist die Anwendung ohne Internetverbindung nutzbar.
 ### Bedienung
 
 - Übersicht: Finanzübersicht eines auswählbaren Monats.
-  Standardmäßig wird der aktuelle Monat angezeigt.
+  Standardmäßig wird der aktuelle Monat angezeigt. Die Karte zeigt die drei zuletzt
+  erfassten Buchungen über alle Monate. Sie öffnet die Liste, das Plus öffnet das
+  Erfassungsformular. Der interaktive Saldoverlauf darunter folgt dem gewählten Monat.
 - Transaktionen: Einnahmen und Ausgaben erfassen,
   anzeigen, bearbeiten, löschen und filtern.
 - Kategorien: Eigene Kategorien verwalten.
 - Budgets: Monatliche Gesamt- und Kategorie-Budgets
-  festlegen und überwachen.
+  festlegen und überwachen. Hinweise zu Einnahmen und Kategoriegrenzen
+  lassen das Speichern zu.
 - Auswertungen: Monatliche und jährliche Finanzdaten
   als Tabellen oder interaktive Diagramme anzeigen.
 - Prognose: Zukünftige Einnahmen, Ausgaben und Salden
   anhand historischer Durchschnittswerte schätzen.
 - Plan: Sparziele und tatsächliche Sparbeiträge verwalten; geplante
   Zuteilungen simulieren. Sparbeiträge ändern den Transaktionssaldo nicht.
-- Budgets: Planungshinweise vergleichen Gesamtbudget, erfasste Einnahmen
-  und Summe der Kategoriegrenzen, ohne das Speichern zu verbieten.
 
 Geldbeträge: ungruppierte Eingaben mit höchstens zwei Dezimalstellen,
 Komma oder Punkt sowie arabische Dezimalziffern; bei neu erfassten und
@@ -155,22 +163,28 @@ Finanzkarten und responsiver Navigation.
 Die Benutzeroberfläche unterstützt einen hellen und
 einen dunklen Darstellungsmodus.
 
-Die Darstellungs- und Interaktionskonzepte sind im
-[UI/UX-Entwurf](docs/design/ui-ux-design.md) dokumentiert.
+Der [Entwurf der akademischen Basis](docs/design/ui-ux-design.md) bleibt erhalten.
+Die [Ansichten von V9](docs/current/ui-ux-design.md) zeigen auch die mobile RTL-Darstellung.
 
 ## Projektstatus
 
-V9 baut auf V8 (`48d29a0`) auf. Die [Dashboard-Erweiterung](docs/evolution/dashboard-v9.md)
-ist für die lokale Anwendung und den optionalen Online-Modus vorgesehen.
-Das Augensymbol blendet Finanzdetails auf der Übersicht für diesen Tab aus.
-Die Daten bleiben im Seitenquelltext und auf anderen Seiten verfügbar.
+**Bereitgestellte Online-Beta V9 · 15.12.2026 · `bba0227`**
 
-Die akademische Basis wurde zuvor anhand von 67 Akzeptanzkriterien
-und acht Qualitätsanforderungen geprüft. Die Online-Beta hat ergänzende
-Rückmeldungen geliefert. Die daraus abgeleiteten Korrekturen sind lokal
-implementiert und regressionsgeprüft. Laut Übergabe wurde V8 am
-15.12.2026 bereitgestellt. Der Abgabeumfang und der v1.0-Tag
-sind noch festzulegen.
+[Produktionsnachweis](docs/evolution/production-v9.md) · [Prüfung der Übersicht](docs/evolution/dashboard-v9.md) · [Abgabeplan](docs/planning/release-plan.md)
+
+Der Sichtschutz verbirgt Details auf der Übersicht für diesen Tab.
+Die Werte bleiben im Seitenquelltext und auf anderen Seiten verfügbar.
+Im einladungsgeschützten Testbetrieb sind ausschließlich fiktive Finanzdaten vorgesehen.
+Die [Datenschutzprüfung](docs/datenschutz-interessenabwaegung.md) enthält offene Punkte.
+
+Am 16.12.2026 wurden Dokumentation, Hilfe und Datenschutzhinweise überarbeitet.
+Der [Test dieser Änderungen](docs/testing/documentation-v9.md) bezieht sich auf die Arbeitskopie.
+Die akademische Abgabeversion ist separat auszuwählen.
+
+### Frühere Prüfstände
+
+Die akademische Basis wurde anhand von 67 Akzeptanzkriterien und acht
+Qualitätsanforderungen geprüft. V8 (`48d29a0`) wurde vor V9 am 15.12.2026 bereitgestellt.
 
 | Lokale Prüfungen V5–V8 (jeweils letzter Lauf pro Gruppe) | Bestanden |
 |---|---:|
@@ -185,10 +199,10 @@ kumulativer Prüfumfang von 351 erfolgreichen Prüfungen bzw. Szenarien,
 keine einzelne neu ausgeführte 351er-Suite. Wiederholte Tests werden
 nicht doppelt gezählt. Keine Aussage über vollständige Abdeckung.
 
-- [Aktueller Evolutions- und Prüfbericht](docs/evolution/beta-2026-12-15.md)
+- [Historischer Beta-Bericht bis V8](docs/evolution/beta-2026-12-15.md)
 - [Traceability-Matrix](docs/traceability.md)
 - [Änderungsanalyse](docs/change-request.md)
-- [Reflexion (Entwurf zur persönlichen Prüfung)](docs/reflexion.md)
+- [Persönliche Reflexion zur Entwicklung von BudgetFlow](docs/reflexion.md)
 
 ## Änderungsprotokoll
 
@@ -275,8 +289,7 @@ Die 78 automatisierten Regressionstests bestanden.
 Die Ergebnisse gelten für den damals geprüften Commit, die dokumentierten
 Prüfbedingungen und den lokalen Einzelnutzerbetrieb. Die ursprüngliche
 Performance- und Mehrbrowser-Messreihe wurde am 15.12.2026 nicht erneut
-vollständig ausgeführt. Die ergänzenden aktuellen Prüfungen sind im
-[Evolutionsbericht](docs/evolution/beta-2026-12-15.md) dokumentiert.
+vollständig ausgeführt. Die [Evolutionsübersicht](docs/evolution/evolution-overview.md) ordnet die späteren Prüfungen zu.
 
 [Dokumentation der Qualitätsprüfungen](docs/testing/quality-tests.md)
 
@@ -291,6 +304,9 @@ Unit- und Integrationstests aus.
 
 Die CI für `020cf00` war erfolgreich ([Run 49620683251](https://github.com/Galwahbani/BudgetFlow/actions/runs/49620683251)).
 Die CI für V8 (`48d29a0`) war erfolgreich ([Run 49636702646](https://github.com/Galwahbani/BudgetFlow/actions/runs/49636702646)).
+
+Die CI für V9 (`bba0227`) war erfolgreich ([Run 49655041004](https://github.com/Galwahbani/BudgetFlow/actions/runs/49655041004)).
+Die Browserprüfungen werden separat ausgeführt.
 
 - [CI-Dokumentation](docs/testing/continuous-integration.md)
 - [GitHub Actions](https://github.com/Galwahbani/BudgetFlow/actions)

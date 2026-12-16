@@ -1435,7 +1435,7 @@
     <value>BudgetFlow is a student software project for personal financial management.</value>
   </data>
   <data name="Privacy.BetaNotice" xml:space="preserve">
-    <value>Draft before external release. Voluntary beta: use fictional financial data only and do not enter sensitive personal information or other people’s data.</value>
+    <value>Invitation-only beta · Draft privacy notice. Use fictional financial data only. Do not enter sensitive personal information or other people’s data.</value>
   </data>
   <data name="Privacy.Online.Title" xml:space="preserve">
     <value>Online use</value>
@@ -1489,7 +1489,7 @@
     <value>Controller</value>
   </data>
   <data name="Privacy.Controller.Body" xml:space="preserve">
-    <value>Ghaleb Al-Wahbani, operator of the BudgetFlow student software project. Contact details are provided directly to testers before registration. Last updated: 13 December 2026.</value>
+    <value>Ghaleb Al-Wahbani, operator of the BudgetFlow student software project. Contact details are provided directly to testers before registration. Last updated: 16 December 2026.</value>
   </data>
   <data name="Privacy.Legal.Title" xml:space="preserve">
     <value>Purposes and legal bases</value>
@@ -1613,7 +1613,7 @@
     <value>Can I delete my account?</value>
   </data>
   <data name="Help.Delete.A" xml:space="preserve">
-    <value>Yes. Online accounts can be deleted from the profile after password confirmation. See Privacy for more information.</value>
+    <value>Export your financial data first if you need a copy. In your profile, enter your current password and the word LÖSCHEN. Deletion is irreversible. See Privacy for information about backups and files that might remain.</value>
   </data>
   <data name="Help.Bank.Q" xml:space="preserve">
     <value>Can I connect my bank account?</value>
@@ -1788,5 +1788,26 @@
   </data>
   <data name="Dashboard.Empty" xml:space="preserve">
     <value>No transactions yet.</value>
+  </data>
+  <data name="Help.Group.Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Help.Recent.Q" xml:space="preserve">
+    <value>Why do I see transactions from other months?</value>
+  </data>
+  <data name="Help.Recent.A" xml:space="preserve">
+    <value>The card shows the three most recently added transactions across all months. A November expense entered in December can appear first. Editing an entry keeps its position. The balance, budgets and interactive chart directly below the card follow the selected month.</value>
+  </data>
+  <data name="Help.QuickEntry.Q" xml:space="preserve">
+    <value>How do I open the list or add a transaction?</value>
+  </data>
+  <data name="Help.QuickEntry.A" xml:space="preserve">
+    <value>Select the card to open the list sorted by transaction date. Select the plus on the card to open the entry form directly. Check the transaction date before saving.</value>
+  </data>
+  <data name="Help.Mask.Q" xml:space="preserve">
+    <value>What does the eye next to the balance hide?</value>
+  </data>
+  <data name="Help.Mask.A" xml:space="preserve">
+    <value>Select the eye to hide financial details on the dashboard. Select it again to reveal them. Only your preference is saved for this tab. If storage is blocked, it applies only to the current page. Data remains accessible in the page source and on other pages. Sign out on shared devices.</value>
   </data>
 </root>

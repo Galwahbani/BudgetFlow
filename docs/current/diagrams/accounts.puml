@@ -1,0 +1,48 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #182844
+skinparam ArrowColor #3769C6
+skinparam BorderColor #3769C6
+skinparam BackgroundColor white
+skinparam ClassBackgroundColor #F1F5FB
+skinparam ParticipantBackgroundColor #F1F5FB
+skinparam ComponentBackgroundColor #F1F5FB
+skinparam NoteBackgroundColor #EFF6FF
+skinparam NoteBorderColor #6696E8
+skinparam roundcorner 8
+title Zuordnung der Finanzdaten · Online-Modus
+hide circle
+hide empty methods
+package "Kontodatenbank" {
+  class "AspNetUsers" as U {
+    Id : Guid
+    UserName
+    PasswordHash
+    LockoutEnd
+  }
+  class "AspNetUserClaims" as C {
+    UserId : Guid
+    ClaimType
+    ClaimValue
+  }
+  U "1" -- "0..*" C
+}
+class "Geprüfte Konto-ID" as Id
+U ..> Id : nach Anmeldung
+package "Persönliche SQLite-Datei" {
+  class "Categories" as K
+  class "Transactions" as T
+  class "Budgets" as B
+  class "SavingsGoals" as G
+  class "SavingsContributions" as S
+  K "1" -- "0..*" T
+  K "0..1" -- "0..*" B
+  G "1" -- "0..*" S
+}
+Id ..> K : Dateiauswahl für alle fünf Tabellen
+note right of Id
+Zuordnung durch die Anwendung
+ohne dateiübergreifenden Fremdschlüssel
+end note
+@enduml

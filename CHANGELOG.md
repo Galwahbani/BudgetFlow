@@ -5,7 +5,17 @@ des Softwareprojekts BudgetFlow.
 
 ## [Unreleased]
 
-### Übersicht (V9)
+- [Beta-Befragung](docs/testing/beta-befragung.md) und [technischen Einzelbericht](docs/testing/praxistest.md) getrennt ausgewertet. Das [Budgetbeispiel](docs/testing/feedback-aenderungen.md) verbindet Empfehlungen, Entscheidungen und Tests.
+- [Kursbezug](docs/planning/kursbezug.md) mit der vollständigen Buchausgabe abgeglichen und den Stand der Projektmeilensteine aktualisiert.
+
+- Bedienung, Architektur, Datenmodell, Testzuordnung und Übergabe auf V9 abgestimmt.
+- Hilfe zur Transaktionskarte, zum Sichtschutz und zur Kontolöschung sowie
+  Entwurfskennzeichnung der Datenschutzhinweise in DE, EN und AR überarbeitet.
+- [Prüfung der Dokumentationsänderungen](docs/testing/documentation-v9.md)
+
+## Online-Beta V9 · 15.12.2026 · `bba0227`
+
+### Übersicht
 
 - Die drei zuletzt erfassten Transaktionen erscheinen unabhängig von der
   Monatsauswahl. Die Karte öffnet die Liste, die Plus-Schaltfläche das Formular.
@@ -14,8 +24,12 @@ des Softwareprojekts BudgetFlow.
 - Das Augensymbol blendet Finanzdetails auf der Übersicht aus. Nur die
   Einstellung wird für den Tab gespeichert. Keine Datenbankmigration.
 - [Änderungsumfang und Prüfung](docs/evolution/dashboard-v9.md)
+- [CI 49655041004](https://github.com/Galwahbani/BudgetFlow/actions/runs/49655041004) erfolgreich.
+  [Produktionswechsel bestätigt](docs/evolution/production-v9.md).
 
-### Authentifizierungs-UX (V8, 15.12.2026)
+## Online-Beta V8 · 15.12.2026 · `48d29a0`
+
+### Authentifizierungs-UX
 
 - Feldbezogene serverseitige Fehlermeldungen, Eingabemarkierung, Fokus und
   Scrollen zur ersten fehlerhaften Eingabe; mehrere unabhängige Fehler gemeinsam.
@@ -31,7 +45,9 @@ des Softwareprojekts BudgetFlow.
   Nachtrag: [CI für `48d29a0`](https://github.com/Galwahbani/BudgetFlow/actions/runs/49636702646)
   erfolgreich, Bereitstellung laut Übergabe am 15.12.2026.
 
-### Beta-Korrekturen und Regression (15.12.2026)
+## Online-Beta bis V7 · 15.12.2026 · `020cf00`
+
+### Beta-Korrekturen und Regression
 
 - Gemeinsamer Parser `MoneyInput` für Dezimalkomma, Dezimalpunkt und
   arabische/persische Ziffern; keine Tausendertrennzeichen in Eingaben.
@@ -55,6 +71,8 @@ des Softwareprojekts BudgetFlow.
 - [Evolutions- und Prüfbericht](docs/evolution/beta-2026-12-15.md).
   `020cf00`: CI erfolgreich (Run 49620683251); produktiv bereitgestellt
   am 15.12.2026, 20:17 MEZ; Basisprüfungen erfolgreich.
+
+## Frühere Entwicklung nach v0.3
 
 ### Benutzeroberfläche und Design (#45)
 

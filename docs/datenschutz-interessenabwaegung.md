@@ -1,6 +1,6 @@
 # BudgetFlow – Interessenabwägung und Datenschutzentscheidungen
 
-**Stand:** 13.12.2026
+**Ursprüngliche Bewertung vom 13.12.2026 · Technischer Nachtrag vom 16.12.2026 in Abschnitt 7**
 
 **Verantwortlicher:** Ghaleb Al-Wahbani
 
@@ -45,6 +45,32 @@ Die Testpersonen stammen aus dem persönlichen Umfeld des Projektverantwortliche
 - Rechtsgrundlagen optionaler Profilfunktionen abschließend prüfen; erforderliche Informationen nach Art. 13 in allen drei Sprachen vervollständigen.
 - Browser-Speicherung nach § 25 TDDDG zweckbezogen prüfen; Abnahme der Kontotrennung, Löschung und Protokollrotation durchführen.
 - Keine echte personenbezogene Finanzinformation im Testbetrieb. Externe Freigabe erst nach Abschluss der offenen Punkte.
+
+## 7. Technischer Nachtrag nach dem Wechsel auf V9
+
+Die Online-Beta wurde technisch bereitgestellt. Die ursprüngliche Freigabe der Kernverarbeitung und die offenen Punkte aus Abschnitt 6 bleiben in ihrem damaligen Umfang bestehen. Diese Ergänzung enthält keine neue rechtliche Freigabe.
+
+| Gegenstand | Beobachtung | Offener Schritt |
+|---|---|---|
+| Sichtschutz | `budgetflow-dashboard-private` enthält im Sitzungsspeicher des Tabs nur `1` bei aktiver Maskierung. Das Einblenden entfernt den Schlüssel. Die Daten bleiben im Seitenquelltext. | Zweck und Erforderlichkeit nach § 25 TDDDG zusammen mit Themenwahl und Sprachcookie prüfen. |
+| Kontentrennung | Die lokalen V9-Browserprüfungen bestätigen unterschiedliche Karten für zwei synthetische Konten. | Aussagen zu produktiven Konten, Löschung und Restdateien gesondert absichern. |
+| Profil und Hinweise | Anzeigename und Bild sind freiwillig. Die Hinweise in DE, EN und AR kennzeichnen weiterhin den Entwurfsstand. | Rechtsgrundlagen und Vollständigkeit der Informationen durch den Verantwortlichen prüfen. |
+| Wiederherstellung | Vor V9 wurden verschlüsselte Kopien auf dem Server und dem privaten Rechner geprüft. | Alle Kopien einschließlich Übertragungsverzeichnissen bei der Löschplanung berücksichtigen. Rücksicherung und Umgang mit zwischenzeitlichen Löschungen testen. |
+| Betriebsdauer | Die bisherige Frist für Testdaten einschließlich Sicherungen bleibt der 31.12.2026 mit den in Abschnitt 4 genannten Ausnahmen. | Tatsächliche Protokollrotation und fristgerechte Löschung nachhalten. Eine mögliche Fortsetzung vorab gesondert bewerten. |
+
+Eine E-Mail-Anmeldung ist bislang nur ein Vorschlag. Vor ihrer Einführung sind Erforderlichkeit, Empfänger, Versanddienst, Speicherfristen und Informationen für bestehende Konten neu zu bewerten.
+
+## 8. Vorschlag zum Abschluss des Betatests
+
+Für die Präsentation bietet sich die lokale Version mit den [drei fiktiven Beispielbuchungen](current/user-guide.md) an. Damit lassen sich Monatswechsel und Sichtschutz zeigen, ohne ein Testkonto oder Daten anderer Personen zu öffnen.
+
+Für den laufenden Test bleibt der dokumentierte Umfang die Planungsgrundlage. Vor einer Ausweitung sollte der Betreiber die offenen Punkte aus Abschnitt 7 bewerten. Für die bestehende Frist empfiehlt sich folgender Ablauf.
+
+1. Vor dem Testende die eingeladenen Personen über den vorgesehenen Zeitpunkt und die Möglichkeit des JSON-Exports informieren.
+2. Getrennt erfassen, an welchen Orten Kontodaten, persönliche Datenbanken, Profilbilder und verschlüsselte Sicherungen liegen. Auch die für die Übertragung erzeugten Kopien berücksichtigen. Keine personenbezogenen Listen im Projektarchiv ablegen.
+3. Die Durchführung der vorgesehenen Löschung je Speicherort mit Datum und Ergebnis dokumentieren. Begründete Ausnahmen gesondert prüfen und befristen. Bei einer Wiederherstellung sicherstellen, dass bereits gelöschte Konten nicht erneut zugänglich werden.
+
+Dieser Ablauf ist ein Planungsvorschlag. Die Bestätigung durch den Betreiber und die Nachweise der Ausführung stehen aus.
 
 ## Quellen
 
